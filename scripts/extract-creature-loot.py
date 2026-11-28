@@ -58,6 +58,8 @@ VERIFIED: dict[str, str] = {
     "knight_nightmare": "knight.lua: SetLootSetupFn·AddChanceLoot 는 YOTH_master_postinit/YOTH_LootSetupFn(knight_yoth) 안",
     # 평소엔 공유 표 그대로 — 이벤트 중에만 행운의 금덩이 3개가 더해진다 (raw-foods 와 같이 비이벤트 값을 싣는다)
     "worm": "worm.lua: SetLootSetupFn(lootsetfn) 은 IsSpecialEventActive(SPECIAL_EVENTS.YOTS) 일 때만",
+    # 두 패턴이 함께 있다 (#188, buildid 26797476): 보스 소환 개체는 전리품 없음, 이벤트 중에만 행운의 금덩이 5개 추가
+    "shadowthrall_mouth": "shadowthrall_mouth.lua: SetLoot(nil)·SetLootSetupFn(nil) 은 OnShroudenSummon 안, SetLootSetupFn(lootsetfn) 은 IsSpecialEventActive(SPECIAL_EVENTS.YOTS) 일 때만",
 }
 
 # 공유 표에 AddRandomLoot + numrandomloot 가 더해지는 생물 (#178) — lootdropper.lua GenerateLoot 는 둘을 모두 굴린다.
