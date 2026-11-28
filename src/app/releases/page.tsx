@@ -15,6 +15,22 @@ interface Release {
 
 const releases: Release[] = [
   {
+    version: "0.55.5",
+    date: "2026-11-29",
+    dev: [
+      "feature (#188, #145 13단계): extract-creature-loot.py VERIFIED에 shadowthrall_mouth — SetLoot(nil)·SetLootSetupFn(nil)은 OnShroudenSummon(보스가 소환한 개체) 안, SetLootSetupFn(lootsetfn)은 YOTS 이벤트 중에만",
+      "creature-loot.ts 재생성: 생물 77 → 78종. 주소 변화 없음",
+    ],
+    changes: {
+      ko: [
+        "먹빛 그림자 (초조) 상세 페이지에 처치 전리품이 생겼어요 — 어둠의 넝마, 순수한 공포, 악몽 연료",
+      ],
+      en: [
+        "The Ink Blight (Jitters) page now lists its kill drops — Dark Tatters, Pure Horror and Nightmare Fuel",
+      ],
+    },
+  },
+  {
     version: "0.55.4",
     date: "2026-11-28",
     dev: [
