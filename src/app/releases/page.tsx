@@ -15,6 +15,23 @@ interface Release {
 
 const releases: Release[] = [
   {
+    version: "0.55.7",
+    date: "2026-11-29",
+    dev: [
+      "feature (#190, #145 15단계): extract-creature-loot.py TABLE_ALIASES에 little_walrus(walrus_wee_loot)·deer_red/deer_blue(deer)·powder_monkey(powdermonkey)·prime_mate(primemate) — 공유 표 이름이 생물 id와 달라 빠져 있던 것. 별칭이 실리지 않으면 exit 1",
+      "DEATH_EXTRA: lootdropper 표 밖 사망 드롭(SGdeer deathtimeline의 보석, powdermonkey/primemate death 이벤트의 cursed_monkey_token)을 코드 정규식 검사 후 확률 1로 덧붙임",
+      "creature-loot.ts 재생성: 생물 82 → 87종. 주소 변화 없음",
+    ],
+    changes: {
+      ko: [
+        "맥터스크 아들·눈없슴 (붉은/푸른 보석)·폭탄 원숭이·영장 항해사 상세 페이지에 처치 전리품이 생겼어요",
+      ],
+      en: [
+        "Wee MacTusk, gem No-Eyed Deer, Powder Monkey and Prime Mate pages now list their kill drops",
+      ],
+    },
+  },
+  {
     version: "0.55.6",
     date: "2026-11-29",
     dev: [

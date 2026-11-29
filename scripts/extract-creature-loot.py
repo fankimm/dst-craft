@@ -37,6 +37,31 @@ OUT = ROOT / "src/data/creature-loot.ts"
 TABLE_ALIASES: dict[str, str] = {
     "firehound": "hound_fire",
     "icehound": "hound_cold",
+    # #190 (buildid 26797476)
+    # walrus.lua: create_little 이 create_common(→ 'walrus') 뒤에 SetChanceLootTable('walrus_wee_loot') 로 덮어쓴다
+    "little_walrus": "walrus_wee_loot",
+    # deer.lua: redfn·bluefn 이 common_fn(gem) 을 부르고 common_fn 이 SetChanceLootTable('deer')
+    "deer_red": "deer",
+    "deer_blue": "deer",
+    # powdermonkey.lua · primemate.lua: fn() 이 SetChanceLootTable
+    "powder_monkey": "powdermonkey",
+    "prime_mate": "primemate",
+}
+
+# lootdropper 표 밖에서 죽을 때 항상 더 떨어지는 것 (#190): id → (아이템, [(스냅샷 scripts/ 기준 파일, 있어야 하는 코드 정규식)])
+# 공유 표 줄 뒤에 확률 1 로 붙인다. 정규식이 하나라도 안 맞으면 exit 1 — 게임 코드를 다시 읽을 것
+# SGdeer.lua deathtimeline: inst.gem ~= nil 이면 SpawnLootPrefab(inst.gem.."gem") — deer.lua common_fn 이 inst.gem = gem
+_DEER_GEM = [
+    ("stategraphs/SGdeer.lua", r'if inst\.gem ~= nil then\s+local pt = inst:GetPosition\(\)\s+pt\.y = 1\s+inst\.AnimState:Hide\("swap_antler"\)\s+inst\.components\.lootdropper:SpawnLootPrefab\(inst\.gem\.\."gem", pt\)'),
+    ("prefabs/deer.lua", r"\n    inst\.gem = gem\n"),
+]
+# powdermonkey.lua · primemate.lua: death 이벤트의 OnDeath 가 저주받은 장신구를 만들어 떨어뜨린다
+_MONKEY_TOKEN = r'local function OnDeath\(inst,data\)\s+local item = SpawnPrefab\("cursed_monkey_token"\)\s+inst\.components\.inventory:DropItem\(item, nil, true\)\s+end[\s\S]*inst:ListenForEvent\("death", OnDeath\)'
+DEATH_EXTRA: dict[str, tuple[str, list[tuple[str, str]]]] = {
+    "deer_red": ("redgem", _DEER_GEM + [("prefabs/deer.lua", r'local function redfn\(\)\s+return common_fn\("red"\)\s+end')]),
+    "deer_blue": ("bluegem", _DEER_GEM + [("prefabs/deer.lua", r'local function bluefn\(\)\s+return common_fn\("blue"\)\s+end')]),
+    "powder_monkey": ("cursed_monkey_token", [("prefabs/powdermonkey.lua", _MONKEY_TOKEN)]),
+    "prime_mate": ("cursed_monkey_token", [("prefabs/primemate.lua", _MONKEY_TOKEN)]),
 }
 
 # 같은 파일에 있으면 처치 전리품이 표와 달라질 수 있는 호출
@@ -207,6 +232,17 @@ def main() -> None:
         for item, chance in tables[table]:
             grouped[(item, chance)] = grouped.get((item, chance), 0) + 1
         loot[cid] = [(item, chance, n, None) for (item, chance), n in grouped.items()] + mixed
+
+    for cid, (item, checks) in DEATH_EXTRA.items():
+        if cid not in loot:
+            raise SystemExit(f"ERROR: DEATH_EXTRA 의 {cid} 가 공유 표로 실리지 않았다 — 게임 코드를 다시 확인할 것")
+        for rel, pat in checks:
+            if not re.search(pat, (SNAPSHOT / "scripts" / rel).read_text(encoding="utf-8", errors="replace")):
+                raise SystemExit(f"ERROR: {rel} 에서 {cid} 의 사망 드롭({item}) 코드가 바뀌었다 — 게임 코드를 다시 확인할 것")
+        loot[cid].append((item, 1.0, 1, None))
+    missing_alias = sorted(set(TABLE_ALIASES) - set(loot))
+    if missing_alias:
+        raise SystemExit(f"ERROR: TABLE_ALIASES 에 있는데 실리지 않은 생물 {missing_alias} — 게임 코드가 바뀌었다. 다시 확인할 것")
 
     shared_ids = set(loot)
     # 2) 공유 표가 없는 생물 (#176) — prefab 파일 하나에 lootdropper 가 하나뿐이고 그 전리품 경로가 아래 둘 중 하나뿐일 때
