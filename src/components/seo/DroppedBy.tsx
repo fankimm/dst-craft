@@ -1,4 +1,4 @@
-import { creatureLoot } from "@/data/creature-loot";
+import { creatureLoot, type CreatureLootWhen } from "@/data/creature-loot";
 import { creatureNames } from "@/data/creature-names";
 import { bosses } from "@/data/bosses";
 import { creatureDisplayNames, creatureHref } from "@/lib/creature-slug";
@@ -14,7 +14,7 @@ import { hasGameItemImage } from "./ItemsCatalogContent";
  * 새로 만든 수치는 없다. creature-slug 가 scrapbook-stats 를 끌어오므로 서버 컴포넌트에서만 쓸 것.
  */
 
-type Row = { chance: number; count: number; pick?: number; when?: "nightmare" };
+type Row = { chance: number; count: number; pick?: number; when?: CreatureLootWhen };
 export type DropSource = {
   key: string;
   name: string;

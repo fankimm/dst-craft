@@ -32,6 +32,12 @@
 
 ## 기록
 
+### 2026-11-30 · #191 · v0.55.8 · feature
+돼지인간·돼지 경비병·어인·어인 경비병과 그림자·달 변종(`pigman`·`pigguard`·`merm`·`mermguard`·`merm_shadow`·`mermguard_shadow`·`merm_lunar`·`mermguard_lunar`) 처치 전리품 — 상태 전환 함수·변종별 master 함수가 전리품을 나눠 정하는 파일을 `FN_LOOT`(lootdropper 줄 전체 지문 검사)로 읽는다. 돼지는 늑대돼지 상태 전리품을 상태 라벨로 구분. 할로윈 전용(프랑켄 돼지·미라 어인)은 싣지 않음. 전리품 87 → 95종. #145 16단계. 주소 변화 없음.
+- 피드백: 없음 (`1786706814363-hl9jum`은 v0.53.0 답변 그대로)
+- git 밖 변경: 없음
+- DB 변경: 없음
+
 ### 2026-11-29 · #190 · v0.55.7 · feature
 맥터스크 아들·눈없슴(붉은/푸른 보석)·폭탄 원숭이·영장 항해사(`little_walrus`·`deer_red`·`deer_blue`·`powder_monkey`·`prime_mate`) 처치 전리품 — 공유 표 이름이 생물 id와 달라 빠져 있던 것을 `TABLE_ALIASES`로, lootdropper 밖 사망 드롭(보석 — SGdeer 사망 타임라인, 저주받은 보물 — death 이벤트)은 `DEATH_EXTRA`(코드 정규식 검사)로 싣는다. 전리품 82 → 87종. #145 15단계. 주소 변화 없음.
 - 피드백: 없음 (`1786706814363-hl9jum`은 v0.53.0 답변 그대로)

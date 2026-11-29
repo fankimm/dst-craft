@@ -371,11 +371,19 @@ export const L = {
 } as const;
 
 // 상태별 전리품 (#187) — 게임에 없는 문구. 원숭이의 nightmare 태그 상태를 가리킨다
-export const creatureLootWhen = { nightmare: { en: "Nightmare state", ko: "악몽 상태" } } as const;
+// werepig (#191) — 돼지인간·돼지 경비병의 werepig 태그 상태. 이름은 인게임 "Nightmare Werepig"/"악몽화된 늑대돼지"(STRINGS.NAMES.DAYWALKER)에서
+export const creatureLootWhen = {
+  nightmare: { en: "Nightmare state", ko: "악몽 상태" },
+  werepig: { en: "Werepig", ko: "늑대돼지" },
+} as const;
 export const creatureLootWhenNote = {
     nightmare: {
       en: "Lines marked “Nightmare state” apply when it is killed while turned into its nightmare form by the Ruins' nightmare cycle — they drop instead of the unmarked lines, not on top of them.",
       ko: "'악몽 상태'로 표시된 줄은 유적의 악몽 주기로 악몽 상태가 된 개체를 처치했을 때의 전리품이에요. 표시 없는 줄에 더해지는 게 아니라 그 대신 떨어져요.",
+    },
+    werepig: {
+      en: "Lines marked “Werepig” apply when it is killed while transformed into a Werepig — on a full moon, or after eating four meat foods that cost health. They drop instead of the unmarked lines, not on top of them.",
+      ko: "'늑대돼지'로 표시된 줄은 늑대돼지로 변한 개체를 처치했을 때의 전리품이에요. 보름달이 뜨거나 체력이 깎이는 고기 음식을 4번 먹으면 변해요. 표시 없는 줄에 더해지는 게 아니라 그 대신 떨어져요.",
     },
 } as const;
 
