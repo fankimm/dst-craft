@@ -3,8 +3,9 @@
 
 /** 처치 전리품 한 줄: 아이템·확률(0~1)·그 확률로 떨어지는 개수(각각 따로 굴린다).
  *  pick 이 있으면 따로 굴리지 않고, pick 이 붙은 줄들 가운데 pick 개를 뽑는다 (chance = 가중치/합, AddRandomLoot)
- *  when 이 있으면 그 상태일 때만의 줄 — 그 상태에서는 when 없는 줄 대신 when 줄만 떨어진다 (#187) */
-export type CreatureLootRow = { item: string; chance: number; count: number; pick?: number; when?: "nightmare" };
+ *  when 이 있으면 그 상태일 때만의 줄 — 그 상태에서는 when 없는 줄 대신 when 줄만 떨어진다 (#187, #191) */
+export type CreatureLootWhen = "nightmare" | "werepig";
+export type CreatureLootRow = { item: string; chance: number; count: number; pick?: number; when?: CreatureLootWhen };
 
 export const creatureLoot: Record<string, CreatureLootRow[]> = {
   bat: [{ item: "batwing", chance: 0.25, count: 1 }, { item: "guano", chance: 0.15, count: 1 }, { item: "monstermeat", chance: 0.1, count: 1 }],
@@ -94,6 +95,14 @@ export const creatureLoot: Record<string, CreatureLootRow[]> = {
   smallbird: [{ item: "smallmeat", chance: 1, count: 1 }],
   teenbird: [{ item: "meat", chance: 1, count: 1 }],
   monkey: [{ item: "smallmeat", chance: 1, count: 1 }, { item: "cave_banana", chance: 1, count: 1 }, { item: "smallmeat", chance: 1, count: 1, when: "nightmare" }, { item: "cave_banana", chance: 1, count: 1, when: "nightmare" }, { item: "beardhair", chance: 1, count: 1, when: "nightmare" }, { item: "nightmarefuel", chance: 0.5, count: 1, when: "nightmare" }],
+  pigman: [{ item: "meat", chance: 0.75, count: 1, pick: 1 }, { item: "pigskin", chance: 0.25, count: 1, pick: 1 }, { item: "meat", chance: 1, count: 2, when: "werepig" }, { item: "pigskin", chance: 1, count: 1, when: "werepig" }],
+  pigguard: [{ item: "meat", chance: 0.75, count: 1, pick: 1 }, { item: "pigskin", chance: 0.25, count: 1, pick: 1 }, { item: "meat", chance: 1, count: 2, when: "werepig" }, { item: "pigskin", chance: 1, count: 1, when: "werepig" }],
+  merm: [{ item: "pondfish", chance: 1, count: 1 }, { item: "froglegs", chance: 1, count: 1 }],
+  mermguard: [{ item: "pondfish", chance: 1, count: 1 }, { item: "froglegs", chance: 1, count: 1 }],
+  merm_shadow: [{ item: "nightmarefuel", chance: 1, count: 1 }],
+  mermguard_shadow: [{ item: "nightmarefuel", chance: 1, count: 1 }],
+  merm_lunar: [{ item: "pondfish", chance: 1, count: 1 }, { item: "froglegs", chance: 1, count: 1 }, { item: "tentaclespots", chance: 0.25, count: 1 }],
+  mermguard_lunar: [{ item: "pondfish", chance: 1, count: 1 }, { item: "froglegs", chance: 1, count: 1 }, { item: "tentaclespots", chance: 0.25, count: 1 }],
 };
 
 /** 전리품 아이템 이름 [en, ko] */
@@ -151,6 +160,7 @@ export const creatureLootNames: Record<string, [string, string]> = {
   nightmarefuel: ["Nightmare Fuel", "악몽 연료"],
   oceanfish_medium_2_inv: ["Deep Bass", "깊이우럭"],
   phlegm: ["Phlegm", "가래"],
+  pigskin: ["Pig Skin", "돼지 가죽"],
   plantmeat: ["Leafy Meat", "풀고기"],
   pondfish: ["Freshwater Fish", "민물고기"],
   purplegem: ["Purple Gem", "보라 보석"],
