@@ -94,6 +94,21 @@ _MONKEY_FINGERPRINT = (
     ['"monkey"', "nil"],
 )
 
+# lootdropper 는 공용 함수에 하나, SetLoot({...}) 리터럴·AddChanceLoot 는 생성 함수 쪽에 있는 생물 (#189):
+# id → (파일, 생성 함수, 전리품 호출을 읽을 함수들, 확인한 전리품 경로 지문)
+# frog.lua (buildid 26797476): commonfn 이 AddComponent("lootdropper") + SetLoot({"froglegs"}), normalfn·lunarfn 이 commonfn 을 부르고
+#   lunarfn 만 AddChanceLoot("froglegs", TUNING.LUNARFROG_ADDITIONAL_LOOT_CHANCE) 를 더한다 (lootdropper.lua GenerateLoot 는 둘 다 굴린다)
+# smallbird.lua (buildid 26797476): create_common 이 AddComponent("lootdropper"), create_smallbird 가 SetLoot({"smallmeat"}),
+#   create_teen_smallbird 가 SetLoot({"meat"})
+_FROG_PATHS = (["AddChanceLoot", "SetLoot("], ['{"froglegs"}'], ['"froglegs", TUNING.LUNARFROG_ADDITIONAL_LOOT_CHANCE'])
+_SMALLBIRD_PATHS = (["SetLoot("], ['{"meat"}', '{"smallmeat"}'], [])
+INLINE_SETLOOT: dict[str, tuple[str, str, list[str], tuple[list[str], list[str], list[str]]]] = {
+    "frog": ("frog.lua", "normalfn", ["commonfn", "normalfn"], _FROG_PATHS),
+    "lunarfrog": ("frog.lua", "lunarfn", ["commonfn", "lunarfn"], _FROG_PATHS),
+    "smallbird": ("smallbird.lua", "create_smallbird", ["create_common", "create_smallbird"], _SMALLBIRD_PATHS),
+    "teenbird": ("smallbird.lua", "create_teen_smallbird", ["create_common", "create_teen_smallbird"], _SMALLBIRD_PATHS),
+}
+
 
 def parse_random(fname: str, text: str) -> list[tuple[str, float, int, int]]:
     """AddRandomLoot(아이템, 가중치) 줄들 + numrandomloot = N → (아이템, 가중치/합, 1, N)"""
@@ -275,6 +290,45 @@ def main() -> None:
         for i in re.findall(r"['\"](\w+)['\"]", d.group(1)):
             grouped3[i] = grouped3.get(i, 0) + 1
         loot[cid] = [(i, 1.0, n, None) for i, n in grouped3.items()]
+
+    # 3-1) lootdropper 는 공용 함수에, SetLoot 리터럴·AddChanceLoot 는 생성 함수 쪽에 있는 생물 (#189) — INLINE_SETLOOT 에 적은 것만
+    tuning = (SNAPSHOT / "scripts/tuning.lua").read_text(encoding="utf-8", errors="replace")
+    for cid, (fname, ctor, fns, fingerprint) in INLINE_SETLOOT.items():
+        if cid not in creatures or cid in loot:
+            raise SystemExit(f"ERROR: INLINE_SETLOOT 의 {cid} 가 스크랩북 생물이 아니거나 이미 다른 경로로 실렸다")
+        text = re.sub(r"--[^\n]*", "", sources[fname])
+        risky = sorted(k for k in RISKY + ["SetChanceLootTable(", "numrandomloot", "chancerandomloot", "AddIfNotChanceLoot"] if k in text)
+        setloots = sorted(re.findall(r"lootdropper:SetLoot\(\s*([^)]*?)\s*\)", text))
+        chances = sorted(re.findall(r"lootdropper:AddChanceLoot\(\s*([^)]*?)\s*\)", text))
+        if (risky, setloots, chances) != fingerprint or text.count('AddComponent("lootdropper")') != 1:
+            raise SystemExit(f"ERROR: {fname} 전리품 경로가 바뀌었다 ({risky}, {setloots}, {chances}) — 게임 코드를 다시 확인할 것")
+        if not re.search(r"Prefab\(\s*['\"]%s['\"]\s*,\s*%s\s*," % (re.escape(cid), re.escape(ctor)), text):
+            raise SystemExit(f"ERROR: {fname} 에서 {cid} 의 생성 함수가 {ctor} 가 아니다")
+        bodies = []
+        for fn in fns:
+            fm = re.search(r"^local function %s\(.*?^end\b" % re.escape(fn), text, re.M | re.S)
+            if not fm:
+                raise SystemExit(f"ERROR: {fname} 에 함수 {fn} 가 없다")
+            bodies.append(fm.group(0))
+        if 'AddComponent("lootdropper")' not in bodies[0] or not all(re.search(r"\b%s\(" % re.escape(fns[0]), b) for b in bodies[1:]):
+            raise SystemExit(f"ERROR: {fname} {fns} 의 호출 관계가 바뀌었다 — 게임 코드를 다시 확인할 것")
+        joined = "\n".join(bodies)
+        lit = re.findall(r"lootdropper:SetLoot\(\s*(\{[^}]*\})\s*\)", joined)
+        if len(lit) != 1 or re.sub(r"['\"]\w+['\"]|[\s,{}]", "", lit[0]):
+            raise SystemExit(f"ERROR: {fname} {fns} 의 SetLoot 가 문자열 리터럴 표 하나가 아니다: {lit}")
+        grouped6: "OrderedDict[tuple[str, float], int]" = OrderedDict()
+        for i in re.findall(r"['\"](\w+)['\"]", lit[0]):
+            grouped6[(i, 1.0)] = grouped6.get((i, 1.0), 0) + 1
+        for item, expr in re.findall(r"lootdropper:AddChanceLoot\(\s*['\"](\w+)['\"]\s*,\s*([^)]*?)\s*\)", joined):
+            if expr.startswith("TUNING."):
+                tv = re.findall(r"^\s*%s\s*=\s*([\d.]+)\s*," % re.escape(expr[7:]), tuning, re.M)
+                if len(tv) != 1:
+                    raise SystemExit(f"ERROR: tuning.lua 의 {expr} 가 숫자 하나가 아님: {tv}")
+                expr = tv[0]
+            if not NUM.match(expr):
+                raise SystemExit(f"ERROR: {fname} AddChanceLoot 확률이 숫자가 아님: {expr!r}")
+            grouped6[(item, float(expr))] = grouped6.get((item, float(expr)), 0) + 1
+        loot[cid] = [(i, c, n, None) for (i, c), n in grouped6.items()]
 
     # 4) 상태에 따라 전리품이 통째로 바뀌는 생물 (#187) — STATE_LOOT 에 적은 것만. 평소 줄은 loot 에,
     #    상태 줄은 state_rows 에 (출력 때 when 필드를 붙인다). 경로가 확인했던 모양과 다르면 exit 1

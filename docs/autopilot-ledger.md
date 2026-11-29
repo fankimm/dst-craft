@@ -32,6 +32,12 @@
 
 ## 기록
 
+### 2026-11-29 · #189 · v0.55.6 · feature
+개구리·빛눈개구리·땅딸보새·중다리새(`frog`·`lunarfrog`·`smallbird`·`teenbird`) 처치 전리품 — lootdropper가 공용 함수에 있고 SetLoot 리터럴·AddChanceLoot가 생성 함수 쪽에 있는 파일을 `INLINE_SETLOOT`(경로 지문 검사)로 읽는다. 빛눈개구리의 추가 개구리 다리 확률은 tuning.lua에서. 전리품 78 → 82종. #145 14단계. 주소 변화 없음.
+- 피드백: 없음 (`1786706814363-hl9jum`은 v0.53.0 답변 그대로)
+- git 밖 변경: 없음
+- DB 변경: 없음
+
 ### 2026-11-29 · #188 · v0.55.5 · feature
 먹빛 그림자 (초조)(`shadowthrall_mouth`) 처치 전리품 — 공유 표 `shadowthrall_mouth`(어둠의 넝마·순수한 공포·악몽 연료). 섞여 있던 경로가 보스 소환 개체(OnShroudenSummon)·YOTS 이벤트 전용임을 확인해 `VERIFIED`에. 전리품 77 → 78종. #145 13단계. 주소 변화 없음.
 - 피드백: 없음 (`1786706814363-hl9jum`은 v0.53.0 답변 그대로)
