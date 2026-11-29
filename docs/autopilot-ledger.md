@@ -32,6 +32,12 @@
 
 ## 기록
 
+### 2026-11-29 · #190 · v0.55.7 · feature
+맥터스크 아들·눈없슴(붉은/푸른 보석)·폭탄 원숭이·영장 항해사(`little_walrus`·`deer_red`·`deer_blue`·`powder_monkey`·`prime_mate`) 처치 전리품 — 공유 표 이름이 생물 id와 달라 빠져 있던 것을 `TABLE_ALIASES`로, lootdropper 밖 사망 드롭(보석 — SGdeer 사망 타임라인, 저주받은 보물 — death 이벤트)은 `DEATH_EXTRA`(코드 정규식 검사)로 싣는다. 전리품 82 → 87종. #145 15단계. 주소 변화 없음.
+- 피드백: 없음 (`1786706814363-hl9jum`은 v0.53.0 답변 그대로)
+- git 밖 변경: 없음
+- DB 변경: 없음
+
 ### 2026-11-29 · #189 · v0.55.6 · feature
 개구리·빛눈개구리·땅딸보새·중다리새(`frog`·`lunarfrog`·`smallbird`·`teenbird`) 처치 전리품 — lootdropper가 공용 함수에 있고 SetLoot 리터럴·AddChanceLoot가 생성 함수 쪽에 있는 파일을 `INLINE_SETLOOT`(경로 지문 검사)로 읽는다. 빛눈개구리의 추가 개구리 다리 확률은 tuning.lua에서. 전리품 78 → 82종. #145 14단계. 주소 변화 없음.
 - 피드백: 없음 (`1786706814363-hl9jum`은 v0.53.0 답변 그대로)
