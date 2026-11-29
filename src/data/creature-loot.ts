@@ -84,6 +84,10 @@ export const creatureLoot: Record<string, CreatureLootRow[]> = {
   tallbird: [{ item: "meat", chance: 1, count: 2 }],
   koalefant_summer: [{ item: "meat", chance: 1, count: 8 }, { item: "trunk_summer", chance: 1, count: 1 }],
   koalefant_winter: [{ item: "meat", chance: 1, count: 8 }, { item: "trunk_winter", chance: 1, count: 1 }],
+  frog: [{ item: "froglegs", chance: 1, count: 1 }],
+  lunarfrog: [{ item: "froglegs", chance: 1, count: 1 }, { item: "froglegs", chance: 0.5, count: 1 }],
+  smallbird: [{ item: "smallmeat", chance: 1, count: 1 }],
+  teenbird: [{ item: "meat", chance: 1, count: 1 }],
   monkey: [{ item: "smallmeat", chance: 1, count: 1 }, { item: "cave_banana", chance: 1, count: 1 }, { item: "smallmeat", chance: 1, count: 1, when: "nightmare" }, { item: "cave_banana", chance: 1, count: 1, when: "nightmare" }, { item: "beardhair", chance: 1, count: 1, when: "nightmare" }, { item: "nightmarefuel", chance: 0.5, count: 1, when: "nightmare" }],
 };
 
