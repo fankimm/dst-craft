@@ -17,6 +17,7 @@ AddRandomLoot·AddChanceLoot·SetLootSetupFn). 이 스크립트는 그중 **공�
 Usage: python3 scripts/extract-creature-loot.py  (평소엔 bash scripts/sync-game-data.sh 가 호출)
 """
 
+import hashlib
 import importlib.util
 import re
 import sys
@@ -132,6 +133,51 @@ INLINE_SETLOOT: dict[str, tuple[str, str, list[str], tuple[list[str], list[str],
     "lunarfrog": ("frog.lua", "lunarfn", ["commonfn", "lunarfn"], _FROG_PATHS),
     "smallbird": ("smallbird.lua", "create_smallbird", ["create_common", "create_smallbird"], _SMALLBIRD_PATHS),
     "teenbird": ("smallbird.lua", "create_teen_smallbird", ["create_common", "create_teen_smallbird"], _SMALLBIRD_PATHS),
+}
+
+
+# 상태 전환 함수·변종별 master 함수가 전리품을 나눠 정하는 생물 (#191): id → (파일, 평소 전리품을 정하는 함수들(부르는 순서),
+#   {상태 키: 그 상태의 함수들}, [있어야 하는 코드 정규식 — prefab 과 함수의 연결])
+# 함수 본문의 lootdropper 호출을 lootdropper.lua 대로 차례로 적용한다 (buildid 26797476 에서 읽음):
+#   SetLoot 은 loot 를 바꾸고 randomloot·numrandomloot·chanceloot 를 비운다 / SetChanceLootTable 은 표만 더한다 /
+#   GenerateLoot 은 numrandomloot 번 가중치 뽑기 + 공유 표 + loot 를 모두 굴린다
+# pigman.lua: normal()·guard() 가 common(false) 뒤에 SetNormalPig/SetGuardPig 를 부르고 werebeast 의 OnNormalFn 으로도 건다.
+#   common() 은 moonbeast 가 아니면 werebeast:SetOnWereFn(SetWerePig) — 보름달(werebeast.lua OnIsFullmoon)이거나
+#   체력이 깎이는 고기를 4번 먹으면(OnEat → TriggerDelta, SetTriggerLimit(4)) 늑대돼지가 되고 전리품이 통째로 바뀐다.
+#   MakeFrankenPig(프랑켄 돼지)의 SetLoot·AddChanceLoot 는 IsSpecialEventActive(HALLOWED_NIGHTS) 일 때만 불린다 — 싣지 않는다
+# merm.lua: MakeMerm(name, ..., master_postinit) 이 lootdropper 를 붙인 뒤 master_postinit 을 부른다. 그림자·달 변종의 master 는
+#   common_master/guard_master 를 먼저 부르고 SetLoot(merm_shadow_loot) 로 덮어쓰거나 SetChanceLootTable('merm_lunar_loot') 를 더한다.
+#   MakeMummyMerm(미라 어인)은 HALLOWED_NIGHTS 일 때만 — 싣지 않는다
+# 파일의 lootdropper 줄 전체가 확인했던 것과 한 글자라도 다르면(FN_LOOT_FINGERPRINT) exit 1
+def _merm(common: str, master: str, variant: str | None = None) -> tuple:
+    fns = [master] if variant is None else [master, variant]
+    checks = [r'MakeMerm\("%s", assets, prefabs, %s, %s[,)]']
+    if variant is not None:
+        checks.append(r"local function %s\(inst\)\s+%s\(inst\)" % (variant, master))
+    return ("merm.lua", fns, {}, checks, (common, fns[-1]))
+
+
+FN_LOOT: dict[str, tuple] = {
+    "pigman": ("pigman.lua", ["SetNormalPig"], {"werepig": ["SetWerePig"]}, [
+        r'Prefab\("pigman", normal,', r"local function normal\(\)\s+local inst = common\(false\)",
+        r"werebeast:SetOnNormalFn\(SetNormalPig\)\s+SetNormalPig\(inst\)",
+        r'if not moonbeast then\s+inst:AddComponent\("werebeast"\)\s+inst\.components\.werebeast:SetOnWereFn\(SetWerePig\)\s+inst\.components\.werebeast:SetTriggerLimit\(4\)',
+    ], None),
+    "pigguard": ("pigman.lua", ["SetGuardPig"], {"werepig": ["SetWerePig"]}, [
+        r'Prefab\("pigguard", guard,', r"local function guard\(\)\s+local inst = common\(false\)",
+        r"werebeast:SetOnNormalFn\(SetGuardPig\)\s+SetGuardPig\(inst\)",
+    ], None),
+    "merm": _merm("common_common", "common_master"),
+    "mermguard": _merm("guard_common", "guard_master"),
+    "merm_shadow": _merm("shadow_merm_common", "common_master", "shadow_merm_master"),
+    "mermguard_shadow": _merm("shadow_mermguard_common", "guard_master", "shadow_mermguard_master"),
+    "merm_lunar": _merm("lunar_merm_common", "common_master", "lunar_merm_master"),
+    "mermguard_lunar": _merm("lunar_mermguard_common", "guard_master", "lunar_mermguard_master"),
+}
+# 파일별: 주석을 뺀 뒤 'lootdropper' 가 든 줄들(공백 정리)의 sha1 앞 12자
+FN_LOOT_FINGERPRINT: dict[str, str] = {
+    "pigman.lua": "dd4ca0cd0d2d",
+    "merm.lua": "0c1d846e2871",
 }
 
 
@@ -393,6 +439,82 @@ def main() -> None:
             grouped5[(item, chance)] = grouped5.get((item, chance), 0) + 1
         state_rows[cid] = [(item, chance, n, when) for (item, chance), n in grouped5.items()]
 
+
+    # 5) 상태 전환 함수·변종별 master 함수가 전리품을 정하는 생물 (#191) — FN_LOOT 에 적은 것만
+    def fn_loot_rows(fname: str, text: str, fns: list[str]) -> list[tuple[str, float, int, int | None]]:
+        fixed: list[str] = []
+        rand: list[tuple[str, float]] = []
+        nrand = 0
+        table: str | None = None
+        for fn in fns:
+            fm = re.search(r"^local function %s\(.*?^end\b" % re.escape(fn), text, re.M | re.S)
+            if not fm:
+                raise SystemExit(f"ERROR: {fname} 에 함수 {fn} 가 없다")
+            for line in fm.group(0).splitlines():
+                if "lootdropper" not in line:
+                    continue
+                line = line.strip()
+                m = re.fullmatch(r"inst\.components\.lootdropper:SetLoot\((\{[^}]*\}|\w+)\)", line)
+                if m:
+                    body = m.group(1)
+                    if not body.startswith("{"):
+                        d = re.findall(r"^local\s+%s\s*=\s*(\{[^}]*\})" % re.escape(body), text, re.M)
+                        if len(d) != 1:
+                            raise SystemExit(f"ERROR: {fname} local {body} 가 리터럴 표 하나가 아니다")
+                        body = d[0]
+                    if re.sub(r"['\"]\w+['\"]|[\s,{}]", "", body):
+                        raise SystemExit(f"ERROR: {fname} {fn} SetLoot 표가 문자열 리터럴만이 아님: {body!r}")
+                    fixed, rand, nrand = re.findall(r"['\"](\w+)['\"]", body), [], 0
+                    continue
+                m = re.fullmatch(r"inst\.components\.lootdropper:AddRandomLoot\(\"(\w+)\", (\d+(?:\.\d+)?)\)", line)
+                if m:
+                    rand.append((m.group(1), float(m.group(2))))
+                    continue
+                m = re.fullmatch(r"inst\.components\.lootdropper\.numrandomloot = (\d+)", line)
+                if m:
+                    nrand = int(m.group(1))
+                    continue
+                m = re.fullmatch(r"inst\.components\.lootdropper:SetChanceLootTable\('(\w+)'\)", line)
+                if m and m.group(1) in tables:
+                    table = m.group(1)
+                    continue
+                raise SystemExit(f"ERROR: {fname} {fn} 에 읽지 못하는 lootdropper 줄: {line!r}")
+        g: "OrderedDict[tuple[str, float], int]" = OrderedDict()
+        for i in fixed:
+            g[(i, 1.0)] = g.get((i, 1.0), 0) + 1
+        for i, c in tables.get(table, []) if table else []:
+            g[(i, c)] = g.get((i, c), 0) + 1
+        rows: list[tuple[str, float, int, int | None]] = [(i, c, n, None) for (i, c), n in g.items()]
+        if nrand:
+            total = sum(w for _, w in rand)
+            if not rand:
+                raise SystemExit(f"ERROR: {fname} {fns} numrandomloot 는 있는데 AddRandomLoot 가 없다")
+            rows += [(i, w / total, 1, nrand) for i, w in rand]
+        if not rows:
+            raise SystemExit(f"ERROR: {fname} {fns} 의 전리품이 비었다")
+        return rows
+
+    for fname, want in FN_LOOT_FINGERPRINT.items():
+        ld_lines = [" ".join(l.split()) for l in re.sub(r"--[^\n]*", "", sources[fname]).splitlines() if "lootdropper" in l]
+        got = hashlib.sha1("\n".join(ld_lines).encode()).hexdigest()[:12]
+        if got != want:
+            print("\n".join("   " + l for l in ld_lines), file=sys.stderr)
+            raise SystemExit(f"ERROR: {fname} 의 lootdropper 줄이 확인했던 것과 다르다 (지문 {got}) — 위 줄들과 게임 코드를 다시 읽고 FN_LOOT 를 고칠 것")
+    for cid, (fname, fns, states, checks, fmt) in FN_LOOT.items():
+        if cid not in creatures or cid in loot:
+            raise SystemExit(f"ERROR: FN_LOOT 의 {cid} 가 스크랩북 생물이 아니거나 이미 다른 경로로 실렸다")
+        text = re.sub(r"--[^\n]*", "", sources[fname])
+        for i, pat in enumerate(checks):
+            if fmt is not None and i == 0:
+                pat = pat % (cid, fmt[0], fmt[1])
+            if not re.search(pat, text):
+                raise SystemExit(f"ERROR: {fname} 에서 {cid} 의 코드 연결이 바뀌었다 ({pat}) — 게임 코드를 다시 확인할 것")
+        loot[cid] = fn_loot_rows(fname, text, fns)
+        for when, sfns in states.items():
+            state_rows[cid] = [(i, c, n, when) for i, c, n, pk in fn_loot_rows(fname, text, sfns) if pk is None]
+            if len(state_rows[cid]) != len(fn_loot_rows(fname, text, sfns)):
+                raise SystemExit(f"ERROR: {cid} 의 {when} 상태 전리품에 뽑기 줄이 있다 — 출력 형식이 못 싣는다")
+
     stale = sorted((set(VERIFIED) | set(MIXED_RANDOM)) - set(loot))
     if stale:
         raise SystemExit(f"ERROR: VERIFIED 에 있는데 실리지 않은 생물 {stale} — 게임 코드가 바뀌었다. 다시 확인할 것")
@@ -421,8 +543,9 @@ def main() -> None:
         "",
         "/** 처치 전리품 한 줄: 아이템·확률(0~1)·그 확률로 떨어지는 개수(각각 따로 굴린다).",
         " *  pick 이 있으면 따로 굴리지 않고, pick 이 붙은 줄들 가운데 pick 개를 뽑는다 (chance = 가중치/합, AddRandomLoot)",
-        " *  when 이 있으면 그 상태일 때만의 줄 — 그 상태에서는 when 없는 줄 대신 when 줄만 떨어진다 (#187) */",
-        "export type CreatureLootRow = { item: string; chance: number; count: number; pick?: number; when?: \"nightmare\" };",
+        " *  when 이 있으면 그 상태일 때만의 줄 — 그 상태에서는 when 없는 줄 대신 when 줄만 떨어진다 (#187, #191) */",
+        "export type CreatureLootWhen = \"nightmare\" | \"werepig\";",
+        "export type CreatureLootRow = { item: string; chance: number; count: number; pick?: number; when?: CreatureLootWhen };",
         "",
         "export const creatureLoot: Record<string, CreatureLootRow[]> = {",
     ]

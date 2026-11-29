@@ -15,6 +15,23 @@ interface Release {
 
 const releases: Release[] = [
   {
+    version: "0.55.8",
+    date: "2026-11-30",
+    dev: [
+      "feature (#191, #145 16단계): extract-creature-loot.py에 FN_LOOT — 상태 전환 함수(pigman.lua SetNormalPig·SetGuardPig·SetWerePig)·변종별 master 함수(merm.lua common_master·guard_master + shadow/lunar master)의 lootdropper 호출을 lootdropper.lua 순서대로 적용. 파일의 lootdropper 줄 전체를 sha1 지문(FN_LOOT_FINGERPRINT)으로 고정, prefab↔함수 연결은 정규식 검사 — 달라지면 exit 1",
+      "CreatureLootWhen 타입에 werepig 추가(pigman·pigguard의 늑대돼지 상태 줄), labels.ts creatureLootWhen·creatureLootWhenNote에 werepig. 할로윈 전용(MakeFrankenPig·MakeMummyMerm) 경로는 싣지 않음",
+      "creature-loot.ts 재생성: 생물 87 → 95종. 주소 변화 없음",
+    ],
+    changes: {
+      ko: [
+        "돼지인간·돼지 근위병·어인·어인 근위병과 그림자·변이된 어인 상세 페이지에 처치 전리품이 생겼어요 — 돼지는 늑대돼지로 변했을 때의 전리품도 따로 나와요",
+      ],
+      en: [
+        "Pig Man, Guard Pig, Merm, Loyal Merm Guard and the Shadow / Mutated Merm pages now list their kill drops — pigs also show what they drop as Werepigs",
+      ],
+    },
+  },
+  {
     version: "0.55.7",
     date: "2026-11-29",
     dev: [
