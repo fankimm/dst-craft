@@ -15,6 +15,22 @@ interface Release {
 
 const releases: Release[] = [
   {
+    version: "0.55.6",
+    date: "2026-11-29",
+    dev: [
+      "feature (#189, #145 14단계): extract-creature-loot.py에 INLINE_SETLOOT — lootdropper는 공용 함수(commonfn/create_common)에 있고 SetLoot({...}) 리터럴·AddChanceLoot가 생성 함수 쪽에 있는 파일. frog.lua(frog·lunarfrog), smallbird.lua(smallbird·teenbird). 경로 지문·호출 관계가 달라지면 exit 1, TUNING.X 확률은 tuning.lua에서",
+      "creature-loot.ts 재생성: 생물 78 → 82종. 주소 변화 없음",
+    ],
+    changes: {
+      ko: [
+        "개구리·빛눈개구리·땅딸보새·중다리새 상세 페이지에 처치 전리품이 생겼어요",
+      ],
+      en: [
+        "Frog, Bright-Eyed Frog, Smallbird and Smallish Tallbird pages now list their kill drops",
+      ],
+    },
+  },
+  {
     version: "0.55.5",
     date: "2026-11-29",
     dev: [
