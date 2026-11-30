@@ -9141,7 +9141,7 @@ export const allItems: CraftingItem[] = [
     description: "The shells she sells.",
     image: "hermit_bundle.png",
     category: ["structures"],
-    station: "none",
+    station: "hermitcrabshop",
     materials: [
       { materialId: "messagebottleempty", quantity: 1 },
     ],
@@ -9154,7 +9154,7 @@ export const allItems: CraftingItem[] = [
     description: "For deep sea grabs.",
     image: "blueprint_rare.png",
     category: ["structures"],
-    station: "none",
+    station: "hermitcrabshop",
     materials: [
       { materialId: "messagebottleempty", quantity: 1 },
     ],
@@ -9167,7 +9167,7 @@ export const allItems: CraftingItem[] = [
     description: "A soft patch of sand scattered with shells.",
     image: "blueprint_rare.png",
     category: ["structures"],
-    station: "none",
+    station: "hermitcrabshop",
     materials: [
       { materialId: "messagebottleempty", quantity: 3 },
     ],
@@ -9180,7 +9180,7 @@ export const allItems: CraftingItem[] = [
     description: "Favoured by more discerning anglers.",
     image: "oceanfishingbobber_crow.png",
     category: ["structures"],
-    station: "none",
+    station: "hermitcrabshop",
     materials: [
       { materialId: "messagebottleempty", quantity: 1 },
     ],
@@ -9193,7 +9193,7 @@ export const allItems: CraftingItem[] = [
     description: "Favoured by more discerning anglers.",
     image: "oceanfishingbobber_robin.png",
     category: ["structures"],
-    station: "none",
+    station: "hermitcrabshop",
     materials: [
       { materialId: "messagebottleempty", quantity: 1 },
     ],
@@ -9206,7 +9206,7 @@ export const allItems: CraftingItem[] = [
     description: "Favoured by more discerning anglers.",
     image: "oceanfishingbobber_robin_winter.png",
     category: ["structures"],
-    station: "none",
+    station: "hermitcrabshop",
     materials: [
       { materialId: "messagebottleempty", quantity: 1 },
     ],
@@ -9219,7 +9219,7 @@ export const allItems: CraftingItem[] = [
     description: "Favoured by more discerning anglers.",
     image: "oceanfishingbobber_canary.png",
     category: ["structures"],
-    station: "none",
+    station: "hermitcrabshop",
     materials: [
       { materialId: "messagebottleempty", quantity: 1 },
     ],
@@ -9232,7 +9232,7 @@ export const allItems: CraftingItem[] = [
     description: "Tactfully store your tackle.",
     image: "tacklecontainer.png",
     category: ["structures"],
-    station: "none",
+    station: "hermitcrabshop",
     materials: [
       { materialId: "messagebottleempty", quantity: 3 },
     ],
@@ -9245,7 +9245,7 @@ export const allItems: CraftingItem[] = [
     description: "Keep one around for a rainy day.",
     image: "oceanfishinglure_hermit_rain.png",
     category: ["structures"],
-    station: "none",
+    station: "hermitcrabshop",
     materials: [
       { materialId: "messagebottleempty", quantity: 1 },
     ],
@@ -9258,7 +9258,7 @@ export const allItems: CraftingItem[] = [
     description: "There's snow better time for fishing!",
     image: "oceanfishinglure_hermit_snow.png",
     category: ["structures"],
-    station: "none",
+    station: "hermitcrabshop",
     materials: [
       { materialId: "messagebottleempty", quantity: 1 },
     ],
@@ -9271,7 +9271,7 @@ export const allItems: CraftingItem[] = [
     description: "A confused fish is a caught fish.",
     image: "oceanfishinglure_hermit_drowsy.png",
     category: ["structures"],
-    station: "none",
+    station: "hermitcrabshop",
     materials: [
       { materialId: "messagebottleempty", quantity: 1 },
     ],
@@ -9284,7 +9284,7 @@ export const allItems: CraftingItem[] = [
     description: "Reel in the big one!",
     image: "oceanfishinglure_hermit_heavy.png",
     category: ["structures"],
-    station: "none",
+    station: "hermitcrabshop",
     materials: [
       { materialId: "messagebottleempty", quantity: 1 },
     ],
@@ -9297,7 +9297,7 @@ export const allItems: CraftingItem[] = [
     description: "A fancy downy float.",
     image: "oceanfishingbobber_goose.png",
     category: ["structures"],
-    station: "none",
+    station: "hermitcrabshop",
     materials: [
       { materialId: "messagebottleempty", quantity: 1 },
     ],
@@ -9310,7 +9310,7 @@ export const allItems: CraftingItem[] = [
     description: "A fancy float from a furious fowl.",
     image: "oceanfishingbobber_malbatross.png",
     category: ["structures"],
-    station: "none",
+    station: "hermitcrabshop",
     materials: [
       { materialId: "messagebottleempty", quantity: 1 },
     ],
@@ -9323,7 +9323,7 @@ export const allItems: CraftingItem[] = [
     description: "Get chummy with the fish.",
     image: "chum.png",
     category: ["structures"],
-    station: "none",
+    station: "hermitcrabshop",
     materials: [
       { materialId: "messagebottleempty", quantity: 1 },
     ],
@@ -9336,7 +9336,7 @@ export const allItems: CraftingItem[] = [
     description: "An old family recipe.",
     image: "blueprint_rare.png",
     category: ["structures"],
-    station: "none",
+    station: "hermitcrabshop",
     materials: [
       { materialId: "messagebottleempty", quantity: 5 },
     ],
@@ -9349,7 +9349,7 @@ export const allItems: CraftingItem[] = [
     description: "More space for tackle? I'm hooked!",
     image: "supertacklecontainer.png",
     category: ["structures"],
-    station: "none",
+    station: "hermitcrabshop",
     materials: [
       { materialId: "messagebottleempty", quantity: 6 },
     ],
@@ -9363,7 +9363,7 @@ export const allItems: CraftingItem[] = [
     description: "A keepsake for your Winter's Feast Tree.",
     image: "winter_ornament_boss_hermithouse.png",
     category: ["structures"],
-    station: "none",
+    station: "hermitcrabshop",
     materials: [
       { materialId: "messagebottleempty", quantity: 4 },
     ],
@@ -9377,7 +9377,7 @@ export const allItems: CraftingItem[] = [
     description: "A keepsake for your Winter's Feast Tree.",
     image: "winter_ornament_boss_pearl.png",
     category: ["structures"],
-    station: "none",
+    station: "hermitcrabshop",
     materials: [
       { materialId: "messagebottleempty", quantity: 8 },
     ],

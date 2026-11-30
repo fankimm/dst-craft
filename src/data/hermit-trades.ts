@@ -63,6 +63,26 @@ export const HERMIT_TRADES: HermitTrade[] = [
   { id: "hermitshop_winter_ornament_boss_hermithouse", product: "winter_ornament_boss_hermithouse", nameKo: "감성적인 장식품", nameEn: "Sentimental Adornment", icon: "winter_ornament_boss_hermithouse.png", bottles: 4, unlock: { kind: "house3_winter" } },
 ];
 
+/**
+ * 그 품목이 언제 거래 목록에 열리는지 한 문장 (#193) — 아이템 페이지의 거래 문구용.
+ * 한 번에 여러 개를 받는 품목은 개수도 덧붙인다. 표에 없는 id면 undefined
+ */
+export function hermitTradeAvailability(id: string, lang: "en" | "ko"): string | undefined {
+  const trade = HERMIT_TRADES.find((t) => t.id === id);
+  if (!trade) return undefined;
+  const ko = lang === "ko";
+  const unlock =
+    trade.unlock.kind === "level"
+      ? ko
+        ? `게팍한 은둔자와의 친구 레벨 ${trade.unlock.level}부터 거래 목록에 열립니다.`
+        : `It unlocks at friendship level ${trade.unlock.level} with the Crabby Hermit.`
+      : ko
+        ? "은둔자의 집 수리 3단계를 마친 뒤, 겨울 축제 기간에만 거래 목록에 열립니다."
+        : "It only unlocks during Winter's Feast, after her house has been repaired to stage 3.";
+  if (!trade.gives || trade.gives <= 1) return unlock;
+  return ko ? `${unlock} 한 번 거래하면 ${trade.gives}개를 받습니다.` : `${unlock} One trade gives ${trade.gives}.`;
+}
+
 /** 친구 레벨 → 상점 단계. hermitcrab.lua EnableShop 호출 위치 (Lv1·3·6·8) + Lv9·10의 개별 LearnItem */
 export const HERMIT_SHOP_LEVELS = [1, 3, 6, 8, 9, 10] as const;
 
