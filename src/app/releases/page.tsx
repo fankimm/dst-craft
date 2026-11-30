@@ -15,6 +15,26 @@ interface Release {
 
 const releases: Release[] = [
   {
+    version: "0.55.9",
+    date: "2026-11-30",
+    dev: [
+      "bugfix (#192): wanderingtradershop_* 10종이 station none(손 제작)으로 실려 있던 것을 새 CraftingStation 값 wanderingtradershop으로. stationImages·i18n(station_wanderingtradershop)·ko.ts stations 추가",
+      "seo-text generateItemSeoText(Ko)에 거래 분기 — 제작 문구 대신 떠돌이 상인 거래 문구·FAQ. ItemPageContent의 제목·h1·HowTo JSON-LD·메타 설명·'얻는 곳' 라벨도 거래 기준(labels.ts howToGet·whereToGet)",
+      "src/data/wandering-trader.ts: 품목별 재고 묶음(prefabs/wanderingtrader.lua WARES·RerollWares, tuning WANDERINGTRADER_SHOP_*)을 손으로 옮긴 표 + 한 문장 설명",
+      "catalog-slug sameNameCrafted: 스크랩북 이름이 없는 재료는 materials.ts 영문 이름으로 연결 — pigskin·meat·smallmeat·moonbutterfly·desiccant·icestaff2 6종이 같은 이름의 제작 페이지에 이어져 DroppedBy·사용처·재료 타일 링크가 붙음. 주소 변화 없음",
+    ],
+    changes: {
+      ko: [
+        "떠돌이 상인에게 사는 10가지(돼지 가죽·톱니바퀴·부싯돌·보석 등)가 '손으로 제작'이라고 잘못 나오던 것을 '떠돌이 상인 거래'로 바로잡았어요 — 값과 재고가 들어오는 조건도 함께 나와요",
+        "돼지 가죽·고기·작은 고기 페이지에 떨어뜨리는 생물과 쓰이는 곳이 붙었어요",
+      ],
+      en: [
+        "The ten things sold by the Wandering Trader (Pig Skin, Gears, Flint, gems and more) were wrongly shown as hand-crafted — they are now labelled as trades, with the price and when each one is in stock",
+        "Pig Skin, Meat and Morsel pages now list the creatures that drop them and where they are used",
+      ],
+    },
+  },
+  {
     version: "0.55.8",
     date: "2026-11-30",
     dev: [
