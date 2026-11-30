@@ -335,6 +335,7 @@ DevMenu에서 접근하는 단일 화면 dev 페이지. `BackToHome` 헤더 + �
 
 ### AdSlot (`src/components/ads/AdSlot.tsx`)
 - **용도**: Google AdSense 광고 자리 (#134 — Ezoic에서 전환, 배경은 `docs/ezoic-decision.md`). 자리별 `<ins class="adsbygoogle">`를 그리고 `adsbygoogle.push({})`로 요청. 로더(`adsbygoogle.js`)는 `layout.tsx`가 1회 동적 삽입, 상수는 `src/lib/adsense.ts`
+- **로더는 hydration 뒤에 실행한다 (#194)** — `layout.tsx`의 인라인 스크립트는 `window.__dstLoadAds`만 세워 두고, `AdScriptGate`(`src/components/ads/AdScriptGate.tsx`)가 hydration 뒤 한가한 때 부른다(신호가 안 오면 load 5초 뒤 자동 실행). 자동 광고(Ad intents 칩·본문 링크)가 hydration 전에 본문을 고치면 React #418이 난다 — 프로덕션 실측 4/21 → 수정 뒤 0/28. **로더를 `<script async>`나 즉시 삽입으로 되돌리지 말 것**
 - **자리(variant)와 광고 단위** — slot id는 `src/lib/adsense.ts`의 `ADSENSE_SLOT`에 둔다(공개 정보라 환경변수 불필요). 콘솔에서 **디스플레이 광고 · 반응형**으로 만들고 규격은 코드가 CSS로 정한다:
   | variant | 위치 | 규격 |
   |---|---|---|

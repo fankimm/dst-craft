@@ -15,6 +15,23 @@ interface Release {
 
 const releases: Release[] = [
   {
+    version: "0.55.11",
+    date: "2026-12-01",
+    dev: [
+      "bugfix (#194): AdSense 로더(adsbygoogle.js)를 hydration 뒤에 실행 — layout.tsx adBootstrapScript가 window.__dstLoadAds만 세우고, 새 AdScriptGate(components/ads)가 hydration 뒤 requestIdleCallback에서 호출. 신호가 없으면 load 5초 뒤 자동 실행. preload는 유지",
+      "원인: 자동 광고(Ad intents 칩·본문 링크)가 hydration 전에 서버 HTML 본문을 고쳐 React #418(text)로 트리를 버리고 클라이언트 렌더로 복구 — 프로덕션 모바일 헤드리스 4/21 → 수정본 0/28(자리 채움 28/28)",
+      "docs/ui.md AdSlot 절에 로더 실행 시점 규칙 추가",
+    ],
+    changes: {
+      ko: [
+        "일부 페이지를 열 때 가끔 화면을 한 번 더 그리느라 버벅이던 문제를 고쳤어요.",
+      ],
+      en: [
+        "Fixed an occasional hitch where some pages were drawn twice while loading.",
+      ],
+    },
+  },
+  {
     version: "0.55.10",
     date: "2026-11-30",
     dev: [
