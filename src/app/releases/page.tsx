@@ -15,6 +15,24 @@ interface Release {
 
 const releases: Release[] = [
   {
+    version: "0.55.10",
+    date: "2026-11-30",
+    dev: [
+      "bugfix (#193): hermitshop_* 19종이 station none(손 제작)으로 실려 있던 것을 새 CraftingStation 값 hermitcrabshop으로. stationImages(hermitcrab_npc.png)·i18n(station_hermitcrabshop)·ko.ts stations 추가",
+      "src/data/trade-stations.ts 신설 — 거래 NPC(떠돌이 상인·게팍한 은둔자)별 이름·제목·HowTo 단계·메타 설명 문구와 가용 조건 함수. ItemPageContent가 station 직접 비교 대신 tradeStationOf()를 쓴다. 떠돌이 상인 문구는 그대로",
+      "hermit-trades.ts hermitTradeAvailability: 해금 조건(친구 레벨 / 집 수리 3단계+겨울 축제)과 한 번에 받는 개수를 한 문장으로. seo-text generateItemSeoText(Ko)에 은둔자 거래 분기",
+      "scripts/add-img-lazy.mjs EAGER_KEEP의 ItemPageContent 줄번호 갱신(249→266, #192 때 어긋나 있었음)",
+    ],
+    changes: {
+      ko: [
+        "게팍한 은둔자에게 빈 병을 주고 받는 19가지(깃털 찌·루어·낚시 도구함·물고기 밥 등)가 '손으로 제작'이라고 잘못 나오던 것을 '게팍한 은둔자 거래'로 바로잡았어요 — 값과 거래가 열리는 친구 레벨도 함께 나와요",
+      ],
+      en: [
+        "The nineteen things the Crabby Hermit trades for Empty Bottles (quill floats, lures, the Tackle Box, Fish Food and more) were wrongly shown as hand-crafted — they are now labelled as trades, with the price and the friendship level that unlocks each one",
+      ],
+    },
+  },
+  {
     version: "0.55.9",
     date: "2026-11-30",
     dev: [
