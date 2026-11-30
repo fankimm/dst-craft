@@ -1,6 +1,7 @@
 import { scrapbookStats } from "@/data/scrapbook-stats";
 import { itemNames } from "@/data/item-names";
 import { allItems } from "@/data/items";
+import { materials } from "@/data/materials";
 import { itemSlugs, nameToSlug } from "@/lib/slug";
 import { ingredientHref } from "@/lib/ingredient-slug";
 
@@ -63,9 +64,12 @@ const sameNameCrafted = new Map<string, string>();
 const craftedToMaterials = new Map<string, string[]>();
 {
   const nameById = new Map(allItems.map((i) => [i.id, i.name]));
+  const materialNameById = new Map(materials.map((m) => [m.id, m.name]));
   for (const id of materialIds) {
-    if (itemSlugs.idToSlug.has(id) || idToSlug.has(id) || !itemNames[id]) continue;
-    const name = itemNames[id][0];
+    if (itemSlugs.idToSlug.has(id) || idToSlug.has(id)) continue;
+    // 스크랩북에 없는 재료(돼지 가죽 등)는 재료 표의 영문 이름으로 잇는다 (#192)
+    const name = itemNames[id]?.[0] ?? materialNameById.get(id);
+    if (!name) continue;
     const owner = itemSlugs.slugToId.get(nameToSlug(name));
     if (!owner || nameById.get(owner) !== name) continue;
     sameNameCrafted.set(id, owner);

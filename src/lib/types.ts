@@ -21,6 +21,7 @@ export type CraftingStation =
   | "critter_lab"
   | "hallowed_nights"
   | "madscience_lab"
+  | "wanderingtradershop"
   | "character";
 
 export type CategoryId =

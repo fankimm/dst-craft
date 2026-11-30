@@ -9668,7 +9668,7 @@ export const allItems: CraftingItem[] = [
     description: "",
     image: "gears.png",
     category: ["structures"],
-    station: "none",
+    station: "wanderingtradershop",
     materials: [
       { materialId: "pigskin", quantity: 3 },
     ],
@@ -9682,7 +9682,7 @@ export const allItems: CraftingItem[] = [
     description: "",
     image: "cutgrass.png",
     category: ["structures"],
-    station: "none",
+    station: "wanderingtradershop",
     materials: [
       { materialId: "ash", quantity: 2 },
     ],
@@ -9696,7 +9696,7 @@ export const allItems: CraftingItem[] = [
     description: "",
     image: "twigs.png",
     category: ["structures"],
-    station: "none",
+    station: "wanderingtradershop",
     materials: [
       { materialId: "ash", quantity: 2 },
     ],
@@ -9710,7 +9710,7 @@ export const allItems: CraftingItem[] = [
     description: "",
     image: "flint.png",
     category: ["structures"],
-    station: "none",
+    station: "wanderingtradershop",
     materials: [
       { materialId: "ash", quantity: 1 },
     ],
@@ -9724,7 +9724,7 @@ export const allItems: CraftingItem[] = [
     description: "",
     image: "cutreeds.png",
     category: ["structures"],
-    station: "none",
+    station: "wanderingtradershop",
     materials: [
       { materialId: "ash", quantity: 4 },
     ],
@@ -9738,7 +9738,7 @@ export const allItems: CraftingItem[] = [
     description: "",
     image: "pigskin.png",
     category: ["structures"],
-    station: "none",
+    station: "wanderingtradershop",
     materials: [
       { materialId: "beefalowool", quantity: 3 },
     ],
@@ -9752,7 +9752,7 @@ export const allItems: CraftingItem[] = [
     description: "Put yourself into your work.",
     image: "livinglog.png",
     category: ["structures"],
-    station: "none",
+    station: "wanderingtradershop",
     materials: [
       { materialId: "beefalowool", quantity: 3 },
     ],
@@ -9766,7 +9766,7 @@ export const allItems: CraftingItem[] = [
     description: "",
     image: "redgem.png",
     category: ["structures"],
-    station: "none",
+    station: "wanderingtradershop",
     materials: [
       { materialId: "pigskin", quantity: 3 },
     ],
@@ -9780,7 +9780,7 @@ export const allItems: CraftingItem[] = [
     description: "",
     image: "bluegem.png",
     category: ["structures"],
-    station: "none",
+    station: "wanderingtradershop",
     materials: [
       { materialId: "pigskin", quantity: 3 },
     ],
@@ -9794,7 +9794,7 @@ export const allItems: CraftingItem[] = [
     description: "",
     image: "moonglass.png",
     category: ["structures"],
-    station: "none",
+    station: "wanderingtradershop",
     materials: [
       { materialId: "ash", quantity: 4 },
     ],

@@ -51,6 +51,7 @@ export const stationImages: Record<CraftingStation, string | null> = {
   critter_lab: "category-icons/critter_lab.webp",
   hallowed_nights: "game-items/pumpkin_lantern.png",
   madscience_lab: "game-items/madscience_lab.png",
+  wanderingtradershop: null,
   character: null,
 };
 
