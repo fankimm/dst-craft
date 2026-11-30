@@ -19,6 +19,7 @@ import { JsonLd } from "./JsonLd";
 import { AdSlot } from "@/components/ads/AdSlot";
 import { AdBleed } from "@/components/ads/AdBleed";
 import { DroppedBySection, dropSourcesOf } from "./DroppedBy";
+import { wanderingTraderAvailability } from "@/data/wandering-trader";
 
 const SITE_URL = "https://www.dstcraft.com";
 
@@ -44,6 +45,7 @@ const stationLabelsEn: Record<string, string> = {
   critter_lab: "Rock Den",
   hallowed_nights: "Hallowed Nights",
   madscience_lab: "Mad Scientist Lab",
+  wanderingtradershop: "Wandering Trader (Trade)",
   character: "Character Specific",
 };
 
@@ -74,6 +76,9 @@ export function ItemPageContent({ slug, lang }: { slug: string; lang: SeoLang })
     : null;
   const stationImg = stationImages[item.station];
   const stationLabel = stationLabelFor(item.station, lang);
+  // 떠돌이 상인 거래 품목은 제작법이 아니다 — 문구·구조화 데이터를 "거래"로 쓴다 (#192)
+  const isTrade = item.station === "wanderingtradershop";
+  const tradeAvailability = isTrade ? wanderingTraderAvailability(item.id, lang) : undefined;
   const itemCategories = categories.filter((c) =>
     item.category.includes(c.id as never),
   );
@@ -120,6 +125,7 @@ export function ItemPageContent({ slug, lang }: { slug: string; lang: SeoLang })
         stationLabel,
         characterName,
         usedInNamesKo,
+        tradeAvailability,
       )
     : generateItemSeoText(
         {
@@ -135,6 +141,7 @@ export function ItemPageContent({ slug, lang }: { slug: string; lang: SeoLang })
         stationLabel,
         characterName,
         usedInNamesEn,
+        tradeAvailability,
       );
 
   const routePrefix = lang === "ko" ? "/ko" : "";
@@ -160,8 +167,12 @@ export function ItemPageContent({ slug, lang }: { slug: string; lang: SeoLang })
     "@context": "https://schema.org",
     "@type": "HowTo",
     name: lang === "ko"
-      ? `Don't Starve Together에서 ${displayName} 만드는 법`
-      : `How to craft ${displayName} in Don't Starve Together`,
+      ? isTrade
+        ? `Don't Starve Together에서 떠돌이 상인에게 ${displayName} 사는 법`
+        : `Don't Starve Together에서 ${displayName} 만드는 법`
+      : isTrade
+        ? `How to get ${displayName} from the Wandering Trader in Don't Starve Together`
+        : `How to craft ${displayName} in Don't Starve Together`,
     description,
     image: `${SITE_URL}/images/game-items/${item.image}`,
     inLanguage: lang === "ko" ? "ko-KR" : "en-US",
@@ -191,7 +202,9 @@ export function ItemPageContent({ slug, lang }: { slug: string; lang: SeoLang })
           {
             "@type": "HowToStep",
             text:
-              item.station === "none"
+              isTrade
+                ? "재고가 있을 때 떠돌이 상인과 거래합니다."
+                : item.station === "none"
                 ? "손으로 제작합니다 (제작대 불필요)."
                 : item.station === "hallowed_nights"
                   ? "신비의 밤 이벤트 기간에 손으로 제작합니다."
@@ -206,7 +219,9 @@ export function ItemPageContent({ slug, lang }: { slug: string; lang: SeoLang })
           {
             "@type": "HowToStep",
             text:
-              item.station === "none"
+              isTrade
+                ? "Trade with the Wandering Trader while he has it in stock."
+                : item.station === "none"
                 ? "Craft by hand (no station required)."
                 : item.station === "hallowed_nights"
                   ? "Craft by hand during the Hallowed Nights event."
@@ -255,8 +270,8 @@ export function ItemPageContent({ slug, lang }: { slug: string; lang: SeoLang })
           <div className="flex-1 min-w-0 pt-1">
             <h1 className="text-2xl font-bold text-foreground leading-tight">
               {lang === "ko"
-                ? `${displayName} | Don't Starve Together 제작 가이드`
-                : `${displayName} | Don't Starve Together Crafting Guide`}
+                ? `${displayName} | Don't Starve Together ${isTrade ? "떠돌이 상인 거래" : "제작 가이드"}`
+                : `${displayName} | Don't Starve Together ${isTrade ? "Wandering Trader Trade" : "Crafting Guide"}`}
             </h1>
             {subtitle && (
               <p className="text-base text-muted-foreground mt-0.5">{subtitle}</p>
@@ -274,7 +289,7 @@ export function ItemPageContent({ slug, lang }: { slug: string; lang: SeoLang })
 
         <section>
           <h2 className="text-base font-semibold text-foreground mb-2">
-            {L.howToCraft[lang]} {displayName}
+            {isTrade ? L.howToGet[lang] : L.howToCraft[lang]} {displayName}
           </h2>
           <p className="text-sm text-foreground/80 leading-relaxed">{seo.howToCraft}</p>
         </section>
@@ -300,13 +315,13 @@ export function ItemPageContent({ slug, lang }: { slug: string; lang: SeoLang })
 
         <section>
           <h2 className="text-xs font-semibold text-muted-foreground uppercase tracking-wide mb-3">
-            {L.craftingStation[lang]}
+            {isTrade ? L.whereToGet[lang] : L.craftingStation[lang]}
           </h2>
           <div className="flex items-center gap-3 rounded-lg border border-border bg-surface px-4 py-3">
             {stationImg ? (
               <img src={`/images/${stationImg}`} alt={stationLabel} className="size-8 object-contain" loading="lazy" />
             ) : (
-              <span className="size-8 flex items-center justify-center text-lg">🤲</span>
+              <span className="size-8 flex items-center justify-center text-lg">{isTrade ? "🤝" : "🤲"}</span>
             )}
             <span className="text-sm font-medium">{stationLabel}</span>
           </div>
@@ -525,18 +540,27 @@ export function buildItemMetadata(slug: string, lang: SeoLang) {
     .join(", ");
 
   const wx78Priority = isWx78PriorityItem(item.id);
+  const isTrade = item.station === "wanderingtradershop";
   const title = lang === "ko"
-    ? wx78Priority
+    ? isTrade
+      ? `${displayName} — Don't Starve Together 떠돌이 상인 거래`
+      : wx78Priority
       ? `${displayName} (WX-78 회로) — Don't Starve Together 제작 가이드`
       : `${displayName} — Don't Starve Together 제작 레시피`
-    : wx78Priority
+    : isTrade
+      ? `${displayName} — Don't Starve Together Wandering Trader Trade`
+      : wx78Priority
       ? `${displayName} (WX-78 Circuit) — Don't Starve Together Guide`
       : `${displayName} — Don't Starve Together Crafting Recipe`;
   const desc = lang === "ko"
-    ? wx78Priority
+    ? isTrade
+      ? `Don't Starve Together에서 떠돌이 상인에게 ${displayName} 사는 법. 값: ${matList}. 재고가 들어오는 조건과 쓰임새를 확인하세요.`
+      : wx78Priority
       ? `Don't Starve Together WX-78 회로 ${displayName}. ${description} 재료: ${matList}. WX-78 스킬트리 해금 조건, 효과, 추천 빌드를 확인하세요.`
       : `Don't Starve Together에서 ${displayName} 만드는 법. ${description} 재료: ${matList}. 제작대, 용도, 팁을 확인하세요.`
-    : wx78Priority
+    : isTrade
+      ? `How to get ${displayName} from the Wandering Trader in Don't Starve Together. Price: ${matList}. See when it is in stock and what it is used for.`
+      : wx78Priority
       ? `WX-78 circuit ${displayName} in Don't Starve Together. ${description} Materials: ${matList}. See unlock requirements in the WX-78 skill tree, effects, and build tips.`
       : `How to craft ${displayName} in Don't Starve Together. ${description} Materials: ${matList}. See crafting station, uses, and tips.`;
 

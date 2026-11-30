@@ -32,6 +32,12 @@
 
 ## 기록
 
+### 2026-11-30 · #192 · v0.55.9 · bugfix
+떠돌이 상인 거래 10종(`wanderingtradershop_*`)이 "손 제작"으로 나오던 것을 "떠돌이 상인 거래"로 정정 — 새 제작대 값 `wanderingtradershop`, 아이템 페이지 문구·제목·구조화 데이터·FAQ를 거래 기준으로, 재고 조건(`src/data/wandering-trader.ts`, 게임 `prefabs/wanderingtrader.lua` WARES 표)을 한 문장으로. 스크랩북에 없는 재료(돼지 가죽 등 6종)도 같은 이름의 제작 페이지에 이어져 "떨어뜨리는 생물"·"사용처"가 붙는다. 주소 변화 없음.
+- 피드백: 없음
+- git 밖 변경: 없음
+- DB 변경: 없음
+
 ### 2026-11-30 · #191 · v0.55.8 · feature
 돼지인간·돼지 경비병·어인·어인 경비병과 그림자·달 변종(`pigman`·`pigguard`·`merm`·`mermguard`·`merm_shadow`·`mermguard_shadow`·`merm_lunar`·`mermguard_lunar`) 처치 전리품 — 상태 전환 함수·변종별 master 함수가 전리품을 나눠 정하는 파일을 `FN_LOOT`(lootdropper 줄 전체 지문 검사)로 읽는다. 돼지는 늑대돼지 상태 전리품을 상태 라벨로 구분. 할로윈 전용(프랑켄 돼지·미라 어인)은 싣지 않음. 전리품 87 → 95종. #145 16단계. 주소 변화 없음.
 - 피드백: 없음 (`1786706814363-hl9jum`은 v0.53.0 답변 그대로)

@@ -1244,6 +1244,7 @@ export const ko: LocaleData = {
     "shadow_forge": { name: "그림자 공예" },
     "critter_lab": { name: "동물 친구" },
     "vault_refiner": { name: "성소 대장간" },
+    "wanderingtradershop": { name: "떠돌이 상인 거래" },
     "hallowed_nights": { name: "신비의 밤" },
     "character": { name: "캐릭터 고유" },
   },
