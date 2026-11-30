@@ -101,6 +101,8 @@ export const L = {
   // Sections
   howToCook: { en: "How to Cook", ko: "조리 방법" },
   howToCraft: { en: "How to Craft", ko: "제작 방법" },
+  howToGet: { en: "How to Get", ko: "얻는 방법" },
+  whereToGet: { en: "Where to Get", ko: "얻는 곳" },
   howToDefeat: { en: "How to Defeat", ko: "공략" },
   howToPlay: { en: "How to Play", ko: "플레이 방법" },
   howToUseSkillTree: { en: "How to Use", ko: "스킬트리 활용 방법" },

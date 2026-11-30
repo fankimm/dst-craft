@@ -8,6 +8,7 @@ import type { Boss } from "@/data/bosses";
 import type { CharacterSkillTree } from "@/data/skill-trees/types";
 import type { Quest } from "@/data/quests";
 import { HERMIT_TEAS, HERMIT_TRADES } from "@/data/hermit-trades";
+import { WANDERING_TRADER_RESTOCK_DAYS } from "@/data/wandering-trader";
 
 // ===========================
 // FOOD SEO
@@ -300,8 +301,38 @@ export function generateItemSeoText(
   stationLabel: string,
   characterName?: string | null,
   usedInNames?: string[],
+  /** 떠돌이 상인 거래 품목일 때 — 언제 재고에 들어오는지 한 문장 (#192) */
+  tradeAvailability?: string,
 ): ItemSeoContent {
   const matList = item.materials.map((m) => `${m.name} ×${m.quantity}`).join(", ");
+  if (item.station === "wanderingtradershop") {
+    const avail = tradeAvailability ? ` ${tradeAvailability}` : "";
+    const howToCraft =
+      `${item.name} can be bought from the Wandering Trader in Don't Starve Together — this is a trade, not a crafting recipe. ` +
+      `The trader asks for ${matList} per ${item.name}.${avail} ` +
+      `His stock is limited and he restocks every ${WANDERING_TRADER_RESTOCK_DAYS} days.`;
+    let usesAndTips = item.description ? `${item.description} ` : "";
+    if (usedInNames && usedInNames.length > 0) {
+      usesAndTips += `${item.name} is used as a crafting material for: ${usedInNames.join(", ")}.`;
+    }
+    const faq = [
+      {
+        question: `How do you get ${item.name} from the Wandering Trader in DST?`,
+        answer: `The Wandering Trader sells ${item.name} for ${matList} when he has it in stock. It is a trade, so no crafting station is involved.`,
+      },
+      {
+        question: `What does the Wandering Trader want for ${item.name}?`,
+        answer: `${matList} per ${item.name}.${avail} His stock is limited and he restocks every ${WANDERING_TRADER_RESTOCK_DAYS} days.`,
+      },
+    ];
+    if (usedInNames && usedInNames.length > 0) {
+      faq.push({
+        question: `What is ${item.name} used for?`,
+        answer: `${item.name} is used as a crafting material for: ${usedInNames.join(", ")}.`,
+      });
+    }
+    return { howToCraft, usesAndTips, faq };
+  }
   const isHandCraft = item.station === "none";
 
   // How to craft
@@ -843,8 +874,38 @@ export function generateItemSeoTextKo(
   stationLabelKo: string,
   characterNameKo?: string | null,
   usedInKoNames?: string[],
+  /** 떠돌이 상인 거래 품목일 때 — 언제 재고에 들어오는지 한 문장 (#192) */
+  tradeAvailability?: string,
 ): ItemSeoContent {
   const matList = item.materials.map((m) => `${m.nameKo} ×${m.quantity}`).join(", ");
+  if (item.station === "wanderingtradershop") {
+    const avail = tradeAvailability ? ` ${tradeAvailability}` : "";
+    const howToCraft =
+      `${pp(item.nameKo, "은", "는")} Don't Starve Together에서 떠돌이 상인에게 살 수 있습니다. 제작법이 아니라 거래입니다. ` +
+      `${item.nameKo} 1개의 값은 ${matList}입니다.${avail} ` +
+      `재고는 한정돼 있고 ${WANDERING_TRADER_RESTOCK_DAYS}일마다 새로 들어옵니다.`;
+    let usesAndTips = item.descriptionKo ? `${item.descriptionKo} ` : "";
+    if (usedInKoNames && usedInKoNames.length > 0) {
+      usesAndTips += `${pp(item.nameKo, "은", "는")} 다음 아이템의 제작 재료로 사용됩니다: ${usedInKoNames.join(", ")}.`;
+    }
+    const faq = [
+      {
+        question: `DST에서 떠돌이 상인에게 ${pp(item.nameKo, "을", "를")} 어떻게 얻나요?`,
+        answer: `떠돌이 상인이 재고가 있을 때 ${pp(item.nameKo, "을", "를")} ${matList}에 팝니다. 거래라서 제작대는 필요 없습니다.`,
+      },
+      {
+        question: `떠돌이 상인은 ${item.nameKo} 값으로 무엇을 받나요?`,
+        answer: `${item.nameKo} 1개에 ${matList}입니다.${avail} 재고는 한정돼 있고 ${WANDERING_TRADER_RESTOCK_DAYS}일마다 새로 들어옵니다.`,
+      },
+    ];
+    if (usedInKoNames && usedInKoNames.length > 0) {
+      faq.push({
+        question: `${pp(item.nameKo, "은", "는")} 어디에 사용되나요?`,
+        answer: `${pp(item.nameKo, "은", "는")} 다음 아이템의 제작 재료로 사용됩니다: ${usedInKoNames.join(", ")}.`,
+      });
+    }
+    return { howToCraft, usesAndTips, faq };
+  }
   const isHandCraft = item.station === "none";
 
   // How to craft
