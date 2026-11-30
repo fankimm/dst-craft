@@ -32,6 +32,12 @@
 
 ## 기록
 
+### 2026-12-01 · #194 · v0.55.11 · bugfix
+AdSense 로더(`adsbygoogle.js`)를 hydration 뒤에 실행 — 자동 광고(Ad intents의 "Discover more" 칩)가 hydration 전에 본문을 고쳐 React #418이 나던 것(프로덕션 모바일 헤드리스 4/21, 앞 회차 7/49). `layout.tsx`의 부트스트랩이 `window.__dstLoadAds`를 세우고 `AdScriptGate`가 hydration 뒤 한가한 때 호출, 신호가 없으면 load 5초 뒤 자동 실행. 로더는 계속 preload. 광고 자리·규격·자동 광고 형식은 그대로(수정본 실측: 오류 0/28, 자리 채움 28/28, 칩 12/28).
+- 피드백: 없음
+- git 밖 변경: 없음
+- DB 변경: 없음
+
 ### 2026-11-30 · #193 · v0.55.10 · bugfix
 게팍한 은둔자 상점 19종(`hermitshop_*`)이 "손 제작"으로 나오던 것을 "게팍한 은둔자 거래"로 정정 — 새 제작대 값 `hermitcrabshop`, 아이템 페이지 제목·본문·구조화 데이터·FAQ를 거래 기준으로, 해금 조건(친구 레벨·집 수리 3단계+겨울 축제, `src/data/hermit-trades.ts`)을 한 문장으로. 거래 NPC 문구를 `src/data/trade-stations.ts`로 공통화(떠돌이 상인 문구는 그대로). `add-img-lazy`의 히어로 예외 줄번호(#192 때 어긋남) 갱신. 주소 변화 없음.
 - 피드백: 없음

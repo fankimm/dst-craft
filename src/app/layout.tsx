@@ -3,6 +3,7 @@ import { Inter, Noto_Sans_KR } from "next/font/google";
 import Script from "next/script";
 import { AdVisibilityProbe } from "@/components/ads/AdVisibilityProbe";
 import { ADSENSE_CLIENT, ADSENSE_SCRIPT_SRC } from "@/lib/adsense";
+import { AdScriptGate } from "@/components/ads/AdScriptGate";
 import ReactDOM from "react-dom";
 
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -166,14 +167,32 @@ export const viewport: Viewport = {
  *
  * 주소에 `?client=`가 붙는지(=자동 광고 적용 여부)는 `ADSENSE_SCRIPT_SRC`가 정한다 —
  * beta 빌드는 테스트 모드라 떼어 둔다 (`src/lib/adsense.ts`). 실제 광고 자리는
- * `AdSlot`(components/ads)이 `<ins class="adsbygoogle">` + `adsbygoogle.push({})`로 요청한다. */
+ * `AdSlot`(components/ads)이 `<ins class="adsbygoogle">` + `adsbygoogle.push({})`로 요청한다.
+ *
+ * **로더는 hydration이 끝난 뒤에 실행한다** (#194). 받아 두기만 하고(preload) 바로 실행하지
+ * 않는 이유: 자동 광고(Ad intents의 "Discover more" 칩·본문 링크)가 서버 HTML의 본문을
+ * 고치는데, 그게 hydration보다 먼저 일어나면 React가 텍스트 불일치(#418)로 트리를 버리고
+ * 클라이언트 렌더로 다시 그린다 (프로덕션 실측 4/21). `AdScriptGate`가 hydration 뒤에
+ * `window.__dstLoadAds()`를 부른다. JS가 깨져 그 신호가 안 오는 경우에도 광고는 떠야 하므로
+ * load 이벤트 `AD_LOAD_FALLBACK_MS` 뒤에는 신호 없이도 실행한다. */
+const AD_LOAD_FALLBACK_MS = 5000;
+
 const adBootstrapScript = `
 (function(){
-  var s = document.createElement('script');
-  s.src = ${JSON.stringify(ADSENSE_SCRIPT_SRC)};
-  s.async = true;
-  s.crossOrigin = 'anonymous';
-  document.head.appendChild(s);
+  var done = false;
+  function load(){
+    if (done) return;
+    done = true;
+    var s = document.createElement('script');
+    s.src = ${JSON.stringify(ADSENSE_SCRIPT_SRC)};
+    s.async = true;
+    s.crossOrigin = 'anonymous';
+    document.head.appendChild(s);
+  }
+  window.__dstLoadAds = load;
+  function arm(){ setTimeout(load, ${AD_LOAD_FALLBACK_MS}); }
+  if (document.readyState === 'complete') arm();
+  else window.addEventListener('load', arm);
 })();
 `;
 
@@ -402,6 +421,8 @@ export default function RootLayout({
                 페이지(/item, /character 등)는 AppShell을 거치지 않는다. 앱 화면에만
                 달면 정작 재고 판정이 가장 중요한 트래픽이 표본에서 빠진다. */}
             <AdVisibilityProbe />
+            {/* 광고 로더 실행 신호 (#194) — hydration 뒤에만 로더를 실행시킨다. */}
+            <AdScriptGate />
           </AuthProvider>
         </SettingsProvider>
       </body>
