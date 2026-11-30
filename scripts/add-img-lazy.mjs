@@ -21,7 +21,7 @@ import path from "node:path";
  * 파일을 쓰기 전에 실패하므로, 그때 여기 줄번호를 현재 위치로 고칠 것.
  */
 const EAGER_KEEP = new Set([
-  "src/components/seo/ItemPageContent.tsx:249",
+  "src/components/seo/ItemPageContent.tsx:266",
   "src/components/seo/BossPageContent.tsx:129",
   "src/components/seo/CharacterPageContent.tsx:105",
   "src/components/seo/FoodPageContent.tsx:147",

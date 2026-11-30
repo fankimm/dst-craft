@@ -1245,6 +1245,7 @@ export const ko: LocaleData = {
     "critter_lab": { name: "동물 친구" },
     "vault_refiner": { name: "성소 대장간" },
     "wanderingtradershop": { name: "떠돌이 상인 거래" },
+    "hermitcrabshop": { name: "게팍한 은둔자 거래" },
     "hallowed_nights": { name: "신비의 밤" },
     "character": { name: "캐릭터 고유" },
   },

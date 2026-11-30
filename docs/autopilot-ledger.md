@@ -32,6 +32,12 @@
 
 ## 기록
 
+### 2026-11-30 · #193 · v0.55.10 · bugfix
+게팍한 은둔자 상점 19종(`hermitshop_*`)이 "손 제작"으로 나오던 것을 "게팍한 은둔자 거래"로 정정 — 새 제작대 값 `hermitcrabshop`, 아이템 페이지 제목·본문·구조화 데이터·FAQ를 거래 기준으로, 해금 조건(친구 레벨·집 수리 3단계+겨울 축제, `src/data/hermit-trades.ts`)을 한 문장으로. 거래 NPC 문구를 `src/data/trade-stations.ts`로 공통화(떠돌이 상인 문구는 그대로). `add-img-lazy`의 히어로 예외 줄번호(#192 때 어긋남) 갱신. 주소 변화 없음.
+- 피드백: 없음
+- git 밖 변경: 없음
+- DB 변경: 없음
+
 ### 2026-11-30 · #192 · v0.55.9 · bugfix
 떠돌이 상인 거래 10종(`wanderingtradershop_*`)이 "손 제작"으로 나오던 것을 "떠돌이 상인 거래"로 정정 — 새 제작대 값 `wanderingtradershop`, 아이템 페이지 문구·제목·구조화 데이터·FAQ를 거래 기준으로, 재고 조건(`src/data/wandering-trader.ts`, 게임 `prefabs/wanderingtrader.lua` WARES 표)을 한 문장으로. 스크랩북에 없는 재료(돼지 가죽 등 6종)도 같은 이름의 제작 페이지에 이어져 "떨어뜨리는 생물"·"사용처"가 붙는다. 주소 변화 없음.
 - 피드백: 없음
