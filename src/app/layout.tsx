@@ -174,7 +174,11 @@ export const viewport: Viewport = {
  * 고치는데, 그게 hydration보다 먼저 일어나면 React가 텍스트 불일치(#418)로 트리를 버리고
  * 클라이언트 렌더로 다시 그린다 (프로덕션 실측 4/21). `AdScriptGate`가 hydration 뒤에
  * `window.__dstLoadAds()`를 부른다. JS가 깨져 그 신호가 안 오는 경우에도 광고는 떠야 하므로
- * load 이벤트 `AD_LOAD_FALLBACK_MS` 뒤에는 신호 없이도 실행한다. */
+ * load 이벤트 `AD_LOAD_FALLBACK_MS` 뒤에는 신호 없이도 실행한다.
+ *
+ * `data-overlays="bottom"` (#198): 자동 광고 앵커를 화면 하단에만 띄우라는 AdSense 코드 쪽
+ * 지정이다. 콘솔에서 "하단만"으로 켰는데도 프로덕션에서 앵커가 상단에 떠 모바일 뷰포트의
+ * 40~50%를 가렸다 (헤드리스 12/12회). 수동 자리(`AdSlot`)에는 영향이 없다. */
 const AD_LOAD_FALLBACK_MS = 5000;
 
 const adBootstrapScript = `
@@ -187,6 +191,7 @@ const adBootstrapScript = `
     s.src = ${JSON.stringify(ADSENSE_SCRIPT_SRC)};
     s.async = true;
     s.crossOrigin = 'anonymous';
+    s.setAttribute('data-overlays', 'bottom');
     document.head.appendChild(s);
   }
   window.__dstLoadAds = load;
