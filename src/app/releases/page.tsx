@@ -15,6 +15,39 @@ interface Release {
 
 const releases: Release[] = [
   {
+    version: "0.55.14",
+    date: "2026-12-02",
+    dev: [
+      "bugfix (#198): 자동 광고 앵커를 화면 하단에만 — layout.tsx adBootstrapScript가 넣는 로더 <script>에 data-overlays=\"bottom\" 속성 추가. 콘솔 설정은 하단만인데 프로덕션 정적 페이지에서 앵커가 상단에 떴다(헤드리스 12/12회, 모바일 348~424px = 뷰포트의 40~50%, 데스크톱 1005×275)",
+      "수동 자리(AdSlot 3곳)·로더 실행 시점(#194)·preload는 그대로. beta는 자동 광고가 꺼진 테스트 모드라 효과는 프로덕션에서만 측정",
+    ],
+    changes: {
+      ko: [
+        "화면 위쪽을 크게 가리던 자동 광고가 화면 아래쪽에만 뜨도록 설정을 바꿨어요.",
+      ],
+      en: [
+        "Changed the ad setup so the automatic banner that covered the top of the screen only appears at the bottom.",
+      ],
+    },
+  },
+  {
+    version: "0.55.13",
+    date: "2026-12-01",
+    dev: [
+      "feature (#197, #145 18단계): 토끼인간(bunnyman)·토끼(rabbit) 처치 전리품 — extract-creature-loot.py에 SETUP_FN_LOOT(SetLootSetupFn(LootSetupFunction)이 죽는 순간 처치자의 정신력으로 전리품을 정하는 경로: 갈래 구조 정규식 + 코드 연결 정규식 + 두 파일 lootdropper 줄 지문 + tuning BEARDLING_SANITY·DAPPER_BEARDLING_SANITY 검사) 추가. 전리품 96 → 98종",
+      "CreatureLootWhen에 insane 추가, 상태 줄에도 pick(뽑기)을 실을 수 있게 출력 형식 확장. labels.ts creatureLootWhen·creatureLootWhenNote에 insane",
+      "강제 악몽 상태(forcenightmare 타이머)·할로윈 전용 뱀파이어 토끼(MakeVampireBunny)는 싣지 않음",
+    ],
+    changes: {
+      ko: [
+        "생물 도감의 토끼인간·토끼 페이지에 처치 전리품과 확률을 추가했어요. 처치한 플레이어의 정신력이 낮을 때 바뀌는 전리품(수염·괴물고기·악몽 연료)도 따로 표시돼요.",
+      ],
+      en: [
+        "The Bunnyman and Rabbit pages in the creature catalog now list their drops with chances, including the different loot you get when the killer is at low sanity (Beard Hair, Monster Meat, Nightmare Fuel).",
+      ],
+    },
+  },
+  {
     version: "0.55.12",
     date: "2026-12-01",
     dev: [
