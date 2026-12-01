@@ -179,6 +179,8 @@ FN_LOOT_FINGERPRINT: dict[str, str] = {
     "pigman.lua": "dd4ca0cd0d2d",
     "merm.lua": "0c1d846e2871",
     "warg.lua": "85ffedd5d960",
+    "bunnyman.lua": "35b5ccf43823",
+    "rabbit.lua": "e82d46ea50b7",
 }
 
 # 생성 함수가 표 이름을 변수로 넘기는 생물 (#196): id → (파일, 공유 표, [있어야 하는 코드 정규식])
@@ -197,6 +199,41 @@ NAME_VAR_TABLE: dict[str, tuple[str, str, list[str]]] = {
         r"return Prefab\(name, fn, assets, prefabs\)",
     ]),
 }
+
+# 죽는 순간 처치자의 정신력을 보고 전리품을 정하는 생물 (#197): id → (파일, 건너뛸 조건 줄, [있어야 하는 코드 정규식])
+# bunnyman.lua · rabbit.lua (buildid 26797476): fn() 이 SetLootSetupFn(LootSetupFunction) — lootdropper.lua GenerateLoot 가 전리품을
+#   굴리기 직전에 부른다. LootSetupFunction 은 세 갈래다:
+#     1. IsForcedNightmare(inst) — "forcenightmare" 타이머(ms_forcenightmarestate 이벤트, 그림자 덫)로 강제된 상태. 그 조건을 부를
+#        인게임 이름이 없어 싣지 않는다 (#187 원숭이와 같은 판단)
+#     2. IsCrazyGuy(처치자 — 추종자가 죽였으면 그 주인) — 광기 모드이고 정신력 비율이 TUNING.BEARDLING_SANITY(.4) 이하
+#        ("dappereffects" 태그가 있으면 DAPPER_BEARDLING_SANITY(.3) — 그 태그는 waxwell.lua 만 붙인다) → when "insane" 줄
+#     3. 그 밖 → 평소 줄
+#   갈래가 `함수(lootdropper)` 한 줄이면 그 함수 본문을 읽는다 (rabbit.lua 의 SetRabbitLoot·SetBeardlingLoot).
+#   rabbit.lua 의 `_fixedloot` 조건은 scripts/ 전체에서 그 값을 세우는 곳이 없어(읽기 3곳뿐) 항상 통과한다 — 건너뛸 조건 줄로 적는다.
+#   bunnyman.lua 의 MakeVampireBunny(SetLootSetupFn(nil) + SetLoot + 사탕)는 HALLOWED_NIGHTS 일 때만 불린다 — 싣지 않는다.
+#   두 파일의 lootdropper 줄 전체는 FN_LOOT_FINGERPRINT 로 고정한다
+_SETUP_HEAD = r"local function LootSetupFunction\(lootdropper\)\s+local guy = lootdropper\.inst\.causeofdeath\s+if IsForcedNightmare\(lootdropper\.inst\) then(.*?)\n\s*elseif IsCrazyGuy\(guy ~= nil and guy\.components\.follower ~= nil and guy\.components\.follower:GetLeader\(\) or guy\) then(.*?)\n\s*else\n(.*?)\n\s*end\nend"
+_CRAZY_GUY = r'local function IsCrazyGuy\(guy\)\s+local sanity = guy ~= nil and guy\.replica\.sanity or nil\s+return sanity ~= nil and sanity:IsInsanityMode\(\) and sanity:GetPercentNetworked\(\) <= \(guy:HasTag\("dappereffects"\) and TUNING\.DAPPER_BEARDLING_SANITY or TUNING\.BEARDLING_SANITY\)\s+end'
+_FORCED = r'local function IsForcedNightmare\(inst\)\s+return inst\.components\.timer:TimerExists\("forcenightmare"\)\s+end'
+SETUP_FN_LOOT: dict[str, tuple[str, list[str], list[str]]] = {
+    "bunnyman": ("bunnyman.lua", [], [
+        _CRAZY_GUY, _FORCED,
+        r'Prefab\("bunnyman", fn,',
+        r'inst:AddComponent\("lootdropper"\)\s+inst\.components\.lootdropper:SetLootSetupFn\(LootSetupFunction\)',
+        # 뱀파이어 토끼로 바뀌는 길 둘 다 할로윈 이벤트 안
+        r"if data\.vampire then\s+if IsSpecialEventActive\(SPECIAL_EVENTS\.HALLOWED_NIGHTS\) then\s+inst:MakeVampireBunny\(\)\s+else",
+        r"if IsSpecialEventActive\(SPECIAL_EVENTS\.HALLOWED_NIGHTS\) then\s+inst\._inithallowednights = inst:DoTaskInTime\(0, OnInitHallowedNights\)\s+end",
+    ]),
+    "rabbit": ("rabbit.lua", [
+        "if lootdropper.loot ~= rabbitloot and not lootdropper.inst._fixedloot then",
+        "if not lootdropper.inst._fixedloot then",
+    ], [
+        _CRAZY_GUY, _FORCED,
+        r'Prefab\("rabbit", fn,',
+        r'inst:AddComponent\("lootdropper"\)\s+inst\.components\.lootdropper:SetLootSetupFn\(LootSetupFunction\)\s+LootSetupFunction\(inst\.components\.lootdropper\)',
+    ]),
+}
+SETUP_FN_WHEN = "insane"
 
 
 def parse_random(fname: str, text: str) -> list[tuple[str, float, int, int]]:
@@ -445,7 +482,7 @@ def main() -> None:
 
     # 4) 상태에 따라 전리품이 통째로 바뀌는 생물 (#187) — STATE_LOOT 에 적은 것만. 평소 줄은 loot 에,
     #    상태 줄은 state_rows 에 (출력 때 when 필드를 붙인다). 경로가 확인했던 모양과 다르면 exit 1
-    state_rows: dict[str, list[tuple[str, float, int, str]]] = {}
+    state_rows: dict[str, list[tuple[str, float, int, str, int | None]]] = {}
     for cid, (fname, var, when, table) in STATE_LOOT.items():
         if cid not in creatures or cid in loot:
             raise SystemExit(f"ERROR: STATE_LOOT 의 {cid} 가 스크랩북 생물이 아니거나 이미 다른 경로로 실렸다")
@@ -468,7 +505,7 @@ def main() -> None:
         grouped5: "OrderedDict[tuple[str, float], int]" = OrderedDict()
         for item, chance in tables[table]:
             grouped5[(item, chance)] = grouped5.get((item, chance), 0) + 1
-        state_rows[cid] = [(item, chance, n, when) for (item, chance), n in grouped5.items()]
+        state_rows[cid] = [(item, chance, n, when, None) for (item, chance), n in grouped5.items()]
 
 
     # 5) 상태 전환 함수·변종별 master 함수가 전리품을 정하는 생물 (#191) — FN_LOOT 에 적은 것만
@@ -542,9 +579,80 @@ def main() -> None:
                 raise SystemExit(f"ERROR: {fname} 에서 {cid} 의 코드 연결이 바뀌었다 ({pat}) — 게임 코드를 다시 확인할 것")
         loot[cid] = fn_loot_rows(fname, text, fns)
         for when, sfns in states.items():
-            state_rows[cid] = [(i, c, n, when) for i, c, n, pk in fn_loot_rows(fname, text, sfns) if pk is None]
+            state_rows[cid] = [(i, c, n, when, None) for i, c, n, pk in fn_loot_rows(fname, text, sfns) if pk is None]
             if len(state_rows[cid]) != len(fn_loot_rows(fname, text, sfns)):
                 raise SystemExit(f"ERROR: {cid} 의 {when} 상태 전리품에 뽑기 줄이 있다 — 출력 형식이 못 싣는다")
+
+    # 6) 죽는 순간 처치자의 정신력으로 전리품을 정하는 생물 (#197) — SETUP_FN_LOOT 에 적은 것만
+    def setup_rows(fname: str, text: str, body: str, guards: list[str]) -> list[tuple[str, float, int, int | None]]:
+        call = re.fullmatch(r"\s*(\w+)\(lootdropper\)\s*", body)
+        if call:
+            fm = re.findall(r"^local function %s\(lootdropper\)\n(.*?)^end\b" % re.escape(call.group(1)), text, re.M | re.S)
+            if len(fm) != 1:
+                raise SystemExit(f"ERROR: {fname} 에 함수 {call.group(1)}(lootdropper) 가 하나가 아니다")
+            body = fm[0]
+        fixed: list[str] = []
+        rand: list[tuple[str, float]] = []
+        nrand = 0
+        for line in body.splitlines():
+            line = line.strip()
+            if "lootdropper" not in line or line in guards:
+                continue
+            m = re.fullmatch(r"lootdropper:SetLoot\((nil|\w+)\)", line)
+            if m:
+                fixed, rand, nrand = [], [], 0
+                if m.group(1) != "nil":
+                    d = re.findall(r"^local\s+%s\s*=\s*(\{[^}]*\})" % re.escape(m.group(1)), text, re.M)
+                    if len(d) != 1 or re.sub(r"['\"]\w+['\"]|[\s,{}]", "", d[0]) or len(re.findall(r"\b%s\b" % re.escape(m.group(1)), text)) > 3:
+                        raise SystemExit(f"ERROR: {fname} local {m.group(1)} 가 문자열 리터럴 표 하나가 아니거나 다른 곳에서도 쓰인다")
+                    fixed = re.findall(r"['\"](\w+)['\"]", d[0])
+                continue
+            m = re.fullmatch(r"lootdropper:AddRandomLoot\(\"(\w+)\", (\d*\.?\d+)\)", line)
+            if m:
+                rand.append((m.group(1), float(m.group(2))))
+                continue
+            m = re.fullmatch(r"lootdropper\.numrandomloot = (\d+)", line)
+            if m:
+                nrand = int(m.group(1))
+                continue
+            raise SystemExit(f"ERROR: {fname} LootSetupFunction 갈래에 읽지 못하는 lootdropper 줄: {line!r}")
+        g: "OrderedDict[str, int]" = OrderedDict()
+        for i in fixed:
+            g[i] = g.get(i, 0) + 1
+        rows: list[tuple[str, float, int, int | None]] = [(i, 1.0, n, None) for i, n in g.items()]
+        if bool(nrand) != bool(rand):
+            raise SystemExit(f"ERROR: {fname} AddRandomLoot 와 numrandomloot 가 짝이 안 맞는다")
+        total = sum(w for _, w in rand)
+        rows += [(i, w / total, 1, nrand) for i, w in rand]
+        if not rows:
+            raise SystemExit(f"ERROR: {fname} LootSetupFunction 갈래의 전리품이 비었다")
+        return rows
+
+    for key, want in (("BEARDLING_SANITY", ".4"), ("DAPPER_BEARDLING_SANITY", ".3")):
+        tv = re.findall(r"^\s*%s\s*=\s*([\d.]+)\s*," % key, tuning, re.M)
+        if tv != [want]:
+            raise SystemExit(f"ERROR: tuning.lua 의 {key} 가 {want} 가 아니다 ({tv}) — labels.ts creatureLootWhenNote.insane 의 수치를 같이 고칠 것")
+    dapper = sorted(f for f, t in sources.items() if 'AddTag("dappereffects")' in t)
+    if dapper != ["waxwell.lua"]:
+        raise SystemExit(f"ERROR: dappereffects 태그를 붙이는 prefab 이 맥스웰만이 아니다 ({dapper}) — creatureLootWhenNote.insane 을 고칠 것")
+    fixedloot = {f: t.count("_fixedloot") for f, t in sources.items() if "_fixedloot" in t}
+    if fixedloot != {"rabbit.lua": 3}:
+        raise SystemExit(f"ERROR: _fixedloot 를 쓰는 곳이 바뀌었다 ({fixedloot}) — 게임 코드를 다시 확인할 것")
+    for cid, (fname, guards, checks) in SETUP_FN_LOOT.items():
+        if cid not in creatures or cid in loot or fname not in FN_LOOT_FINGERPRINT:
+            raise SystemExit(f"ERROR: SETUP_FN_LOOT 의 {cid} 가 스크랩북 생물이 아니거나 이미 실렸거나 지문이 없다")
+        text = re.sub(r"--[^\n]*", "", sources[fname])
+        for pat in checks:
+            if not re.search(pat, text):
+                raise SystemExit(f"ERROR: {fname} 에서 {cid} 의 코드 연결이 바뀌었다 ({pat}) — 게임 코드를 다시 확인할 것")
+        if text.count('AddComponent("lootdropper")') != 1 or text.count("SetLootSetupFn(LootSetupFunction)") != 1:
+            raise SystemExit(f"ERROR: {fname} 의 lootdropper 가 하나가 아니다")
+        head = re.findall(_SETUP_HEAD, text, re.S)
+        if len(head) != 1:
+            raise SystemExit(f"ERROR: {fname} LootSetupFunction 의 모양이 바뀌었다 — 게임 코드를 다시 확인할 것")
+        _forced, crazy, normal = head[0]
+        loot[cid] = setup_rows(fname, text, normal, guards)
+        state_rows[cid] = [(i, c, n, SETUP_FN_WHEN, pk) for i, c, n, pk in setup_rows(fname, text, crazy, guards)]
 
     stale = sorted((set(VERIFIED) | set(MIXED_RANDOM)) - set(loot))
     if stale:
@@ -554,7 +662,7 @@ def main() -> None:
     names = item_names.parse_po(item_names.KO_PO.read_text(encoding="utf-8"))
     po_keys = set(names)
     names = item_names.with_en_fallback(names)
-    items = sorted({item for rows in list(loot.values()) + list(state_rows.values()) for item, _, _, _ in rows})
+    items = sorted({row[0] for rows in list(loot.values()) + list(state_rows.values()) for row in rows})
     missing = [i for i in items if i.upper() not in names or not names[i.upper()][0]]
     if missing:
         raise SystemExit(f"ERROR: 이름 없는 전리품 아이템 {missing}")
@@ -574,8 +682,9 @@ def main() -> None:
         "",
         "/** 처치 전리품 한 줄: 아이템·확률(0~1)·그 확률로 떨어지는 개수(각각 따로 굴린다).",
         " *  pick 이 있으면 따로 굴리지 않고, pick 이 붙은 줄들 가운데 pick 개를 뽑는다 (chance = 가중치/합, AddRandomLoot)",
-        " *  when 이 있으면 그 상태일 때만의 줄 — 그 상태에서는 when 없는 줄 대신 when 줄만 떨어진다 (#187, #191) */",
-        "export type CreatureLootWhen = \"nightmare\" | \"werepig\";",
+        " *  when 이 있으면 그 상태일 때만의 줄 — 그 상태에서는 when 없는 줄 대신 when 줄만 떨어진다 (#187, #191, #197).",
+        " *  when 줄에 pick 이 있으면 그 상태의 줄들 안에서 뽑는다 */",
+        "export type CreatureLootWhen = \"nightmare\" | \"werepig\" | \"insane\";",
         "export type CreatureLootRow = { item: string; chance: number; count: number; pick?: number; when?: CreatureLootWhen };",
         "",
         "export const creatureLoot: Record<string, CreatureLootRow[]> = {",
@@ -584,8 +693,8 @@ def main() -> None:
         body = ", ".join(
             f"{{ item: {q(i)}, chance: {num(round(c, 4))}, count: {n}{'' if pk is None else f', pick: {pk}'} }}" for i, c, n, pk in rows
         )
-        for i, c, n, when in state_rows.get(cid, []):
-            body += f", {{ item: {q(i)}, chance: {num(round(c, 4))}, count: {n}, when: {q(when)} }}"
+        for i, c, n, when, pk in state_rows.get(cid, []):
+            body += f", {{ item: {q(i)}, chance: {num(round(c, 4))}, count: {n}{'' if pk is None else f', pick: {pk}'}, when: {q(when)} }}"
         lines.append(f"  {cid}: [{body}],")
     lines += ["};", "", "/** 전리품 아이템 이름 [en, ko] */", "export const creatureLootNames: Record<string, [string, string]> = {"]
     for i in items:
