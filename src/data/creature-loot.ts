@@ -3,8 +3,9 @@
 
 /** 처치 전리품 한 줄: 아이템·확률(0~1)·그 확률로 떨어지는 개수(각각 따로 굴린다).
  *  pick 이 있으면 따로 굴리지 않고, pick 이 붙은 줄들 가운데 pick 개를 뽑는다 (chance = 가중치/합, AddRandomLoot)
- *  when 이 있으면 그 상태일 때만의 줄 — 그 상태에서는 when 없는 줄 대신 when 줄만 떨어진다 (#187, #191) */
-export type CreatureLootWhen = "nightmare" | "werepig";
+ *  when 이 있으면 그 상태일 때만의 줄 — 그 상태에서는 when 없는 줄 대신 when 줄만 떨어진다 (#187, #191, #197).
+ *  when 줄에 pick 이 있으면 그 상태의 줄들 안에서 뽑는다 */
+export type CreatureLootWhen = "nightmare" | "werepig" | "insane";
 export type CreatureLootRow = { item: string; chance: number; count: number; pick?: number; when?: CreatureLootWhen };
 
 export const creatureLoot: Record<string, CreatureLootRow[]> = {
@@ -104,6 +105,8 @@ export const creatureLoot: Record<string, CreatureLootRow[]> = {
   mermguard_shadow: [{ item: "nightmarefuel", chance: 1, count: 1 }],
   merm_lunar: [{ item: "pondfish", chance: 1, count: 1 }, { item: "froglegs", chance: 1, count: 1 }, { item: "tentaclespots", chance: 0.25, count: 1 }],
   mermguard_lunar: [{ item: "pondfish", chance: 1, count: 1 }, { item: "froglegs", chance: 1, count: 1 }, { item: "tentaclespots", chance: 0.25, count: 1 }],
+  bunnyman: [{ item: "carrot", chance: 0.375, count: 1, pick: 1 }, { item: "meat", chance: 0.375, count: 1, pick: 1 }, { item: "manrabbit_tail", chance: 0.25, count: 1, pick: 1 }, { item: "beardhair", chance: 1, count: 2, when: "insane" }, { item: "monstermeat", chance: 1, count: 1, when: "insane" }],
+  rabbit: [{ item: "smallmeat", chance: 1, count: 1 }, { item: "beardhair", chance: 0.2, count: 1, pick: 1, when: "insane" }, { item: "monstermeat", chance: 0.4, count: 1, pick: 1, when: "insane" }, { item: "nightmarefuel", chance: 0.4, count: 1, pick: 1, when: "insane" }],
 };
 
 /** 전리품 아이템 이름 [en, ko] */
@@ -120,6 +123,7 @@ export const creatureLootNames: Record<string, [string, string]> = {
   bluegem: ["Blue Gem", "푸른 보석"],
   butter: ["Butter", "버터"],
   butterflywings: ["Butterfly Wings", "나비 날개"],
+  carrot: ["Carrot", "당근"],
   carrot_seeds: ["Oblong Seeds", "길쭉 씨앗"],
   cave_banana: ["Banana", "바나나"],
   charcoal: ["Charcoal", "숯"],
@@ -152,6 +156,7 @@ export const creatureLootNames: Record<string, [string, string]> = {
   livinglog: ["Living Log", "생목"],
   lunarplant_husk: ["Brightshade Husk", "빛말풀 거죽"],
   lureplantbulb: ["Fleshy Bulb", "육질 구근"],
+  manrabbit_tail: ["Bunny Puff", "토끼 털뭉치"],
   meat: ["Meat", "고기"],
   messagebottle: ["Message in a Bottle", "편지가 든 병"],
   monstermeat: ["Monster Meat", "괴물고기"],
