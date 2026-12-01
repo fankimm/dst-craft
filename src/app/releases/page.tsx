@@ -15,6 +15,22 @@ interface Release {
 
 const releases: Release[] = [
   {
+    version: "0.55.14",
+    date: "2026-12-02",
+    dev: [
+      "bugfix (#198): 자동 광고 앵커를 화면 하단에만 — layout.tsx adBootstrapScript가 넣는 로더 <script>에 data-overlays=\"bottom\" 속성 추가. 콘솔 설정은 하단만인데 프로덕션 정적 페이지에서 앵커가 상단에 떴다(헤드리스 12/12회, 모바일 348~424px = 뷰포트의 40~50%, 데스크톱 1005×275)",
+      "수동 자리(AdSlot 3곳)·로더 실행 시점(#194)·preload는 그대로. beta는 자동 광고가 꺼진 테스트 모드라 효과는 프로덕션에서만 측정",
+    ],
+    changes: {
+      ko: [
+        "화면 위쪽을 크게 가리던 자동 광고가 화면 아래쪽에만 뜨도록 설정을 바꿨어요.",
+      ],
+      en: [
+        "Changed the ad setup so the automatic banner that covered the top of the screen only appears at the bottom.",
+      ],
+    },
+  },
+  {
     version: "0.55.13",
     date: "2026-12-01",
     dev: [
