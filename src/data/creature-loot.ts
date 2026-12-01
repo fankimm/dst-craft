@@ -68,6 +68,7 @@ export const creatureLoot: Record<string, CreatureLootRow[]> = {
   warglet: [{ item: "monstermeat", chance: 1, count: 3 }, { item: "monstermeat", chance: 0.5, count: 1 }, { item: "houndstooth", chance: 1, count: 1 }, { item: "houndstooth", chance: 0.33, count: 1 }],
   waterplant: [{ item: "waterplant_bomb", chance: 1, count: 2 }, { item: "waterplant_bomb", chance: 0.5, count: 1 }],
   worm: [{ item: "monstermeat", chance: 1, count: 4 }, { item: "wormlight", chance: 1, count: 1 }],
+  warg: [{ item: "monstermeat", chance: 1, count: 4 }, { item: "monstermeat", chance: 0.5, count: 2 }, { item: "houndstooth", chance: 1, count: 1 }, { item: "houndstooth", chance: 0.66, count: 1 }, { item: "houndstooth", chance: 0.33, count: 1 }],
   bee: [{ item: "honey", chance: 0.1667, count: 1, pick: 1 }, { item: "stinger", chance: 0.8333, count: 1, pick: 1 }],
   birchnutdrake: [{ item: "acorn", chance: 0.4, count: 1, pick: 1 }, { item: "twigs", chance: 0.6, count: 1, pick: 1 }],
   butterfly: [{ item: "butter", chance: 0.0196, count: 1, pick: 1 }, { item: "butterflywings", chance: 0.9804, count: 1, pick: 1 }],

@@ -178,6 +178,24 @@ FN_LOOT: dict[str, tuple] = {
 FN_LOOT_FINGERPRINT: dict[str, str] = {
     "pigman.lua": "dd4ca0cd0d2d",
     "merm.lua": "0c1d846e2871",
+    "warg.lua": "85ffedd5d960",
+}
+
+# 생성 함수가 표 이름을 변수로 넘기는 생물 (#196): id → (파일, 공유 표, [있어야 하는 코드 정규식])
+# warg.lua (buildid 26797476): MakeWarg(data) 가 name = data.name 으로 받아, 변이 개체(tag == "lunar_aligned")가 아니면
+#   SetChanceLootTable(name) — 바르그는 tag 없이 name = "warg" 로 만들어지므로 공유 표 'warg' 를 그대로 굴린다.
+#   죽을 때는 SGwarg death 상태의 inst:DropDeathLoot() (entityscript.lua — lootdropper:DropLoot) 하나뿐이다.
+#   점토 바르그(claywarg)·진저브레드 바르그(gingerbreadwarg)는 이벤트 전용이라 싣지 않는다.
+#   파일의 lootdropper 줄 전체는 FN_LOOT_FINGERPRINT 로 고정한다
+NAME_VAR_TABLE: dict[str, tuple[str, str, list[str]]] = {
+    "warg": ("warg.lua", "warg", [
+        r"local function MakeWarg\(data\)\s+local name\s+= data\.name\b",
+        r"local tag\s+= data\.tag\b",
+        r'local is_mutated = \(tag == "lunar_aligned"\)',
+        r'inst:AddComponent\("lootdropper"\)\s+if is_mutated then\s+inst\.components\.lootdropper:SetLootSetupFn\(LootSetupFn_mutated\)\s+else\s+inst\.components\.lootdropper:SetChanceLootTable\(name\)\s+end',
+        r'MakeWarg\(\{\s+name = "warg",\s+bank = "warg",\s+build = "warg_build",\s+prefabs = prefabs_basic,\s+\}\)',
+        r"return Prefab\(name, fn, assets, prefabs\)",
+    ]),
 }
 
 
@@ -278,6 +296,19 @@ def main() -> None:
         for item, chance in tables[table]:
             grouped[(item, chance)] = grouped.get((item, chance), 0) + 1
         loot[cid] = [(item, chance, n, None) for (item, chance), n in grouped.items()] + mixed
+
+    # 1-1) 표 이름을 변수로 넘기는 생성 함수 (#196) — NAME_VAR_TABLE 에 적은 것만
+    for cid, (fname, table, checks) in NAME_VAR_TABLE.items():
+        if cid not in creatures or cid in loot or table not in tables or fname not in FN_LOOT_FINGERPRINT:
+            raise SystemExit(f"ERROR: NAME_VAR_TABLE 의 {cid} 가 스크랩북 생물이 아니거나 이미 실렸거나, 표 {table}·지문이 없다")
+        text = re.sub(r"--[^\n]*", "", sources[fname])
+        for pat in checks:
+            if not re.search(pat, text):
+                raise SystemExit(f"ERROR: {fname} 에서 {cid} 의 코드 연결이 바뀌었다 ({pat}) — 게임 코드를 다시 확인할 것")
+        grouped7: "OrderedDict[tuple[str, float], int]" = OrderedDict()
+        for item, chance in tables[table]:
+            grouped7[(item, chance)] = grouped7.get((item, chance), 0) + 1
+        loot[cid] = [(item, chance, n, None) for (item, chance), n in grouped7.items()]
 
     for cid, (item, checks) in DEATH_EXTRA.items():
         if cid not in loot:
