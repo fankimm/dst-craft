@@ -15,6 +15,22 @@ interface Release {
 
 const releases: Release[] = [
   {
+    version: "0.55.12",
+    date: "2026-12-01",
+    dev: [
+      "feature (#196, #145 17단계): 바르그(warg) 처치 전리품 — extract-creature-loot.py에 NAME_VAR_TABLE(생성 함수가 SetChanceLootTable(name)처럼 표 이름을 변수로 넘기는 경우, 코드 연결 정규식 검사) 추가, warg.lua lootdropper 줄을 FN_LOOT_FINGERPRINT로 고정. 전리품 95 → 96종",
+      "이벤트 전용 점토 바르그·진저브레드 바르그는 싣지 않음",
+    ],
+    changes: {
+      ko: [
+        "생물 도감의 바르그 페이지에 처치 전리품(괴물고기·사냥개 이빨)과 확률을 추가했어요.",
+      ],
+      en: [
+        "The Varg page in the creature catalog now lists its drops (Monster Meat, Hound's Tooth) with chances.",
+      ],
+    },
+  },
+  {
     version: "0.55.11",
     date: "2026-12-01",
     dev: [
