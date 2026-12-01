@@ -32,6 +32,12 @@
 
 ## 기록
 
+### 2026-12-01 · #196 · v0.55.12 · feature
+바르그(`warg`) 처치 전리품 — `MakeWarg(data)`가 표 이름을 변수(`SetChanceLootTable(name)`)로 넘겨 빠져 있던 것을 `NAME_VAR_TABLE`(코드 연결 정규식 + warg.lua lootdropper 줄 지문)로 싣는다. 이벤트 전용 점토·진저브레드 바르그는 싣지 않음. 전리품 95 → 96종. #145 17단계. 주소 변화 없음.
+- 피드백: 없음 (`1786706814363-hl9jum`은 v0.53.0 답변 그대로)
+- git 밖 변경: 없음
+- DB 변경: 없음
+
 ### 2026-12-01 · #194 · v0.55.11 · bugfix
 AdSense 로더(`adsbygoogle.js`)를 hydration 뒤에 실행 — 자동 광고(Ad intents의 "Discover more" 칩)가 hydration 전에 본문을 고쳐 React #418이 나던 것(프로덕션 모바일 헤드리스 4/21, 앞 회차 7/49). `layout.tsx`의 부트스트랩이 `window.__dstLoadAds`를 세우고 `AdScriptGate`가 hydration 뒤 한가한 때 호출, 신호가 없으면 load 5초 뒤 자동 실행. 로더는 계속 preload. 광고 자리·규격·자동 광고 형식은 그대로(수정본 실측: 오류 0/28, 자리 채움 28/28, 칩 12/28).
 - 피드백: 없음
