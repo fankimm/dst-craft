@@ -373,10 +373,13 @@ export const L = {
 } as const;
 
 // 상태별 전리품 (#187) — 게임에 없는 문구. 원숭이의 nightmare 태그 상태를 가리킨다
+// insane (#197) — 토끼인간·토끼. 죽는 순간 처치자(추종자가 죽였으면 그 주인)가 광기 모드이고 정신력이 40% 이하(맥스웰 30%)일 때.
+//   수치는 tuning.lua BEARDLING_SANITY·DAPPER_BEARDLING_SANITY — 바뀌면 extract-creature-loot.py 가 exit 1
 // werepig (#191) — 돼지인간·돼지 경비병의 werepig 태그 상태. 이름은 인게임 "Nightmare Werepig"/"악몽화된 늑대돼지"(STRINGS.NAMES.DAYWALKER)에서
 export const creatureLootWhen = {
   nightmare: { en: "Nightmare state", ko: "악몽 상태" },
   werepig: { en: "Werepig", ko: "늑대돼지" },
+  insane: { en: "Killer at low sanity", ko: "처치자 정신력 낮을 때" },
 } as const;
 export const creatureLootWhenNote = {
     nightmare: {
@@ -386,6 +389,10 @@ export const creatureLootWhenNote = {
     werepig: {
       en: "Lines marked “Werepig” apply when it is killed while transformed into a Werepig — on a full moon, or after eating four meat foods that cost health. They drop instead of the unmarked lines, not on top of them.",
       ko: "'늑대돼지'로 표시된 줄은 늑대돼지로 변한 개체를 처치했을 때의 전리품이에요. 보름달이 뜨거나 체력이 깎이는 고기 음식을 4번 먹으면 변해요. 표시 없는 줄에 더해지는 게 아니라 그 대신 떨어져요.",
+    },
+    insane: {
+      en: "Lines marked “Killer at low sanity” apply when the player who kills it (or the leader of the follower that does) is at 40% sanity or lower — 30% for Maxwell. They drop instead of the unmarked lines, not on top of them.",
+      ko: "'처치자 정신력 낮을 때'로 표시된 줄은 처치한 플레이어(추종자가 처치했으면 그 주인)의 정신력이 40% 이하(맥스웰은 30% 이하)일 때의 전리품이에요. 표시 없는 줄에 더해지는 게 아니라 그 대신 떨어져요.",
     },
 } as const;
 
