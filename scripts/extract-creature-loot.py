@@ -181,6 +181,31 @@ FN_LOOT_FINGERPRINT: dict[str, str] = {
     "warg.lua": "85ffedd5d960",
     "bunnyman.lua": "35b5ccf43823",
     "rabbit.lua": "e82d46ea50b7",
+    "birds.lua": "8526830498f6",
+}
+
+# 새 (#199): id → (깃털 가중치, 깃털 아이템, makebird 호출 정규식)
+# birds.lua (buildid 26797476): makebird(name, soundname, no_feather, bank, custom_loot_setup, water_bank) 가
+#   custom_loot_setup 이 없으면 AddRandomLoot("feather_"..name, name == "canary" and .1 or 1) + AddRandomLoot("smallmeat", 1),
+#   numrandomloot = 1 — 깃털과 고깃조각 중 하나를 가중치로 뽑는다. 카나리아만 깃털 가중치 0.1.
+#   바다오리는 puffin_loot_setup(검은 깃털 1 : 고깃조각 1, 1개). 죽을 때는 SGbird death 상태의 inst:DropDeathLoot()(entityscript.lua — lootdropper:DropLoot) 하나뿐이다.
+#   quagmire_pigeon 은 이벤트 전용이라 싣지 않는다. 코드 모양은 아래 정규식 + FN_LOOT_FINGERPRINT 로 고정한다
+_BIRD_COMMON = (
+    r'inst:AddComponent\("lootdropper"\)\s+if custom_loot_setup ~= nil then\s+custom_loot_setup\(inst\)\s+else\s+if not no_feather then\s+'
+    r'inst\.components\.lootdropper:AddRandomLoot\("feather_"\.\.name, name == "canary" and \.1 or 1\)\s+end\s+'
+    r'inst\.components\.lootdropper:AddRandomLoot\(name == "quagmire_pigeon" and "quagmire_smallmeat" or "smallmeat", 1\)\s+'
+    r'inst\.components\.lootdropper\.numrandomloot = 1\s+end'
+)
+_BIRD_PUFFIN = (
+    r'local function puffin_loot_setup\(inst\)\s+inst\.components\.lootdropper:AddRandomLoot\("feather_crow", 1\)\s+'
+    r'inst\.components\.lootdropper:AddRandomLoot\("smallmeat", 1\)\s+inst\.components\.lootdropper\.numrandomloot = 1\s+end'
+)
+BIRD_LOOT: dict[str, tuple[float, str, str]] = {
+    "crow": (1, "feather_crow", r'makebird\("crow", "crow"\)'),
+    "robin": (1, "feather_robin", r'makebird\("robin", "robin"\)'),
+    "robin_winter": (1, "feather_robin_winter", r'makebird\("robin_winter", "junco"\)'),
+    "canary": (0.1, "feather_canary", r'makebird\("canary", "canary"\)'),
+    "puffin": (1, "feather_crow", r'makebird\("puffin", \{name="puffin", bank="turnoftides"\}, true, "puffin", puffin_loot_setup, "puffin_water"\)'),
 }
 
 # 생성 함수가 표 이름을 변수로 넘기는 생물 (#196): id → (파일, 공유 표, [있어야 하는 코드 정규식])
@@ -653,6 +678,20 @@ def main() -> None:
         _forced, crazy, normal = head[0]
         loot[cid] = setup_rows(fname, text, normal, guards)
         state_rows[cid] = [(i, c, n, SETUP_FN_WHEN, pk) for i, c, n, pk in setup_rows(fname, text, crazy, guards)]
+
+    # 7) 새 (#199) — BIRD_LOOT 에 적은 것만
+    btext = re.sub(r"--[^\n]*", "", sources["birds.lua"])
+    if len(re.findall(_BIRD_COMMON, btext)) != 1 or len(re.findall(_BIRD_PUFFIN, btext)) != 1 or btext.count('AddComponent("lootdropper")') != 1:
+        raise SystemExit("ERROR: birds.lua 의 전리품 코드 모양이 바뀌었다 — 게임 코드를 다시 확인할 것")
+    sgbird = (SNAPSHOT / "scripts/stategraphs/SGbird.lua").read_text(encoding="utf-8", errors="replace")
+    if len(re.findall(r"lootdropper|DropDeathLoot|SpawnLootPrefab", sgbird)) != 1 or "inst:DropDeathLoot()" not in sgbird:
+        raise SystemExit("ERROR: SGbird.lua 의 전리품 경로가 바뀌었다 — 게임 코드를 다시 확인할 것")
+    for cid, (fw, feather, call) in BIRD_LOOT.items():
+        if cid not in creatures or cid in loot:
+            raise SystemExit(f"ERROR: BIRD_LOOT 의 {cid} 가 스크랩북 생물이 아니거나 이미 실렸다")
+        if len(re.findall(call, btext)) != 1:
+            raise SystemExit(f"ERROR: birds.lua 에서 {cid} 의 makebird 호출이 바뀌었다 — 게임 코드를 다시 확인할 것")
+        loot[cid] = [(feather, fw / (fw + 1), 1, 1), ("smallmeat", 1 / (fw + 1), 1, 1)]
 
     stale = sorted((set(VERIFIED) | set(MIXED_RANDOM)) - set(loot))
     if stale:

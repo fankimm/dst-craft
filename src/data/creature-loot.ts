@@ -107,6 +107,11 @@ export const creatureLoot: Record<string, CreatureLootRow[]> = {
   mermguard_lunar: [{ item: "pondfish", chance: 1, count: 1 }, { item: "froglegs", chance: 1, count: 1 }, { item: "tentaclespots", chance: 0.25, count: 1 }],
   bunnyman: [{ item: "carrot", chance: 0.375, count: 1, pick: 1 }, { item: "meat", chance: 0.375, count: 1, pick: 1 }, { item: "manrabbit_tail", chance: 0.25, count: 1, pick: 1 }, { item: "beardhair", chance: 1, count: 2, when: "insane" }, { item: "monstermeat", chance: 1, count: 1, when: "insane" }],
   rabbit: [{ item: "smallmeat", chance: 1, count: 1 }, { item: "beardhair", chance: 0.2, count: 1, pick: 1, when: "insane" }, { item: "monstermeat", chance: 0.4, count: 1, pick: 1, when: "insane" }, { item: "nightmarefuel", chance: 0.4, count: 1, pick: 1, when: "insane" }],
+  crow: [{ item: "feather_crow", chance: 0.5, count: 1, pick: 1 }, { item: "smallmeat", chance: 0.5, count: 1, pick: 1 }],
+  robin: [{ item: "feather_robin", chance: 0.5, count: 1, pick: 1 }, { item: "smallmeat", chance: 0.5, count: 1, pick: 1 }],
+  robin_winter: [{ item: "feather_robin_winter", chance: 0.5, count: 1, pick: 1 }, { item: "smallmeat", chance: 0.5, count: 1, pick: 1 }],
+  canary: [{ item: "feather_canary", chance: 0.0909, count: 1, pick: 1 }, { item: "smallmeat", chance: 0.9091, count: 1, pick: 1 }],
+  puffin: [{ item: "feather_crow", chance: 0.5, count: 1, pick: 1 }, { item: "smallmeat", chance: 0.5, count: 1, pick: 1 }],
 };
 
 /** 전리품 아이템 이름 [en, ko] */
@@ -134,7 +139,10 @@ export const creatureLootNames: Record<string, [string, string]> = {
   cutgrass: ["Cut Grass", "풀 줄기"],
   dreadstone: ["Dreadstone", "공포석"],
   drumstick: ["Drumstick", "닭다리"],
+  feather_canary: ["Saffron Feather", "노란 깃털"],
   feather_crow: ["Jet Feather", "검은 깃털"],
+  feather_robin: ["Crimson Feather", "붉은 깃털"],
+  feather_robin_winter: ["Azure Feather", "푸른 깃털"],
   fishmeat: ["Raw Fish", "날생선"],
   fishmeat_small: ["Fish Morsel", "생선 조각"],
   flint: ["Flint", "부싯돌"],
