@@ -15,6 +15,22 @@ interface Release {
 
 const releases: Release[] = [
   {
+    version: "0.55.16",
+    date: "2026-12-02",
+    dev: [
+      "feature (#200, #145 20단계): 샐러도롱뇽(fruitdragon) 처치 전리품 — extract-creature-loot.py에 STATE_TABLE(상태에 따라 공유 표를 다른 공유 표로 갈아 끼우는 경로: fruitdragon.lua MakeRipe/MakeUnripe의 SetChanceLootTable, 인자 목록 + 코드 연결 정규식). 평소 표는 TABLE_ALIASES(fruit_dragon)",
+      "CreatureLootWhen에 ripe 추가, labels.ts creatureLootWhen·creatureLootWhenNote에 ripe. creature-loot.ts 103 → 104종",
+    ],
+    changes: {
+      ko: [
+        "생물 페이지에 샐러도롱뇽의 처치 전리품(평소 풀고기, 영글었을 때 용과)을 추가했어요.",
+      ],
+      en: [
+        "The Saladmander's creature page now shows its kill loot (Leafy Meat normally, Dragon Fruit when ripe).",
+      ],
+    },
+  },
+  {
     version: "0.55.15",
     date: "2026-12-02",
     dev: [

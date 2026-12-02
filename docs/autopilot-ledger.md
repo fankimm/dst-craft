@@ -33,7 +33,7 @@
 ## 기록
 
 ### 2026-12-02 · #200 · v0.55.16 · feature
-샐러도롱뇽(`fruitdragon`) 처치 전리품 — 평소 잎고기, 영글었을 때 용과. `fruitdragon.lua`의 `MakeRipe`/`MakeUnripe`가 공유 표를 갈아 끼우는 경로를 `STATE_TABLE`(SetChanceLootTable 인자 목록 + 코드 연결 정규식)로 읽고, 상태 키 `ripe`(라벨 "영글었을 때") 추가. 전리품 103 → 104종. #145 20단계. 주소 변화 없음.
+샐러도롱뇽(`fruitdragon`) 처치 전리품 — 평소 풀고기, 영글었을 때 용과. `fruitdragon.lua`의 `MakeRipe`/`MakeUnripe`가 공유 표를 갈아 끼우는 경로를 `STATE_TABLE`(SetChanceLootTable 인자 목록 + 코드 연결 정규식)로 읽고, 상태 키 `ripe`(라벨 "영글었을 때") 추가. 전리품 103 → 104종. #145 20단계. 주소 변화 없음.
 - 피드백: 없음 (`1786706814363-hl9jum`은 v0.53.0 답변 그대로)
 - git 밖 변경: 없음
 - DB 변경: 없음
