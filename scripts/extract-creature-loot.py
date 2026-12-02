@@ -47,6 +47,8 @@ TABLE_ALIASES: dict[str, str] = {
     # powdermonkey.lua · primemate.lua: fn() 이 SetChanceLootTable
     "powder_monkey": "powdermonkey",
     "prime_mate": "primemate",
+    # #200 (buildid 26797476) fruitdragon.lua: fn() 이 SetChanceLootTable('fruit_dragon') — 영글었을 때의 표는 STATE_TABLE
+    "fruitdragon": "fruit_dragon",
 }
 
 # lootdropper 표 밖에서 죽을 때 항상 더 떨어지는 것 (#190): id → (아이템, [(스냅샷 scripts/ 기준 파일, 있어야 하는 코드 정규식)])
@@ -119,6 +121,28 @@ _MONKEY_FINGERPRINT = (
     ["FORCED_NIGHTMARE_LOOT", "LOOT", "LOOT", "nil"],
     ['"monkey"', "nil"],
 )
+
+# 상태에 따라 공유 표를 다른 공유 표로 갈아 끼우는 생물 (#200): id → (파일, 상태 키, 상태일 때의 공유 표, 확인한 SetChanceLootTable 인자 목록, 코드 연결 정규식)
+# 평소 줄은 TABLE_ALIASES 의 표로 1) 에서 실리고, 여기서는 상태 줄만 더한다.
+# fruitdragon.lua (buildid 26797476): fn() 이 SetChanceLootTable('fruit_dragon'), MakeRipe 가 _is_ripe = true 와 함께 'fruit_dragon_ripe',
+#   MakeUnripe 가 _is_ripe = false 와 함께 다시 'fruit_dragon'. 영그는 조건은 Sleeper_OnWakeUp — 방해받지 않고 낮잠에서 깼을 때
+#   집(열원)이 NAP_DIST_FROM_HOME(4) 안에 있고 열이 RIPEN_NAP_MIN_HEAT(90) 이상이면 QueueRipen → SGfruitdragon do_ripen 이 MakeRipe.
+#   getstatus 가 "RIPE" 를 돌려준다(DESCRIBE.FRUITDRAGON.RIPE "잘 영글은 것 같아.") — 라벨 "영글었을 때"의 근거
+STATE_TABLE: dict[str, tuple[str, str, str, list[str], list[str]]] = {
+    "fruitdragon": (
+        "fruitdragon.lua",
+        "ripe",
+        "fruit_dragon_ripe",
+        ["'fruit_dragon'", "'fruit_dragon'", "'fruit_dragon_ripe'"],
+        [
+            r"local function MakeRipe\(inst, force\)\s+if inst\._ripen_pending or force then\s+inst\._ripen_pending = false\s+inst\._is_ripe = true\s+inst\.components\.lootdropper:SetChanceLootTable\('fruit_dragon_ripe'\)",
+            r"local function MakeUnripe\(inst, force\)\s+if inst\._unripen_pending or force then\s+inst\._unripen_pending = false\s+inst\._is_ripe = false\s+inst\.components\.lootdropper:SetChanceLootTable\('fruit_dragon'\)",
+            r"inst:AddComponent\(\"lootdropper\"\)\s+inst\.components\.lootdropper:SetChanceLootTable\('fruit_dragon'\)",
+            r"and IsHomeGoodEnough\(inst, TUNING\.FRUITDRAGON\.NAP_DIST_FROM_HOME, TUNING\.FRUITDRAGON\.RIPEN_NAP_MIN_HEAT\) then\s+QueueRipen\(inst\)",
+            r"return inst\._is_ripe and \"RIPE\" or nil",
+        ],
+    ),
+}
 
 # lootdropper 는 공용 함수에 하나, SetLoot({...}) 리터럴·AddChanceLoot 는 생성 함수 쪽에 있는 생물 (#189):
 # id → (파일, 생성 함수, 전리품 호출을 읽을 함수들, 확인한 전리품 경로 지문)
@@ -532,6 +556,22 @@ def main() -> None:
             grouped5[(item, chance)] = grouped5.get((item, chance), 0) + 1
         state_rows[cid] = [(item, chance, n, when, None) for (item, chance), n in grouped5.items()]
 
+    # 4-1) 상태에 따라 공유 표를 갈아 끼우는 생물 (#200) — STATE_TABLE 에 적은 것만. 평소 줄은 1) 에서 이미 실렸다
+    for cid, (fname, when, table, want_tables, checks) in STATE_TABLE.items():
+        if cid not in loot or cid in state_rows or table not in tables:
+            raise SystemExit(f"ERROR: STATE_TABLE 의 {cid} 가 평소 표로 실리지 않았거나 상태 표 {table} 가 없다")
+        text = re.sub(r"--[^\n]*", "", sources[fname])
+        risky = sorted(k for k in RISKY + ["numrandomloot", "chancerandomloot", "AddIfNotChanceLoot", "SpawnLootPrefab"] if k in text)
+        chancetables = sorted(re.findall(r"lootdropper:SetChanceLootTable\(\s*([^)]*?)\s*\)", text))
+        if risky or chancetables != want_tables or text.count('AddComponent("lootdropper")') != 1:
+            raise SystemExit(f"ERROR: {fname} 전리품 경로가 바뀌었다 ({risky}, {chancetables}) — 게임 코드를 다시 확인할 것")
+        for pat in checks:
+            if not re.search(pat, text):
+                raise SystemExit(f"ERROR: {fname} 에서 {cid} 의 코드 연결이 바뀌었다 ({pat}) — 게임 코드를 다시 확인할 것")
+        grouped8: "OrderedDict[tuple[str, float], int]" = OrderedDict()
+        for item, chance in tables[table]:
+            grouped8[(item, chance)] = grouped8.get((item, chance), 0) + 1
+        state_rows[cid] = [(item, chance, n, when, None) for (item, chance), n in grouped8.items()]
 
     # 5) 상태 전환 함수·변종별 master 함수가 전리품을 정하는 생물 (#191) — FN_LOOT 에 적은 것만
     def fn_loot_rows(fname: str, text: str, fns: list[str]) -> list[tuple[str, float, int, int | None]]:
@@ -721,9 +761,9 @@ def main() -> None:
         "",
         "/** 처치 전리품 한 줄: 아이템·확률(0~1)·그 확률로 떨어지는 개수(각각 따로 굴린다).",
         " *  pick 이 있으면 따로 굴리지 않고, pick 이 붙은 줄들 가운데 pick 개를 뽑는다 (chance = 가중치/합, AddRandomLoot)",
-        " *  when 이 있으면 그 상태일 때만의 줄 — 그 상태에서는 when 없는 줄 대신 when 줄만 떨어진다 (#187, #191, #197).",
+        " *  when 이 있으면 그 상태일 때만의 줄 — 그 상태에서는 when 없는 줄 대신 when 줄만 떨어진다 (#187, #191, #197, #200).",
         " *  when 줄에 pick 이 있으면 그 상태의 줄들 안에서 뽑는다 */",
-        "export type CreatureLootWhen = \"nightmare\" | \"werepig\" | \"insane\";",
+        "export type CreatureLootWhen = \"nightmare\" | \"werepig\" | \"insane\" | \"ripe\";",
         "export type CreatureLootRow = { item: string; chance: number; count: number; pick?: number; when?: CreatureLootWhen };",
         "",
         "export const creatureLoot: Record<string, CreatureLootRow[]> = {",

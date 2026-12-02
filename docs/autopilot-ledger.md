@@ -32,6 +32,12 @@
 
 ## 기록
 
+### 2026-12-02 · #200 · v0.55.16 · feature
+샐러도롱뇽(`fruitdragon`) 처치 전리품 — 평소 잎고기, 영글었을 때 용과. `fruitdragon.lua`의 `MakeRipe`/`MakeUnripe`가 공유 표를 갈아 끼우는 경로를 `STATE_TABLE`(SetChanceLootTable 인자 목록 + 코드 연결 정규식)로 읽고, 상태 키 `ripe`(라벨 "영글었을 때") 추가. 전리품 103 → 104종. #145 20단계. 주소 변화 없음.
+- 피드백: 없음 (`1786706814363-hl9jum`은 v0.53.0 답변 그대로)
+- git 밖 변경: 없음
+- DB 변경: 없음
+
 ### 2026-12-02 · #199 · v0.55.15 · feature
 새 5종 처치 전리품 — 까마귀(`crow`)·홍관조(`robin`)·눈새(`robin_winter`)·카나리아(`canary`)·바다오리(`puffin`). `birds.lua`의 `makebird()`가 이름으로 깃털을 조합해 거는 `AddRandomLoot`(깃털·고깃조각 중 1개, 카나리아만 깃털 가중치 0.1)를 `BIRD_LOOT`(코드 모양 정규식 + makebird 호출 정규식 + birds.lua lootdropper 줄 지문 + SGbird 사망 경로 검사)로 읽는다. 이벤트 전용 `quagmire_pigeon`은 싣지 않음. 전리품 98 → 103종. #145 19단계. 주소 변화 없음.
 - 피드백: 없음 (`1786706814363-hl9jum`은 v0.53.0 답변 그대로)
