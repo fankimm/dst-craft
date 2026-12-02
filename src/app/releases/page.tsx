@@ -15,6 +15,21 @@ interface Release {
 
 const releases: Release[] = [
   {
+    version: "0.55.17",
+    date: "2026-12-03",
+    dev: [
+      "data-sync (#201): DST buildid 26797476 → 27075228. skins.ts에 _advent 스킨 28종 + public/images/skins 아이콘 28개, game-version.ts 갱신. 다른 생성 파일은 변화 없음",
+    ],
+    changes: {
+      ko: [
+        "게임 12월 2일 패치를 반영해 겨울 축제 스킨 28종을 추가했어요.",
+      ],
+      en: [
+        "Synced with the December 2 game patch: 28 new Winter's Feast skins added.",
+      ],
+    },
+  },
+  {
     version: "0.55.16",
     date: "2026-12-02",
     dev: [
