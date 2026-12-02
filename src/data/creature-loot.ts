@@ -3,9 +3,9 @@
 
 /** 처치 전리품 한 줄: 아이템·확률(0~1)·그 확률로 떨어지는 개수(각각 따로 굴린다).
  *  pick 이 있으면 따로 굴리지 않고, pick 이 붙은 줄들 가운데 pick 개를 뽑는다 (chance = 가중치/합, AddRandomLoot)
- *  when 이 있으면 그 상태일 때만의 줄 — 그 상태에서는 when 없는 줄 대신 when 줄만 떨어진다 (#187, #191, #197).
+ *  when 이 있으면 그 상태일 때만의 줄 — 그 상태에서는 when 없는 줄 대신 when 줄만 떨어진다 (#187, #191, #197, #200).
  *  when 줄에 pick 이 있으면 그 상태의 줄들 안에서 뽑는다 */
-export type CreatureLootWhen = "nightmare" | "werepig" | "insane";
+export type CreatureLootWhen = "nightmare" | "werepig" | "insane" | "ripe";
 export type CreatureLootRow = { item: string; chance: number; count: number; pick?: number; when?: CreatureLootWhen };
 
 export const creatureLoot: Record<string, CreatureLootRow[]> = {
@@ -27,6 +27,7 @@ export const creatureLoot: Record<string, CreatureLootRow[]> = {
   deer_red: [{ item: "meat", chance: 1, count: 1 }, { item: "meat", chance: 0.5, count: 1 }, { item: "redgem", chance: 1, count: 1 }],
   dustmoth: [{ item: "smallmeat", chance: 1, count: 1 }],
   firehound: [{ item: "monstermeat", chance: 1, count: 1 }, { item: "houndstooth", chance: 1, count: 1 }, { item: "redgem", chance: 0.2, count: 1 }],
+  fruitdragon: [{ item: "plantmeat", chance: 1, count: 1 }, { item: "dragonfruit", chance: 1, count: 1, when: "ripe" }],
   fused_shadeling: [{ item: "horrorfuel", chance: 1, count: 2 }, { item: "horrorfuel", chance: 0.75, count: 1 }, { item: "horrorfuel", chance: 0.5, count: 1 }],
   gelblob: [{ item: "nightmarefuel", chance: 1, count: 4 }, { item: "nightmarefuel", chance: 0.8, count: 1 }, { item: "nightmarefuel", chance: 0.6, count: 1 }],
   glommer: [{ item: "monstermeat", chance: 1, count: 3 }, { item: "glommerwings", chance: 1, count: 1 }, { item: "glommerfuel", chance: 1, count: 2 }],
@@ -137,6 +138,7 @@ export const creatureLootNames: Record<string, [string, string]> = {
   crumbs: ["Cookie Crumbles", "과자 부스러기"],
   cursed_monkey_token: ["Accursed Trinket", "저주받은 보물"],
   cutgrass: ["Cut Grass", "풀 줄기"],
+  dragonfruit: ["Dragon Fruit", "용과"],
   dreadstone: ["Dreadstone", "공포석"],
   drumstick: ["Drumstick", "닭다리"],
   feather_canary: ["Saffron Feather", "노란 깃털"],
