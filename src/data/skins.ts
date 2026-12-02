@@ -1111,6 +1111,21 @@ const SKINS_0: SkinEntry[] = [
     "rarity_modifier": "Woven"
   },
   {
+    "id": "armor_wood_advent",
+    "base_prefab": "armorwood",
+    "type": "item",
+    "rarity": "Loyal",
+    "skin_tags": [
+      "ARMORWOOD",
+      "ADVENT",
+      "CRAFTABLE"
+    ],
+    "release_group": 188,
+    "name_en": "Gift-Wrapped Wood Armor",
+    "name_ko": "Gift-Wrapped Wood Armor",
+    "icon": "/images/skins/armor_wood_advent.png"
+  },
+  {
     "id": "armor_wood_fangedcollar",
     "base_prefab": "armorwood",
     "type": "item",
@@ -1328,6 +1343,21 @@ const SKINS_0: SkinEntry[] = [
     "name_ko": "화려한 도끼",
     "icon": "/images/skins/axe_victorian.png",
     "rarity_modifier": "Woven"
+  },
+  {
+    "id": "backpack_advent",
+    "base_prefab": "backpack",
+    "type": "item",
+    "rarity": "Loyal",
+    "skin_tags": [
+      "BACKPACK",
+      "ADVENT",
+      "CRAFTABLE"
+    ],
+    "release_group": 188,
+    "name_en": "Yule Lug",
+    "name_ko": "Yule Lug",
+    "icon": "/images/skins/backpack_advent.png"
   },
   {
     "id": "backpack_babybeef",
@@ -2743,6 +2773,21 @@ const SKINS_0: SkinEntry[] = [
     "character": "wickerbottom"
   },
   {
+    "id": "boomerang_advent",
+    "base_prefab": "boomerang",
+    "type": "item",
+    "rarity": "Loyal",
+    "skin_tags": [
+      "BOOMERANG",
+      "CRAFTABLE",
+      "ADVENT"
+    ],
+    "release_group": 188,
+    "name_en": "Missiletoe",
+    "name_ko": "Missiletoe",
+    "icon": "/images/skins/boomerang_advent.png"
+  },
+  {
     "id": "boomerang_bananarang",
     "base_prefab": "boomerang",
     "type": "item",
@@ -2787,6 +2832,21 @@ const SKINS_0: SkinEntry[] = [
     "name_ko": "호랑이 부메랑",
     "icon": "/images/skins/boomerang_tiger.png",
     "rarity_modifier": "Woven"
+  },
+  {
+    "id": "brush_advent",
+    "base_prefab": "brush",
+    "type": "item",
+    "rarity": "Loyal",
+    "skin_tags": [
+      "BRUSH",
+      "CRAFTABLE",
+      "ADVENT"
+    ],
+    "release_group": 188,
+    "name_en": "Festive Brush",
+    "name_ko": "Festive Brush",
+    "icon": "/images/skins/brush_advent.png"
   },
   {
     "id": "bugnet_frog",
@@ -2963,7 +3023,10 @@ const SKINS_0: SkinEntry[] = [
     "name_ko": "양피지",
     "icon": "/images/skins/bundlewrap_vintage.png",
     "rarity_modifier": "Woven"
-  },
+  }
+];
+
+const SKINS_1: SkinEntry[] = [
   {
     "id": "bushhat_cawnival",
     "base_prefab": "bushhat",
@@ -3013,6 +3076,21 @@ const SKINS_0: SkinEntry[] = [
     "rarity_modifier": "Woven"
   },
   {
+    "id": "campfire_advent",
+    "base_prefab": "campfire",
+    "type": "item",
+    "rarity": "Loyal",
+    "skin_tags": [
+      "ADVENT",
+      "CAMPFIRE",
+      "CRAFTABLE"
+    ],
+    "release_group": 188,
+    "name_en": "Candy Cane Campfire",
+    "name_ko": "Candy Cane Campfire",
+    "icon": "/images/skins/campfire_advent.png"
+  },
+  {
     "id": "campfire_cabin",
     "base_prefab": "campfire",
     "type": "item",
@@ -3027,10 +3105,7 @@ const SKINS_0: SkinEntry[] = [
     "name_ko": "생존주의자 모닥불",
     "icon": "/images/skins/campfire_cabin.png",
     "rarity_modifier": "Woven"
-  }
-];
-
-const SKINS_1: SkinEntry[] = [
+  },
   {
     "id": "cane_ancient",
     "base_prefab": "cane",
@@ -3140,6 +3215,36 @@ const SKINS_1: SkinEntry[] = [
     "name_ko": "염소 머리 케인",
     "icon": "/images/skins/cane_victorian.png",
     "rarity_modifier": "Woven"
+  },
+  {
+    "id": "cartographydesk_advent",
+    "base_prefab": "cartographydesk",
+    "type": "item",
+    "rarity": "Loyal",
+    "skin_tags": [
+      "CARTOGRAPHYDESK",
+      "CRAFTABLE",
+      "ADVENT"
+    ],
+    "release_group": 188,
+    "name_en": "Gift-Mapping Station",
+    "name_ko": "Gift-Mapping Station",
+    "icon": "/images/skins/cartographydesk_advent.png"
+  },
+  {
+    "id": "catcoonhat_advent",
+    "base_prefab": "catcoonhat",
+    "type": "item",
+    "rarity": "Loyal",
+    "skin_tags": [
+      "CATCOONHAT",
+      "ADVENT",
+      "CRAFTABLE"
+    ],
+    "release_group": 188,
+    "name_en": "Festive Fluff Cat Cap",
+    "name_ko": "Festive Fluff Cat Cap",
+    "icon": "/images/skins/catcoonhat_advent.png"
   },
   {
     "id": "catcoonhat_clown",
@@ -3848,6 +3953,21 @@ const SKINS_1: SkinEntry[] = [
     "name_ko": "응접실 램프",
     "icon": "/images/skins/decor_lamp_western.png",
     "rarity_modifier": "Woven"
+  },
+  {
+    "id": "decor_phonograph_advent",
+    "base_prefab": "phonograph",
+    "type": "item",
+    "rarity": "Loyal",
+    "skin_tags": [
+      "PHONOGRAPH",
+      "ADVENT",
+      "CRAFTABLE"
+    ],
+    "release_group": 188,
+    "name_en": "Gingerbread Gramophone",
+    "name_ko": "Gingerbread Gramophone",
+    "icon": "/images/skins/decor_phonograph_advent.png"
   },
   {
     "id": "decor_phonograph_cawnival",
@@ -4664,6 +4784,21 @@ const SKINS_1: SkinEntry[] = [
     "icon": "/images/skins/eets_e_basic.png"
   },
   {
+    "id": "endtable_advent",
+    "base_prefab": "endtable",
+    "type": "item",
+    "rarity": "Loyal",
+    "skin_tags": [
+      "ENDTABLE",
+      "ADVENT",
+      "CRAFTABLE"
+    ],
+    "release_group": 188,
+    "name_en": "Holiday Punch Table",
+    "name_ko": "Holiday Punch Table",
+    "icon": "/images/skins/endtable_advent.png"
+  },
+  {
     "id": "endtable_carpet",
     "base_prefab": "endtable",
     "type": "item",
@@ -5273,6 +5408,21 @@ const SKINS_1: SkinEntry[] = [
     "rarity_modifier": "Woven"
   },
   {
+    "id": "firepit_advent",
+    "base_prefab": "firepit",
+    "type": "item",
+    "rarity": "Loyal",
+    "skin_tags": [
+      "FIREPIT",
+      "ADVENT",
+      "CRAFTABLE"
+    ],
+    "release_group": 188,
+    "name_en": "Festive Fireplace",
+    "name_ko": "Festive Fireplace",
+    "icon": "/images/skins/firepit_advent.png"
+  },
+  {
     "id": "firepit_baker",
     "base_prefab": "firepit",
     "type": "item",
@@ -5744,7 +5894,10 @@ const SKINS_1: SkinEntry[] = [
     "name_ko": "생명의 꽃 화관",
     "icon": "/images/skins/flowerhat_healing.png",
     "rarity_modifier": "Woven"
-  },
+  }
+];
+
+const SKINS_2: SkinEntry[] = [
   {
     "id": "flowerhat_holly_wreath",
     "base_prefab": "flowerhat",
@@ -5898,10 +6051,7 @@ const SKINS_1: SkinEntry[] = [
     "name_ko": "꿰뚫는 유리 절단기",
     "icon": "/images/skins/glasscutter_mystical.png",
     "rarity_modifier": "Woven"
-  }
-];
-
-const SKINS_2: SkinEntry[] = [
+  },
   {
     "id": "glasscutter_terraprisma",
     "base_prefab": "glasscutter",
@@ -5989,6 +6139,21 @@ const SKINS_2: SkinEntry[] = [
     "rarity_modifier": "Woven"
   },
   {
+    "id": "golden_farmhoe_advent",
+    "base_prefab": "golden_farm_hoe",
+    "type": "item",
+    "rarity": "Loyal",
+    "skin_tags": [
+      "ADVENT",
+      "GOLDENFARMHOE",
+      "CRAFTABLE"
+    ],
+    "release_group": 188,
+    "name_en": "Pepperminted Garden Hoe",
+    "name_ko": "Pepperminted Garden Hoe",
+    "icon": "/images/skins/golden_farmhoe_advent.png"
+  },
+  {
     "id": "golden_farmhoe_garden",
     "base_prefab": "golden_farm_hoe",
     "type": "item",
@@ -6019,6 +6184,21 @@ const SKINS_2: SkinEntry[] = [
     "name_ko": "팬터마임 인상적인 괭이",
     "icon": "/images/skins/golden_farmhoe_invisible.png",
     "rarity_modifier": "Woven"
+  },
+  {
+    "id": "goldenaxe_advent",
+    "base_prefab": "goldenaxe",
+    "type": "item",
+    "rarity": "Loyal",
+    "skin_tags": [
+      "ADVENT",
+      "GOLDENAXE",
+      "CRAFTABLE"
+    ],
+    "release_group": 188,
+    "name_en": "Pepperminted Axe",
+    "name_ko": "Pepperminted Axe",
+    "icon": "/images/skins/goldenaxe_advent.png"
   },
   {
     "id": "goldenaxe_invisible",
@@ -6053,6 +6233,21 @@ const SKINS_2: SkinEntry[] = [
     "rarity_modifier": "Woven"
   },
   {
+    "id": "goldenpickaxe_advent",
+    "base_prefab": "goldenpickaxe",
+    "type": "item",
+    "rarity": "Loyal",
+    "skin_tags": [
+      "ADVENT",
+      "GOLDENPICKAXE",
+      "CRAFTABLE"
+    ],
+    "release_group": 188,
+    "name_en": "Pepperminted Pickaxe",
+    "name_ko": "Pepperminted Pickaxe",
+    "icon": "/images/skins/goldenpickaxe_advent.png"
+  },
+  {
     "id": "goldenpickaxe_invisible",
     "base_prefab": "goldenpickaxe",
     "type": "item",
@@ -6085,6 +6280,21 @@ const SKINS_2: SkinEntry[] = [
     "rarity_modifier": "Woven"
   },
   {
+    "id": "goldenpitchfork_advent",
+    "base_prefab": "goldenpitchfork",
+    "type": "item",
+    "rarity": "Loyal",
+    "skin_tags": [
+      "GOLDENPITCHFORK",
+      "ADVENT",
+      "CRAFTABLE"
+    ],
+    "release_group": 188,
+    "name_en": "Pepperminted Pitchfork",
+    "name_ko": "Pepperminted Pitchfork",
+    "icon": "/images/skins/goldenpitchfork_advent.png"
+  },
+  {
     "id": "goldenpitchfork_invisible",
     "base_prefab": "goldenpitchfork",
     "type": "item",
@@ -6099,6 +6309,21 @@ const SKINS_2: SkinEntry[] = [
     "name_ko": "팬터마임 세련된 쇠스랑",
     "icon": "/images/skins/goldenpitchfork_invisible.png",
     "rarity_modifier": "Woven"
+  },
+  {
+    "id": "goldenshovel_advent",
+    "base_prefab": "goldenshovel",
+    "type": "item",
+    "rarity": "Loyal",
+    "skin_tags": [
+      "ADVENT",
+      "GOLDENSHOVEL",
+      "CRAFTABLE"
+    ],
+    "release_group": 188,
+    "name_en": "Pepperminted Shovel",
+    "name_ko": "Pepperminted Shovel",
+    "icon": "/images/skins/goldenshovel_advent.png"
   },
   {
     "id": "goldenshovel_invisible",
@@ -6853,6 +7078,21 @@ const SKINS_2: SkinEntry[] = [
     "name_ko": "야만적인 베타 스타-스키",
     "icon": "/images/skins/hutch_fishbowl_swamp.png",
     "rarity_modifier": "Woven"
+  },
+  {
+    "id": "icebox_advent",
+    "base_prefab": "icebox",
+    "type": "item",
+    "rarity": "Loyal",
+    "skin_tags": [
+      "ADVENT",
+      "ICEBOX",
+      "CRAFTABLE"
+    ],
+    "release_group": 188,
+    "name_en": "Frosted Ice Box",
+    "name_ko": "Frosted Ice Box",
+    "icon": "/images/skins/icebox_advent.png"
   },
   {
     "id": "icebox_coffin",
@@ -8087,6 +8327,28 @@ const SKINS_2: SkinEntry[] = [
     "rarity_modifier": "Woven"
   },
   {
+    "id": "minisign_advent_drawn",
+    "base_prefab": "minisign_drawn",
+    "type": "item",
+    "rarity": "Loyal",
+    "skin_tags": [],
+    "release_group": 188,
+    "name_en": "Festive Mini Sign",
+    "name_ko": "Festive Mini Sign",
+    "icon": "/images/skins/minisign_advent_drawn.png"
+  },
+  {
+    "id": "minisign_advent_item",
+    "base_prefab": "minisign_item",
+    "type": "item",
+    "rarity": "Loyal",
+    "skin_tags": [],
+    "release_group": 188,
+    "name_en": "Festive Mini Sign",
+    "name_ko": "Festive Mini Sign",
+    "icon": "/images/skins/minisign_advent_item.png"
+  },
+  {
     "id": "minisign_cawnival_drawn",
     "base_prefab": "minisign_drawn",
     "type": "item",
@@ -8505,7 +8767,10 @@ const SKINS_2: SkinEntry[] = [
     "name_ko": "백합 갓 전등",
     "icon": "/images/skins/mushroom_light2_lily.png",
     "rarity_modifier": "Woven"
-  },
+  }
+];
+
+const SKINS_3: SkinEntry[] = [
   {
     "id": "mushroom_light2_victorian",
     "base_prefab": "mushroom_light2",
@@ -8786,10 +9051,7 @@ const SKINS_2: SkinEntry[] = [
     "name_ko": "쌍뼈다귀 어망",
     "icon": "/images/skins/ocean_trawler_pirate_kit.png",
     "rarity_modifier": "Woven"
-  }
-];
-
-const SKINS_3: SkinEntry[] = [
+  },
   {
     "id": "oceanfishingrod_hotline",
     "base_prefab": "oceanfishingrod",
@@ -9291,6 +9553,21 @@ const SKINS_3: SkinEntry[] = [
     "rarity_modifier": "Woven"
   },
   {
+    "id": "pighouse_advent",
+    "base_prefab": "pighouse",
+    "type": "item",
+    "rarity": "Loyal",
+    "skin_tags": [
+      "ADVENT",
+      "PIGHOUSE",
+      "CRAFTABLE"
+    ],
+    "release_group": 188,
+    "name_en": "Giant Gingerbread Pig House",
+    "name_ko": "Giant Gingerbread Pig House",
+    "icon": "/images/skins/pighouse_advent.png"
+  },
+  {
     "id": "pighouse_cabin",
     "base_prefab": "pighouse",
     "type": "item",
@@ -9555,6 +9832,51 @@ const SKINS_3: SkinEntry[] = [
     "icon": "/images/skins/portable_spicer_survivor_item.png",
     "rarity_modifier": "Woven",
     "character": "warly"
+  },
+  {
+    "id": "pottedfern_advent",
+    "base_prefab": "pottedfern",
+    "type": "item",
+    "rarity": "Loyal",
+    "skin_tags": [
+      "POTTEDFERN",
+      "ADVENT",
+      "CRAFTABLE"
+    ],
+    "release_group": 188,
+    "name_en": "Potted Mini Tree",
+    "name_ko": "Potted Mini Tree",
+    "icon": "/images/skins/pottedfern_advent.png"
+  },
+  {
+    "id": "pottedfern_advent2",
+    "base_prefab": "pottedfern",
+    "type": "item",
+    "rarity": "Loyal",
+    "skin_tags": [
+      "POTTEDFERN",
+      "ADVENT",
+      "CRAFTABLE"
+    ],
+    "release_group": 188,
+    "name_en": "Potted Mini Tree",
+    "name_ko": "Potted Mini Tree",
+    "icon": "/images/skins/pottedfern_advent2.png"
+  },
+  {
+    "id": "pottedfern_advent3",
+    "base_prefab": "pottedfern",
+    "type": "item",
+    "rarity": "Loyal",
+    "skin_tags": [
+      "POTTEDFERN",
+      "ADVENT",
+      "CRAFTABLE"
+    ],
+    "release_group": 188,
+    "name_en": "Potted Mini Tree",
+    "name_ko": "Potted Mini Tree",
+    "icon": "/images/skins/pottedfern_advent3.png"
   },
   {
     "id": "pottedfern_cotl",
@@ -9950,6 +10272,20 @@ const SKINS_3: SkinEntry[] = [
     "name_ko": "일자형 면도기",
     "icon": "/images/skins/razor_straight.png",
     "rarity_modifier": "Woven"
+  },
+  {
+    "id": "record_advent",
+    "base_prefab": "record",
+    "type": "item",
+    "rarity": "Loyal",
+    "skin_tags": [
+      "ADVENT",
+      "CRAFTABLE"
+    ],
+    "release_group": 188,
+    "name_en": "Winter's Feast",
+    "name_ko": "Winter's Feast",
+    "icon": "/images/skins/record_advent.png"
   },
   {
     "id": "record_creepyforest",
@@ -11038,6 +11374,36 @@ const SKINS_3: SkinEntry[] = [
     "icon": "/images/skins/saddle_basic_yotbalt.png"
   },
   {
+    "id": "saddle_race_advent",
+    "base_prefab": "saddle_race",
+    "type": "item",
+    "rarity": "Loyal",
+    "skin_tags": [
+      "SADDLE_RACE",
+      "ADVENT",
+      "CRAFTABLE"
+    ],
+    "release_group": 188,
+    "name_en": "Dasher Saddle",
+    "name_ko": "Dasher Saddle",
+    "icon": "/images/skins/saddle_race_advent.png"
+  },
+  {
+    "id": "saddle_war_advent",
+    "base_prefab": "saddle_war",
+    "type": "item",
+    "rarity": "Loyal",
+    "skin_tags": [
+      "SADDLE_WAR",
+      "ADVENT",
+      "CRAFTABLE"
+    ],
+    "release_group": 188,
+    "name_en": "Holiday Throne Saddle",
+    "name_ko": "Holiday Throne Saddle",
+    "icon": "/images/skins/saddle_war_advent.png"
+  },
+  {
     "id": "saltbox_kitchen",
     "base_prefab": "saltbox",
     "type": "item",
@@ -11318,7 +11684,10 @@ const SKINS_3: SkinEntry[] = [
     "name_ko": "화려한 삽",
     "icon": "/images/skins/shovel_victorian.png",
     "rarity_modifier": "Woven"
-  },
+  }
+];
+
+const SKINS_4: SkinEntry[] = [
   {
     "id": "siestahut_cawnival",
     "base_prefab": "siestahut",
@@ -11703,10 +12072,7 @@ const SKINS_3: SkinEntry[] = [
     "icon": "/images/skins/spear_wathgrithr_lightning_northern.png",
     "rarity_modifier": "Woven",
     "character": "wigfrid"
-  }
-];
-
-const SKINS_4: SkinEntry[] = [
+  },
   {
     "id": "spear_wathgrithr_lightning_valkyrie",
     "base_prefab": "spear_wathgrithr_lightning",
@@ -12947,6 +13313,21 @@ const SKINS_4: SkinEntry[] = [
     "rarity_modifier": "Woven"
   },
   {
+    "id": "torch_advent",
+    "base_prefab": "torch",
+    "type": "item",
+    "rarity": "Loyal",
+    "skin_tags": [
+      "ADVENT",
+      "TORCH",
+      "CRAFTABLE"
+    ],
+    "release_group": 188,
+    "name_en": "Candy Cane Torch",
+    "name_ko": "Candy Cane Torch",
+    "icon": "/images/skins/torch_advent.png"
+  },
+  {
     "id": "torch_barber",
     "base_prefab": "torch",
     "type": "item",
@@ -13984,6 +14365,21 @@ const SKINS_4: SkinEntry[] = [
     "rarity_modifier": "Woven"
   },
   {
+    "id": "walrushat_advent",
+    "base_prefab": "walrushat",
+    "type": "item",
+    "rarity": "Loyal",
+    "skin_tags": [
+      "WALRUSHAT",
+      "ADVENT",
+      "CRAFTABLE"
+    ],
+    "release_group": 188,
+    "name_en": "Holly Berry Tammie",
+    "name_ko": "Holly Berry Tammie",
+    "icon": "/images/skins/walrushat_advent.png"
+  },
+  {
     "id": "walrushat_blue",
     "base_prefab": "walrushat",
     "type": "item",
@@ -14315,7 +14711,10 @@ const SKINS_4: SkinEntry[] = [
     "quote_en": "\"I don't need a handbook telling me what to do - I make the rules now!\"",
     "quote_ko": "\"교범 따위로 이래라저래라 하지 마. 이제 규칙은 내가 만든다!\"",
     "character": "walter"
-  },
+  }
+];
+
+const SKINS_5: SkinEntry[] = [
   {
     "id": "walter_survivor",
     "base_prefab": "walter",
@@ -14793,10 +15192,7 @@ const SKINS_4: SkinEntry[] = [
     "quote_en": "\"Time seems to move slower in the depths of the forest.\"",
     "quote_ko": "\"숲 한가운데서는 시간이 더 느리게 흐르는 것 같아.\"",
     "character": "wanda"
-  }
-];
-
-const SKINS_5: SkinEntry[] = [
+  },
   {
     "id": "wanda_none",
     "base_prefab": "wanda",
@@ -17888,7 +18284,10 @@ const SKINS_5: SkinEntry[] = [
     "body_image": "/images/skins-body/Wes_Masquerader_in_game.png",
     "rarity_modifier": "Woven",
     "character": "wes"
-  },
+  }
+];
+
+const SKINS_6: SkinEntry[] = [
   {
     "id": "wes_nature",
     "base_prefab": "wes",
@@ -18356,10 +18755,7 @@ const SKINS_5: SkinEntry[] = [
     "rarity_modifier": "Woven",
     "quote_en": "\"Ah, the reckless abandon of youth. To think I used to dabble in fiction...\"",
     "character": "wickerbottom"
-  }
-];
-
-const SKINS_6: SkinEntry[] = [
+  },
   {
     "id": "wickerbottom_pirate",
     "base_prefab": "wickerbottom",
@@ -20282,6 +20678,21 @@ const SKINS_6: SkinEntry[] = [
     "character": "winona"
   },
   {
+    "id": "winterhat_advent",
+    "base_prefab": "winterhat",
+    "type": "item",
+    "rarity": "Loyal",
+    "skin_tags": [
+      "WINTERHAT",
+      "ADVENT",
+      "CRAFTABLE"
+    ],
+    "release_group": 188,
+    "name_en": "Festive Fir Hat",
+    "name_ko": "Festive Fir Hat",
+    "icon": "/images/skins/winterhat_advent.png"
+  },
+  {
     "id": "winterhat_bearger",
     "base_prefab": "winterhat",
     "type": "item",
@@ -21430,7 +21841,10 @@ const SKINS_6: SkinEntry[] = [
     "quote_en": "\"I grow, untamed and untended.\"",
     "quote_ko": "\"난 자라나지. 길들여지지도, 길러지지도 않고서.\"",
     "character": "woodie"
-  },
+  }
+];
+
+const SKINS_7: SkinEntry[] = [
   {
     "id": "woodie_rosep",
     "base_prefab": "woodie",
@@ -21953,10 +22367,7 @@ const SKINS_6: SkinEntry[] = [
     "quote_en": "\"Charmed, I'm sure.\"",
     "quote_ko": "\"풍채는 확실히 좋군.\"",
     "character": "wortox"
-  }
-];
-
-const SKINS_7: SkinEntry[] = [
+  },
   {
     "id": "wortox_hazard",
     "base_prefab": "wortox",
