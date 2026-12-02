@@ -15,6 +15,22 @@ interface Release {
 
 const releases: Release[] = [
   {
+    version: "0.55.15",
+    date: "2026-12-02",
+    dev: [
+      "feature (#199, #145 19단계): 새 5종(crow·robin·robin_winter·canary·puffin) 처치 전리품 — extract-creature-loot.py에 BIRD_LOOT(birds.lua makebird의 AddRandomLoot 코드 모양 정규식 + makebird 호출 정규식 + lootdropper 줄 지문 + SGbird 사망 경로 검사). 깃털·고깃조각 중 1개, 카나리아만 깃털 가중치 0.1",
+      "이벤트 전용 quagmire_pigeon은 싣지 않음. creature-loot.ts 98 → 103종",
+    ],
+    changes: {
+      ko: [
+        "생물 페이지에 까마귀·홍관조·눈새·카나리아·바다오리의 처치 전리품(깃털 또는 고깃조각 확률)을 추가했어요.",
+      ],
+      en: [
+        "Creature pages now show kill loot for the Crow, Redbird, Snowbird, Canary and Puffin (feather or Morsel chances).",
+      ],
+    },
+  },
+  {
     version: "0.55.14",
     date: "2026-12-02",
     dev: [
