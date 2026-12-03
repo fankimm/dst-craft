@@ -74,9 +74,19 @@ PREV_BUILDID=""
 
 echo "Snapshot buildid: ${PREV_BUILDID:-<none>}"
 
+# 성공 도장 — "게임 업데이트 확인이 끝까지 돌았다"는 증거 (#202).
+# scripts/autopilot-heartbeat.sh가 이 파일의 수정 시각을 읽어 감시 워크플로에 넘긴다.
+# 실패 경로(exit 1)는 도장을 찍지 않으므로, 확인이 며칠째 실패하면 경보가 온다.
+mark_sync_ok() {
+  local stamp="${DSTCRAFT_STATE_DIR:-$HOME/.cache/dstcraft}/sync-ok"
+  mkdir -p "$(dirname "$stamp")"
+  touch "$stamp"
+}
+
 if [[ "$CURR_BUILDID" == "$PREV_BUILDID" && "$FORCE" != "--force" ]]; then
   echo
   echo "Already at buildid $CURR_BUILDID (no game update). Pass --force to re-run converters."
+  mark_sync_ok
   exit 0
 fi
 
@@ -187,6 +197,7 @@ rm -f "$GAME_VER.bak"
 echo
 echo "═══ Repo data changes ═══"
 git -C "$REPO_ROOT" diff --stat -- src/data/ || true
+mark_sync_ok
 echo
 echo "Done."
 echo "Next: review the diff, update the 'release' field in src/data/game-version.ts"
