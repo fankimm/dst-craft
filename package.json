@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "rm -rf .next && next dev",
-    "build": "node scripts/generate-manifest.cjs && node scripts/generate-ios-splash.mjs && node scripts/generate-sw.cjs && next build",
+    "build": "node scripts/check-rules.mjs && node scripts/generate-manifest.cjs && node scripts/generate-ios-splash.mjs && node scripts/generate-sw.cjs && next build && node scripts/check-rules.mjs --out",
     "start": "next start",
     "lint": "eslint"
   },
