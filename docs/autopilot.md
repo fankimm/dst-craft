@@ -223,7 +223,7 @@
 
 ## 3. 피드백 답변 원칙
 
-등록은 `scripts/feedback-reply.sh` (맥미니 러너 경유, 번역까지 한 번에). 절차는 CLAUDE.md "Feedback Replies".
+등록은 `scripts/feedback-reply.sh` (맥미니 러너 경유, 번역까지 한 번에). 절차는 `docs/feedback-replies.md`.
 
 - **원문 언어로만 쓴다.** 반대 언어는 번역 칸으로. 한 답변에 두 언어 병기 금지
 - **"반영했어요"는 프로덕션에서 확인한 뒤에만**, 버전을 붙여서 쓴다 (예: "v0.43.0에 반영했어요"). 배포 전·beta 단계에서는 쓰지 않는다

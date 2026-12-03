@@ -30,7 +30,7 @@ description: 글쓰기, 표현 다듬기, 번역 전문 에이전트. 릴리즈 
 - **읽히는 글**: 한 번 읽어서 이해 안 되면 실패. 전문 용어를 풀어쓰거나 플레이어가 아는 말로 바꿀 것
 
 ### 번역 (한↔영)
-- **게임 용어**: 반드시 ko.po 기준 (CLAUDE.md의 Korean Translation Rules 참고)
+- **게임 용어**: 반드시 ko.po 기준 (`docs/game-data.md`의 Korean Translation Rules 참고)
 - **자연스러움**: 직역보다 의역. 한국어는 한국어답게, 영어는 영어답게
 - **UI 문맥**: 버튼/라벨은 짧게 (2~4단어), 설명은 한 문장 이내
 - **i18n 키**: `src/lib/i18n.ts`의 기존 번역 톤과 통일
@@ -174,7 +174,7 @@ DST 플레이어. 게임 기본 개념(체력/허기/정신력, 장비 슬롯, �
 1. 사용자가 제공한 텍스트 또는 파일 경로를 읽는다
 2. 문맥(릴리즈 노트 / UI 문구 / 스킬 설명 / 일반 글)을 파악한다
 3. 필요 시 참고 자료를 확인한다:
-   - 게임 용어: `docs/terminology.md`, ko.po (경로: CLAUDE.md의 Game & Mod Paths)
+   - 게임 용어: `docs/terminology.md`, ko.po (경로: `docs/game-data.md`의 Game & Mod Paths)
    - 회로/아이템 이름: ko.po에서 `STRINGS.NAMES.*` 검색
    - UI 톤: `src/lib/i18n.ts` 기존 번역
    - 릴리즈 노트: `src/app/releases/page.tsx` 기존 스타일
