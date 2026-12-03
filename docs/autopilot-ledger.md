@@ -32,6 +32,12 @@
 
 ## 기록
 
+### 2026-12-03 · #202 · v— · infra
+조용한 실패 경보 — 회차 끝에 하트비트(`scripts/autopilot-heartbeat.sh` → 레포 변수 `AUTOPILOT_HEARTBEAT`), 매일 12:00 KST 감시 워크플로(`autopilot-watch.yml`)가 회차 멈춤·수익 읽기·게임 업데이트 확인·미답변 피드백·배포 실패를 기준(`docs/autopilot.md` 2.5절) 넘으면 텔레그램으로 알림. `sync-game-data.sh`는 성공할 때 도장 파일을 찍는다. 사이트 화면 변화 없음.
+- 피드백: 없음
+- git 밖 변경: 레포 변수 `AUTOPILOT_HEARTBEAT` 생성 — 되돌리기: `gh variable delete AUTOPILOT_HEARTBEAT -R fankimm/dst-craft`. 예약 작업 `dstcraft-autopilot-daily` 프롬프트 "끝" 절에 하트비트 한 문장 추가 — 되돌리기: 이 커밋 이전의 `autopilot-daily-prompt.md`로. 운영 기기 `~/.cache/dstcraft/sync-ok` 생성 — 되돌리기: 파일 삭제. 감시 워크플로 끄기: `gh workflow disable autopilot-watch.yml`
+- DB 변경: 없음
+
 ### 2026-12-03 · #201 · v0.55.17 · data-sync
 게임 데이터 동기화 — DST buildid 26797476 → 27075228(2026-12-02 패치, 겨울 축제 스킨). `_advent` 스킨 28종과 아이콘 추가(한글모드 미번역이라 이름은 영문 fallback). 게임 쪽 그 밖의 변경(`WORLD_SPECIAL_EVENT` 할로윈 → 없음, 솔·축음기 스킨 지원 코드)은 앱 데이터에 영향 없음 — 다른 생성 파일은 변화 없음. 릴리즈 번호(`release`)는 manifest에 없어 그대로 둠. 주소 변화 없음.
 - 피드백: 없음

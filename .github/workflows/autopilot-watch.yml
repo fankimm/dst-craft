@@ -1,0 +1,46 @@
+# 자동 운영 감시 (#202) — 회차가 "돌긴 도는데 헛도는" 상태를 텔레그램으로 알린다.
+# 검사 목록·기준: docs/autopilot.md 2.5절. 판정 코드: scripts/autopilot-watch.mjs
+#
+# GitHub 호스팅 러너에서 돈다 — 운영 기기(Claude 앱)나 맥미니가 꺼져 있어도 알림이 온다.
+# 수동 연결 확인: gh workflow run autopilot-watch.yml -f test=true
+name: autopilot-watch
+
+on:
+  schedule:
+    - cron: "0 3 * * *" # 매일 12:00 KST (GitHub cron은 1~3시간 늦을 수 있다)
+  workflow_dispatch:
+    inputs:
+      test:
+        description: "문제가 없어도 현재 상태를 텔레그램으로 보낸다"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: autopilot-watch
+  cancel-in-progress: false
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts
+      - name: Check
+        env:
+          HEARTBEAT: ${{ vars.AUTOPILOT_HEARTBEAT }}
+          TG_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TG_CHAT: ${{ secrets.TELEGRAM_CHAT_ID }}
+          GITHUB_TOKEN: ${{ github.token }}
+          TEST: ${{ inputs.test }}
+        run: |
+          if [ "$TEST" = "true" ]; then
+            node scripts/autopilot-watch.mjs --test
+          else
+            node scripts/autopilot-watch.mjs
+          fi
