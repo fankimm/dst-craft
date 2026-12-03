@@ -83,7 +83,7 @@ description: 인게임/외부 코드 로직 분석 전문 에이전트. 함수 �
 
 ## 참고 경로
 
-- 인게임 소스: `/tmp/dst-extract/scripts/` (없으면 `unzip`으로 추출, CLAUDE.md의 Game & Mod Paths 참고)
+- 인게임 소스: `/tmp/dst-extract/scripts/` (없으면 `unzip`으로 추출, `docs/game-data.md`의 Game & Mod Paths 참고)
 - TUNING 값: `/tmp/dst-extract/scripts/tuning.lua`
 - 회로 모듈: `/tmp/dst-extract/scripts/wx78_moduledefs.lua`
 - 한국어 이름: ko.po (`STRINGS.NAMES.*`)

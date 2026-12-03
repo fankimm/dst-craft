@@ -1,0 +1,110 @@
+#!/usr/bin/env node
+// 프로젝트 규칙을 문장 대신 코드로 막는 검사 (#203).
+//
+// CLAUDE.md에 "~할 것 / ~하지 말 것"을 더하는 대신, 기계가 판정할 수 있는 규칙은 여기에 둔다.
+// `npm run build`가 두 번 부른다 — 빌드 전(소스 검사)과 빌드 후(`--out`, 산출물 검사).
+// 하나라도 어기면 exit 1 → 빌드·배포가 멈춘다 (배포 실패는 autopilot-watch가 알린다).
+//
+//   node scripts/check-rules.mjs          # 소스 검사
+//   node scripts/check-rules.mjs --out    # 빌드 산출물(out/) 검사
+//   node --test scripts/check-rules.test.mjs
+//
+// 규칙을 더할 땐: 판정 함수를 export 하고, 테스트에 "어긴 예가 잡힌다"를 같이 넣는다.
+
+import { readFileSync, readdirSync, existsSync } from "node:fs";
+import { join, relative } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const ROOT = join(fileURLToPath(import.meta.url), "..", "..");
+
+// ── 규칙 1: CLAUDE.md 상한 ────────────────────────────────────────────────
+// 지시문이 길어질수록 다 지키지 못한다. 넘으면 새 문장을 더하지 말고
+// 가끔만 필요한 내용은 docs/ 로, 판정 가능한 규칙은 이 파일의 검사로 옮긴다.
+// (#203 직후 178줄·19KB. 상한은 여유분 포함)
+export const CLAUDE_MD_LIMITS = { lines: 220, bytes: 24_000 };
+
+export function checkClaudeMdSize(text, limits = CLAUDE_MD_LIMITS) {
+  const lines = text.split("\n").length - (text.endsWith("\n") ? 1 : 0);
+  const bytes = Buffer.byteLength(text);
+  const out = [];
+  if (lines > limits.lines) out.push(`CLAUDE.md가 ${lines}줄 (상한 ${limits.lines}줄)`);
+  if (bytes > limits.bytes) out.push(`CLAUDE.md가 ${bytes}바이트 (상한 ${limits.bytes}바이트)`);
+  return out.map((m) => `${m} — 문장을 더하지 말고 docs/ 문서나 scripts/check-rules.mjs 검사로 옮길 것`);
+}
+
+// ── 규칙 2: 보스 이미지는 축소본으로 그린다 ───────────────────────────────
+// 원본 PNG는 2MB가 넘는데 화면 표시는 최대 80px이다 (#88). 화면에 그릴 땐
+// `bossImageSrc()` / `bossThumbPath()` (src/lib/asset-path.ts)를 거친다.
+// OG·schema.org 메타데이터는 원본을 쓴다 — 그건 <img>가 아니라서 여기 안 걸린다.
+
+/** 소스 한 줄: 이미지 속성에 보스 원본 경로를 축소 함수 없이 넣었는가 */
+export function bossImageSourceViolation(line) {
+  const attr = /\b(?:src|imageSrc|iconPath)=\{([^\n]*)/.exec(line);
+  if (!attr) return false;
+  if (!/images\/bosses\//.test(attr[1])) return false;
+  return !/\b(?:bossImageSrc|bossThumbPath)\(/.test(attr[1]);
+}
+
+/** 빌드된 HTML: <img>가 보스 원본 PNG를 직접 가리키는 src 목록 */
+export function bossImageHtmlViolations(html) {
+  const found = [];
+  for (const m of html.matchAll(/<img\b[^>]*?\bsrc="([^"]*\/images\/bosses\/[^"/]+\.png)"/gi)) {
+    found.push(m[1]);
+  }
+  return found;
+}
+
+// ── 실행 ──────────────────────────────────────────────────────────────────
+function walk(dir, exts, acc = []) {
+  for (const e of readdirSync(dir, { withFileTypes: true })) {
+    const p = join(dir, e.name);
+    if (e.isDirectory()) walk(p, exts, acc);
+    else if (exts.some((x) => e.name.endsWith(x))) acc.push(p);
+  }
+  return acc;
+}
+
+function checkSource() {
+  // CLAUDE.md가 없는 빌드 환경(.vercelignore 등)에서는 이 규칙만 건너뛴다
+  const claudeMd = join(ROOT, "CLAUDE.md");
+  const problems = existsSync(claudeMd) ? [...checkClaudeMdSize(readFileSync(claudeMd, "utf8"))] : [];
+  const files = walk(join(ROOT, "src"), [".tsx"]);
+  for (const f of files) {
+    readFileSync(f, "utf8").split("\n").forEach((line, i) => {
+      if (bossImageSourceViolation(line)) {
+        problems.push(
+          `${relative(ROOT, f)}:${i + 1} 보스 이미지를 원본 경로로 그린다 — bossImageSrc()/bossThumbPath()를 쓸 것`,
+        );
+      }
+    });
+  }
+  return { problems, scanned: `CLAUDE.md + src/**/*.tsx ${files.length}개` };
+}
+
+function checkOut() {
+  const outDir = join(ROOT, "out");
+  if (!existsSync(outDir)) return { problems: ["out/ 이 없다 — 빌드 뒤에 돌릴 것"], scanned: "out/ 없음" };
+  const files = walk(outDir, [".html"]);
+  // 검사가 헛돌지 않는지: 보스 페이지가 실제로 스캔 대상에 있어야 한다
+  const bossPages = files.filter((f) => /[\\/]boss[\\/]/.test(f)).length;
+  const problems = [];
+  if (bossPages === 0) problems.push("out/ 에 보스 페이지(boss/)가 하나도 없다 — 검사 대상 경로가 바뀌었는지 확인할 것");
+  for (const f of files) {
+    const hits = bossImageHtmlViolations(readFileSync(f, "utf8"));
+    if (hits.length) {
+      problems.push(`${relative(ROOT, f)} <img>가 보스 원본을 직접 가리킨다: ${[...new Set(hits)].slice(0, 3).join(", ")}`);
+    }
+  }
+  return { problems, scanned: `out/**/*.html ${files.length}개 (보스 페이지 ${bossPages}개)` };
+}
+
+if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
+  const { problems, scanned } = process.argv.includes("--out") ? checkOut() : checkSource();
+  if (problems.length) {
+    console.error(`✗ check-rules: ${problems.length}건 (${scanned})`);
+    for (const p of problems.slice(0, 40)) console.error(`  - ${p}`);
+    if (problems.length > 40) console.error(`  … 외 ${problems.length - 40}건`);
+    process.exit(1);
+  }
+  console.log(`✓ check-rules: 이상 없음 (${scanned})`);
+}

@@ -32,6 +32,12 @@
 
 ## 기록
 
+### 2026-12-03 · #203 · v— · meta
+CLAUDE.md 다이어트 1단계 — 378줄·52KB → 178줄·19KB. 가끔만 필요한 절을 `docs/`로 옮기고 CLAUDE.md에는 요약과 포인터만 남김: 피드백 답변 절차 → `docs/feedback-replies.md`, Key Paths → `docs/key-paths.md`, Deploy Checklist → `docs/deploy-checklist.md`, 게임 데이터 절 8개 → `docs/game-data.md` (옮긴 줄은 원문 그대로 — 빠진 줄 없음을 대조). 규칙을 코드로 막는 검사 `scripts/check-rules.mjs` 신설, `npm run build`가 빌드 전(소스)·후(`--out` 산출물)로 돌림: CLAUDE.md 상한(220줄·24KB), 보스 이미지를 원본 경로로 그리면 실패. 사이트 화면 변화 없음.
+- 피드백: 없음
+- git 밖 변경: 없음 — 검사가 잘못 걸려 배포가 막히면 `package.json`의 `build`에서 `check-rules.mjs` 두 호출을 빼면 된다
+- DB 변경: 없음
+
 ### 2026-12-03 · #202 · v— · infra
 조용한 실패 경보 — 회차 끝에 하트비트(`scripts/autopilot-heartbeat.sh` → 레포 변수 `AUTOPILOT_HEARTBEAT`), 매일 12:00 KST 감시 워크플로(`autopilot-watch.yml`)가 회차 멈춤·수익 읽기·게임 업데이트 확인·미답변 피드백·배포 실패를 기준(`docs/autopilot.md` 2.5절) 넘으면 텔레그램으로 알림. `sync-game-data.sh`는 성공할 때 도장 파일을 찍는다. 사이트 화면 변화 없음.
 - 피드백: 없음

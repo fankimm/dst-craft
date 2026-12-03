@@ -1,0 +1,75 @@
+# Key Paths — 어디에 무엇이 있나
+
+> CLAUDE.md "Key Paths"에서 옮겨 온 목록 (#203). 파일·스크립트·생성 데이터의 위치와, 그 파일을 건드릴 때 지켜야 할 것. **새 파일·스크립트·파이프라인을 만들면 여기에 한 줄 더한다.** 찾을 땐 통째로 읽지 말고 `grep -n '<파일명이나 키워드>' docs/key-paths.md`.
+
+- `src/data/` — 게임 데이터 (categories, characters, materials, items/, scrapbook-stats)
+- `src/components/crafting/ItemStatsPanel.tsx` — 스크랩북 기반 아이템 스펙 렌더링 (인게임 scrapbookscreen.lua 순서)
+- `src/components/crafting/` — 메인 앱 컴포넌트
+- `src/components/cooking/` — 요리 탭 컴포넌트
+- `src/components/console/` — 콘솔 명령어 탭 컴포넌트
+- `src/components/cookpot/` — 요리솥 탭: 시뮬레이터(`CookpotApp`·`IngredientPicker`) + 트레이너 미니게임(`CookpotTrainer`, #128). 트레이너 문구는 `trainer-text.ts`
+- `src/lib/cookpot-engine.ts` — 요리솥 시뮬레이터 엔진 (preparedfoods.lua 포팅). `simulate`(4개 결과) + `reachableRecipes`(1~3개일 때 될 수 있는 요리, #137). 재료 1개 경우는 열거가 0.3초 넘게 걸려 `src/data/cookpot-reachable.ts`에 **미리 계산한 표**를 둔다 — **`recipeTests`·`recipes.ts`·`cookpot-ingredients.ts`를 바꾸면 `node --import ./scripts/ts-import-hooks.mjs ./scripts/generate-cookpot-reachable.mts` 재실행**(약 80초, `--check`로 대조). 레시피 순서·재료 id가 어긋나면 엔진이 표를 버리고 직접 계산하고 개발 모드는 throw. 테스트에 새 `n.<id>`를 쓰면 `NAME_REFERENCED_IDS`에도 추가(개발 모드 self-check가 잡는다)
+- `scripts/ts-import-hooks.mjs` — Node 24가 `src/`의 TS를 그대로 실행하게 하는 로더(`@/` 별칭·확장자 보완). `node --import ./scripts/ts-import-hooks.mjs ./<스크립트>.mts`. src/lib 로직을 헤드리스로 검증할 때도 쓴다
+- `src/lib/cookpot-trainer.ts` — 요리솥 트레이너 엔진: 재료 풀(생식 수치가 `raw-foods.ts`에 있는 것만, 구울 수 있으면 `cookedFoods`에 구운 수치도), 모닥불 굽기·무제한 잔가지(#135), 채점, 월리 기억 배율(`WARLY_SAME_OLD_MULTIPLIERS`), 최적해(종류별 개수 DP ≤20개 / 월리 분기한정 ≤16개 — 상한 근거는 상수 주석). 풀에 재료를 더할 땐 `raw-foods.ts`에 그 재료가 있어야 한다 — 없으면 모듈 로드 시 throw
+- `src/components/farming/` — 농사 탭 컴포넌트 (#120). 게임에 없는 문구는 `farming-text.ts`에만 둔다
+- `src/components/skills/` — 스킬트리 시뮬레이터 탭 컴포넌트
+- `src/components/settings/` — 설정 페이지
+- `src/components/ads/AdSlot.tsx` — Google AdSense 광고 자리 (#134). 상수(게시자 ID·slot id·테스트 모드)는 `src/lib/adsense.ts`, `?admock=`로 목업 미리보기. 자리 목록·규격·콘솔 설정 권장값은 `docs/ui.md` 참조. **beta 빌드는 항상 테스트 광고 모드**(`data-adtest`, 자동 광고 꺼짐)
+- `scripts/check-adsense-beta.mjs` — AdSense 자리 headless 검증 (로더 1회·자리별 ins·테스트 플래그·채움·콘솔 오류·띠 CLS). 자리를 건드렸으면 beta 배포 뒤 돌릴 것
+- `src/data/skill-trees/` — 스킬트리 데이터 (11캐릭터, 번역, 타입)
+- `src/data/sketches.ts` — 체스기물 조각상 ↔ 도면(sketch) 매핑 + 도면 입수처 (보스/제작/회전초/석상/돼지왕/신월/성소) + 조각 재료별 결과물 이미지. 조각상 상세(`ItemDetail`)·SEO 아이템 페이지·보스탭 전리품 이름/아이콘이 모두 여기서 파생 (#111)
+- `src/hooks/` — 커스텀 훅 (use-crafting-state, use-settings, use-search, use-auth, use-favorites, use-skill-tree)
+- `src/lib/` — 유틸리티 (types, i18n, crafting-data, utils, favorites-api)
+- `src/lib/version.ts` — 앱 버전 (`APP_VERSION`)
+- `src/data/game-version.ts` — DST 게임 데이터 기준 버전 (릴리즈 번호, Steam buildid, 갱신일)
+- `src/app/releases/page.tsx` — 릴리즈 노트 페이지
+- `src/lib/seo-text.ts` — SEO 텍스트 자동 생성 (food/boss/item/character)
+- `src/app/character/[slug]/page.tsx` — 캐릭터 개별 SEO 페이지
+- `src/app/characters/page.tsx` — 캐릭터 목록 페이지
+- `bun-api/src/index.ts` — Bun API 서버 엔트리포인트
+- `bun-api/infra/nginx-dstcraft.conf` — Nginx 설정 (prod/beta 서버 블록)
+- `bun-api/infra/nginx-dstcraft-common.conf` — Nginx 공통 룰 (캐시, 프록시, 정규화)
+- `bun-api/infra/com.dstcraft.api.plist` — API 서버 launchd 에이전트
+- `bun-api/infra/com.dstcraft.backup.plist` — DB 백업 launchd 에이전트
+- `bun-api/infra/com.dstcraft.goaccess-bots.plist` + `goaccess-bots.sh` — 봇 전용 GoAccess 대시보드 (1시간마다 `~/dstcraft/bots.html` 생성, `:7891/bots.html`로 접근)
+- `bun-api/infra/com.dstcraft.goaccess-restart.plist` — goaccess live 대시보드 1시간 주기 재시작 (#77). 로그 로테이션 후 goaccess가 사라진 inode를 계속 읽어 조용히 멈추는 걸 자동 복구. 설치는 plist 주석 참조
+- `bun-api/infra/newsyslog-dstcraft-nginx.conf` — nginx 로그 로테이션 (#77, 100MB/7개/gzip). `/etc/newsyslog.d/dstcraft-nginx.conf`로 복사해야 적용 — **자동 배포 없음**
+- `scripts/optimize-boss-images.mjs` — 보스 이미지 UI용 축소본(**무손실** WebP, 긴 변 512px, `sharp`) 생성 → `public/images/bosses/thumb/`. **보스 이미지를 추가·교체하면 반드시 다시 실행**할 것 (`node scripts/optimize-boss-images.mjs`). 원본은 OG/schema용으로 남겨 두므로 덮어쓰지 않는다. 선화+알파 소재라 손실 압축은 윤곽선을 뭉갠다 — 무손실이 기본이다 (#88)
+- `scripts/optimize-ui-icons.mjs` — `public/images/category-icons/**` · `public/images/ui/**` PNG를 **무손실 WebP로 제자리 변환**(원본 삭제). 이 아이콘들은 OG·schema에 안 쓰여서 사본을 남길 이유가 없다 — 보스와 다른 점. **해상도는 절대 바꾸지 않는다**(밉맵 이슈는 #88 참조, 바꾸려면 브라우저 재측정 필수). 아이콘을 새로 추가하면 다시 실행할 것. WebP가 더 큰 파일이 나오면 비정상 종료해서 사람이 판단하게 한다 (#91)
+- `scripts/add-img-lazy.mjs` — `loading` 속성이 없는 `<img>` JSX에 `loading="lazy"` 일괄 적용. `--dry-run` 으로 누락 감시. 상세 페이지 히어로(LCP) 8곳은 스크립트 안 `EAGER_KEEP` 으로 제외 — 여기에 없는 `<img>` 는 전부 lazy가 기본이다 (#91). 키가 `경로:줄번호`라 위쪽 코드가 늘면 어긋난다 — 어긋나면 스크립트가 파일을 쓰지 않고 exit 1 하니 그때 줄번호를 갱신할 것 (#121)
+- `bun-api/scripts/recalc-visitor-os.ts` — `analytics_visitors.os` 재계산 (#63). `parseOS`에 `Bot`/`Unknown`/`HarmonyOS` 버킷이 생기기 전 행을 원본 `ua`로 다시 분류한다. 기본 dry-run, `--apply`로 반영. **집계 카운터는 원본 UA를 안 남겨 백필 불가** — OS 분포는 배포 시점부터 새 기준
+- `bun-api/src/lib/util.test.ts` — UA 분류 회귀 테스트 (`bun test`). 핵심 위험은 정상 방문자(네이버 인앱, CUBOT 단말 등)를 봇으로 오분류하는 것이라 그 케이스를 고정
+- `scripts/deploy-frontend.sh` — 프론트엔드 배포 스크립트 (main/beta). prod 배포 시 IndexNow ping 호출·nginx reload
+- `src/app/nginx-legacy-redirects.conf/route.ts` — 예전 슬러그(ID형·언더스코어 원본 id·이름 변경 전) → 정식 슬러그 **301 표**를 빌드 때 생성 (`out/nginx-legacy-redirects.conf`). nginx가 server 블록에서 glob include하고 배포 스크립트가 `nginx -t` 후 reload. canonical만으론 구글이 무시해서 301로 바꿨다 (#125). **아이템/보스 이름이 바뀌면 옛 슬러그를 `src/lib/slug.ts`의 `RENAMED_*_SLUGS`에 추가**할 것 — 안 하면 옛 주소가 404
+- `scripts/indexnow-ping.py` — sitemap.xml의 전체 URL을 IndexNow API에 제출 (Bing 등 즉시 색인 유도). prod 배포에서만, best-effort
+- `public/<key>.txt` — IndexNow 키 파일 (`BingSiteAuth.xml`과 함께 SEO 검증 자산, 삭제 금지). 키 변경 시 `indexnow-ping.py`의 `KEY` 상수도 함께 갱신
+- `.github/workflows/deploy-beta.yml` — GitHub Actions 배포 워크플로우 (self-hosted runner, main+beta)
+- `.github/workflows/deploy.yml` — GitHub Pages 배포 (레거시, 미사용)
+- `watchdog/` — 헬스 감지 Cloudflare Worker (Cron 1분, Telegram 알림, KV로 중복 알림 억제). down 3분 연속일 때만 failover 트리거, Vercel 서빙 중 origin(beta) 30분 안정이면 자동 failback 트리거 (#127). 배포/시크릿 절차는 `watchdog/README.md`
+- `.github/workflows/watchdog.yml` — 헬스 복구 담당 (3/3 실패 → 60초 재확인 후에도 죽어 있으면 Telegram 긴급 + DNS failover). schedule은 백업 감지. DNS 복귀는 Worker가 자동으로 누르고, 즉시 되돌리려면 수동: `gh workflow run watchdog.yml -f failback=true`
+- `worker/index.ts` — Cloudflare Worker (레거시, 일부 analytics)
+- `worker/wrangler.toml` — Worker 설정 (레거시)
+- `docs/autopilot.md` — 자동 운영 규칙 (권한 범위, 매일 사이클, 피드백 답변 원칙, 되돌리기). `docs/autopilot-ledger.md` — 자동 운영이 프로덕션에 내보낸 것의 장부. `docs/autopilot-handover.md` — 기기 이전·중단·재개 인계 문서. `docs/autopilot-daily-prompt.md` — 예약 작업 프롬프트 원본
+- `scripts/check-rules.mjs` — 프로젝트 규칙을 문장 대신 코드로 막는 검사 (#203). `npm run build`가 빌드 전(소스: CLAUDE.md 상한·보스 이미지 원본 경로)과 빌드 후(`--out`: 산출물 HTML의 `<img>`)에 돌리고, 어기면 exit 1로 빌드·배포가 멈춘다. 규칙을 더할 땐 판정 함수를 export 하고 `scripts/check-rules.test.mjs`(`node --test`)에 "어긴 예가 잡힌다"를 같이 넣는다
+- `scripts/autopilot-heartbeat.sh` + `.github/workflows/autopilot-watch.yml`(`scripts/autopilot-watch.mjs`) — 자동 운영의 조용한 실패(수익 읽기·게임 확인·답변·배포·회차 멈춤)를 텔레그램으로 알림 (#202). 기준은 `docs/autopilot.md` 2.5절
+- `scripts/feedback-reply.sh` + `.github/workflows/feedback-reply.yml` — 맥미니 러너 경유 피드백 답변·번역 등록 (#140)
+- `docs/terminology.md` — UI 용어집
+- `docs/ui.md` — UI/UX 가이드 (컴포넌트 패턴, 레이아웃 규칙)
+- `docs/scrapbook-migration.md` — 스크랩북 데이터 마이그레이션 설계 (히스토리)
+- `docs/farming-research.md` — 농사 탭 사전 조사 (#117): 공략 10개를 게임 소스와 대조 검증한 기록, 소스 기준 농사 메커니즘·상수, 작물/비료/도구 표, 계절별 무비료 조합, 공략 오류 로그. 농사 기능을 만들기 전에 먼저 읽을 것
+- `src/data/farming.ts` — 농사 데이터 (작물 14·잡초 4·비료 17·돌보기 도구·급수·스트레스 등급·도감 라벨) — 자동 생성, 수정 금지
+- `scripts/extract-farming.py` — 위 파일 생성 파이프라인 (`docs/game-data.md` "Farming Pipeline Rules")
+- `src/data/item-names.ts` — 스크랩북 아이템 이름(en/ko)·분류 이름 (#148) — `scripts/extract-item-names.py` 자동 생성(ko.po `STRINGS.NAMES.*`, 겨울 장식품은 `winter_ornaments.lua`의 이름 override를 따라간다), 수정 금지. 이름 없는 아이템이 생기면 exit 1 — 스크립트의 `NAME_ALIASES`에 매핑. `/items` 아이템 도감(`src/components/seo/ItemsCatalogContent.tsx`)이 쓴다
+- `src/lib/catalog-slug.ts` — 제작 탭에 없는 스크랩북 아이템의 상세 페이지 슬러그 (#159). 대상 조건(스크랩북 설명이 있거나 제작 재료로 쓰임·제작 아이템과 이름 안 겹침·도감 안 이름 유일)과 `itemHref(id)`(제작 페이지 → 도감 상세 → 도감 앵커 순), 재료·전리품 타일용 `materialHref(id)`(제작 페이지 → 도감 상세 → 같은 이름의 제작 페이지, #162)가 여기 있다. scrapbook-stats를 끌어오므로 **서버 컴포넌트·사이트맵에서만 import**. 페이지는 `src/components/seo/CatalogItemPageContent.tsx`. **이 아이템들의 이름이 게임 패치로 바뀌면 주소가 바뀐다** — 옛 슬러그 301은 아직 없다(`RENAMED_ITEM_SLUGS`는 제작 아이템용)
+- `src/lib/creature-slug.ts` — 스크랩북 생물 상세 페이지(`/creature/<slug>`) 슬러그 (#160). 대상 조건(수치나 설명이 있음·도감 안에서 영문 이름이 유일 — 이름이 겹치는 변종은 `CREATURE_VARIANTS`에 구분 슬러그·라벨을 적은 것만, #180)과 `creatureHref(id)`·`creatureDisplayNames(id)`(변종 라벨이 붙은 표시 이름)(상세 → 생물 도감 앵커 순). scrapbook-stats를 끌어오므로 **서버 컴포넌트·사이트맵에서만 import**. 페이지는 `src/components/seo/CreaturePageContent.tsx`. **생물 이름이 게임 패치로 바뀌면 주소가 바뀐다** — 옛 슬러그 301은 아직 없다
+- `src/lib/ingredient-slug.ts` — 요리솥 재료 상세 페이지(`/ingredient/<slug>`) 슬러그 (#163). 대상 조건(태그 값이 있음·구운/말린 변형은 원재료 페이지에 합침·영문 이름 유일)과 `ingredientHref(id)`. 페이지는 `src/components/seo/IngredientPageContent.tsx` — 수치는 scrapbook-stats, 만들 수 있는 요리는 `reachableRecipes`(미리 계산한 표). **`cookpot-ingredients.ts`의 재료 이름을 바꾸면 주소가 바뀐다** — 옛 슬러그 301은 아직 없다
+- `src/data/creature-names.ts` — 스크랩북 생물 이름·분류명·관련 항목(deps) 이름·정신력 오라 문구/경계 (#149) — 같은 `scripts/extract-item-names.py`가 생성, 수정 금지. 이름 없는 생물이 생기면 exit 1 — prefab의 `SetPrefabNameOverride`를 확인해 `CREATURE_ALIASES`에 매핑. `/creatures` 생물 도감(`src/components/seo/CreaturesCatalogContent.tsx`)이 쓴다
+- `src/data/creature-loot.ts` — 스크랩북 생물의 처치 전리품 (#175) — `scripts/extract-creature-loot.py` 자동 생성, 수정 금지. **공유 전리품 표만** 싣는다: 표 이름 = 생물 id(또는 `TABLE_ALIASES`)이고 그 prefab 파일이 `SetChanceLootTable('<표>')`를 부를 때. 공유 표가 없으면(#176) 생성 함수 정의 파일 하나·lootdropper 1개·그 lootdropper가 생성 함수(또는 거기서 직접 부르는 함수) 안일 때만 `AddRandomLoot`+`numrandomloot`(가중치 뽑기, `pick` 필드)이나 `SetLoot` 리터럴을 싣는다. 같은 파일에 다른 전리품 경로(SetLootSetupFn·AddChanceLoot·AddRandomLoot·SetLoot·SetChanceLootTable(nil))가 있으면 빼고 목록을 출력한다 — 코드를 읽어 무관함을 확인한 것만 `VERIFIED`에 넣는다. 공유 표에 `AddRandomLoot`가 더해지는 생물(두더지박쥐)은 `MIXED_RANDOM`에 넣으면 표 줄과 뽑기 줄을 함께 싣는다(#178) — 경로가 바뀌면 exit 1. 생성 함수마다 다른 local 표를 `SetLoot` 하는 생물(코알라판트 여름·겨울)은 `CTOR_SETLOOT`에 파일·생성 함수·표·전리품 경로 지문을 적는다(#181) — 지문이 달라지면 exit 1. 상태에 따라 전리품이 통째로 바뀌는 생물(동굴 원숭이의 악몽 상태)은 `STATE_LOOT`에 적고 상태 줄에 `when` 필드가 붙는다(#187) — 화면 라벨은 `labels.ts`의 `creatureLootWhen`. lootdropper는 공용 함수에 있고 `SetLoot({...})`·`AddChanceLoot`가 생성 함수 쪽에 있는 생물(개구리·땅딸보새)은 `INLINE_SETLOOT`에 파일·생성 함수·읽을 함수들·지문을 적는다(#189) — `TUNING.X` 확률은 tuning.lua에서 푼다. 표 이름이 생물 id와 다르면 `TABLE_ALIASES`에 적고, lootdropper 표 밖에서 죽을 때 항상 더 떨어지는 것(보석 사슴의 보석 — SGdeer 사망 타임라인, 해적 원숭이의 저주받은 보물 — death 이벤트)은 `DEATH_EXTRA`에 코드 정규식과 함께 적는다(#190) — 정규식이 안 맞으면 exit 1. 상태 전환 함수·변종별 master 함수가 전리품을 나눠 정하는 생물(돼지인간·돼지 근위병의 늑대돼지 상태, 어인 6종)은 `FN_LOOT`에 파일·읽을 함수·상태 키·코드 연결 정규식을 적는다(#191) — 그 파일의 lootdropper 줄 전체를 `FN_LOOT_FINGERPRINT`(sha1)로 고정해 한 글자라도 바뀌면 exit 1, 그때 출력된 줄과 게임 코드를 다시 읽는다. 생성 함수가 표 이름을 변수로 넘기는 생물(바르그 — `MakeWarg`의 `SetChanceLootTable(name)`)은 `NAME_VAR_TABLE`에 파일·표·코드 연결 정규식을 적고 그 파일을 `FN_LOOT_FINGERPRINT`에도 넣는다(#196). 죽는 순간 처치자의 정신력으로 전리품을 정하는 생물(토끼인간·토끼 — `SetLootSetupFn(LootSetupFunction)`)은 `SETUP_FN_LOOT`에 파일·건너뛸 조건 줄·코드 연결 정규식을 적고 `FN_LOOT_FINGERPRINT`에도 넣는다(#197) — 상태 줄에도 `pick`이 붙을 수 있다. 새(`birds.lua`의 `makebird` — 이름으로 깃털을 조합하는 `AddRandomLoot`)는 `BIRD_LOOT`에 깃털 가중치·makebird 호출 정규식을 적고 `FN_LOOT_FINGERPRINT`에도 넣는다(#199). 상태에 따라 공유 표를 다른 공유 표로 갈아 끼우는 생물(샐러도롱뇽 — `MakeRipe`의 `SetChanceLootTable('fruit_dragon_ripe')`)은 평소 표를 `TABLE_ALIASES`에, 상태 표를 `STATE_TABLE`에 파일·상태 키·SetChanceLootTable 인자 목록·코드 연결 정규식과 함께 적는다(#200). 새 상태 키는 `CreatureLootWhen` 타입과 `labels.ts`의 `creatureLootWhen`·`creatureLootWhenNote`에 같이 추가. 확률이 숫자가 아니거나 이름 없는 아이템이 나오면 exit 1. 생물 상세 페이지가 쓴다
+- `src/data/wandering-trader.ts` — 떠돌이 상인 거래 품목의 재고 조건 (#192). 게임 `prefabs/wanderingtrader.lua`의 `WARES` 표를 **손으로 옮긴 값** — 패치로 표가 바뀌면 같이 고친다. 거래 품목은 `items.ts`에서 `station: "wanderingtradershop"`이고, 아이템 페이지(`ItemPageContent`·`seo-text`)가 이 값으로 "제작"이 아니라 "거래" 문구를 쓴다. 게팍한 은둔자 상점 19종(`hermitshop_*`)은 `station: "hermitcrabshop"`(#193) — 해금 조건은 `src/data/hermit-trades.ts`의 `hermitTradeAvailability`. 거래 NPC별 제목·메타 문구는 `src/data/trade-stations.ts`(`tradeStationOf`), 본문·FAQ는 `seo-text.ts` — 새 거래 NPC는 이 두 곳에 더한다
+- `src/data/book-sanity.ts` — 책별 읽기/워트 정독 정신력 (#143) — `scripts/extract-books.py` 자동 생성, 수정 금지. assert 실패는 패치로 코드 경로가 바뀌었다는 뜻
+- `src/lib/farming-combos.ts` — 계절별 무비료 조합 계산 (`farmCombos`), 일반 씨앗 확률 (`randomSeedChances`)
+- `src/components/seo/FarmingContent.tsx` — `/farming`, `/ko/farming` 정적 페이지
+- `src/components/seo/list-schema.tsx` — 허브 페이지 공통 ItemList/FAQ JSON-LD + 데이터 출처 문구 (#126). 새 허브 페이지는 홈 `SeoFooterLinks`·`/browse`·사이트맵에 링크까지 같이 넣을 것
+- `src/app/llms.txt/route.ts` — `/llms.txt` 빌드 시 생성 (AI 검색용 사이트 안내, #126)
+- `src/data/scrapbook-stats.ts` — 인게임 scrapbookdata.lua 기반 아이템 스펙 (1541개, specialinfo ko/en 799개) — 자동 생성, 수정 금지
+- `scripts/convert-scrapbook.py` — scrapbookdata.lua + strings.lua + ko.po → scrapbook-stats.ts 생성 파이프라인
