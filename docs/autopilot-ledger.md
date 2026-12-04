@@ -32,6 +32,12 @@
 
 ## 기록
 
+### 2026-12-04 · #204 · v0.55.18 · feature
+새끼 비팔로(`babybeefalo`) 처치 전리품 — 갓 태어났을 때 고깃조각 3 + 비팔로 털 1, 두 번째 성장 단계 고깃조각 4 + 털 2, 세 번째 성장 단계 고기 3 + 털 2. `babybeefalo.lua`의 growable 단계 함수(SetBaby·SetToddler·SetTeen)가 `SetLoot`을 바꾸는 경로를 `GROWTH_LOOT`(단계 표 + 코드 연결 정규식 + lootdropper 줄 지문)로 읽고, 상태 키 `stage2`·`stage3`를 더함. "떨어뜨리는 생물" 확률 줄은 상태가 바뀌는 자리마다 " / "로 구분. 전리품 104 → 105종. #145 21단계.
+- 피드백: 없음 (`1786706814363-hl9jum`은 v0.53.0 답변 그대로)
+- git 밖 변경: 없음
+- DB 변경: 없음
+
 ### 2026-12-03 · #203 · v— · meta
 CLAUDE.md 다이어트 1단계 — 378줄·52KB → 178줄·19KB. 가끔만 필요한 절을 `docs/`로 옮기고 CLAUDE.md에는 요약과 포인터만 남김: 피드백 답변 절차 → `docs/feedback-replies.md`, Key Paths → `docs/key-paths.md`, Deploy Checklist → `docs/deploy-checklist.md`, 게임 데이터 절 8개 → `docs/game-data.md` (옮긴 줄은 원문 그대로 — 빠진 줄 없음을 대조). 규칙을 코드로 막는 검사 `scripts/check-rules.mjs` 신설, `npm run build`가 빌드 전(소스)·후(`--out` 산출물)로 돌림: CLAUDE.md 상한(220줄·24KB), 보스 이미지를 원본 경로로 그리면 실패. 사이트 화면 변화 없음.
 - 피드백: 없음

@@ -96,10 +96,10 @@ function rowsLabel(rows: Row[], lang: SeoLang): string {
     .map((r) => {
       const base = `${chancePercent(r.chance)}${r.count > 1 ? ` ×${r.count}` : ""}`;
       const picked = r.pick != null && r.pick > 1 ? `${base} · ${L.creatureLootPick[lang].replace("{n}", String(r.pick))}` : base;
-      // 상태 줄(#187)은 표시 없는 줄 대신 떨어진다 — 더하는 게 아니라서 괄호로 구분해 적는다
+      // 상태 줄(#187)은 표시 없는 줄 대신 떨어진다 — 더하는 게 아니라서 괄호로 구분해 적는다. 상태가 바뀌는 자리마다 " / " (#204)
       return r.when != null ? `${picked} (${creatureLootWhen[r.when][lang]})` : picked;
     })
-    .reduce((acc, cur, i) => (i === 0 ? cur : `${acc}${rows[i].when != null && rows[i - 1].when == null ? " / " : " + "}${cur}`), "");
+    .reduce((acc, cur, i) => (i === 0 ? cur : `${acc}${rows[i].when !== rows[i - 1].when ? " / " : " + "}${cur}`), "");
 }
 
 export function DroppedBySection({ sources, lang }: { sources: DropSource[]; lang: SeoLang }) {
