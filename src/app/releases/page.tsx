@@ -15,6 +15,21 @@ interface Release {
 
 const releases: Release[] = [
   {
+    version: "0.55.18",
+    date: "2026-12-04",
+    dev: [
+      "creature-loot (#204, #145 21단계): 새끼 비팔로 — babybeefalo.lua growable 단계 함수(SetBaby·SetToddler·SetTeen)의 SetLoot을 GROWTH_LOOT로 읽음(코드 연결 정규식 + lootdropper 줄 지문 + SGBeefalo 사망 경로 + BABYBEEFALO_GROW_TIME 검사). CreatureLootWhen에 stage2·stage3, labels.ts 라벨·설명. DroppedBy rowsLabel은 상태가 바뀌는 자리마다 ' / '. 전리품 104 → 105종",
+    ],
+    changes: {
+      ko: [
+        "생물 도감의 새끼 비팔로에 성장 단계별 처치 전리품을 추가했어요.",
+      ],
+      en: [
+        "Creature guide: added Baby Beefalo loot for each growth stage.",
+      ],
+    },
+  },
+  {
     version: "0.55.17",
     date: "2026-12-03",
     dev: [

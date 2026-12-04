@@ -383,8 +383,18 @@ export const creatureLootWhen = {
   werepig: { en: "Werepig", ko: "늑대돼지" },
   insane: { en: "Killer at low sanity", ko: "처치자 정신력 낮을 때" },
   ripe: { en: "Ripe", ko: "영글었을 때" },
+  stage2: { en: "2nd growth stage", ko: "두 번째 성장 단계" },
+  stage3: { en: "3rd growth stage", ko: "세 번째 성장 단계" },
 } as const;
+// stage2·stage3 (#204) — 새끼 비팔로. growable 단계 toddler·teen 에 인게임 이름이 없어 순서로 적는다.
+//   '1~5일'은 tuning.lua BABYBEEFALO_GROW_TIME(3일±2일) — 바뀌면 extract-creature-loot.py 가 exit 1
+const growthStageNote = {
+  en: "Baby Beefalo grow one stage every 1–5 days and turn into a Beefalo after the third growth. The unmarked lines are for a newborn; lines marked with a growth stage drop instead of them once it has grown that far, not on top of them.",
+  ko: "새끼 비팔로는 1~5일마다 한 단계씩 자라고, 세 번 자라면 비팔로가 돼요. 표시 없는 줄은 갓 태어난 개체의 전리품이고, 성장 단계가 표시된 줄은 그만큼 자란 개체를 처치했을 때 그 대신 떨어져요.",
+};
 export const creatureLootWhenNote = {
+    stage2: growthStageNote,
+    stage3: growthStageNote,
     nightmare: {
       en: "Lines marked “Nightmare state” apply when it is killed while turned into its nightmare form by the Ruins' nightmare cycle — they drop instead of the unmarked lines, not on top of them.",
       ko: "'악몽 상태'로 표시된 줄은 유적의 악몽 주기로 악몽 상태가 된 개체를 처치했을 때의 전리품이에요. 표시 없는 줄에 더해지는 게 아니라 그 대신 떨어져요.",

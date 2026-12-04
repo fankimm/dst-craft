@@ -206,6 +206,7 @@ FN_LOOT_FINGERPRINT: dict[str, str] = {
     "bunnyman.lua": "35b5ccf43823",
     "rabbit.lua": "e82d46ea50b7",
     "birds.lua": "8526830498f6",
+    "babybeefalo.lua": "9715eb8df2a4",
 }
 
 # 새 (#199): id → (깃털 가중치, 깃털 아이템, makebird 호출 정규식)
@@ -283,6 +284,24 @@ SETUP_FN_LOOT: dict[str, tuple[str, list[str], list[str]]] = {
     ]),
 }
 SETUP_FN_WHEN = "insane"
+
+# 성장 단계마다 SetLoot 이 바뀌는 생물 (#204): id → (파일, [(단계 함수, local 표, 상태 키 또는 None=태어났을 때)], [있어야 하는 코드 정규식])
+# babybeefalo.lua (buildid 27075228): fn() 이 lootdropper 를 붙이고 growable.stages = growth_stages, SetStage(1) → SetBaby 가 SetLoot(babyloot).
+#   growable.lua SetStage 가 단계의 fn 을 부른다 (OnLoad 도 SetStage 로 복원) — SetToddler 가 toddlerloot, SetTeen 이 teenloot,
+#   네 번째 단계 SetFullyGrown 은 비팔로(beefalo)로 바꾼다. 단계 사이 시간은 GetRandomWithVariance(3일, 2일) = 1~5일 (util.lua: base ± random).
+#   죽을 때는 SGBeefalo death 상태의 inst:DropDeathLoot() 하나뿐이다. 단계에 인게임 이름이 없어 라벨은 "두 번째/세 번째 성장 단계"로 적는다.
+#   파일의 lootdropper 줄 전체는 FN_LOOT_FINGERPRINT 로 고정한다
+GROWTH_LOOT: dict[str, tuple[str, list[tuple[str, str, str | None]], list[str]]] = {
+    "babybeefalo": ("babybeefalo.lua", [("SetBaby", "babyloot", None), ("SetToddler", "toddlerloot", "stage2"), ("SetTeen", "teenloot", "stage3")], [
+        r'local growth_stages =\s+\{\s+\{name="baby", time = GetGrowTime, fn = SetBaby\},\s+\{name="toddler", time = GetGrowTime, fn = SetToddler, growfn = Grow\},\s+'
+        r'\{name="teen", time = GetGrowTime, fn = SetTeen, growfn = Grow\},\s+\{name="grown", time = GetGrowTime, fn = SetFullyGrown, growfn = Grow\},\s+\}',
+        r"inst\.components\.growable\.stages = growth_stages\s+inst\.components\.growable\.growonly = true\s+inst\.components\.growable:SetStage\(1\)\s+inst\.components\.growable:StartGrowing\(\)",
+        r"return GetRandomWithVariance\(TUNING\.BABYBEEFALO_GROW_TIME\.base, TUNING\.BABYBEEFALO_GROW_TIME\.random\)",
+        r'local grown = SpawnPrefab\("beefalo"\)',
+        r'inst:SetStateGraph\("SGBeefalo"\)',
+        r'return Prefab\("babybeefalo", fn, assets, prefabs\)',
+    ]),
+}
 
 
 def parse_random(fname: str, text: str) -> list[tuple[str, float, int, int]]:
@@ -733,6 +752,36 @@ def main() -> None:
             raise SystemExit(f"ERROR: birds.lua 에서 {cid} 의 makebird 호출이 바뀌었다 — 게임 코드를 다시 확인할 것")
         loot[cid] = [(feather, fw / (fw + 1), 1, 1), ("smallmeat", 1 / (fw + 1), 1, 1)]
 
+    # 8) 성장 단계마다 SetLoot 이 바뀌는 생물 (#204) — GROWTH_LOOT 에 적은 것만
+    if not re.search(r"^\s*BABYBEEFALO_GROW_TIME = \{base=3\*day_time, random=2\*day_time\},", tuning, re.M):
+        raise SystemExit("ERROR: tuning.lua 의 BABYBEEFALO_GROW_TIME 이 3일±2일이 아니다 — labels.ts creatureLootWhenNote.stage2 의 '1~5일'을 같이 고칠 것")
+    sgbeef = (SNAPSHOT / "scripts/stategraphs/SGBeefalo.lua").read_text(encoding="utf-8", errors="replace")
+    if len(re.findall(r"lootdropper|DropDeathLoot|SpawnLootPrefab", sgbeef)) != 1 or "inst:DropDeathLoot()" not in sgbeef:
+        raise SystemExit("ERROR: SGBeefalo.lua 의 전리품 경로가 바뀌었다 — 게임 코드를 다시 확인할 것")
+    for cid, (fname, stages, checks) in GROWTH_LOOT.items():
+        if cid not in creatures or cid in loot or fname not in FN_LOOT_FINGERPRINT:
+            raise SystemExit(f"ERROR: GROWTH_LOOT 의 {cid} 가 스크랩북 생물이 아니거나 이미 실렸거나 지문이 없다")
+        text = re.sub(r"--[^\n]*", "", sources[fname])
+        for pat in checks:
+            if not re.search(pat, text):
+                raise SystemExit(f"ERROR: {fname} 에서 {cid} 의 코드 연결이 바뀌었다 ({pat}) — 게임 코드를 다시 확인할 것")
+        if text.count('AddComponent("lootdropper")') != 1 or sorted(re.findall(r"lootdropper:SetLoot\(\s*(\w+)\s*\)", text)) != sorted(v for _, v, _ in stages):
+            raise SystemExit(f"ERROR: {fname} 의 SetLoot 가 단계 표 {[v for _, v, _ in stages]} 와 다르다")
+        for fn, var, when in stages:
+            fm = re.search(r"^local function %s\(inst\)(.*?)^end\b" % re.escape(fn), text, re.M | re.S)
+            if not fm or re.findall(r"lootdropper:(\w+)\(\s*(\w+)\s*\)", fm.group(1)) != [("SetLoot", var)]:
+                raise SystemExit(f"ERROR: {fname} {fn} 가 SetLoot({var}) 하나만 부르지 않는다")
+            d = re.findall(r"^local\s+%s\s*=\s*(\{[^}]*\})" % re.escape(var), text, re.M)
+            if len(d) != 1 or re.sub(r"['\"]\w+['\"]|[\s,{}]", "", d[0]) or len(re.findall(r"\b%s\b" % re.escape(var), text)) != 2:
+                raise SystemExit(f"ERROR: {fname} local {var} 가 문자열 리터럴 표 하나가 아니거나 다른 곳에서도 쓰인다")
+            g9: "OrderedDict[str, int]" = OrderedDict()
+            for i in re.findall(r"['\"](\w+)['\"]", d[0]):
+                g9[i] = g9.get(i, 0) + 1
+            if when is None:
+                loot[cid] = [(i, 1.0, n, None) for i, n in g9.items()]
+            else:
+                state_rows.setdefault(cid, []).extend((i, 1.0, n, when, None) for i, n in g9.items())
+
     stale = sorted((set(VERIFIED) | set(MIXED_RANDOM)) - set(loot))
     if stale:
         raise SystemExit(f"ERROR: VERIFIED 에 있는데 실리지 않은 생물 {stale} — 게임 코드가 바뀌었다. 다시 확인할 것")
@@ -762,8 +811,9 @@ def main() -> None:
         "/** 처치 전리품 한 줄: 아이템·확률(0~1)·그 확률로 떨어지는 개수(각각 따로 굴린다).",
         " *  pick 이 있으면 따로 굴리지 않고, pick 이 붙은 줄들 가운데 pick 개를 뽑는다 (chance = 가중치/합, AddRandomLoot)",
         " *  when 이 있으면 그 상태일 때만의 줄 — 그 상태에서는 when 없는 줄 대신 when 줄만 떨어진다 (#187, #191, #197, #200).",
+        " *  상태가 여럿이면(#204 성장 단계) 죽을 때의 상태 하나의 줄만 떨어진다.",
         " *  when 줄에 pick 이 있으면 그 상태의 줄들 안에서 뽑는다 */",
-        "export type CreatureLootWhen = \"nightmare\" | \"werepig\" | \"insane\" | \"ripe\";",
+        "export type CreatureLootWhen = \"nightmare\" | \"werepig\" | \"insane\" | \"ripe\" | \"stage2\" | \"stage3\";",
         "export type CreatureLootRow = { item: string; chance: number; count: number; pick?: number; when?: CreatureLootWhen };",
         "",
         "export const creatureLoot: Record<string, CreatureLootRow[]> = {",
