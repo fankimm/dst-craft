@@ -207,6 +207,7 @@ FN_LOOT_FINGERPRINT: dict[str, str] = {
     "rabbit.lua": "e82d46ea50b7",
     "birds.lua": "8526830498f6",
     "babybeefalo.lua": "9715eb8df2a4",
+    "gnarwail.lua": "6810a6ec2740",
 }
 
 # 새 (#199): id → (깃털 가중치, 깃털 아이템, makebird 호출 정규식)
@@ -300,6 +301,38 @@ GROWTH_LOOT: dict[str, tuple[str, list[tuple[str, str, str | None]], list[str]]]
         r'local grown = SpawnPrefab\("beefalo"\)',
         r'inst:SetStateGraph\("SGBeefalo"\)',
         r'return Prefab\("babybeefalo", fn, assets, prefabs\)',
+    ]),
+}
+
+
+# 한 함수의 분기로 SetLoot 이 갈리는 생물 (#205): id → (파일, 함수, 평소 local 표, 상태 키, 상태일 때의 local 표, 그 파일의 다른 SetLoot 인자, [있어야 하는 코드 정규식])
+# gnarwail.lua (buildid 27075228): gnarwail() 이 lootdropper 를 붙이고 POPULATING 이 아니면 SetHornBroken(false) → SetLoot(gnarwail_loot_horn)
+#   (불러올 때는 OnLoad 가 저장된 horn_broken 으로 SetHornBroken). 뿔이 부러지는 길은 하나 — 배를 뚫은 뿔(prefab gnarwail_attack_horn,
+#   체력 TUNING.GNARWAIL.HORN_HEALTH = 130)이 파괴되면 OnAttackHornKilled 가 그 자리에서 DropLoot(gnarwail_attack_horn_loot = 뿔 1개)하고,
+#   HornBroken(Wide)_AnimOver → horn_retreat(horn_inst, true, …) 가 다시 떠오르는 호각고래에 SetHornBroken(true) → SetLoot(gnarwail_loot).
+#   SetHornBroken(false) 를 다시 부르는 곳은 없다 — 뿔은 다시 자라지 않는다. 죽을 때는 SGgnarwail death 상태의 inst:DropDeathLoot() 하나뿐.
+#   GetStatus 가 뿔이 부러졌으면 "BROKENHORN" 을 돌려준다(DESCRIBE.GNARWAIL.BROKENHORN, 월터 "저런! 뿔이 부러졌구나!") — 라벨 "뿔이 부러졌을 때"의 근거.
+#   파일의 lootdropper 줄 전체는 FN_LOOT_FINGERPRINT 로 고정한다
+BRANCH_LOOT: dict[str, tuple[str, str, str, str, str, list[str], list[str]]] = {
+    "gnarwail": ("gnarwail.lua", "SetHornBroken", "gnarwail_loot_horn", "hornbroken", "gnarwail_loot", ["gnarwail_attack_horn_loot"], [
+        r"local function SetHornBroken\(inst, horn_is_broken\)\s+if horn_is_broken and not inst\._horn_broken then\s+"
+        r'inst\.AnimState:OverrideSymbol\("gn_main_horn", "gnarwail_build", "gn_main_horn_broken"\)\s+'
+        r"inst\.components\.lootdropper:SetLoot\(gnarwail_loot\)\s+inst\._horn_broken = true\s+"
+        r"elseif not horn_is_broken and \(inst\._horn_broken == nil or inst\._horn_broken\) then\s+"
+        r'inst\.AnimState:ClearOverrideSymbol\("gn_main_horn"\)\s+inst\.components\.lootdropper:SetLoot\(gnarwail_loot_horn\)\s+'
+        r"inst\._horn_broken = false\s+end\s+end",
+        r"inst\.SetHornBroken = SetHornBroken\s+if not POPULATING then\s+inst:SetHornBroken\(false\)\s+end",
+        r"if data\.horn_broken ~= nil then\s+inst:SetHornBroken\(data\.horn_broken\)\s+end",
+        r"data\.horn_broken = inst\._horn_broken",
+        r"if horn_broken then\s+gnarwail:SetHornBroken\(true\)\s+end",
+        r"local function OnAttackHornKilled\(horn_inst\)\s+horn_inst\.components\.lootdropper:DropLoot\(\)",
+        r'horn_inst:ListenForEvent\("death", OnAttackHornKilled\)',
+        r"local function HornBroken_AnimOver\(horn_inst\)\s+horn_retreat\(horn_inst, true, ",
+        r"local function HornBrokenWide_AnimOver\(horn_inst\)\s+horn_retreat\(horn_inst, true, ",
+        r"local function HornAttack_AnimOver\(horn_inst\)\s+horn_retreat\(horn_inst, false, ",
+        r"horn_inst\.components\.health:SetMaxHealth\(TUNING\.GNARWAIL\.HORN_HEALTH\)",
+        r'local broken_horn = inst:HornIsBroken\(\)',
+        r'Prefab\("gnarwail_attack_horn", gnarwail_attack_horn, assets, attack_horn_prefabs\),\s+Prefab\("gnarwail", gnarwail, assets, prefabs\)',
     ]),
 }
 
@@ -782,6 +815,35 @@ def main() -> None:
             else:
                 state_rows.setdefault(cid, []).extend((i, 1.0, n, when, None) for i, n in g9.items())
 
+    # 9) 한 함수의 분기로 SetLoot 이 갈리는 생물 (#205) — BRANCH_LOOT 에 적은 것만
+    if not re.search(r"^\s*HORN_HEALTH = 130,", tuning, re.M):
+        raise SystemExit("ERROR: tuning.lua 의 GNARWAIL.HORN_HEALTH 가 130 이 아니다 — labels.ts creatureLootWhenNote.hornbroken 의 '체력 130'을 같이 고칠 것")
+    sggnar = (SNAPSHOT / "scripts/stategraphs/SGgnarwail.lua").read_text(encoding="utf-8", errors="replace")
+    if len(re.findall(r"lootdropper|DropDeathLoot|SpawnLootPrefab", sggnar)) != 1 or "inst:DropDeathLoot()" not in sggnar:
+        raise SystemExit("ERROR: SGgnarwail.lua 의 전리품 경로가 바뀌었다 — 게임 코드를 다시 확인할 것")
+    for cid, (fname, fn, base_var, when, state_var, other_vars, checks) in BRANCH_LOOT.items():
+        if cid not in creatures or cid in loot or fname not in FN_LOOT_FINGERPRINT:
+            raise SystemExit(f"ERROR: BRANCH_LOOT 의 {cid} 가 스크랩북 생물이 아니거나 이미 실렸거나 지문이 없다")
+        text = re.sub(r"--[^\n]*", "", sources[fname])
+        for pat in checks:
+            if len(re.findall(pat, text)) != 1:
+                raise SystemExit(f"ERROR: {fname} 에서 {cid} 의 코드 연결이 바뀌었다 ({pat}) — 게임 코드를 다시 확인할 것")
+        if sorted(re.findall(r"lootdropper:SetLoot\(\s*(\w+)\s*\)", text)) != sorted([base_var, state_var] + other_vars):
+            raise SystemExit(f"ERROR: {fname} 의 SetLoot 가 {[base_var, state_var] + other_vars} 와 다르다")
+        if len(re.findall(r"\b%s\(" % re.escape(fn), text)) != 4 or len(re.findall(r"\b%s\(\s*false\s*\)" % re.escape(fn), text)) != 1:
+            raise SystemExit(f"ERROR: {fname} 에서 {fn} 를 부르는 곳이 달라졌다 — 게임 코드를 다시 확인할 것")
+        for var, w in ((base_var, None), (state_var, when)):
+            d = re.findall(r"^local\s+%s\s*=\s*(\{[^}]*\})" % re.escape(var), text, re.M)
+            if len(d) != 1 or re.sub(r"['\"]\w+['\"]|[\s,{}]", "", d[0]) or len(re.findall(r"\b%s\b" % re.escape(var), text)) != 2:
+                raise SystemExit(f"ERROR: {fname} local {var} 가 문자열 리터럴 표 하나가 아니거나 다른 곳에서도 쓰인다")
+            g10: "OrderedDict[str, int]" = OrderedDict()
+            for i in re.findall(r"['\"](\w+)['\"]", d[0]):
+                g10[i] = g10.get(i, 0) + 1
+            if w is None:
+                loot[cid] = [(i, 1.0, n, None) for i, n in g10.items()]
+            else:
+                state_rows.setdefault(cid, []).extend((i, 1.0, n, w, None) for i, n in g10.items())
+
     stale = sorted((set(VERIFIED) | set(MIXED_RANDOM)) - set(loot))
     if stale:
         raise SystemExit(f"ERROR: VERIFIED 에 있는데 실리지 않은 생물 {stale} — 게임 코드가 바뀌었다. 다시 확인할 것")
@@ -810,10 +872,10 @@ def main() -> None:
         "",
         "/** 처치 전리품 한 줄: 아이템·확률(0~1)·그 확률로 떨어지는 개수(각각 따로 굴린다).",
         " *  pick 이 있으면 따로 굴리지 않고, pick 이 붙은 줄들 가운데 pick 개를 뽑는다 (chance = 가중치/합, AddRandomLoot)",
-        " *  when 이 있으면 그 상태일 때만의 줄 — 그 상태에서는 when 없는 줄 대신 when 줄만 떨어진다 (#187, #191, #197, #200).",
+        " *  when 이 있으면 그 상태일 때만의 줄 — 그 상태에서는 when 없는 줄 대신 when 줄만 떨어진다 (#187, #191, #197, #200, #205).",
         " *  상태가 여럿이면(#204 성장 단계) 죽을 때의 상태 하나의 줄만 떨어진다.",
         " *  when 줄에 pick 이 있으면 그 상태의 줄들 안에서 뽑는다 */",
-        "export type CreatureLootWhen = \"nightmare\" | \"werepig\" | \"insane\" | \"ripe\" | \"stage2\" | \"stage3\";",
+        "export type CreatureLootWhen = \"nightmare\" | \"werepig\" | \"insane\" | \"ripe\" | \"stage2\" | \"stage3\" | \"hornbroken\";",
         "export type CreatureLootRow = { item: string; chance: number; count: number; pick?: number; when?: CreatureLootWhen };",
         "",
         "export const creatureLoot: Record<string, CreatureLootRow[]> = {",

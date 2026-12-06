@@ -32,6 +32,12 @@
 
 ## 기록
 
+### 2026-12-06 · #205 · v0.55.19 · feature
+호각고래(`gnarwail`) 처치 전리품 — 평소 날생선 4 + 호각고래 뿔 1, 뿔이 부러졌을 때 날생선 4. `gnarwail.lua`의 `SetHornBroken` 두 분기가 `SetLoot`을 바꾸는 경로를 `BRANCH_LOOT`(함수·표 + 코드 연결 정규식 + lootdropper 줄 지문 + SGgnarwail 사망 경로)로 읽고, 상태 키 `hornbroken`(라벨 "뿔이 부러졌을 때" — DESCRIBE.GNARWAIL.BROKENHORN)을 더함. 전리품 105 → 106종. #145 22단계. 주소 변화 없음.
+- 피드백: 없음 (`1786706814363-hl9jum`은 v0.53.0 답변 그대로)
+- git 밖 변경: 없음
+- DB 변경: 없음
+
 ### 2026-12-04 · #204 · v0.55.18 · feature
 새끼 비팔로(`babybeefalo`) 처치 전리품 — 갓 태어났을 때 고깃조각 3 + 비팔로 털 1, 두 번째 성장 단계 고깃조각 4 + 털 2, 세 번째 성장 단계 고기 3 + 털 2. `babybeefalo.lua`의 growable 단계 함수(SetBaby·SetToddler·SetTeen)가 `SetLoot`을 바꾸는 경로를 `GROWTH_LOOT`(단계 표 + 코드 연결 정규식 + lootdropper 줄 지문)로 읽고, 상태 키 `stage2`·`stage3`를 더함. "떨어뜨리는 생물" 확률 줄은 상태가 바뀌는 자리마다 " / "로 구분. 전리품 104 → 105종. #145 21단계.
 - 피드백: 없음 (`1786706814363-hl9jum`은 v0.53.0 답변 그대로)

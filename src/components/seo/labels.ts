@@ -385,6 +385,7 @@ export const creatureLootWhen = {
   ripe: { en: "Ripe", ko: "영글었을 때" },
   stage2: { en: "2nd growth stage", ko: "두 번째 성장 단계" },
   stage3: { en: "3rd growth stage", ko: "세 번째 성장 단계" },
+  hornbroken: { en: "Broken horn", ko: "뿔이 부러졌을 때" },
 } as const;
 // stage2·stage3 (#204) — 새끼 비팔로. growable 단계 toddler·teen 에 인게임 이름이 없어 순서로 적는다.
 //   '1~5일'은 tuning.lua BABYBEEFALO_GROW_TIME(3일±2일) — 바뀌면 extract-creature-loot.py 가 exit 1
@@ -406,6 +407,11 @@ export const creatureLootWhenNote = {
     insane: {
       en: "Lines marked “Killer at low sanity” apply when the player who kills it (or the leader of the follower that does) is at 40% sanity or lower — 30% for Maxwell. They drop instead of the unmarked lines, not on top of them.",
       ko: "'처치자 정신력 낮을 때'로 표시된 줄은 처치한 플레이어(추종자가 처치했으면 그 주인)의 정신력이 40% 이하(맥스웰은 30% 이하)일 때의 전리품이에요. 표시 없는 줄에 더해지는 게 아니라 그 대신 떨어져요.",
+    },
+    // hornbroken (#205) — 호각고래. '체력 130'은 tuning.lua GNARWAIL.HORN_HEALTH — 바뀌면 extract-creature-loot.py 가 exit 1
+    hornbroken: {
+      en: "A Gnarwail's horn breaks when the horn it has rammed through a boat (130 health) is destroyed — the Gnarwail Horn drops right there, and it does not grow back. Lines marked “Broken horn” apply when a Gnarwail that has lost its horn is killed. They drop instead of the unmarked lines, not on top of them.",
+      ko: "호각고래의 뿔은 배를 뚫고 올라온 뿔(체력 130)을 부수면 부러져요. 호각고래 뿔은 그 자리에서 바로 떨어지고, 다시 자라지 않아요. '뿔이 부러졌을 때'로 표시된 줄은 뿔을 잃은 개체를 처치했을 때의 전리품이에요. 표시 없는 줄에 더해지는 게 아니라 그 대신 떨어져요.",
     },
     ripe: {
       en: "Lines marked “Ripe” apply when it is killed after it has ripened — it ripens when it wakes from an undisturbed nap beside a hot enough heat source, and goes back when it naps without one. They drop instead of the unmarked lines, not on top of them.",
