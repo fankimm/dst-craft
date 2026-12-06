@@ -15,6 +15,21 @@ interface Release {
 
 const releases: Release[] = [
   {
+    version: "0.55.19",
+    date: "2026-12-06",
+    dev: [
+      "creature-loot (#205, #145 22단계): 호각고래 — gnarwail.lua SetHornBroken의 두 분기 SetLoot(gnarwail_loot_horn / gnarwail_loot)을 BRANCH_LOOT로 읽음(코드 연결 정규식 + lootdropper 줄 지문 + SGgnarwail 사망 경로 + GNARWAIL.HORN_HEALTH 검사). CreatureLootWhen에 hornbroken, labels.ts 라벨·설명. 전리품 105 → 106종",
+    ],
+    changes: {
+      ko: [
+        "생물 도감의 호각고래에 처치 전리품을 추가했어요. 뿔이 부러진 개체는 뿔을 떨어뜨리지 않아요.",
+      ],
+      en: [
+        "Creature guide: added Gnarwail loot, including what it drops once its horn is broken.",
+      ],
+    },
+  },
+  {
     version: "0.55.18",
     date: "2026-12-04",
     dev: [
