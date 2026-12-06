@@ -134,7 +134,10 @@ export function FloatingSupportPill() {
     <div
       className="fixed inset-x-0 z-30 flex justify-center pointer-events-none"
       style={{
-        bottom: "max(12px, calc(env(safe-area-inset-bottom, 0px) + 8px))",
+        // 하단 앵커 광고가 뜨면 그 위로 비켜 선다 (#195) — `--ad-anchor-h` 는 AppShell 이
+        // 실제 앵커 높이로 채운다(없으면 0px). 앵커는 z-index 가 훨씬 높아 안 비키면 가려진다.
+        bottom:
+          "calc(var(--ad-anchor-h, 0px) + max(12px, calc(env(safe-area-inset-bottom, 0px) + 8px)))",
         visibility: hidden ? "hidden" : "visible",
       }}
       aria-hidden={docking ? "true" : undefined}

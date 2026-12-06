@@ -559,7 +559,11 @@ export function AppShell() {
 
       {/* Toast */}
       {toast && (
-        <div className="fixed bottom-16 inset-x-0 flex justify-center z-50 pointer-events-none">
+        <div
+          className="fixed inset-x-0 flex justify-center z-50 pointer-events-none"
+          // 하단 앵커 광고 위로 (#195) — 4rem 은 기존 `bottom-16`.
+          style={{ bottom: "calc(var(--ad-anchor-h, 0px) + 4rem)" }}
+        >
           <div className="bg-foreground text-background text-xs font-medium px-4 py-2 rounded-full shadow-lg animate-in fade-in duration-200">
             {toast}
           </div>
