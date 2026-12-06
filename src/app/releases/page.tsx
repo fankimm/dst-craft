@@ -15,6 +15,21 @@ interface Release {
 
 const releases: Release[] = [
   {
+    version: "0.55.20",
+    date: "2026-12-07",
+    dev: [
+      "fix(ads) (#195): 앱 셸의 떠 있는 후원 버튼(`FloatingSupportPill`)과 토스트의 `bottom`에 `var(--ad-anchor-h, 0px)`를 더해 하단 앵커 광고 위로 비켜 서게 함. `--ad-anchor-h`는 AppShell이 `ins.adsbygoogle[data-anchor-status]`의 실제 높이로 채운다(#97). 프로덕션 헤드리스 실측(모바일 Pixel 7·데스크톱 1440 × `/`·`/ko` 각 3회, 12회)에서 앱 셸에는 앵커가 0/12, 정적 페이지(`/item/crock-pot`·`/ko/creatures`)는 하단 앵커 8/8(모바일 348~424px, 데스크톱 275px) — 떠 있는 버튼은 앱 셸에만 있어 겹침은 관측되지 않았고, 앱 셸에 앵커가 뜰 때를 대비한 방어 수정. beta 검증: 가짜 앵커(120px) 삽입 시 `--ad-anchor-h` 120px, 버튼이 정확히 120px 위로, 제거하면 원위치(4/4), 콘솔 오류 0. 토스트는 같은 CSS 식이라 따로 재지 않음. 앵커가 없으면 위치 변화 없음.",
+    ],
+    changes: {
+      ko: [
+        "화면 아래에 광고가 뜰 때 후원 버튼과 알림 문구가 광고에 가려지지 않도록 했어요.",
+      ],
+      en: [
+        "The support button and toast messages now stay above a bottom ad instead of being covered by it.",
+      ],
+    },
+  },
+  {
     version: "0.55.19",
     date: "2026-12-06",
     dev: [
