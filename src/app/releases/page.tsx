@@ -15,6 +15,21 @@ interface Release {
 
 const releases: Release[] = [
   {
+    version: "0.55.21",
+    date: "2026-12-07",
+    dev: [
+      "creature-loot (#207, #145 23단계): 돌가재 — rocky.lua의 SetNitre/ClearNitre가 갈아 끼우는 SetLoot(nitreloot / loot)을 TOGGLE_LOOT로 읽음(코드 연결 정규식 + lootdropper 줄 지문 + SGrocky 사망 경로 + ROCKY_ACIDRAIN_NITRE_STARTS_PERCENT·acidlevel.lua 검사). CreatureLootWhen에 nitre, labels.ts 라벨·설명. 전리품 106 → 107종",
+    ],
+    changes: {
+      ko: [
+        "생물 도감의 돌가재에 처치 전리품을 추가했어요. 산성비로 초석이 자란 개체는 초석 2개를 더 떨어뜨려요.",
+      ],
+      en: [
+        "Creature guide: added Rock Lobster loot, including the extra Nitre it drops after acid rain.",
+      ],
+    },
+  },
+  {
     version: "0.55.20",
     date: "2026-12-07",
     dev: [

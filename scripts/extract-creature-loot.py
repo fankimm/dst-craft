@@ -208,6 +208,7 @@ FN_LOOT_FINGERPRINT: dict[str, str] = {
     "birds.lua": "8526830498f6",
     "babybeefalo.lua": "9715eb8df2a4",
     "gnarwail.lua": "6810a6ec2740",
+    "rocky.lua": "ec15025cd2d1",
 }
 
 # 새 (#199): id → (깃털 가중치, 깃털 아이템, makebird 호출 정규식)
@@ -333,6 +334,31 @@ BRANCH_LOOT: dict[str, tuple[str, str, str, str, str, list[str], list[str]]] = {
         r"horn_inst\.components\.health:SetMaxHealth\(TUNING\.GNARWAIL\.HORN_HEALTH\)",
         r'local broken_horn = inst:HornIsBroken\(\)',
         r'Prefab\("gnarwail_attack_horn", gnarwail_attack_horn, assets, attack_horn_prefabs\),\s+Prefab\("gnarwail", gnarwail, assets, prefabs\)',
+    ]),
+}
+
+
+# 두 함수가 SetLoot 표를 갈아 끼우는 생물 (#207): id → (파일, 평소 local 표, 평소로 돌리는 함수, 상태 키, 상태일 때의 local 표, 상태로 바꾸는 함수, [있어야 하는 코드 정규식])
+# rocky.lua (buildid 27075228): fn() 이 lootdropper 를 붙이고 SetLoot(loot). acidlevel 컴포넌트(최대 100, 산성비 틱마다 오르고 보통 비 틱마다 내린다)의
+#   acidleveldelta 를 OnAcidLevelDelta 가 듣는다 — 오르는 중에 TUNING.ROCKY_ACIDRAIN_NITRE_STARTS_PERCENT(0.5) 이상이면 nitregrowth = true,
+#   SetPercent(1), SetNitre → SetLoot(nitreloot). 내리는 중에 0 이 되면 nitregrowth = nil, ClearNitre → SetLoot(loot).
+#   껍데기에 숨은 상태(workable MINE)를 다 캐면 OnWorkFinished 가 초석(nitre)이 자라 있을 때 SpawnLootPrefab("nitre") 2번 + acidlevel:SetPercent(0)
+#   → 위 경로로 ClearNitre. 죽을 때는 SGrocky 의 inst:DropDeathLoot() 하나뿐.
+#   GetStatus 가 nitregrowth 면 "ACID" 를 돌려준다(DESCRIBE.ROCKY.ACID). 상태에 인게임 이름이 없어 라벨은 "초석이 자랐을 때"로 적는다(초석 = STRINGS.NAMES.NITRE 의 ko.po 이름).
+#   파일의 lootdropper 줄 전체는 FN_LOOT_FINGERPRINT 로 고정한다
+TOGGLE_LOOT: dict[str, tuple[str, str, str, str, str, str, list[str]]] = {
+    "rocky": ("rocky.lua", "loot", "ClearNitre", "nitre", "nitreloot", "SetNitre", [
+        r"if newacidic > oldacidic then\s+if newacidic >= TUNING\.ROCKY_ACIDRAIN_NITRE_STARTS_PERCENT then\s+if not inst\.nitregrowth then\s+"
+        r"inst\.nitregrowth = true\s+inst\.components\.acidlevel:SetPercent\(1\)\s+SetNitre\(inst\)\s+end\s+end\s+"
+        r"elseif newacidic < oldacidic then\s+if newacidic < TUNING\.ROCKY_ACIDRAIN_NITRE_STARTS_PERCENT then\s+if newacidic == 0 then\s+"
+        r"if inst\.nitregrowth then\s+inst\.nitregrowth = nil\s+inst\.components\.acidlevel:SetPercent\(0\)\s+ClearNitre\(inst\)\s+end\s+end\s+end\s+end",
+        r"local function OnStopIsAcidRaining\(inst\)\s+if not inst\.nitregrowth then\s+ClearNitre\(inst\)\s+end\s+end",
+        r'inst:ListenForEvent\("acidleveldelta", OnAcidLevelDelta\)',
+        r'if inst\.nitregrowth then\s+inst\.components\.lootdropper:SpawnLootPrefab\("nitre"\)\s+inst\.components\.lootdropper:SpawnLootPrefab\("nitre"\)\s+'
+        r"inst\.components\.acidlevel:SetPercent\(0\)\s+end",
+        r"inst\.components\.workable:SetOnFinishCallback\(OnWorkFinished\)",
+        r'local lootdropper = inst:AddComponent\("lootdropper"\)\s+lootdropper:SetLoot\(loot\)',
+        r'return Prefab\("rocky", fn, assets, prefabs\)',
     ]),
 }
 
@@ -844,6 +870,42 @@ def main() -> None:
             else:
                 state_rows.setdefault(cid, []).extend((i, 1.0, n, w, None) for i, n in g10.items())
 
+    # 10) 두 함수가 SetLoot 표를 갈아 끼우는 생물 (#207) — TOGGLE_LOOT 에 적은 것만
+    if not re.search(r"^\s*ROCKY_ACIDRAIN_NITRE_STARTS_PERCENT = 0\.5,", tuning, re.M):
+        raise SystemExit("ERROR: tuning.lua 의 ROCKY_ACIDRAIN_NITRE_STARTS_PERCENT 가 0.5 가 아니다 — labels.ts creatureLootWhenNote.nitre 의 '절반'을 같이 고칠 것")
+    acid = (SNAPSHOT / "scripts/components/acidlevel.lua").read_text(encoding="utf-8", errors="replace")
+    if "self.max = 100" not in acid or 'WatchWorldState("isacidraining", self.OnIsAcidRaining)' not in acid or 'WatchWorldState("israining", self.OnIsRaining)' not in acid:
+        raise SystemExit("ERROR: acidlevel.lua 가 바뀌었다 — 산성비로 오르고 비로 내리는지 게임 코드를 다시 확인할 것")
+    sgrocky = (SNAPSHOT / "scripts/stategraphs/SGrocky.lua").read_text(encoding="utf-8", errors="replace")
+    if len(re.findall(r"lootdropper|DropDeathLoot|SpawnLootPrefab", sgrocky)) != 1 or "inst:DropDeathLoot()" not in sgrocky:
+        raise SystemExit("ERROR: SGrocky.lua 의 전리품 경로가 바뀌었다 — 게임 코드를 다시 확인할 것")
+    for cid, (fname, base_var, base_fn, when, state_var, state_fn, checks) in TOGGLE_LOOT.items():
+        if cid not in creatures or cid in loot or fname not in FN_LOOT_FINGERPRINT:
+            raise SystemExit(f"ERROR: TOGGLE_LOOT 의 {cid} 가 스크랩북 생물이 아니거나 이미 실렸거나 지문이 없다")
+        text = re.sub(r"--[^\n]*", "", sources[fname])
+        for pat in checks:
+            if len(re.findall(pat, text)) != 1:
+                raise SystemExit(f"ERROR: {fname} 에서 {cid} 의 코드 연결이 바뀌었다 ({pat}) — 게임 코드를 다시 확인할 것")
+        if text.count('AddComponent("lootdropper")') != 1 or sorted(re.findall(r"lootdropper:SetLoot\(\s*(\w+)\s*\)", text)) != sorted([base_var, base_var, state_var]):
+            raise SystemExit(f"ERROR: {fname} 의 SetLoot 가 {[base_var, base_var, state_var]} 와 다르다")
+        # 함수를 부르는 곳: 정의 1 + 호출 수 (상태로 1곳, 평소로 2곳)
+        for fn, var, w, ncall, nvar in ((base_fn, base_var, None, 2, 3), (state_fn, state_var, when, 1, 2)):
+            fm = re.search(r"^local function %s\(inst\)(.*?)^end\b" % re.escape(fn), text, re.M | re.S)
+            if not fm or re.findall(r"lootdropper:(\w+)\(\s*(\w+)\s*\)", fm.group(1)) != [("SetLoot", var)]:
+                raise SystemExit(f"ERROR: {fname} {fn} 가 SetLoot({var}) 하나만 부르지 않는다")
+            if len(re.findall(r"\b%s\(" % re.escape(fn), text)) != 1 + ncall:
+                raise SystemExit(f"ERROR: {fname} 에서 {fn} 를 부르는 곳이 달라졌다 — 게임 코드를 다시 확인할 것")
+            d = re.findall(r"^local\s+%s\s*=\s*(\{[^}]*\})" % re.escape(var), text, re.M)
+            if len(d) != 1 or re.sub(r"['\"]\w+['\"]|[\s,{}]", "", d[0]) or len(re.findall(r"\b%s\b" % re.escape(var), text)) != nvar:
+                raise SystemExit(f"ERROR: {fname} local {var} 가 문자열 리터럴 표 하나가 아니거나 다른 곳에서도 쓰인다")
+            g11: "OrderedDict[str, int]" = OrderedDict()
+            for i in re.findall(r"['\"](\w+)['\"]", d[0]):
+                g11[i] = g11.get(i, 0) + 1
+            if w is None:
+                loot[cid] = [(i, 1.0, n, None) for i, n in g11.items()]
+            else:
+                state_rows.setdefault(cid, []).extend((i, 1.0, n, w, None) for i, n in g11.items())
+
     stale = sorted((set(VERIFIED) | set(MIXED_RANDOM)) - set(loot))
     if stale:
         raise SystemExit(f"ERROR: VERIFIED 에 있는데 실리지 않은 생물 {stale} — 게임 코드가 바뀌었다. 다시 확인할 것")
@@ -872,10 +934,10 @@ def main() -> None:
         "",
         "/** 처치 전리품 한 줄: 아이템·확률(0~1)·그 확률로 떨어지는 개수(각각 따로 굴린다).",
         " *  pick 이 있으면 따로 굴리지 않고, pick 이 붙은 줄들 가운데 pick 개를 뽑는다 (chance = 가중치/합, AddRandomLoot)",
-        " *  when 이 있으면 그 상태일 때만의 줄 — 그 상태에서는 when 없는 줄 대신 when 줄만 떨어진다 (#187, #191, #197, #200, #205).",
+        " *  when 이 있으면 그 상태일 때만의 줄 — 그 상태에서는 when 없는 줄 대신 when 줄만 떨어진다 (#187, #191, #197, #200, #205, #207).",
         " *  상태가 여럿이면(#204 성장 단계) 죽을 때의 상태 하나의 줄만 떨어진다.",
         " *  when 줄에 pick 이 있으면 그 상태의 줄들 안에서 뽑는다 */",
-        "export type CreatureLootWhen = \"nightmare\" | \"werepig\" | \"insane\" | \"ripe\" | \"stage2\" | \"stage3\" | \"hornbroken\";",
+        "export type CreatureLootWhen = \"nightmare\" | \"werepig\" | \"insane\" | \"ripe\" | \"stage2\" | \"stage3\" | \"hornbroken\" | \"nitre\";",
         "export type CreatureLootRow = { item: string; chance: number; count: number; pick?: number; when?: CreatureLootWhen };",
         "",
         "export const creatureLoot: Record<string, CreatureLootRow[]> = {",

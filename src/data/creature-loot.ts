@@ -3,10 +3,10 @@
 
 /** 처치 전리품 한 줄: 아이템·확률(0~1)·그 확률로 떨어지는 개수(각각 따로 굴린다).
  *  pick 이 있으면 따로 굴리지 않고, pick 이 붙은 줄들 가운데 pick 개를 뽑는다 (chance = 가중치/합, AddRandomLoot)
- *  when 이 있으면 그 상태일 때만의 줄 — 그 상태에서는 when 없는 줄 대신 when 줄만 떨어진다 (#187, #191, #197, #200, #205).
+ *  when 이 있으면 그 상태일 때만의 줄 — 그 상태에서는 when 없는 줄 대신 when 줄만 떨어진다 (#187, #191, #197, #200, #205, #207).
  *  상태가 여럿이면(#204 성장 단계) 죽을 때의 상태 하나의 줄만 떨어진다.
  *  when 줄에 pick 이 있으면 그 상태의 줄들 안에서 뽑는다 */
-export type CreatureLootWhen = "nightmare" | "werepig" | "insane" | "ripe" | "stage2" | "stage3" | "hornbroken";
+export type CreatureLootWhen = "nightmare" | "werepig" | "insane" | "ripe" | "stage2" | "stage3" | "hornbroken" | "nitre";
 export type CreatureLootRow = { item: string; chance: number; count: number; pick?: number; when?: CreatureLootWhen };
 
 export const creatureLoot: Record<string, CreatureLootRow[]> = {
@@ -116,6 +116,7 @@ export const creatureLoot: Record<string, CreatureLootRow[]> = {
   puffin: [{ item: "feather_crow", chance: 0.5, count: 1, pick: 1 }, { item: "smallmeat", chance: 0.5, count: 1, pick: 1 }],
   babybeefalo: [{ item: "smallmeat", chance: 1, count: 3 }, { item: "beefalowool", chance: 1, count: 1 }, { item: "smallmeat", chance: 1, count: 4, when: "stage2" }, { item: "beefalowool", chance: 1, count: 2, when: "stage2" }, { item: "meat", chance: 1, count: 3, when: "stage3" }, { item: "beefalowool", chance: 1, count: 2, when: "stage3" }],
   gnarwail: [{ item: "fishmeat", chance: 1, count: 4 }, { item: "gnarwail_horn", chance: 1, count: 1 }, { item: "fishmeat", chance: 1, count: 4, when: "hornbroken" }],
+  rocky: [{ item: "rocks", chance: 1, count: 2 }, { item: "meat", chance: 1, count: 1 }, { item: "flint", chance: 1, count: 2 }, { item: "nitre", chance: 1, count: 2, when: "nitre" }, { item: "rocks", chance: 1, count: 2, when: "nitre" }, { item: "meat", chance: 1, count: 1, when: "nitre" }, { item: "flint", chance: 1, count: 2, when: "nitre" }],
 };
 
 /** 전리품 아이템 이름 [en, ko] */
@@ -178,6 +179,7 @@ export const creatureLootNames: Record<string, [string, string]> = {
   moonbutterflywings: ["Moon Moth Wings", "달 나방 날개"],
   mosquitosack: ["Mosquito Sack", "모기 주머니"],
   nightmarefuel: ["Nightmare Fuel", "악몽 연료"],
+  nitre: ["Nitre", "초석"],
   oceanfish_medium_2_inv: ["Deep Bass", "깊이우럭"],
   phlegm: ["Phlegm", "가래"],
   pigskin: ["Pig Skin", "돼지 가죽"],
