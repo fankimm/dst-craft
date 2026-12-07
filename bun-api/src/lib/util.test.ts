@@ -4,7 +4,7 @@
 // 네이버 인앱 브라우저나 `Cubot` 같은 기기명이 걸려 실사용자 트래픽이 통째로 Bot 버킷에
 // 들어간다. 그래서 아래 "정상 방문자" 케이스를 고정해 둔다.
 import { expect, test, describe } from "bun:test";
-import { parseOS, isMobile } from "./util";
+import { parseOS, isMobile, isCrawlerIp } from "./util";
 
 describe("parseOS — 정상 방문자", () => {
   const cases: [string, string][] = [
@@ -51,6 +51,7 @@ describe("parseOS — 봇은 OS보다 먼저", () => {
     "facebookexternalhit/1.1 (+http://www.facebook.com/externalhit_uatext.php)",
     // AI 크롤러
     "Mozilla/5.0 (compatible; GPTBot/1.2; +https://openai.com/gptbot)",
+    "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36 (compatible; meta-externalagent/1.1; +https://developers.facebook.com/docs/sharing/webmasters/crawler)",
     "Mozilla/5.0 (compatible; ClaudeBot/1.0; +claudebot@anthropic.com)",
     // 스크립트/모니터링
     "curl/8.7.1",
@@ -76,4 +77,16 @@ describe("isMobile", () => {
     expect(isMobile("Mozilla/5.0 (Linux; Android 14) Chrome/140 Mobile")).toBe(true));
   test("데스크탑 크롬", () =>
     expect(isMobile("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) Chrome/140")).toBe(false));
+});
+
+describe("isCrawlerIp (#206)", () => {
+  test("Meta 대역", () => {
+    expect(isCrawlerIp("2a03:2880:f800:1::")).toBe(true);
+    expect(isCrawlerIp("2A03:2880:10ff:9::face:b00c")).toBe(true);
+  });
+  test("일반 주소는 아니다", () => {
+    for (const ip of ["2a03:2881::1", "2001:4860:4860::8888", "211.234.10.5", "unknown", ""]) {
+      expect(isCrawlerIp(ip)).toBe(false);
+    }
+  });
 });
