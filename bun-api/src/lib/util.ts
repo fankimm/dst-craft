@@ -42,7 +42,7 @@ const BOT_RE = new RegExp(
     "spider", "crawler", "crawling", "slurp",
     "baiduspider", "yisouspider", "sogou web spider", "bytespider", "petalbot",
     "googlebot", "bingbot", "yandex(bot|images)", "duckduckbot", "applebot",
-    "facebookexternalhit", "twitterbot", "slackbot", "telegrambot", "discordbot",
+    "facebookexternalhit", "meta-external", "meta-webindexer", "twitterbot", "slackbot", "telegrambot", "discordbot",
     "ahrefs", "semrush", "mj12bot", "dotbot", "dataforseo",
     "gptbot", "claudebot", "anthropic-ai", "ccbot", "perplexitybot", "amazonbot",
     "headlesschrome", "phantomjs", "python-requests", "curl/", "wget/", "go-http-client",
@@ -78,6 +78,20 @@ export function parseOS(ua: string): string {
   if (/linux/i.test(ua)) return "Linux";
   if (/cros/i.test(ua)) return "ChromeOS";
   return "Other";
+}
+
+/**
+ * 크롤러 전용 IP 대역 (#206).
+ *
+ * Meta 크롤러는 `meta-externalagent`를 밝히지 않고 평범한 `Chrome/…` UA로도 온다 —
+ * 2026-12-07 방문자 로그 200건 중 미국 98건이 전부 이 대역이었다. UA로는 가릴 수 없어
+ * 대역으로 본다. `2a03:2880::/32`는 Meta 소유(AS32934)로 일반 사용자가 쓰지 않는다.
+ * 대역을 더할 때는 "사람이 이 주소로 올 수 있는가"를 먼저 확인할 것 — 통신사·VPN 대역은 넣지 않는다.
+ */
+const CRAWLER_IP_RE = /^2a03:2880:/i;
+
+export function isCrawlerIp(ip: string): boolean {
+  return CRAWLER_IP_RE.test(ip.trim());
 }
 
 export function extractIp(c: Context): string {
