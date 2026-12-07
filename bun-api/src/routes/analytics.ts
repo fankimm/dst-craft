@@ -10,7 +10,7 @@ import {
   countUvExcludingCountry,
 } from "../lib/db";
 import { verifyJWT } from "../lib/jwt";
-import { today, dateKey, monthKey, isMobile, parseOS, extractIp, extractCountry } from "../lib/util";
+import { today, dateKey, monthKey, isMobile, parseOS, isCrawlerIp, extractIp, extractCountry } from "../lib/util";
 import { checkRateLimit } from "../lib/rate-limit";
 
 const app = new Hono();
@@ -30,12 +30,19 @@ const trackHandler = async (c: Context) => {
   const ua = (body.ua as string)?.slice(0, 120) ?? "";
   const isReturn = !!body.isReturn;
   const device = isMobile(ua) ? "mobile" : "desktop";
-  const os = parseOS(ua);
+  // 봇 판정은 요청 헤더의 전체 UA로 한다 (#206) — 클라이언트가 120자로 잘라 보내서
+  // 뒤에 붙는 `(compatible; meta-externalagent/…)` 같은 토큰이 body.ua에는 없다.
+  const headerUa = c.req.header("user-agent") ?? "";
+  const isBot = isCrawlerIp(ip) || parseOS(headerUa) === "Bot";
+  const os = isBot ? "Bot" : parseOS(ua);
 
   // PV counters
   bumpCounter("pv_total", "", "");
   bumpCounter("pv_day", date, "");
   bumpCounter("pv_month", month, "");
+  // 봇·UA 없는 요청을 뺀 페이지뷰 (#206). pv_day는 봇을 포함하므로 "방문이 늘었나"는 이쪽으로 본다.
+  const isHuman = !isBot && os !== "Unknown";
+  if (isHuman) bumpCounter("pv_human_day", date, "");
   bumpCounter("device", device, "");
   bumpCounter("os", os, "");
 
@@ -43,6 +50,7 @@ const trackHandler = async (c: Context) => {
     bumpCounter("pv_total", "", countryCode);
     bumpCounter("pv_day", date, countryCode);
     bumpCounter("pv_month", month, countryCode);
+    if (isHuman) bumpCounter("pv_human_day", date, countryCode);
     bumpCounter("geo", countryCode, "");
     bumpCounter("device", device, countryCode);
     bumpCounter("os", os, countryCode);

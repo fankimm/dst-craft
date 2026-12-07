@@ -82,6 +82,7 @@ CREATE TABLE IF NOT EXISTS config (
 -- 모든 INCR/HINCRBY 카운터 통합. (scope, bucket, country) 조합으로 Redis 키 1:1 대응.
 --   pv_total       (bucket='',          country=''|cc)  ← dst:pv:total[:cc]
 --   pv_day         (bucket='YYYY-MM-DD', country=''|cc) ← dst:pv:<date>[:cc]
+--   pv_human_day   (bucket='YYYY-MM-DD', country=''|cc) — 봇·UA 없는 요청을 뺀 페이지뷰 (#206, 2026-12-07부터)
 --   pv_month       (bucket='YYYY-MM',    country=''|cc) ← dst:pv:m:<month>[:cc]
 --   return_total   (bucket='',          country=''|cc)  ← dst:return:total[:cc]
 --   event          (bucket=type,        country='')      ← dst:events:<type>
