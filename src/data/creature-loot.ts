@@ -47,6 +47,7 @@ export const creatureLoot: Record<string, CreatureLootRow[]> = {
   mossling: [{ item: "meat", chance: 1, count: 1 }, { item: "drumstick", chance: 1, count: 1 }, { item: "goose_feather", chance: 1, count: 2 }, { item: "goose_feather", chance: 0.33, count: 1 }],
   mushgnome: [{ item: "livinglog", chance: 1, count: 1 }, { item: "livinglog", chance: 0.5, count: 1 }, { item: "spore_moon", chance: 1, count: 3 }, { item: "spore_moon", chance: 0.5, count: 2 }, { item: "moon_cap", chance: 1, count: 2 }],
   mutated_penguin: [{ item: "monstermeat", chance: 0.25, count: 1 }, { item: "ice", chance: 0.5, count: 1 }],
+  mutatedbird: [{ item: "spoiled_food", chance: 1, count: 1 }],
   mutatedhound: [{ item: "monstermeat", chance: 1, count: 1 }, { item: "houndstooth", chance: 1, count: 2 }],
   otter: [{ item: "meat", chance: 1, count: 1 }, { item: "smallmeat", chance: 1, count: 1 }, { item: "messagebottle", chance: 0.05, count: 1 }],
   penguin: [{ item: "feather_crow", chance: 0.2, count: 1 }, { item: "smallmeat", chance: 0.1, count: 1 }, { item: "drumstick", chance: 0.1, count: 1 }],
