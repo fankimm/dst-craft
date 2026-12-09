@@ -49,6 +49,9 @@ TABLE_ALIASES: dict[str, str] = {
     "prime_mate": "primemate",
     # #200 (buildid 26797476) fruitdragon.lua: fn() 이 SetChanceLootTable('fruit_dragon') — 영글었을 때의 표는 STATE_TABLE
     "fruitdragon": "fruit_dragon",
+    # #208 (buildid 27075228) birds_mutant_rift.lua: crowfn() 이 SetChanceLootTable('bird_mutant_rift') — 파일에 다른 전리품 경로 없음,
+    #   죽음은 SGbird 의 inst:DropDeathLoot() 하나 (OnDeath 는 빛 효과만 끈다)
+    "mutatedbird": "bird_mutant_rift",
 }
 
 # lootdropper 표 밖에서 죽을 때 항상 더 떨어지는 것 (#190): id → (아이템, [(스냅샷 scripts/ 기준 파일, 있어야 하는 코드 정규식)])
