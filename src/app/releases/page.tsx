@@ -15,6 +15,21 @@ interface Release {
 
 const releases: Release[] = [
   {
+    version: "0.55.22",
+    date: "2026-12-10",
+    dev: [
+      "creature-loot (#208, #145 24단계): 빛부리새(mutatedbird) — birds_mutant_rift.lua 가 SetChanceLootTable('bird_mutant_rift')를 부르는데 표 이름이 생물 id와 달라 빠져 있었음. TABLE_ALIASES에 mutatedbird → bird_mutant_rift 추가(파일에 다른 전리품 경로 없음, 죽음은 SGbird DropDeathLoot 하나 — buildid 27075228). 전리품 107 → 108종",
+    ],
+    changes: {
+      ko: [
+        "생물 도감의 빛부리새에 처치 전리품(부패물)을 추가했어요.",
+      ],
+      en: [
+        "Creature guide: added Bright-Beaked Bird loot (Rot).",
+      ],
+    },
+  },
+  {
     version: "0.55.21",
     date: "2026-12-07",
     dev: [
