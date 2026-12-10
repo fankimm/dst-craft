@@ -135,6 +135,8 @@ export const creatureLoot: Record<string, CreatureLootRow[]> = {
   oceanfish_medium_5_inv: [{ item: "corn", chance: 1, count: 1 }],
   oceanfish_medium_8_inv: [{ item: "fishmeat", chance: 1, count: 1 }, { item: "ice", chance: 1, count: 2 }, { item: "fishmeat", chance: 1, count: 1, when: "heavyfish" }, { item: "fishmeat_small", chance: 1, count: 1, when: "heavyfish" }, { item: "ice", chance: 1, count: 2, when: "heavyfish" }],
   oceanfish_medium_9_inv: [{ item: "fishmeat", chance: 1, count: 1 }, { item: "fishmeat", chance: 1, count: 1, when: "heavyfish" }, { item: "fishmeat_small", chance: 1, count: 1, when: "heavyfish" }],
+  wobster_sheller_land: [{ item: "wobster_sheller_dead", chance: 1, count: 1 }],
+  wobster_moonglass_land: [{ item: "moonglass", chance: 1, count: 1 }],
 };
 
 /** 전리품 아이템 이름 [en, ko] */
@@ -200,6 +202,7 @@ export const creatureLootNames: Record<string, [string, string]> = {
   monstermeat: ["Monster Meat", "괴물고기"],
   moon_cap: ["Moon Shroom", "달버섯"],
   moonbutterflywings: ["Moon Moth Wings", "달 나방 날개"],
+  moonglass: ["Moon Shard", "달 파편"],
   mosquitosack: ["Mosquito Sack", "모기 주머니"],
   nightmarefuel: ["Nightmare Fuel", "악몽 연료"],
   nitre: ["Nitre", "초석"],
@@ -234,5 +237,6 @@ export const creatureLootNames: Record<string, [string, string]> = {
   walrushat: ["Tam o' Shanter", "태머섄터"],
   waterplant_bomb: ["Seedshell", "씨조개"],
   wintersfeastfuel: ["Holiday Cheer", "명절의 기운"],
+  wobster_sheller_dead: ["Dead Wobster", "죽은 왑스터"],
   wormlight: ["Glow Berry", "발광 베리"],
 };

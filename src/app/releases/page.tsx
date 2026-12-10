@@ -15,6 +15,24 @@ interface Release {
 
 const releases: Release[] = [
   {
+    version: "0.55.24",
+    date: "2026-12-10",
+    dev: [
+      "creature-loot (#210, #145 26단계): 바다 물고기 16종 — oceanfishdef.lua FISH_DEFS 의 물고기별 loot / heavy_loot(LOOT·HEAVY_LOOT 표)를 읽음. oceanfish.lua inv_common 이 SetLoot(fish_def.loot), heavy_loot 가 있으면 SetLootSetupFn(Inv_LootSetupFn) — 무게 비율이 WEIGHABLE_HEAVY_LOOT_WEIGHT_PERCENT(0.7) 이상이면 SetLoot(heavy_loot). 새 상태 키 heavyfish. FISH_CHECKS 로 oceanfish.lua·oceanfishdef.lua·weighable.lua·lootdropper.lua GenerateLoot·actions.lua MURDER 경로 정규식 + lootdropper 줄 지문 + tuning 0.7 검사. 잉어 2종(medium_6·7)은 SpecialEventSetup(해맞이 이벤트) 전용이라 제외하고, 이벤트 밖에서 쓰이게 되면 exit 1. 전리품 109 → 125종",
+      "labels.ts: creatureLootWhen·creatureLootWhenNote 에 heavyfish",
+    ],
+    changes: {
+      ko: [
+        "생물 도감의 바다 물고기 16종에 전리품(살해했을 때 얻는 것)을 추가했어요. 무게가 그 종의 범위에서 70% 이상인 물고기는 더 큰 고기를 줘요.",
+        "생선 조각·날생선·옥수수 같은 재료 페이지의 '떨어뜨리는 생물'에도 물고기가 나와요.",
+      ],
+      en: [
+        "Creature guide: added what 16 ocean fish give when murdered. Fish at 70% or more of their species' weight range give more meat.",
+        "Ingredient pages such as Fish Morsel, Raw Fish and Corn now list these fish under \"Dropped by\".",
+      ],
+    },
+  },
+  {
     version: "0.55.23",
     date: "2026-12-10",
     dev: [
