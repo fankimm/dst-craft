@@ -15,6 +15,21 @@ interface Release {
 
 const releases: Release[] = [
   {
+    version: "0.55.23",
+    date: "2026-12-10",
+    dev: [
+      "creature-loot (#209, #145 25단계): 사냥개 바틸리스크(bat_boss) — 공유 표 bat_boss(박쥐 모자 1). bat_boss.lua 의 RISKY 호출(AddRandomLoot·SetChanceLootTable(nil)·SetLootSetupFn)은 먹빛 변종 전용(shadow_LootSetupFn/shadow_master_postinit)임을 확인해 VERIFIED 에 추가. 새 VERIFIED_CHECKS 로 코드 연결 정규식 + lootdropper 줄 지문 + 산성 주입 표(bat_boss_acidinfused)가 평소 표와 같은지 + SGbat death_hat 죽음 경로를 고정(buildid 27075228). 전리품 108 → 109종",
+    ],
+    changes: {
+      ko: [
+        "생물 도감의 사냥개 바틸리스크에 처치 전리품(박쥐 모자)을 추가했어요.",
+      ],
+      en: [
+        "Creature guide: added Hound Batilisk loot (Bat Hat).",
+      ],
+    },
+  },
+  {
     version: "0.55.22",
     date: "2026-12-10",
     dev: [
