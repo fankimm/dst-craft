@@ -11,6 +11,7 @@ export type CreatureLootRow = { item: string; chance: number; count: number; pic
 
 export const creatureLoot: Record<string, CreatureLootRow[]> = {
   bat: [{ item: "batwing", chance: 0.25, count: 1 }, { item: "guano", chance: 0.15, count: 1 }, { item: "monstermeat", chance: 0.1, count: 1 }],
+  bat_boss: [{ item: "bat_bosscorpsehat", chance: 1, count: 1 }],
   beefalo: [{ item: "meat", chance: 1, count: 4 }, { item: "beefalowool", chance: 1, count: 3 }, { item: "horn", chance: 0.33, count: 1 }],
   bird_mutant: [{ item: "spoiled_food", chance: 1, count: 1 }],
   bishop: [{ item: "gears", chance: 1, count: 2 }, { item: "purplegem", chance: 1, count: 1 }],
@@ -126,6 +127,7 @@ export const creatureLootNames: Record<string, [string, string]> = {
   armorsnurtleshell: ["Snurtle Shell Armor", "스너틀 갑옷"],
   bananajuice: ["Banana Shake", "바나나 셰이크"],
   barnacle: ["Barnacles", "거북순"],
+  bat_bosscorpsehat: ["Bat Hat", "박쥐 모자"],
   batnose: ["Naked Nostrils", "벌거숭이 콧구멍"],
   batwing: ["Batilisk Wing", "바틸리스크 날개"],
   beardhair: ["Beard Hair", "수염"],

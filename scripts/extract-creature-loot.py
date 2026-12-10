@@ -91,6 +91,35 @@ VERIFIED: dict[str, str] = {
     "worm": "worm.lua: SetLootSetupFn(lootsetfn) 은 IsSpecialEventActive(SPECIAL_EVENTS.YOTS) 일 때만",
     # 두 패턴이 함께 있다 (#188, buildid 26797476): 보스 소환 개체는 전리품 없음, 이벤트 중에만 행운의 금덩이 5개 추가
     "shadowthrall_mouth": "shadowthrall_mouth.lua: SetLoot(nil)·SetLootSetupFn(nil) 은 OnShroudenSummon 안, SetLootSetupFn(lootsetfn) 은 IsSpecialEventActive(SPECIAL_EVENTS.YOTS) 일 때만",
+    # #209 (buildid 27075228): 먹빛 변종(bat_boss_shadow) 전용 경로만 섞인 것 — 코드 모양은 VERIFIED_CHECKS 로 고정
+    "bat_boss": "bat_boss.lua: AddRandomLoot·SetChanceLootTable(nil)·SetLootSetupFn 은 shadow_LootSetupFn/shadow_master_postinit(bat_boss_shadow) 안",
+}
+
+# VERIFIED 가운데 코드 모양까지 고정하는 것 (#209): id → (파일, [있어야 하는 코드 정규식], [공유 표와 내용이 같아야 하는 표], (SG 파일, [있어야 하는 정규식]))
+# bat_boss.lua (buildid 27075228): commonfn 이 lootdropper 를 붙이고, normalfn → normal_master_postinit 이 SetChanceLootTable("bat_boss").
+#   산성비에 젖으면(acidinfusible) OnAcidInfuse 가 표를 "bat_boss_acidinfused" 로, 마르면 OnAcidUninfuse 가 "bat_boss" 로 바꾸는데 두 표의 내용이 같다(박쥐 모자 1)
+#   — 달라지면 상태별로 실어야 하므로 exit 1. shadowfn → shadow_master_postinit 의 SetLootSetupFn(shadow_LootSetupFn) 은 bat_boss_shadow(스크랩북 giant) 전용.
+#   죽음은 SGbat 의 death 이벤트 → IsBoss 이고 IsShadow 가 아니면 death_hat 상태 → animover 에서 inst:DropDeathLoot()(entityscript.lua — lootdropper:DropLoot) 하나.
+#   prefab 의 OnDeath 는 머리에 쓰고 있던 주인에게서 떨어지고(DropFromOwner) 비 면역을 붙일 뿐이다. 파일의 lootdropper 줄 전체는 FN_LOOT_FINGERPRINT 로 고정한다
+VERIFIED_CHECKS: dict[str, tuple[str, list[str], list[str], tuple[str, list[str]]]] = {
+    "bat_boss": ("bat_boss.lua", [
+        r'local function OnAcidInfuse\(inst\)[^\n]*\n(?:(?!\nend\n)[\s\S])*?inst\.components\.lootdropper:SetChanceLootTable\("bat_boss_acidinfused"\)',
+        r'local function OnAcidUninfuse\(inst\)[^\n]*\n(?:(?!\nend\n)[\s\S])*?inst\.components\.lootdropper:SetChanceLootTable\("bat_boss"\)',
+        r'local function normal_master_postinit\(inst\)(?:(?!\nend\n)[\s\S])*?inst\.components\.lootdropper:SetChanceLootTable\("bat_boss"\)\s+inst\.components\.lootdropper\.nofling = true',
+        r"local function shadow_LootSetupFn\(lootdropper\)\s+local inst = lootdropper\.inst\s+if inst\.cloneloot then\s+lootdropper:SetChanceLootTable\(nil\)\s+"
+        r'lootdropper:AddRandomLoot\("horrorfuel", 2\)\s+lootdropper:AddRandomLoot\("nightmarefuel", 1\)\s+lootdropper\.numrandomloot = 1\s+else\s+'
+        r'lootdropper:ClearRandomLoot\(\)\s+lootdropper:SetChanceLootTable\("bat_boss_shadow"\)\s+end\s+end',
+        r"local function shadow_master_postinit\(inst\)(?:(?!\nend\n)[\s\S])*?inst\.components\.lootdropper:SetLootSetupFn\(shadow_LootSetupFn\)",
+        r'local function normalfn\(\) return commonfn\("bat_boss", normal_common_postinit, normal_master_postinit\) end',
+        r'local function shadowfn\(\) return commonfn\("bat_boss_shadow_actions", shadow_common_postinit, shadow_master_postinit\) end',
+        r"local function OnDeath\(inst\)\s+DropFromOwner\(inst\)\s+if inst\.components\.acidinfusible and inst\.components\.acidinfusible:IsInfused\(\) then\s+"
+        r'local rainimmunity = inst\.components\.rainimmunity or inst:AddComponent\("rainimmunity"\)\s+rainimmunity:AddSource\(inst\)\s+end\s+end',
+        r'return Prefab\("bat_boss", normalfn, assets, prefabs\),\s+Prefab\("bat_bosshat_fx", fxfn, assets\),\s+Prefab\("bat_boss_shadow", shadowfn, assets_shadow, prefabs_shadow\),',
+    ], ["bat_boss_acidinfused"], ("SGbat.lua", [
+        r'EventHandler\("death", function\(inst, data\)\s+if not inst\.sg:HasStateTag\("dead"\) then\s+local use_corpse_state = [^\n]+\s+'
+        r'if IsBoss\(inst\) and not IsShadow\(inst\) then\s+inst\.sg:GoToState\("death_hat", data\)',
+        r'name = "death_hat",(?:(?!\n\tState\{)[\s\S])*?EventHandler\("animover", function\(inst\)\s+if inst\.AnimState:AnimDone\(\) then\s+inst:DropDeathLoot\(\)\s+inst\.persists = false\s+inst:Remove\(\)',
+    ])),
 }
 
 # 공유 표에 AddRandomLoot + numrandomloot 가 더해지는 생물 (#178) — lootdropper.lua GenerateLoot 는 둘을 모두 굴린다.
@@ -212,6 +241,7 @@ FN_LOOT_FINGERPRINT: dict[str, str] = {
     "babybeefalo.lua": "9715eb8df2a4",
     "gnarwail.lua": "6810a6ec2740",
     "rocky.lua": "ec15025cd2d1",
+    "bat_boss.lua": "2ba5b327c23b",
 }
 
 # 새 (#199): id → (깃털 가중치, 깃털 아이템, makebird 호출 정규식)
@@ -908,6 +938,23 @@ def main() -> None:
                 loot[cid] = [(i, 1.0, n, None) for i, n in g11.items()]
             else:
                 state_rows.setdefault(cid, []).extend((i, 1.0, n, w, None) for i, n in g11.items())
+
+    # VERIFIED_CHECKS (#209) — 확인했던 코드 모양이 그대로인지
+    for cid, (fname, checks, same_tables, (sgname, sgchecks)) in VERIFIED_CHECKS.items():
+        if cid not in VERIFIED or cid not in loot or fname not in FN_LOOT_FINGERPRINT:
+            raise SystemExit(f"ERROR: VERIFIED_CHECKS 의 {cid} 가 VERIFIED 에 없거나 실리지 않았거나 지문이 없다")
+        text = re.sub(r"--[^\n]*", "", sources[fname])
+        sgtext = re.sub(r"--[^\n]*", "", (SNAPSHOT / "scripts/stategraphs" / sgname).read_text(encoding="utf-8", errors="replace"))
+        for src, pats in ((fname, checks), (sgname, sgchecks)):
+            for pat in pats:
+                if len(re.findall(pat, text if src == fname else sgtext)) != 1:
+                    raise SystemExit(f"ERROR: {src} 에서 {cid} 의 코드 연결이 바뀌었다 ({pat}) — 게임 코드를 다시 확인할 것")
+        if text.count('AddComponent("lootdropper")') != 1:
+            raise SystemExit(f"ERROR: {fname} 의 lootdropper 개수가 바뀌었다 — 게임 코드를 다시 확인할 것")
+        base = tables[TABLE_ALIASES.get(cid, cid)]
+        for t in same_tables:
+            if tables.get(t) != base:
+                raise SystemExit(f"ERROR: {fname} 의 표 {t} 가 {cid} 의 평소 표와 달라졌다 — 상태별 전리품으로 실을 것")
 
     stale = sorted((set(VERIFIED) | set(MIXED_RANDOM)) - set(loot))
     if stale:
