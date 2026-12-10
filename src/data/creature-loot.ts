@@ -3,10 +3,10 @@
 
 /** 처치 전리품 한 줄: 아이템·확률(0~1)·그 확률로 떨어지는 개수(각각 따로 굴린다).
  *  pick 이 있으면 따로 굴리지 않고, pick 이 붙은 줄들 가운데 pick 개를 뽑는다 (chance = 가중치/합, AddRandomLoot)
- *  when 이 있으면 그 상태일 때만의 줄 — 그 상태에서는 when 없는 줄 대신 when 줄만 떨어진다 (#187, #191, #197, #200, #205, #207).
+ *  when 이 있으면 그 상태일 때만의 줄 — 그 상태에서는 when 없는 줄 대신 when 줄만 떨어진다 (#187, #191, #197, #200, #205, #207, #210).
  *  상태가 여럿이면(#204 성장 단계) 죽을 때의 상태 하나의 줄만 떨어진다.
  *  when 줄에 pick 이 있으면 그 상태의 줄들 안에서 뽑는다 */
-export type CreatureLootWhen = "nightmare" | "werepig" | "insane" | "ripe" | "stage2" | "stage3" | "hornbroken" | "nitre";
+export type CreatureLootWhen = "nightmare" | "werepig" | "insane" | "ripe" | "stage2" | "stage3" | "hornbroken" | "nitre" | "heavyfish";
 export type CreatureLootRow = { item: string; chance: number; count: number; pick?: number; when?: CreatureLootWhen };
 
 export const creatureLoot: Record<string, CreatureLootRow[]> = {
@@ -119,6 +119,22 @@ export const creatureLoot: Record<string, CreatureLootRow[]> = {
   babybeefalo: [{ item: "smallmeat", chance: 1, count: 3 }, { item: "beefalowool", chance: 1, count: 1 }, { item: "smallmeat", chance: 1, count: 4, when: "stage2" }, { item: "beefalowool", chance: 1, count: 2, when: "stage2" }, { item: "meat", chance: 1, count: 3, when: "stage3" }, { item: "beefalowool", chance: 1, count: 2, when: "stage3" }],
   gnarwail: [{ item: "fishmeat", chance: 1, count: 4 }, { item: "gnarwail_horn", chance: 1, count: 1 }, { item: "fishmeat", chance: 1, count: 4, when: "hornbroken" }],
   rocky: [{ item: "rocks", chance: 1, count: 2 }, { item: "meat", chance: 1, count: 1 }, { item: "flint", chance: 1, count: 2 }, { item: "nitre", chance: 1, count: 2, when: "nitre" }, { item: "rocks", chance: 1, count: 2, when: "nitre" }, { item: "meat", chance: 1, count: 1, when: "nitre" }, { item: "flint", chance: 1, count: 2, when: "nitre" }],
+  oceanfish_small_1_inv: [{ item: "fishmeat_small", chance: 1, count: 1 }, { item: "fishmeat", chance: 1, count: 1, when: "heavyfish" }],
+  oceanfish_small_2_inv: [{ item: "fishmeat_small", chance: 1, count: 1 }, { item: "fishmeat", chance: 1, count: 1, when: "heavyfish" }],
+  oceanfish_small_3_inv: [{ item: "fishmeat_small", chance: 1, count: 1 }, { item: "fishmeat", chance: 1, count: 1, when: "heavyfish" }],
+  oceanfish_small_4_inv: [{ item: "fishmeat_small", chance: 1, count: 1 }, { item: "fishmeat", chance: 1, count: 1, when: "heavyfish" }],
+  oceanfish_small_5_inv: [{ item: "corn_cooked", chance: 1, count: 1 }],
+  oceanfish_small_6_inv: [{ item: "plantmeat", chance: 1, count: 1 }],
+  oceanfish_small_7_inv: [{ item: "plantmeat", chance: 1, count: 1 }],
+  oceanfish_small_8_inv: [{ item: "fishmeat_small_cooked", chance: 1, count: 1 }, { item: "fishmeat_cooked", chance: 1, count: 1, when: "heavyfish" }],
+  oceanfish_small_9_inv: [{ item: "fishmeat_small", chance: 1, count: 1 }, { item: "fishmeat", chance: 1, count: 1, when: "heavyfish" }],
+  oceanfish_medium_1_inv: [{ item: "fishmeat", chance: 1, count: 1 }, { item: "fishmeat", chance: 1, count: 1, when: "heavyfish" }, { item: "fishmeat_small", chance: 1, count: 1, when: "heavyfish" }],
+  oceanfish_medium_2_inv: [{ item: "fishmeat", chance: 1, count: 1 }, { item: "fishmeat", chance: 1, count: 1, when: "heavyfish" }, { item: "fishmeat_small", chance: 1, count: 1, when: "heavyfish" }],
+  oceanfish_medium_3_inv: [{ item: "fishmeat", chance: 1, count: 1 }, { item: "fishmeat", chance: 1, count: 1, when: "heavyfish" }, { item: "fishmeat_small", chance: 1, count: 1, when: "heavyfish" }],
+  oceanfish_medium_4_inv: [{ item: "fishmeat", chance: 1, count: 1 }, { item: "fishmeat", chance: 1, count: 1, when: "heavyfish" }, { item: "fishmeat_small", chance: 1, count: 1, when: "heavyfish" }],
+  oceanfish_medium_5_inv: [{ item: "corn", chance: 1, count: 1 }],
+  oceanfish_medium_8_inv: [{ item: "fishmeat", chance: 1, count: 1 }, { item: "ice", chance: 1, count: 2 }, { item: "fishmeat", chance: 1, count: 1, when: "heavyfish" }, { item: "fishmeat_small", chance: 1, count: 1, when: "heavyfish" }, { item: "ice", chance: 1, count: 2, when: "heavyfish" }],
+  oceanfish_medium_9_inv: [{ item: "fishmeat", chance: 1, count: 1 }, { item: "fishmeat", chance: 1, count: 1, when: "heavyfish" }, { item: "fishmeat_small", chance: 1, count: 1, when: "heavyfish" }],
 };
 
 /** 전리품 아이템 이름 [en, ko] */
@@ -142,6 +158,8 @@ export const creatureLootNames: Record<string, [string, string]> = {
   charcoal: ["Charcoal", "숯"],
   cookiecuttershell: ["Cookie Cutter Shell", "과자틀소라 조가비"],
   coontail: ["Cat Tail", "고양이 꼬리"],
+  corn: ["Corn", "옥수수"],
+  corn_cooked: ["Popcorn", "팝콘"],
   crumbs: ["Cookie Crumbles", "과자 부스러기"],
   cursed_monkey_token: ["Accursed Trinket", "저주받은 보물"],
   cutgrass: ["Cut Grass", "풀 줄기"],
@@ -153,7 +171,9 @@ export const creatureLootNames: Record<string, [string, string]> = {
   feather_robin: ["Crimson Feather", "붉은 깃털"],
   feather_robin_winter: ["Azure Feather", "푸른 깃털"],
   fishmeat: ["Raw Fish", "날생선"],
+  fishmeat_cooked: ["Fish Steak", "생선 스테이크"],
   fishmeat_small: ["Fish Morsel", "생선 조각"],
+  fishmeat_small_cooked: ["Cooked Fish Morsel", "구운 생선 조각"],
   flint: ["Flint", "부싯돌"],
   froglegs: ["Frog Legs", "개구리 다리"],
   gears: ["Gears", "톱니바퀴"],

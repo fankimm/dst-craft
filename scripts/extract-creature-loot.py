@@ -242,6 +242,7 @@ FN_LOOT_FINGERPRINT: dict[str, str] = {
     "gnarwail.lua": "6810a6ec2740",
     "rocky.lua": "ec15025cd2d1",
     "bat_boss.lua": "2ba5b327c23b",
+    "oceanfish.lua": "cc12cc578fa0",
 }
 
 # 새 (#199): id → (깃털 가중치, 깃털 아이템, makebird 호출 정규식)
@@ -393,6 +394,51 @@ TOGGLE_LOOT: dict[str, tuple[str, str, str, str, str, str, list[str]]] = {
         r'local lootdropper = inst:AddComponent\("lootdropper"\)\s+lootdropper:SetLoot\(loot\)',
         r'return Prefab\("rocky", fn, assets, prefabs\)',
     ]),
+}
+
+
+# 바다 물고기 (#210): 물고기마다 정의 표(oceanfishdef.lua FISH_DEFS)의 loot / heavy_loot 를 읽는다.
+# oceanfish.lua (buildid 27075228): `for _, fish_def in pairs(FISH_DATA.fish) do MakeFish(fish_def) end` 가 물고기마다 두 prefab 을 만든다 —
+#   물속의 `<id>`(water_common, lootdropper 없음)와 잡아서 들고 있는 `<id>_inv`(inv_common, 스크랩북에 실리는 쪽).
+#   inv_common 은 murderable + lootdropper:SetLoot(fish_def.loot), heavy_loot 가 있으면 SetLootSetupFn(Inv_LootSetupFn) —
+#   Inv_LootSetupFn 은 weighable:GetWeightPercent() >= TUNING.WEIGHABLE_HEAVY_LOOT_WEIGHT_PERCENT(0.7) 이면 SetLoot(heavy_loot).
+#   무게 비율은 weighable.lua 가 Remap(weight, min_weight, max_weight, 0, 1) 로 낸다(그 물고기 종의 최소~최대 무게 사이 위치).
+#   체력이 없어 "처치"는 살해(ACTIONS.MURDER)다 — actions.lua 가 lootdropper:GenerateLoot() 을 불러 살해한 플레이어에게 준다
+#   (GenerateLoot 첫머리가 lootsetupfn 을 부른다). 산 채로 굽는 것(cooking_product)·상하는 것(perish_product)은 전리품이 아니라 싣지 않는다.
+#   인게임 "무거운" 물고기 판정(WEIGHABLE_HEAVY_WEIGHT_PERCENT 0.8)과 전리품 기준(0.7)은 다른 값이라 라벨에 '무거운'을 쓰지 않고 수치로 적는다.
+#   잉어 2종(oceanfish_medium_6·7)은 싣지 않는다 — 떼 가중치가 SpecialEventSetup(해맞이 이벤트) 안에서만 붙고, 그때 loot 도 MEDIUM_YOT 로 바뀐다.
+#   quagmire_pigeon 처럼 이벤트 전용은 싣지 않는 방침. 파일의 lootdropper 줄 전체는 FN_LOOT_FINGERPRINT 로 고정한다
+FISH_WHEN = "heavyfish"
+FISH_EVENT_ONLY = ["oceanfish_medium_6", "oceanfish_medium_7"]
+FISH_CHECKS: dict[str, list[str]] = {
+    "prefabs/oceanfish.lua": [
+        r'local FISH_DATA = require\("prefabs/oceanfishdef"\)',
+        r"local function Inv_LootSetupFn\(lootdropper\)\s+local inst = lootdropper\.inst\s+if inst\.components\.weighable ~= nil and\s+"
+        r"inst\.components\.weighable:GetWeightPercent\(\) >= TUNING\.WEIGHABLE_HEAVY_LOOT_WEIGHT_PERCENT\s+then\s+"
+        r"lootdropper:SetLoot\(inst\.fish_def\.heavy_loot\)\s+end\s+end",
+        r'inst:AddComponent\("murderable"\)\s+inst:AddComponent\("lootdropper"\)\s+inst\.components\.lootdropper:SetLoot\(fish_def\.loot\)\s+'
+        r"if fish_def\.heavy_loot ~= nil then\s+inst\.components\.lootdropper:SetLootSetupFn\(Inv_LootSetupFn\)\s+end",
+        r"weighable:Initialize\(fish_def\.weight_min, fish_def\.weight_max\)",
+        r'table\.insert\(fish_prefabs, Prefab\(data\.prefab\.\."_inv", function\(\) return inv_common\(data\) end\)\)',
+        r"for _, fish_def in pairs\(FISH_DATA\.fish\) do\s+MakeFish\(fish_def\)\s+end",
+    ],
+    "prefabs/oceanfishdef.lua": [
+        r"return \{fish = FISH_DEFS, school = SCHOOL_WEIGHTS, SpecialEventSetup = SpecialEventSetup\}",
+        r"local function SpecialEventSetup\(\)\s+if IsAny_YearOfThe_EventActive\(\) then\s+FISH_DEFS\.oceanfish_medium_6\.loot = LOOT\.MEDIUM_YOT",
+    ],
+    "components/weighable.lua": [
+        r"self\.weight_percent = \(self\.min_weight ~= nil and self\.max_weight ~= nil\) and math\.clamp\(Remap\(self\.weight or 0, self\.min_weight, self\.max_weight, 0, 1\), 0, 1\) or \.5",
+    ],
+    "components/lootdropper.lua": [
+        r"function LootDropper:GenerateLoot\(\)\s+local loots = \{\}\s+if self\.lootsetupfn then\s+self\.lootsetupfn\(self\)\s+end",
+    ],
+    "actions.lua": [
+        r"ACTIONS\.MURDER\.fn = function\(act\)\s+local murdered = act\.invobject or act\.target\s+"
+        r"if murdered ~= nil and \(murdered\.components\.health ~= nil or murdered\.components\.murderable ~= nil\) then",
+        r"if murdered\.components\.lootdropper ~= nil then\s+murdered\.causeofdeath = act\.doer\s+local pos = Vector3\(x, y, z\)\s+"
+        r"for i = 1, stacksize do\s+local loots = murdered\.components\.lootdropper:GenerateLoot\(\)\s+for k, v in pairs\(loots\) do\s+"
+        r"local loot = SpawnPrefab\(v\)\s+if loot ~= nil then\s+act\.doer\.components\.inventory:GiveItem\(loot, nil, pos\)",
+    ],
 }
 
 
@@ -939,6 +985,65 @@ def main() -> None:
             else:
                 state_rows.setdefault(cid, []).extend((i, 1.0, n, w, None) for i, n in g11.items())
 
+    # 11) 바다 물고기 (#210) — oceanfishdef.lua 의 물고기별 loot / heavy_loot
+    if not re.search(r"^\s*WEIGHABLE_HEAVY_LOOT_WEIGHT_PERCENT = 0\.7,", tuning, re.M):
+        raise SystemExit("ERROR: tuning.lua 의 WEIGHABLE_HEAVY_LOOT_WEIGHT_PERCENT 가 0.7 이 아니다 — labels.ts creatureLootWhen·creatureLootWhenNote.heavyfish 의 '70%'를 같이 고칠 것")
+    for rel, pats in FISH_CHECKS.items():
+        ftext = re.sub(r"--[^\n]*", "", re.sub(r"--\[\[.*?\]\]", "", (SNAPSHOT / "scripts" / rel).read_text(encoding="utf-8", errors="replace"), flags=re.S))
+        for pat in pats:
+            if len(re.findall(pat, ftext)) != 1:
+                raise SystemExit(f"ERROR: {rel} 에서 바다 물고기 전리품의 코드 연결이 바뀌었다 ({pat}) — 게임 코드를 다시 확인할 것")
+    if "oceanfish.lua" not in FN_LOOT_FINGERPRINT:
+        raise SystemExit("ERROR: oceanfish.lua 의 지문이 없다")
+    fdef = re.sub(r"--[^\n]*", "", re.sub(r"--\[\[.*?\]\]", "", sources["oceanfishdef.lua"], flags=re.S))
+
+    def fish_tables(name: str) -> dict[str, list[str]]:
+        m = re.findall(r"^local %s = \{\n(.*?)^\}" % name, fdef, re.M | re.S)
+        if len(m) != 1:
+            raise SystemExit(f"ERROR: oceanfishdef.lua 의 local {name} 표를 못 읽었다")
+        out: dict[str, list[str]] = {}
+        for line in m[0].splitlines():
+            if not line.strip():
+                continue
+            e = re.fullmatch(r"\s*(\w+)\s*=\s*\{((?:\s*\"\w+\"\s*,?)+)\s*\},?\s*", line)
+            if not e or e.group(1) in out:
+                raise SystemExit(f"ERROR: oceanfishdef.lua {name} 의 줄을 못 읽었다: {line.strip()}")
+            out[e.group(1)] = re.findall(r'"(\w+)"', e.group(2))
+        return out
+
+    fish_loot, fish_heavy = fish_tables("LOOT"), fish_tables("HEAVY_LOOT")
+    fish_defs = re.findall(r'^\t(oceanfish_\w+) = \{[^\n]*\n\t\tprefab = "(\w+)",\n(.*?)^\t\},', fdef, re.M | re.S)
+    fish_ids = [d[0] for d in fish_defs]
+    want_fish = sorted(c[: -len("_inv")] for c in creatures if c.startswith("oceanfish_"))
+    if sorted(fish_ids) != want_fish or len(fish_ids) != len(set(fish_ids)) or any(not c.endswith("_inv") for c in creatures if c.startswith("oceanfish_")):
+        raise SystemExit(f"ERROR: oceanfishdef.lua 의 물고기 정의 {sorted(fish_ids)} 가 스크랩북 물고기 {want_fish} 와 다르다")
+    # 정의 밖에서 loot 를 바꾸는 곳은 SpecialEventSetup 의 잉어 2종뿐이어야 하고, 잉어는 그 함수 밖에서 떼 가중치를 받지 않아야 한다
+    reassigned = sorted(re.findall(r"FISH_DEFS\.(\w+)\.(?:heavy_)?loot\s*=", fdef))
+    if reassigned != sorted(FISH_EVENT_ONLY * 2) or len(re.findall(r"\b(?:heavy_)?loot\s*=", fdef)) != sum(1 + ("heavy_loot = " in d[2]) for d in fish_defs) + 4:
+        raise SystemExit(f"ERROR: oceanfishdef.lua 에서 loot 를 바꾸는 곳이 달라졌다 ({reassigned}) — 게임 코드를 다시 확인할 것")
+    before_event = fdef[: fdef.index("local function SpecialEventSetup()")]
+    for fid in FISH_EVENT_ONLY:
+        # 정의 3곳(키·prefab·build) 말고는 이벤트 함수 밖에 나오지 않아야 한다
+        if fid not in fish_ids or len(re.findall(r"\b%s\b" % fid, before_event)) != 3:
+            raise SystemExit(f"ERROR: {fid} 가 이벤트 밖에서도 쓰인다 — 이벤트 전용이 아니게 됐는지 게임 코드를 다시 확인할 것")
+    for fid, prefab, body in fish_defs:
+        lk, hk = re.findall(r"^\t\tloot = LOOT\.(\w+),", body, re.M), re.findall(r"^\t\theavy_loot = HEAVY_LOOT\.(\w+),", body, re.M)
+        if prefab != fid or len(lk) != 1 or len(hk) > 1 or lk[0] not in fish_loot or (hk and hk[0] not in fish_heavy) or len(re.findall(r"loot\s*=", body)) != 1 + len(hk):
+            raise SystemExit(f"ERROR: oceanfishdef.lua {fid} 의 loot / heavy_loot 를 못 읽었다")
+        cid = fid + "_inv"
+        if fid in FISH_EVENT_ONLY:
+            continue
+        if cid in loot or cid in state_rows:
+            raise SystemExit(f"ERROR: {cid} 가 이미 다른 경로로 실렸다")
+        for key, src, w in ((lk[0], fish_loot, None),) + (((hk[0], fish_heavy, FISH_WHEN),) if hk else ()):
+            g12: "OrderedDict[str, int]" = OrderedDict()
+            for i in src[key]:
+                g12[i] = g12.get(i, 0) + 1
+            if w is None:
+                loot[cid] = [(i, 1.0, n, None) for i, n in g12.items()]
+            else:
+                state_rows[cid] = [(i, 1.0, n, w, None) for i, n in g12.items()]
+
     # VERIFIED_CHECKS (#209) — 확인했던 코드 모양이 그대로인지
     for cid, (fname, checks, same_tables, (sgname, sgchecks)) in VERIFIED_CHECKS.items():
         if cid not in VERIFIED or cid not in loot or fname not in FN_LOOT_FINGERPRINT:
@@ -984,10 +1089,10 @@ def main() -> None:
         "",
         "/** 처치 전리품 한 줄: 아이템·확률(0~1)·그 확률로 떨어지는 개수(각각 따로 굴린다).",
         " *  pick 이 있으면 따로 굴리지 않고, pick 이 붙은 줄들 가운데 pick 개를 뽑는다 (chance = 가중치/합, AddRandomLoot)",
-        " *  when 이 있으면 그 상태일 때만의 줄 — 그 상태에서는 when 없는 줄 대신 when 줄만 떨어진다 (#187, #191, #197, #200, #205, #207).",
+        " *  when 이 있으면 그 상태일 때만의 줄 — 그 상태에서는 when 없는 줄 대신 when 줄만 떨어진다 (#187, #191, #197, #200, #205, #207, #210).",
         " *  상태가 여럿이면(#204 성장 단계) 죽을 때의 상태 하나의 줄만 떨어진다.",
         " *  when 줄에 pick 이 있으면 그 상태의 줄들 안에서 뽑는다 */",
-        "export type CreatureLootWhen = \"nightmare\" | \"werepig\" | \"insane\" | \"ripe\" | \"stage2\" | \"stage3\" | \"hornbroken\" | \"nitre\";",
+        "export type CreatureLootWhen = \"nightmare\" | \"werepig\" | \"insane\" | \"ripe\" | \"stage2\" | \"stage3\" | \"hornbroken\" | \"nitre\" | \"heavyfish\";",
         "export type CreatureLootRow = { item: string; chance: number; count: number; pick?: number; when?: CreatureLootWhen };",
         "",
         "export const creatureLoot: Record<string, CreatureLootRow[]> = {",
