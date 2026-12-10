@@ -387,6 +387,7 @@ export const creatureLootWhen = {
   stage3: { en: "3rd growth stage", ko: "세 번째 성장 단계" },
   hornbroken: { en: "Broken horn", ko: "뿔이 부러졌을 때" },
   nitre: { en: "Nitre grown", ko: "초석이 자랐을 때" },
+  heavyfish: { en: "Weight 70% or more", ko: "무게 70% 이상" },
 } as const;
 // stage2·stage3 (#204) — 새끼 비팔로. growable 단계 toddler·teen 에 인게임 이름이 없어 순서로 적는다.
 //   '1~5일'은 tuning.lua BABYBEEFALO_GROW_TIME(3일±2일) — 바뀌면 extract-creature-loot.py 가 exit 1
@@ -419,6 +420,12 @@ export const creatureLootWhenNote = {
     nitre: {
       en: "Nitre grows on a Rock Lobster once acid rain has filled its acid level halfway, and dissolves again when ordinary rain washes the acid level back down to zero. Lines marked “Nitre grown” apply when it is killed in that state — they drop instead of the unmarked lines, not on top of them. Mining it out of its shell while the Nitre is grown knocks 2 Nitre off right there and returns it to normal.",
       ko: "돌가재는 산성비를 맞아 산성도가 절반 이상 차면 몸에 초석이 자라고, 보통 비에 산성도가 0까지 씻겨 내려가면 초석이 녹아 없어져요. '초석이 자랐을 때'로 표시된 줄은 그 상태의 개체를 처치했을 때의 전리품이에요. 표시 없는 줄에 더해지는 게 아니라 그 대신 떨어져요. 초석이 자란 채 껍데기에 숨은 돌가재를 다 캐면 그 자리에서 초석 2개가 떨어지고 평소 상태로 돌아가요.",
+    },
+    // heavyfish (#210) — 바다 물고기. '70%'는 tuning.lua WEIGHABLE_HEAVY_LOOT_WEIGHT_PERCENT(0.7) — 바뀌면 extract-creature-loot.py 가 exit 1.
+    //   인게임 "무거운" 판정(0.8)과 다른 값이라 '무거운'이라 쓰지 않는다. 살해 = STRINGS.ACTIONS.MURDER
+    heavyfish: {
+      en: "Ocean fish have no health — these are what you get when you Murder one in your inventory. Lines marked “Weight 70% or more” apply when the fish's weight is at least 70% of the way from its species' lightest to its heaviest possible weight. They drop instead of the unmarked lines, not on top of them.",
+      ko: "바다 물고기는 체력이 없어서, 소지품에서 '살해'했을 때 얻는 전리품이에요. '무게 70% 이상'으로 표시된 줄은 그 물고기의 무게가 같은 종의 가장 가벼운 무게와 가장 무거운 무게 사이에서 70% 지점 이상일 때의 전리품이에요. 표시 없는 줄에 더해지는 게 아니라 그 대신 얻어요.",
     },
     ripe: {
       en: "Lines marked “Ripe” apply when it is killed after it has ripened — it ripens when it wakes from an undisturbed nap beside a hot enough heat source, and goes back when it naps without one. They drop instead of the unmarked lines, not on top of them.",
