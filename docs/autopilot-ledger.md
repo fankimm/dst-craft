@@ -32,6 +32,12 @@
 
 ## 기록
 
+### 2026-12-10 · #210 · v0.55.24 · feature
+바다 물고기 16종의 전리품(소지품에서 살해했을 때) — `oceanfishdef.lua`의 물고기별 loot, 무게 비율 70% 이상이면 heavy_loot(상태 키 `heavyfish`). 잉어 2종은 해맞이 이벤트 전용이라 제외. 추출기에 `FISH_CHECKS`(oceanfish.lua·weighable·lootdropper·actions.lua MURDER 경로 정규식 + lootdropper 줄 지문 + tuning 0.7 검사). #145 26단계, 전리품 109 → 125종.
+- 피드백: 없음 (#145의 `1786706814363-hl9jum`은 #149 때 답변 완료)
+- git 밖 변경: 없음
+- DB 변경: 없음
+
 ### 2026-12-10 · #209 · v0.55.23 · feature
 사냥개 바틸리스크(bat_boss) 처치 전리품 — 박쥐 모자 1. 파일에 섞인 다른 전리품 경로는 먹빛 변종 전용임을 확인해 `VERIFIED`에 넣고, 새 `VERIFIED_CHECKS`로 코드 모양(정규식·지문·산성 주입 표 동일성·SGbat 죽음 경로)을 고정. #145 25단계, 전리품 108 → 109종.
 - 피드백: 없음 (#145의 `1786706814363-hl9jum`은 #149 때 답변 완료)
