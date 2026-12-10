@@ -243,6 +243,7 @@ FN_LOOT_FINGERPRINT: dict[str, str] = {
     "rocky.lua": "ec15025cd2d1",
     "bat_boss.lua": "2ba5b327c23b",
     "oceanfish.lua": "cc12cc578fa0",
+    "wobster.lua": "5a7e2c7a3cd2",
 }
 
 # 새 (#199): id → (깃털 가중치, 깃털 아이템, makebird 호출 정규식)
@@ -440,6 +441,33 @@ FISH_CHECKS: dict[str, list[str]] = {
         r"local loot = SpawnPrefab\(v\)\s+if loot ~= nil then\s+act\.doer\.components\.inventory:GiveItem\(loot, nil, pos\)",
     ],
 }
+
+
+# 왑스터 (#211): 땅 위의 왑스터 2종. 전리품은 정의 표(WOBSTER_FISH_DEF / MOONGLASS_WOBSTER_FISH_DEF)의 loot 한 개다.
+# wobster.lua (buildid 27075228): base_land_wobster(build, nameoverride, fish_def, fadeout, cook_product) 가
+#   inst.fish_def = fish_def, murderable + lootdropper:SetLoot(inst.fish_def.loot), inst._fades_out = fadeout 을 건다.
+#   SGwobsterland.lua death: _fades_out(달 왑스터)이면 lootdropper:DropLoot, 아니면(왑스터) animover 에서 fish_def.loot[1] 을 그 자리에 놓는다
+#   — 어느 쪽이든 loot 한 개. 소지품에서 살해하면 actions.lua MURDER → GenerateLoot (FISH_CHECKS 가 고정) 로 같은 것을 받는다.
+#   정의 표에 heavy_loot 가 없고 SetLootSetupFn 도 없어 무게와 무관하다. 물속 쪽(wobster_sheller·wobster_moonglass)은 lootdropper 가 없다.
+#   산 채로 굽는 것(cook_product)·상하는 것은 전리품이 아니라 싣지 않는다. 파일의 lootdropper 줄 전체는 FN_LOOT_FINGERPRINT 로 고정한다
+# id → (생성 함수, 정의 표 변수, fadeout)
+WOBSTER_DEFS: dict[str, tuple[str, str, str]] = {
+    "wobster_sheller_land": ("wobster_land", "WOBSTER_FISH_DEF", "false"),
+    "wobster_moonglass_land": ("moonglass_land", "MOONGLASS_WOBSTER_FISH_DEF", "true"),
+}
+WOBSTER_CHECKS: list[str] = [
+    r"local function base_land_wobster\(build_name, nameoverride, fish_def, fadeout, cook_product\)",
+    r"inst\.fish_def = fish_def\s+inst:AddComponent\(\"locomotor\"\)\s+inst\.components\.locomotor\.runspeed = TUNING\.WOBSTER\.SPEED\.GROUND",
+    r'inst:AddComponent\("murderable"\)\s+inst:AddComponent\("lootdropper"\)\s+inst\.components\.lootdropper:SetLoot\(inst\.fish_def\.loot\)',
+    r"inst\.components\.health\.nofadeout = not fadeout\s+inst\._fades_out = fadeout",
+    r'inst:SetStateGraph\("SGwobsterland"\)',
+]
+WOBSTER_SG_CHECKS: list[str] = [
+    r'name = "death",\s+tags = \{"busy"\},\s+onenter = function\(inst\)\s+inst\.components\.locomotor:StopMoving\(\)\s+inst\.AnimState:PlayAnimation\("death"\)\s+'
+    r"RemovePhysicsColliders\(inst\)\s+if inst\._fades_out then\s+inst\.components\.lootdropper:DropLoot\(inst:GetPosition\(\)\)\s+end\s+end,",
+    r'EventHandler\("animover", function\(inst\)\s+if not inst\._fades_out then\s+local loot_prefab = inst\.fish_def\.loot\[1\]\s+'
+    r"SpawnPrefab\(loot_prefab\)\.Transform:SetPosition\(inst\.Transform:GetWorldPosition\(\)\)\s+inst:Remove\(\)\s+end\s+end\),",
+]
 
 
 def parse_random(fname: str, text: str) -> list[tuple[str, float, int, int]]:
@@ -1043,6 +1071,32 @@ def main() -> None:
                 loot[cid] = [(i, 1.0, n, None) for i, n in g12.items()]
             else:
                 state_rows[cid] = [(i, 1.0, n, w, None) for i, n in g12.items()]
+
+    # 12) 왑스터 (#211) — wobster.lua 정의 표의 loot 한 개
+    wtext = re.sub(r"--[^\n]*", "", sources["wobster.lua"])
+    wsg = re.sub(r"--[^\n]*", "", (SNAPSHOT / "scripts/stategraphs/SGwobsterland.lua").read_text(encoding="utf-8", errors="replace"))
+    for src, pats, body in (("wobster.lua", WOBSTER_CHECKS, wtext), ("SGwobsterland.lua", WOBSTER_SG_CHECKS, wsg)):
+        for pat in pats:
+            if len(re.findall(pat, body)) != 1:
+                raise SystemExit(f"ERROR: {src} 에서 왑스터 전리품의 코드 연결이 바뀌었다 ({pat}) — 게임 코드를 다시 확인할 것")
+    if "wobster.lua" not in FN_LOOT_FINGERPRINT or wsg.count("lootdropper") != 1 or len(re.findall(r"\bloot\b", wsg)) != 1:
+        raise SystemExit("ERROR: wobster.lua 의 지문이 없거나 SGwobsterland.lua 의 전리품 경로가 늘었다 — 게임 코드를 다시 확인할 것")
+    if sorted(c for c in creatures if c.startswith("wobster_")) != sorted(WOBSTER_DEFS) or len(re.findall(r"\bbase_land_wobster\(", wtext)) != 1 + len(WOBSTER_DEFS):
+        raise SystemExit("ERROR: 스크랩북의 왑스터나 base_land_wobster 를 부르는 곳이 WOBSTER_DEFS 와 다르다 — 게임 코드를 다시 확인할 것")
+    if len(re.findall(r"\b(?:heavy_)?loot\s*=", wtext)) != len(WOBSTER_DEFS) or "heavy_loot" in wtext:
+        raise SystemExit("ERROR: wobster.lua 에서 loot 를 정하는 곳이 달라졌다 — 게임 코드를 다시 확인할 것")
+    for cid, (ctor, var, fadeout) in WOBSTER_DEFS.items():
+        if cid in loot or cid in state_rows:
+            raise SystemExit(f"ERROR: {cid} 가 이미 다른 경로로 실렸다")
+        d = re.findall(r"^local %s =\s*\{\n(.*?)^\}" % var, wtext, re.M | re.S)
+        call = re.findall(r'^local function %s\(\)\s+local inst = base_land_wobster\("\w+", "\w+", %s, %s[,)]' % (ctor, var, fadeout), wtext, re.M)
+        reg = re.findall(r'Prefab\("%s", %s,' % (cid, ctor), wtext)
+        if len(d) != 1 or len(call) != 1 or len(reg) != 1:
+            raise SystemExit(f"ERROR: wobster.lua 에서 {cid} 의 정의({var})·생성 함수({ctor})·등록을 못 읽었다")
+        wl = re.findall(r'^\s*loot = \{"(\w+)"\},$', d[0], re.M)
+        if len(wl) != 1 or len(re.findall(r"loot", d[0])) != 1:
+            raise SystemExit(f"ERROR: wobster.lua {var} 의 loot 가 아이템 한 개가 아니다 — SGwobsterland 는 loot[1] 만 놓는다. 게임 코드를 다시 확인할 것")
+        loot[cid] = [(wl[0], 1.0, 1, None)]
 
     # VERIFIED_CHECKS (#209) — 확인했던 코드 모양이 그대로인지
     for cid, (fname, checks, same_tables, (sgname, sgchecks)) in VERIFIED_CHECKS.items():

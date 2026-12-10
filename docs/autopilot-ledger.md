@@ -32,6 +32,12 @@
 
 ## 기록
 
+### 2026-12-11 · #211 · v0.55.25 · feature
+왑스터 2종(왑스터·달 왑스터)의 처치 전리품 — `wobster.lua` 정의 표의 loot 한 개(죽은 왑스터 / 달 파편). 추출기에 `WOBSTER_DEFS`·`WOBSTER_CHECKS`·`WOBSTER_SG_CHECKS`(base_land_wobster 의 SetLoot 연결, SGwobsterland death 경로 정규식 + lootdropper 줄 지문). #145 27단계, 전리품 125 → 127종.
+- 피드백: 없음 (#145의 `1786706814363-hl9jum`은 #149 때 답변 완료)
+- git 밖 변경: 없음
+- DB 변경: 없음
+
 ### 2026-12-10 · #210 · v0.55.24 · feature
 바다 물고기 16종의 전리품(소지품에서 살해했을 때) — `oceanfishdef.lua`의 물고기별 loot, 무게 비율 70% 이상이면 heavy_loot(상태 키 `heavyfish`). 잉어 2종은 해맞이 이벤트 전용이라 제외. 추출기에 `FISH_CHECKS`(oceanfish.lua·weighable·lootdropper·actions.lua MURDER 경로 정규식 + lootdropper 줄 지문 + tuning 0.7 검사). #145 26단계, 전리품 109 → 125종.
 - 피드백: 없음 (#145의 `1786706814363-hl9jum`은 #149 때 답변 완료)
