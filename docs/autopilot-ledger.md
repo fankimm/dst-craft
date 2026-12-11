@@ -32,6 +32,12 @@
 
 ## 기록
 
+### 2026-12-12 · #214 · v0.56.2 · bugfix
+요리솥 재료에 바다 물고기 14종 추가 — 게임 `cooking.lua`는 `oceanfishdef`의 물고기 전부를 재료로 등록하는데 사이트엔 옥수수 물고기 2종만 있었다. 값은 `ocean-fish.ts`(추출기 생성)와 같고 이름은 `creature-names.ts`. `extract-ocean-fish.py`가 이제 빠진 물고기가 있으면 exit 1. 요리솥 시뮬레이터 재료 목록에 뜨고 `/ingredient/<slug>`(ko 포함) 페이지 14개가 생긴다. `cookpot-reachable.ts` 재생성.
+- 피드백: 없음
+- git 밖 변경: 없음
+- DB 변경: 없음
+
 ### 2026-12-11 · #213 · v0.56.1 · bugfix
 요리솥 재료 데이터 대조 검사 `scripts/check-cookpot-ingredients.py`(cooking.lua `AddIngredientValues` 전체 ↔ `cookpot-ingredients.ts`, sync 파이프라인 포함)와 그 검사가 찾은 누락 재료 3종 — 열샘(`mitegland`, 고기 0.5·괴물 0.5)·익힌 열샘·영양 블록(`wx78_foodbrick`, 못 먹는 것 1). 요리솥 시뮬레이터 재료 목록에 뜨고 `/ingredient/heat-gland`·`/ingredient/nutribrick`(ko 포함) 페이지가 생긴다. `cookpot-reachable.ts` 재생성. 기존 재료의 태그 값은 전부 게임과 일치했다.
 - 피드백: 없음
