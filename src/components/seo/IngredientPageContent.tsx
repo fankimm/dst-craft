@@ -27,7 +27,7 @@ import { DataSourceNote, FaqSection, faqLd, type FaqEntry } from "./list-schema"
 const SITE_URL = "https://www.dstcraft.com";
 
 /** 요리솥 태그 표기 — 한국어는 요리 탭 조건 표기(`CookingApp`의 reqTagTranslations)와 같은 낱말을 쓴다 */
-const TAG_LABELS: Partial<Record<IngredientTag, [string, string]>> = {
+export const TAG_LABELS: Partial<Record<IngredientTag, [string, string]>> = {
   meat: ["Meat", "고기"],
   fish: ["Fish", "생선"],
   veggie: ["Veggie", "채소"],

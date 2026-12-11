@@ -15,6 +15,26 @@ interface Release {
 
 const releases: Release[] = [
   {
+    version: "0.56.0",
+    date: "2026-12-11",
+    dev: [
+      "ocean-fish (#212, #145 28단계): scripts/extract-ocean-fish.py → src/data/ocean-fish.ts — oceanfishdef.lua FISH_DEFS 의 weight_min/max·schoolmin/max·cooking_product·perish_product·cooker_ingredient_value, heavyLootWeight 는 WEIGHABLE_HEAVY_LOOT_WEIGHT_PERCENT(0.7) 에 닿는 가장 가벼운 무게. oceanfish.lua·weighable.lua·schoolspawner.lua·cooking.lua 코드 경로 정규식 고정. sync-game-data.sh 에 단계 추가",
+      "creature-slug.ts: ocean-fish 데이터가 있는 물고기는 체력·공격력·설명이 없어도 /creature/<slug> 생성 (16종 × ko/en)",
+      "CreaturePageContent: 낚시 정보 섹션(fishFacts), 메타 제목·설명에 무게. IngredientPageContent 의 TAG_LABELS export",
+      "fix cookpot-ingredients.ts: oceanfish_small_5_inv·oceanfish_medium_5_inv 태그 fish·meat → veggie 1 (게임 값), small_5 영문 이름 Corn Cod → Popperfish. cookpot-reachable.ts 재생성. 추출기가 이 파일의 물고기 태그를 게임 값과 대조(다르면 exit 1)",
+    ],
+    changes: {
+      ko: [
+        "바다 물고기 16종에 상세 페이지가 생겼어요. 무게 범위, 더 큰 고기를 주는 기준 무게, 한 떼의 마릿수, 구웠을 때·상했을 때 바뀌는 것, 요리솥 태그 값을 볼 수 있어요.",
+        "요리솥 시뮬레이터에서 강냉이복어와 옥수수대구가 생선·고기로 계산되던 것을 게임과 같이 채소 1로 바로잡았어요. 강냉이복어의 영문 이름도 Popperfish로 고쳤어요.",
+      ],
+      en: [
+        "Ocean fish now have their own pages (16 species): weight range, the weight at which they give bigger meat, school size, what they turn into when cooked or spoiled, and Crock Pot values.",
+        "Crock Pot simulator: Popperfish and Corn Cod were counted as fish and meat; they now count as 1 veggie, as in the game. Popperfish also had the wrong English name.",
+      ],
+    },
+  },
+  {
     version: "0.55.25",
     date: "2026-12-11",
     dev: [

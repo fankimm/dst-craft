@@ -32,6 +32,12 @@
 
 ## 기록
 
+### 2026-12-11 · #212 · v0.56.0 · feature
+바다 물고기 16종에 생물 상세 페이지(`/creature/<slug>`·`/ko/creature/<slug>`) — 새 추출기 `scripts/extract-ocean-fish.py` → `src/data/ocean-fish.ts`(무게 범위·묵직한 전리품 기준 무게·떼 크기·굽기/부패 결과·요리솥 값), sync 파이프라인 포함. 같이 바로잡은 데이터(bugfix 성격 — 되돌릴 때 이 부분은 유지 권장): `cookpot-ingredients.ts`의 강냉이복어·옥수수대구 요리솥 태그가 fish·meat 로 잘못 적혀 있던 것을 게임 값 veggie 1 로, 강냉이복어 영문 이름 "Corn Cod" → "Popperfish". `cookpot-reachable.ts` 재생성. 이름이 풀리면서 두 물고기의 `/ingredient/<slug>` 페이지도 새로 생긴다. #145 28단계.
+- 피드백: 없음
+- git 밖 변경: 없음
+- DB 변경: 없음
+
 ### 2026-12-11 · #211 · v0.55.25 · feature
 왑스터 2종(왑스터·달 왑스터)의 처치 전리품 — `wobster.lua` 정의 표의 loot 한 개(죽은 왑스터 / 달 파편). 추출기에 `WOBSTER_DEFS`·`WOBSTER_CHECKS`·`WOBSTER_SG_CHECKS`(base_land_wobster 의 SetLoot 연결, SGwobsterland death 경로 정규식 + lootdropper 줄 지문). #145 27단계, 전리품 125 → 127종.
 - 피드백: 없음 (#145의 `1786706814363-hl9jum`은 #149 때 답변 완료)
