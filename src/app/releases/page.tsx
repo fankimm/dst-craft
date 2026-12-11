@@ -15,6 +15,22 @@ interface Release {
 
 const releases: Release[] = [
   {
+    version: "0.56.2",
+    date: "2026-12-12",
+    dev: [
+      "cookpot-ingredients.ts (#214): 바다 물고기 14종(oceanfish_small_1~4·6~9, oceanfish_medium_1~4·8·9 의 _inv) 추가 — cooking.lua 가 oceanfishdef.fish 를 돌며 전부 재료로 등록한다. 태그는 ocean-fish.ts(추출기 생성) 값, 이름은 creature-names.ts. cookpot-reachable.ts 재생성. /ingredient/<slug> (ko/en) 14개 생성",
+      "scripts/extract-ocean-fish.py: cookpot-ingredients.ts 에 빠진 물고기가 있으면 exit 1 (기존엔 실린 물고기의 값만 대조). docs/key-paths.md: 재료를 추가한 뒤 cookpot-reachable 재생성은 NODE_ENV=production 으로",
+    ],
+    changes: {
+      ko: [
+        "요리솥 시뮬레이터에 바다 물고기 14종을 재료로 넣었어요 — 작은 물고기는 고기 0.5 · 생선 0.5, 큰 물고기는 고기 1 · 생선 1, 빙돔은 여기에 얼음 1이 더 붙어요. 물고기마다 재료 페이지도 생겼어요.",
+      ],
+      en: [
+        "Crock Pot simulator: added 14 ocean fish as ingredients — small fish count as 0.5 meat + 0.5 fish, medium fish as 1 meat + 1 fish, and Ice Bream adds 1 frozen on top. Each fish also has an ingredient page.",
+      ],
+    },
+  },
+  {
     version: "0.56.1",
     date: "2026-12-11",
     dev: [
