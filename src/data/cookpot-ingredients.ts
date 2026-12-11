@@ -1,6 +1,6 @@
 // ---------------------------------------------------------------------------
 // Crock Pot Simulator — Ingredient Data
-// Extracted from DST cooking.lua
+// Extracted from DST cooking.lua — 손으로 관리. 게임과 다르면 scripts/check-cookpot-ingredients.py 가 exit 1 (#213)
 // ---------------------------------------------------------------------------
 
 export type IngredientTag =
@@ -77,6 +77,7 @@ const baseIngredients: CookpotIngredient[] = [
   { id: "trunk_cooked", name: "Cooked Koalefant Trunk", nameKo: "코알라판트 코 스테이크", tags: { meat: 1 }, category: "meats" },
   { id: "plantmeat", name: "Leafy Meat", nameKo: "풀고기", tags: { meat: 1 }, category: "meats" },
   { id: "plantmeat_cooked", name: "Cooked Leafy Meat", nameKo: "구운 풀고기", tags: { meat: 1 }, category: "meats" },
+  { id: "mitegland", name: "Heat Gland", nameKo: "열샘", tags: { meat: 0.5, monster: 0.5 }, category: "meats", cookable: true },
 
   // === Fish ===
   { id: "eel", name: "Eel", nameKo: "장어", tags: { fish: 1, meat: 0.5 }, category: "fish", cookable: true },
@@ -113,6 +114,7 @@ const baseIngredients: CookpotIngredient[] = [
   { id: "milkywhites", name: "Milky Whites", nameKo: "우유빛 흰자위", tags: { dairy: 1 }, category: "misc" },
   { id: "nightmarefuel", name: "Nightmare Fuel", nameKo: "악몽 연료", tags: { inedible: 1, magic: 1 }, category: "misc" },
   { id: "boneshard", name: "Bone Shards", nameKo: "뼛조각", tags: { inedible: 1 }, category: "misc" },
+  { id: "wx78_foodbrick", name: "Nutribrick", nameKo: "영양 블록", tags: { inedible: 1 }, category: "misc" },
   { id: "refined_dust", name: "Collected Dust", nameKo: "먼지 덩어리", tags: { decoration: 2 }, category: "misc" },
   // dryable 플래그를 켜지 말 것 — 말린 형태는 아래 "Dried-only ingredients"에 명시 등록됨 (중복 방지, #69)
   { id: "forgetmelots", name: "Forget-Me-Lots", nameKo: "건망초", tags: { decoration: 1 }, category: "misc" },
@@ -155,6 +157,7 @@ const cookedNameKoMap: Record<string, string> = {
   fishmeat_small_cooked: "구운 생선 조각",
   kelp_cooked: "익힌 다시마 잎",
   mandrake_cooked: "맨드레이크 구이",
+  mitegland_cooked: "익힌 열샘",
 };
 
 const driedNameKoMap: Record<string, string> = {
@@ -168,6 +171,7 @@ const driedNameKoMap: Record<string, string> = {
 // Images that do NOT exist for cooked variants — use base image
 const missingCookedImages = new Set([
   "pondeel_cooked",
+  "mitegland_cooked",
 ]);
 
 function generateVariants(bases: CookpotIngredient[]): CookpotIngredient[] {
