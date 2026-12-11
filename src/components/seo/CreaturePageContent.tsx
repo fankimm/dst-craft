@@ -16,6 +16,9 @@ import { buildRelated, lootRows, RelatedChip } from "./CreaturesCatalogContent";
 import { LootCard, chancePercent } from "./LootCard";
 import { creatureLoot } from "@/data/creature-loot";
 import { materialHref } from "@/lib/catalog-slug";
+import { HEAVY_LOOT_WEIGHT_PERCENT, oceanFish } from "@/data/ocean-fish";
+import type { IngredientTag } from "@/data/cookpot-ingredients";
+import { TAG_LABELS } from "./IngredientPageContent";
 
 /**
  * 스크랩북 생물 상세 페이지 (/creature/<slug>, /ko/creature/<slug>) — #160, #145 2단계.
@@ -43,6 +46,42 @@ function load(slug: string, lang: SeoLang) {
     subcatLabel: subcat ? creatureSubcatNames[subcat][idx] : undefined,
     image: imageOf(id),
     special: (lang === "ko" ? stats.specialinfo_ko : stats.specialinfo_en) ?? stats.specialinfo_en ?? "",
+  };
+}
+
+/** 무게 표기 — 게임은 소수 둘째 자리까지 보여 준다 (weighable.lua SetWeight) */
+const weightText = (w: number) => w.toFixed(2);
+
+/**
+ * 바다 물고기의 낚시 수치 행 (#212) — `ocean-fish.ts`(oceanfishdef.lua)에 있는 물고기만.
+ * '묵직한 전리품 기준'은 전리품이 실제로 무게에 따라 달라지는 물고기(heavyfish 줄이 있음)에만 넣는다.
+ */
+function fishFacts(id: string, lang: SeoLang, routePrefix: string, hasHeavyLoot: boolean) {
+  const f = oceanFish[id];
+  if (!f) return undefined;
+  const idx = lang === "ko" ? 1 : 0;
+  const one = (item: string) => {
+    const [entry] = buildRelated([item], lang, routePrefix);
+    if (!entry) throw new Error(`[creature page] ocean fish product ${item} has no name`);
+    return entry;
+  };
+  const tags = Object.entries(f.tags).map(([tag, value]) => {
+    const label = TAG_LABELS[tag as IngredientTag];
+    if (!label) throw new Error(`[creature page] ocean fish tag ${tag} has no label`);
+    return `${label[idx]} ${value}`;
+  });
+  return {
+    weight: `${weightText(f.weight[0])} – ${weightText(f.weight[1])}`,
+    weightShort: `${weightText(f.weight[0])}–${weightText(f.weight[1])}`,
+    heavy: hasHeavyLoot
+      ? L.fishHeavyLootValue[lang]
+          .replace("{w}", weightText(f.heavyLootWeight))
+          .replace("{p}", String(Math.round((1 - HEAVY_LOOT_WEIGHT_PERCENT) * 100)))
+      : undefined,
+    school: `${f.school[0]}–${f.school[1]}`,
+    cooked: one(f.cooked),
+    perish: one(f.perish),
+    tags: tags.join(" · "),
   };
 }
 
@@ -75,6 +114,7 @@ export function CreaturePageContent({ slug, lang }: { slug: string; lang: SeoLan
   const lootPick = loot.find((r) => r.pick != null)?.pick;
   // 상태별 전리품(#187) — 그 상태에서는 표시 없는 줄 대신 이 줄들이 떨어진다
   const lootWhen = loot.find((r) => r.when != null)?.when;
+  const fish = fishFacts(c.id, lang, routePrefix, loot.some((r) => r.when === "heavyfish"));
 
   const breadcrumbLd = {
     "@context": "https://schema.org",
@@ -142,6 +182,43 @@ export function CreaturePageContent({ slug, lang }: { slug: string; lang: SeoLan
             <ItemStatsPanel itemId={c.id} stats={c.stats} locale={lang} />
           </div>
         </section>
+
+        {fish && (
+          <section>
+            <h2 className="text-base font-semibold text-foreground mb-1">
+              {c.name} {L.fishFacts[lang]}
+            </h2>
+            <p className="text-xs text-muted-foreground mb-3 leading-relaxed">{L.fishFactsNote[lang]}</p>
+            <dl className="rounded-lg border border-border bg-surface divide-y divide-border text-sm">
+              {(
+                [
+                  [L.fishWeight[lang], fish.weight],
+                  ...(fish.heavy ? [[L.fishHeavyLoot[lang], fish.heavy]] : []),
+                  [L.fishSchool[lang], fish.school],
+                  [L.fishCrockPot[lang], fish.tags],
+                ] as [string, string][]
+              ).map(([label, value]) => (
+                <div key={label} className="flex items-center justify-between gap-4 px-4 py-2.5">
+                  <dt className="text-muted-foreground shrink-0">{label}</dt>
+                  <dd className="font-medium text-foreground text-right">{value}</dd>
+                </div>
+              ))}
+              {(
+                [
+                  [L.fishCooked[lang], fish.cooked],
+                  [L.fishPerish[lang], fish.perish],
+                ] as const
+              ).map(([label, entry]) => (
+                <div key={label} className="flex items-center justify-between gap-4 px-4 py-2">
+                  <dt className="text-muted-foreground shrink-0">{label}</dt>
+                  <dd>
+                    <RelatedChip entry={entry} />
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </section>
+        )}
 
         {loot.length > 0 && (
           <section>
@@ -233,6 +310,7 @@ export function buildCreatureMetadata(slug: string, lang: SeoLang) {
   const facets = [
     c.stats.health != null ? (lang === "ko" ? "체력" : "Health") : undefined,
     c.stats.damage != null ? (lang === "ko" ? "공격력" : "Damage") : undefined,
+    oceanFish[c.id] ? (lang === "ko" ? "무게" : "Weight") : undefined,
     creatureLoot[c.id] ? (lang === "ko" ? "전리품" : "Drops") : undefined,
   ].filter(Boolean);
   const facetJoined =
@@ -255,7 +333,13 @@ export function buildCreatureMetadata(slug: string, lang: SeoLang) {
     lang === "ko"
       ? `굶지마 투게더 ${c.name}${c.subcatLabel ? ` (${c.subcatLabel})` : ""}의 인게임 스크랩북 수치와 설명.`
       : `In-game Scrapbook stats and notes for ${c.name}${c.subcatLabel ? ` (${c.subcatLabel})` : ""} in Don't Starve Together.`;
-  const description = `${lead}${lootText} ${firstLine}`.trim().slice(0, 300);
+  const fish = fishFacts(c.id, lang, "", false);
+  const fishText = fish
+    ? lang === "ko"
+      ? ` 무게 ${fish.weightShort}, 한 떼 ${fish.school}마리.`
+      : ` Weight ${fish.weightShort}, schools of ${fish.school}.`
+    : "";
+  const description = `${lead}${fishText}${lootText} ${firstLine}`.trim().slice(0, 300);
 
   const enUrl = `${SITE_URL}/creature/${slug}`;
   const koUrl = `${SITE_URL}/ko/creature/${slug}`;

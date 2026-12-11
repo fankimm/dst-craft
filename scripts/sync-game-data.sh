@@ -168,6 +168,9 @@ python3 scripts/extract-item-names.py
 echo "═══ extract-creature-loot ═══"
 python3 scripts/extract-creature-loot.py
 
+echo "═══ extract-ocean-fish ═══"
+python3 scripts/extract-ocean-fish.py
+
 echo
 echo "═══ verify-skill-trees ═══"
 python3 scripts/verify-skill-trees.py || echo "(verify-skill-trees reported divergences — review above)"

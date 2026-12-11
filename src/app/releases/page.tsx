@@ -15,6 +15,17 @@ interface Release {
 
 const releases: Release[] = [
   {
+    version: "0.55.25",
+    date: "2026-12-11",
+    dev: [
+      "creature-loot (#211, #145 27단계): 왑스터 2종(wobster_sheller_land·wobster_moonglass_land) — wobster.lua 정의 표(WOBSTER_FISH_DEF·MOONGLASS_WOBSTER_FISH_DEF)의 loot 한 개. base_land_wobster 가 SetLoot(inst.fish_def.loot), SGwobsterland death 는 _fades_out 이면 DropLoot·아니면 animover 에서 loot[1] 을 놓음. WOBSTER_DEFS·WOBSTER_CHECKS·WOBSTER_SG_CHECKS + wobster.lua lootdropper 줄 지문. 전리품 125 → 127종",
+    ],
+    changes: {
+      ko: ["생물 도감의 왑스터와 달 왑스터에 처치 전리품(죽은 왑스터, 달 파편)을 추가했어요."],
+      en: ["Creature guide: added drops for the Wobster (Dead Wobster) and Lunar Wobster (Moon Shard)."],
+    },
+  },
+  {
     version: "0.55.24",
     date: "2026-12-10",
     dev: [

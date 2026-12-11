@@ -88,8 +88,8 @@ const baseIngredients: CookpotIngredient[] = [
   { id: "wobster_sheller_land", name: "Wobster", nameKo: "왑스터", tags: { fish: 1, meat: 1 }, category: "fish" },
   { id: "barnacle", name: "Barnacle", nameKo: "거북순", tags: { fish: 0.25, meat: 0.25 }, category: "fish" },
   { id: "barnacle_cooked", name: "Cooked Barnacle", nameKo: "거북순 구이", tags: { fish: 0.25, meat: 0.25 }, category: "fish" },
-  { id: "oceanfish_small_5_inv", name: "Corn Cod", nameKo: "강냉이복어", tags: { fish: 0.5, meat: 0.5 }, category: "fish" },
-  { id: "oceanfish_medium_5_inv", name: "Corn Cod", nameKo: "옥수수대구", tags: { fish: 1, meat: 1 }, category: "fish" },
+  { id: "oceanfish_small_5_inv", name: "Popperfish", nameKo: "강냉이복어", tags: { veggie: 1 }, category: "fish" },
+  { id: "oceanfish_medium_5_inv", name: "Corn Cod", nameKo: "옥수수대구", tags: { veggie: 1 }, category: "fish" },
 
   // === Eggs ===
   { id: "bird_egg", name: "Egg", nameKo: "알", tags: { egg: 1 }, category: "eggs", cookable: true },
