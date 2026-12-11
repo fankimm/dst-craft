@@ -32,6 +32,12 @@
 
 ## 기록
 
+### 2026-12-11 · #213 · v0.56.1 · bugfix
+요리솥 재료 데이터 대조 검사 `scripts/check-cookpot-ingredients.py`(cooking.lua `AddIngredientValues` 전체 ↔ `cookpot-ingredients.ts`, sync 파이프라인 포함)와 그 검사가 찾은 누락 재료 3종 — 열샘(`mitegland`, 고기 0.5·괴물 0.5)·익힌 열샘·영양 블록(`wx78_foodbrick`, 못 먹는 것 1). 요리솥 시뮬레이터 재료 목록에 뜨고 `/ingredient/heat-gland`·`/ingredient/nutribrick`(ko 포함) 페이지가 생긴다. `cookpot-reachable.ts` 재생성. 기존 재료의 태그 값은 전부 게임과 일치했다.
+- 피드백: 없음
+- git 밖 변경: 없음
+- DB 변경: 없음
+
 ### 2026-12-11 · #212 · v0.56.0 · feature
 바다 물고기 16종에 생물 상세 페이지(`/creature/<slug>`·`/ko/creature/<slug>`) — 새 추출기 `scripts/extract-ocean-fish.py` → `src/data/ocean-fish.ts`(무게 범위·묵직한 전리품 기준 무게·떼 크기·굽기/부패 결과·요리솥 값), sync 파이프라인 포함. 같이 바로잡은 데이터(bugfix 성격 — 되돌릴 때 이 부분은 유지 권장): `cookpot-ingredients.ts`의 강냉이복어·옥수수대구 요리솥 태그가 fish·meat 로 잘못 적혀 있던 것을 게임 값 veggie 1 로, 강냉이복어 영문 이름 "Corn Cod" → "Popperfish". `cookpot-reachable.ts` 재생성. 이름이 풀리면서 두 물고기의 `/ingredient/<slug>` 페이지도 새로 생긴다. #145 28단계.
 - 피드백: 없음

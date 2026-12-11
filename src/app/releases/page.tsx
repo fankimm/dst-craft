@@ -15,6 +15,22 @@ interface Release {
 
 const releases: Release[] = [
   {
+    version: "0.56.1",
+    date: "2026-12-11",
+    dev: [
+      "scripts/check-cookpot-ingredients.py (#213): cooking.lua 의 AddIngredientValues 호출 전체를 펼쳐(_cooked 는 precook=1, _dried 는 dried=1) cookpot-ingredients.ts 의 baseIngredients 와 대조 — 태그 값·누락·잉여가 있으면 exit 1. prefab 이 없는 honey_cooked 등은 GAME_ONLY, 빈 병은 SITE_ONLY 에 이유와 함께(낡은 예외도 실패). 못 읽은 호출 형태가 생기면 멈춘다. sync-game-data.sh 에 단계 추가",
+      "cookpot-ingredients.ts: mitegland(meat 0.5·monster 0.5, cookable → mitegland_cooked, 구운 이미지는 원본으로 대체)·wx78_foodbrick(inedible 1) 추가. cookpot-reachable.ts 재생성. /ingredient/heat-gland·/ingredient/nutribrick (ko/en) 생성",
+    ],
+    changes: {
+      ko: [
+        "요리솥 시뮬레이터에 빠져 있던 재료 3종을 넣었어요 — 열샘(고기 0.5 · 괴물 0.5), 익힌 열샘, 영양 블록(못 먹는 것 1). 재료 페이지도 함께 생겼어요.",
+      ],
+      en: [
+        "Crock Pot simulator: added three missing ingredients — Heat Gland (0.5 meat, 0.5 monster), Cooked Heat Gland and Nutribrick (1 inedible). Each also has an ingredient page.",
+      ],
+    },
+  },
+  {
     version: "0.56.0",
     date: "2026-12-11",
     dev: [
