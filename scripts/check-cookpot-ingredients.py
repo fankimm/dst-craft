@@ -15,7 +15,7 @@
   - 허용 목록의 항목이 더는 해당하지 않는다 (낡은 예외)      → 목록에서 뺀다
 cookpot-ingredients.ts 를 고친 뒤엔 cookpot-reachable.ts 재생성 (docs/key-paths.md).
 
-바다 물고기(oceanfish_*_inv)는 cooking.lua 가 oceanfishdef 를 돌며 넣는다 — 값 대조는 extract-ocean-fish.py 가 한다.
+바다 물고기(oceanfish_*_inv)는 cooking.lua 가 oceanfishdef 를 돌며 넣는다 — 값 대조와 누락 검사는 extract-ocean-fish.py 가 한다 (#214).
 
 Usage: python3 scripts/check-cookpot-ingredients.py  (bash scripts/sync-game-data.sh 가 호출)
 """

@@ -89,8 +89,23 @@ const baseIngredients: CookpotIngredient[] = [
   { id: "wobster_sheller_land", name: "Wobster", nameKo: "왑스터", tags: { fish: 1, meat: 1 }, category: "fish" },
   { id: "barnacle", name: "Barnacle", nameKo: "거북순", tags: { fish: 0.25, meat: 0.25 }, category: "fish" },
   { id: "barnacle_cooked", name: "Cooked Barnacle", nameKo: "거북순 구이", tags: { fish: 0.25, meat: 0.25 }, category: "fish" },
+  // 바다 물고기 — cooking.lua 가 oceanfishdef 를 돌며 전부 재료로 등록한다. 값은 ocean-fish.ts(추출기 생성)와 같아야 한다 (#214)
+  { id: "oceanfish_small_1_inv", name: "Runty Guppy", nameKo: "땅딸보구피", tags: { meat: 0.5, fish: 0.5 }, category: "fish" },
+  { id: "oceanfish_small_2_inv", name: "Needlenosed Squirt", nameKo: "긴입물총고기", tags: { meat: 0.5, fish: 0.5 }, category: "fish" },
+  { id: "oceanfish_small_3_inv", name: "Bitty Baitfish", nameKo: "꼬마미끼고기", tags: { meat: 0.5, fish: 0.5 }, category: "fish" },
+  { id: "oceanfish_small_4_inv", name: "Smolt Fry", nameKo: "새끼손톱고기", tags: { meat: 0.5, fish: 0.5 }, category: "fish" },
   { id: "oceanfish_small_5_inv", name: "Popperfish", nameKo: "강냉이복어", tags: { veggie: 1 }, category: "fish" },
+  { id: "oceanfish_small_6_inv", name: "Fallounder", nameKo: "단풍광어", tags: { meat: 0.5, fish: 0.5 }, category: "fish" },
+  { id: "oceanfish_small_7_inv", name: "Bloomfin Tuna", nameKo: "꽃다랑어", tags: { meat: 0.5, fish: 0.5 }, category: "fish" },
+  { id: "oceanfish_small_8_inv", name: "Scorching Sunfish", nameKo: "작렬개복치", tags: { meat: 0.5, fish: 0.5 }, category: "fish" },
+  { id: "oceanfish_small_9_inv", name: "Spittlefish", nameKo: "물침고기", tags: { meat: 0.5, fish: 0.5 }, category: "fish" },
+  { id: "oceanfish_medium_1_inv", name: "Mudfish", nameKo: "진흙고기", tags: { meat: 1, fish: 1 }, category: "fish" },
+  { id: "oceanfish_medium_2_inv", name: "Deep Bass", nameKo: "깊이우럭", tags: { meat: 1, fish: 1 }, category: "fish" },
+  { id: "oceanfish_medium_3_inv", name: "Dandy Lionfish", nameKo: "멋쟁이쏠배감펭", tags: { meat: 1, fish: 1 }, category: "fish" },
+  { id: "oceanfish_medium_4_inv", name: "Black Catfish", nameKo: "검은메기", tags: { meat: 1, fish: 1 }, category: "fish" },
   { id: "oceanfish_medium_5_inv", name: "Corn Cod", nameKo: "옥수수대구", tags: { veggie: 1 }, category: "fish" },
+  { id: "oceanfish_medium_8_inv", name: "Ice Bream", nameKo: "빙돔", tags: { meat: 1, fish: 1, frozen: 1 }, category: "fish" },
+  { id: "oceanfish_medium_9_inv", name: "Sweetish Fish", nameKo: "자당치", tags: { meat: 1, fish: 1 }, category: "fish" },
 
   // === Eggs ===
   { id: "bird_egg", name: "Egg", nameKo: "알", tags: { egg: 1 }, category: "eggs", cookable: true },

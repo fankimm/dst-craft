@@ -18,7 +18,7 @@ Extract ocean fish facts from DST scripts → src/data/ocean-fish.ts  (#212, #14
 키는 스크랩북·전리품 데이터와 같은 소지품 prefab(`<id>_inv`).
 
 assert 가 패치 감지기다. 실패하면 데이터를 고치지 말고 위 경로가 바뀌었는지 소스부터 볼 것.
-손으로 관리하는 src/data/cookpot-ingredients.ts 에 실린 물고기의 태그 값이 게임과 다르면 exit 1 —
+손으로 관리하는 src/data/cookpot-ingredients.ts 에 물고기가 빠졌거나(#214) 실린 물고기의 태그 값이 게임과 다르면 exit 1 —
 그 파일을 게임 값으로 고친다 (#212: 옥수수 물고기 2종이 fish·meat 로 잘못 적혀 있었다. 게임은 veggie=1).
 
 Usage: python3 scripts/extract-ocean-fish.py  (평소엔 bash scripts/sync-game-data.sh 가 호출)
@@ -163,7 +163,12 @@ def main() -> None:
 
     # 손으로 관리하는 요리솥 재료 데이터와 대조
     ing_src = INGREDIENTS.read_text(encoding="utf-8")
-    for iid, tag_body in re.findall(r'\{ id: "(oceanfish_\w+)",[^\n]*?tags: \{([^}]*)\}', ing_src):
+    site_fish = re.findall(r'\{ id: "(oceanfish_\w+)",[^\n]*?tags: \{([^}]*)\}', ing_src)
+    # 게임은 물고기 전부를 요리솥 재료로 등록한다(위 cooking.lua CHECKS) — 사이트에 빠진 물고기가 있으면 멈춘다 (#214)
+    missing = sorted(set(fish) - {iid for iid, _ in site_fish})
+    if missing:
+        die(f"cookpot-ingredients.ts 에 물고기 재료가 빠졌다: {', '.join(missing)} — baseIngredients 에 게임 값으로 추가할 것")
+    for iid, tag_body in site_fish:
         if iid not in fish:
             die(f"cookpot-ingredients.ts 의 {iid} 가 게임 물고기 정의에 없다")
         site = {k: float(v) for k, v in re.findall(r"(\w+): ([\d.]+)", tag_body)}
