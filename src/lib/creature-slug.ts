@@ -1,12 +1,14 @@
 import { scrapbookStats } from "@/data/scrapbook-stats";
 import { creatureNames } from "@/data/creature-names";
+import { oceanFish } from "@/data/ocean-fish";
 import { nameToSlug } from "@/lib/slug";
 import { pp } from "@/lib/seo-text";
 
 /**
  * 스크랩북 생물의 상세 페이지 슬러그 (/creature/<slug>) — #160, #145 2단계.
  *
- * 페이지를 만드는 조건: 스크랩북 `type: "creature"` · 이름 있음 · **체력·공격력·설명 중 하나는 있음** ·
+ * 페이지를 만드는 조건: 스크랩북 `type: "creature"` · 이름 있음 · **체력·공격력·설명 중 하나는 있음**
+ * (바다 물고기는 셋 다 없지만 낚시 수치 `ocean-fish.ts`가 있으면 만든다, #212) ·
  * **생물 도감 안에서 영문 이름이 유일**. 수치도 설명도 없는 생물은 페이지로 나눠도 내용이 없다.
  * 이름이 같은 생물이 여럿이면(변종이 같은 이름을 쓰는 경우) 전부 만들지 않는다 — 주소가 이름에서 나오고,
  * 이름이 같은 페이지는 검색에서 서로 구분되지 않는다. 빠진 생물은 생물 도감에 인라인으로만 남는다.
@@ -70,7 +72,7 @@ const slugToId = new Map<string, string>();
   const ids = Object.keys(scrapbookStats)
     .filter((id) => {
       const s = scrapbookStats[id];
-      const hasContent = s.health != null || s.damage != null || !!s.specialinfo_en;
+      const hasContent = s.health != null || s.damage != null || !!s.specialinfo_en || !!oceanFish[id];
       return s.type === "creature" && !!creatureNames[id] && hasContent;
     })
     .sort();
