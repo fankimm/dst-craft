@@ -15,6 +15,21 @@ interface Release {
 
 const releases: Release[] = [
   {
+    version: "0.56.3",
+    date: "2026-12-12",
+    dev: [
+      "public/images/game-items/mitegland_cooked.png (#215): 게임 images.zip 의 inventoryimages2 아틀라스에서 mitegland_cooked.tex 를 잘라 추가(extract-skin-icons.py 의 decode_ktex 사용). cookpot-ingredients.ts 의 missingCookedImages 에서 mitegland_cooked 제거 — 이제 생 열샘 이미지로 대체하지 않는다",
+    ],
+    changes: {
+      ko: [
+        "요리솥 시뮬레이터의 익힌 열샘이 제 그림으로 나와요 — 지금까지는 생 열샘 그림을 대신 쓰고 있었어요.",
+      ],
+      en: [
+        "Crock Pot simulator: Cooked Heat Gland now shows its own icon instead of borrowing the raw Heat Gland's.",
+      ],
+    },
+  },
+  {
     version: "0.56.2",
     date: "2026-12-12",
     dev: [
