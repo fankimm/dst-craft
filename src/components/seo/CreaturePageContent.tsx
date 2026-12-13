@@ -15,8 +15,16 @@ import { hasGameItemImage } from "./ItemsCatalogContent";
 import { buildRelated, lootRows, RelatedChip } from "./CreaturesCatalogContent";
 import { LootCard, chancePercent } from "./LootCard";
 import { creatureLoot } from "@/data/creature-loot";
-import { materialHref } from "@/lib/catalog-slug";
-import { HEAVY_LOOT_WEIGHT_PERCENT, oceanFish } from "@/data/ocean-fish";
+import { itemHref, materialHref } from "@/lib/catalog-slug";
+import {
+  HEAVY_LOOT_WEIGHT_PERCENT,
+  type LureStyle,
+  lureItems,
+  lureNames,
+  lurePreferences,
+  oceanFish,
+} from "@/data/ocean-fish";
+import { FARM_SEASON_NAMES } from "@/data/farming";
 import type { IngredientTag } from "@/data/cookpot-ingredients";
 import { TAG_LABELS } from "./IngredientPageContent";
 
@@ -79,10 +87,41 @@ function fishFacts(id: string, lang: SeoLang, routePrefix: string, hasHeavyLoot:
           .replace("{p}", String(Math.round((1 - HEAVY_LOOT_WEIGHT_PERCENT) * 100)))
       : undefined,
     school: `${f.school[0]}–${f.school[1]}`,
+    season: fishSeasonText(id, lang),
+    from: f.from ? one(f.from) : undefined,
     cooked: one(f.cooked),
     perish: one(f.perish),
     tags: tags.join(" · "),
   };
+}
+
+/** 물고기가 떼로 나타나는 계절 문구 (#216). 떼로 나오지 않는 물고기면 undefined */
+function fishSeasonText(id: string, lang: SeoLang): string | undefined {
+  const seasons = oceanFish[id]?.seasons ?? [];
+  if (seasons.length === 0) return undefined;
+  if (seasons.length === 4) return L.fishSeasonAll[lang];
+  return L.fishSeasonOnly[lang].replace("{s}", seasons.map((s) => FARM_SEASON_NAMES[s][lang]).join(", "));
+}
+
+/** 미끼를 관심 배수별로 묶는다, 높은 배수부터 (#216) */
+function fishLureRows(id: string, lang: SeoLang, routePrefix: string) {
+  const f = oceanFish[id];
+  if (!f) return [];
+  const idx = lang === "ko" ? 1 : 0;
+  const rows = new Map<number, { id: string; name: string; href?: string; image?: string }[]>();
+  for (const [style, mult] of Object.entries(lurePreferences[f.lures]) as [LureStyle, number][]) {
+    const items =
+      style === "hook"
+        ? [{ id: "hook", name: L.fishNoLure[lang] }]
+        : lureItems[style].map((item) => ({
+            id: item,
+            name: lureNames[item][idx],
+            href: materialHref(item, routePrefix) ?? itemHref(item, routePrefix),
+            image: imageOf(item),
+          }));
+    rows.set(mult, [...(rows.get(mult) ?? []), ...items]);
+  }
+  return [...rows.entries()].sort(([a], [b]) => b - a);
 }
 
 /** 같은 스크랩북 분류의 다른 생물 (상세 페이지가 있는 것만) */
@@ -115,6 +154,7 @@ export function CreaturePageContent({ slug, lang }: { slug: string; lang: SeoLan
   // 상태별 전리품(#187) — 그 상태에서는 표시 없는 줄 대신 이 줄들이 떨어진다
   const lootWhen = loot.find((r) => r.when != null)?.when;
   const fish = fishFacts(c.id, lang, routePrefix, loot.some((r) => r.when === "heavyfish"));
+  const lures = fishLureRows(c.id, lang, routePrefix);
 
   const breadcrumbLd = {
     "@context": "https://schema.org",
@@ -194,7 +234,12 @@ export function CreaturePageContent({ slug, lang }: { slug: string; lang: SeoLan
                 [
                   [L.fishWeight[lang], fish.weight],
                   ...(fish.heavy ? [[L.fishHeavyLoot[lang], fish.heavy]] : []),
-                  [L.fishSchool[lang], fish.school],
+                  ...(fish.season
+                    ? [
+                        [L.fishSeason[lang], fish.season],
+                        [L.fishSchool[lang], fish.school],
+                      ]
+                    : []),
                   [L.fishCrockPot[lang], fish.tags],
                 ] as [string, string][]
               ).map(([label, value]) => (
@@ -205,6 +250,7 @@ export function CreaturePageContent({ slug, lang }: { slug: string; lang: SeoLan
               ))}
               {(
                 [
+                  ...(fish.from ? [[L.fishFrom[lang], fish.from] as const] : []),
                   [L.fishCooked[lang], fish.cooked],
                   [L.fishPerish[lang], fish.perish],
                 ] as const
@@ -213,6 +259,27 @@ export function CreaturePageContent({ slug, lang }: { slug: string; lang: SeoLan
                   <dt className="text-muted-foreground shrink-0">{label}</dt>
                   <dd>
                     <RelatedChip entry={entry} />
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </section>
+        )}
+
+        {lures.length > 0 && (
+          <section>
+            <h2 className="text-base font-semibold text-foreground mb-1">
+              {c.name} {L.fishLures[lang]}
+            </h2>
+            <p className="text-xs text-muted-foreground mb-3 leading-relaxed">{L.fishLuresNote[lang]}</p>
+            <dl className="rounded-lg border border-border bg-surface divide-y divide-border text-sm">
+              {lures.map(([mult, items]) => (
+                <div key={mult} className="flex items-start gap-4 px-4 py-2.5">
+                  <dt className="w-12 shrink-0 font-medium text-foreground tabular-nums">×{mult}</dt>
+                  <dd className="flex flex-wrap gap-1.5">
+                    {items.map((item) => (
+                      <RelatedChip key={item.id} entry={item} />
+                    ))}
                   </dd>
                 </div>
               ))}
@@ -336,8 +403,8 @@ export function buildCreatureMetadata(slug: string, lang: SeoLang) {
   const fish = fishFacts(c.id, lang, "", false);
   const fishText = fish
     ? lang === "ko"
-      ? ` 무게 ${fish.weightShort}, 한 떼 ${fish.school}마리.`
-      : ` Weight ${fish.weightShort}, schools of ${fish.school}.`
+      ? ` 무게 ${fish.weightShort}${fish.season ? `, 한 떼 ${fish.school}마리, 나타나는 계절: ${fish.season}` : ""}. 미끼 선호도.`
+      : ` Weight ${fish.weightShort}${fish.season ? `, schools of ${fish.school}, season: ${fish.season.toLowerCase()}` : ""}. Best bait and lures.`
     : "";
   const description = `${lead}${fishText}${lootText} ${firstLine}`.trim().slice(0, 300);
 
