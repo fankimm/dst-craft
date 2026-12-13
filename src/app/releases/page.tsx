@@ -15,6 +15,22 @@ interface Release {
 
 const releases: Release[] = [
   {
+    version: "0.57.0",
+    date: "2026-12-13",
+    dev: [
+      "scripts/extract-ocean-fish.py → src/data/ocean-fish.ts (#216): 물고기별 seasons(oceanfishdef.lua SCHOOL_WEIGHTS + 계절 전용 줄)·from(떼로 나오지 않는 oceanfish_small_9 → waterplant)·lures(TUNING.OCEANFISH_LURE_PREFERENCE 키), lureItems·lureNames·lurePreferences 추가. 루어로 쓰는 prefab 목록이 바뀌면 exit 1",
+      "CreaturePageContent.tsx: 낚시 정보에 계절/나오는 곳 행, 미끼 선호도 섹션(배수별 묶음, RelatedChip 링크), 메타 설명에 계절 추가",
+    ],
+    changes: {
+      ko: [
+        "바다 물고기 16종의 생물 페이지에 나타나는 계절과 미끼 선호도를 넣었어요 — 작렬개복치는 여름에만, 빙돔은 겨울에만 나와요. 물고기마다 어떤 루어와 미끼에 잘 끌리는지, 어떤 미끼는 아예 무시하는지 배수로 볼 수 있어요.",
+      ],
+      en: [
+        "Ocean fish pages (16 species) now show the season they appear in and their bait and lure preferences — Scorching Sunfish only show up in summer, Ice Bream only in winter. See how strongly each lure type attracts a fish, and which ones it ignores.",
+      ],
+    },
+  },
+  {
     version: "0.56.3",
     date: "2026-12-12",
     dev: [

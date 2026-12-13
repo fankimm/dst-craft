@@ -15,7 +15,7 @@ import { hasGameItemImage } from "./ItemsCatalogContent";
 import { buildRelated, lootRows, RelatedChip } from "./CreaturesCatalogContent";
 import { LootCard, chancePercent } from "./LootCard";
 import { creatureLoot } from "@/data/creature-loot";
-import { materialHref } from "@/lib/catalog-slug";
+import { itemHref, materialHref } from "@/lib/catalog-slug";
 import {
   HEAVY_LOOT_WEIGHT_PERCENT,
   type LureStyle,
@@ -116,7 +116,7 @@ function fishLureRows(id: string, lang: SeoLang, routePrefix: string) {
         : lureItems[style].map((item) => ({
             id: item,
             name: lureNames[item][idx],
-            href: materialHref(item, routePrefix),
+            href: materialHref(item, routePrefix) ?? itemHref(item, routePrefix),
             image: imageOf(item),
           }));
     rows.set(mult, [...(rows.get(mult) ?? []), ...items]);
