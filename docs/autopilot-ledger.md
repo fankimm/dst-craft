@@ -32,6 +32,12 @@
 
 ## 기록
 
+### 2026-12-13 · #216 · v0.57.0 · feature
+바다 물고기 16종 상세 페이지에 나타나는 계절(4종은 한 계절 전용)과 미끼 선호도(루어 종류별 관심 배수, 미끼 아이템 링크) 추가. `extract-ocean-fish.py`가 `oceanfishdef.lua` SCHOOL_WEIGHTS와 `TUNING.OCEANFISH_LURE_PREFERENCE`·`OCEANFISHING_LURE`에서 생성. 떼로 나오지 않는 물고기(`oceanfish_small_9`)는 떼 크기 대신 나오는 곳(바다풀)을 적는다. #145 32단계.
+- 피드백: 없음 (#145의 `1786706814363-hl9jum`은 #149 때 답변 완료)
+- git 밖 변경: 없음
+- DB 변경: 없음
+
 ### 2026-12-12 · #215 · v0.56.3 · bugfix
 익힌 열샘(`mitegland_cooked`) 재료 이미지 — #213 때는 생 열샘 이미지로 대신 그렸다. 게임 `images.zip`의 `inventoryimages2` 아틀라스에서 `mitegland_cooked.tex`를 잘라 `public/images/game-items/mitegland_cooked.png`로 추가하고(`extract-skin-icons.py`의 `decode_ktex` 사용, 같은 방법으로 자른 생 열샘이 기존 파일과 픽셀 단위로 같음을 확인) `missingCookedImages`에서 뺐다.
 - 피드백: 없음
