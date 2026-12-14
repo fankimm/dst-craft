@@ -9498,7 +9498,7 @@ export const allItems: CraftingItem[] = [
     description: "",
     image: "messagebottleempty.png",
     category: ["structures"],
-    station: "none",
+    station: "shellweaver",
     materials: [
       { materialId: "saltrock", quantity: 1 },
       { materialId: "ash", quantity: 4 },
@@ -9513,7 +9513,7 @@ export const allItems: CraftingItem[] = [
     description: "Flash Freeze Staff",
     image: "icestaff2.png",
     category: ["structures"],
-    station: "none",
+    station: "shellweaver",
     materials: [
       { materialId: "saltrock", quantity: 1 },
       { materialId: "icestaff", quantity: 1 },
@@ -9527,7 +9527,7 @@ export const allItems: CraftingItem[] = [
     description: "Deep Freeze Staff",
     image: "icestaff3.png",
     category: ["structures"],
-    station: "none",
+    station: "shellweaver",
     materials: [
       { materialId: "saltrock", quantity: 1 },
       { materialId: "icestaff2", quantity: 1 },
@@ -9541,7 +9541,7 @@ export const allItems: CraftingItem[] = [
     description: "Grit Duster",
     image: "nonslipgrit.png",
     category: ["structures"],
-    station: "none",
+    station: "shellweaver",
     materials: [
       { materialId: "saltrock", quantity: 1 },
       { materialId: "rocks", quantity: 1 },
@@ -9555,7 +9555,7 @@ export const allItems: CraftingItem[] = [
     description: "Grit Grinder",
     image: "nonslipgritboosted.png",
     category: ["structures"],
-    station: "none",
+    station: "shellweaver",
     materials: [
       { materialId: "saltrock", quantity: 1 },
       { materialId: "nonslipgrit", quantity: 1 },
@@ -9569,7 +9569,7 @@ export const allItems: CraftingItem[] = [
     description: "Desiccant Pouch",
     image: "desiccant.png",
     category: ["structures"],
-    station: "none",
+    station: "shellweaver",
     materials: [
       { materialId: "saltrock", quantity: 1 },
       { materialId: "papyrus", quantity: 1 },
@@ -9583,7 +9583,7 @@ export const allItems: CraftingItem[] = [
     description: "Desiccant Sack",
     image: "desiccantboosted.png",
     category: ["structures"],
-    station: "none",
+    station: "shellweaver",
     materials: [
       { materialId: "saltrock", quantity: 1 },
       { materialId: "desiccant", quantity: 1 },
@@ -9597,7 +9597,7 @@ export const allItems: CraftingItem[] = [
     description: "Salty Dog's Hat",
     image: "salty_doghat.png",
     category: ["structures"],
-    station: "none",
+    station: "shellweaver",
     materials: [
       { materialId: "saltrock", quantity: 5 },
       { materialId: "polly_rogershat", quantity: 1 },
@@ -9611,7 +9611,7 @@ export const allItems: CraftingItem[] = [
     description: "Portage Conch",
     image: "hermitcrab_shell.png",
     category: ["structures"],
-    station: "none",
+    station: "shellweaver",
     materials: [
       { materialId: "saltrock", quantity: 3 },
       { materialId: "townportaltalisman", quantity: 1 },
@@ -9626,7 +9626,7 @@ export const allItems: CraftingItem[] = [
     description: "",
     image: "armor_carrotlure.png",
     category: ["structures"],
-    station: "none",
+    station: "rabbitking_passive",
     materials: [
       { materialId: "carrot", quantity: 8 },
       { materialId: "rope", quantity: 3 },
@@ -9640,7 +9640,7 @@ export const allItems: CraftingItem[] = [
     description: "",
     image: "rabbitkinghorn.png",
     category: ["structures"],
-    station: "none",
+    station: "rabbitking_passive",
     materials: [
       { materialId: "carrot", quantity: 4 },
       { materialId: "cutreeds", quantity: 1 },
@@ -9654,7 +9654,7 @@ export const allItems: CraftingItem[] = [
     description: "",
     image: "rabbithat.png",
     category: ["structures"],
-    station: "none",
+    station: "rabbitking_passive",
     materials: [
       { materialId: "rabbit", quantity: 1 },
       { materialId: "cutgrass", quantity: 6 },
@@ -10217,7 +10217,7 @@ export const allItems: CraftingItem[] = [
     description: "Sky Lantern",
     image: "floatinglantern.png",
     category: ["structures"],
-    station: "none",
+    station: "yot_shrine",
     materials: [
       { materialId: "lucky_goldnugget", quantity: 4 },
     ],
@@ -10230,7 +10230,7 @@ export const allItems: CraftingItem[] = [
     description: "Shtick Horse",
     image: "yoth_knightstick.png",
     category: ["structures"],
-    station: "none",
+    station: "yoth_knightshrine",
     materials: [
       { materialId: "lucky_goldnugget", quantity: 6 },
     ],
@@ -10243,7 +10243,7 @@ export const allItems: CraftingItem[] = [
     description: "Rocking Mare Kit",
     image: "yoth_chair_rocking_item.png",
     category: ["structures"],
-    station: "none",
+    station: "yoth_knightshrine",
     materials: [
       { materialId: "lucky_goldnugget", quantity: 2 },
     ],
@@ -10256,7 +10256,7 @@ export const allItems: CraftingItem[] = [
     description: "A sculpture sketch of a Gilded Knight",
     image: "chesspiece_yoth_sketch.png",
     category: ["structures"],
-    station: "none",
+    station: "yoth_knightshrine",
     materials: [
       { materialId: "lucky_goldnugget", quantity: 8 },
     ],
@@ -10269,7 +10269,7 @@ export const allItems: CraftingItem[] = [
     description: "",
     image: "yots_lantern_post_item.png",
     category: ["structures"],
-    station: "none",
+    station: "yot_shrine",
     materials: [
       { materialId: "lucky_goldnugget", quantity: 6 },
     ],
@@ -10282,7 +10282,7 @@ export const allItems: CraftingItem[] = [
     description: "A sculpture sketch of a Gilded Depths Worm.",
     image: "chesspiece_yots_sketch.png",
     category: ["structures"],
-    station: "none",
+    station: "yots_snakeshrine",
     materials: [
       { materialId: "lucky_goldnugget", quantity: 8 },
     ],
@@ -10295,7 +10295,7 @@ export const allItems: CraftingItem[] = [
     description: "",
     image: "boat_yotd_item.png",
     category: ["structures"],
-    station: "none",
+    station: "yotd_dragonshrine",
     materials: [
       { materialId: "goldnugget", quantity: 3 },
     ],
@@ -10308,7 +10308,7 @@ export const allItems: CraftingItem[] = [
     description: "",
     image: "yotd_oar.png",
     category: ["structures"],
-    station: "none",
+    station: "yotd_dragonshrine",
     materials: [
       { materialId: "goldnugget", quantity: 1 },
     ],
@@ -10321,7 +10321,7 @@ export const allItems: CraftingItem[] = [
     description: "",
     image: "boatrace_start_throwable_deploykit.png",
     category: ["structures"],
-    station: "none",
+    station: "yotd_dragonshrine",
     materials: [
       { materialId: "goldnugget", quantity: 4 },
     ],
@@ -10334,7 +10334,7 @@ export const allItems: CraftingItem[] = [
     description: "",
     image: "boatrace_checkpoint_throwable_deploykit.png",
     category: ["structures"],
-    station: "none",
+    station: "yotd_dragonshrine",
     materials: [
       { materialId: "lucky_goldnugget", quantity: 2 },
     ],
@@ -10347,7 +10347,7 @@ export const allItems: CraftingItem[] = [
     description: "",
     image: "boatrace_seastack_throwable_deploykit.png",
     category: ["structures"],
-    station: "none",
+    station: "yotd_dragonshrine",
     materials: [
       { materialId: "lucky_goldnugget", quantity: 2 },
     ],
@@ -10360,7 +10360,7 @@ export const allItems: CraftingItem[] = [
     description: "",
     image: "dragonboat_pack.png",
     category: ["structures"],
-    station: "none",
+    station: "yotd_dragonshrine",
     materials: [
       { materialId: "lucky_goldnugget", quantity: 16 },
     ],
@@ -10373,7 +10373,7 @@ export const allItems: CraftingItem[] = [
     description: "",
     image: "yotd_steeringwheel_item.png",
     category: ["structures"],
-    station: "none",
+    station: "yotd_dragonshrine",
     materials: [
       { materialId: "lucky_goldnugget", quantity: 1 },
     ],
@@ -10386,7 +10386,7 @@ export const allItems: CraftingItem[] = [
     description: "",
     image: "yotd_anchor_item.png",
     category: ["structures"],
-    station: "none",
+    station: "yotd_dragonshrine",
     materials: [
       { materialId: "lucky_goldnugget", quantity: 1 },
     ],
@@ -10399,7 +10399,7 @@ export const allItems: CraftingItem[] = [
     description: "",
     image: "mast_yotd_item.png",
     category: ["structures"],
-    station: "none",
+    station: "yotd_dragonshrine",
     materials: [
       { materialId: "lucky_goldnugget", quantity: 1 },
     ],
@@ -10412,7 +10412,7 @@ export const allItems: CraftingItem[] = [
     description: "",
     image: "mastupgrade_lamp_item_yotd.png",
     category: ["structures"],
-    station: "none",
+    station: "yotd_dragonshrine",
     materials: [
       { materialId: "lucky_goldnugget", quantity: 3 },
     ],
@@ -10425,7 +10425,7 @@ export const allItems: CraftingItem[] = [
     description: "",
     image: "boat_bumper_yotd_kit.png",
     category: ["structures"],
-    station: "none",
+    station: "yotd_dragonshrine",
     materials: [
       { materialId: "lucky_goldnugget", quantity: 3 },
     ],
@@ -10438,7 +10438,7 @@ export const allItems: CraftingItem[] = [
     description: "It's never too late to patch things up.",
     image: "boatpatch.png",
     category: ["structures"],
-    station: "none",
+    station: "yotd_dragonshrine",
     materials: [
       { materialId: "lucky_goldnugget", quantity: 1 },
     ],
@@ -10451,7 +10451,7 @@ export const allItems: CraftingItem[] = [
     description: "A sculpture sketch of a Dragonfly boat race Start Tower.",
     image: "chesspiece_yotd_sketch.png",
     category: ["structures"],
-    station: "none",
+    station: "yotd_dragonshrine",
     materials: [
       { materialId: "lucky_goldnugget", quantity: 8 },
     ],
@@ -10464,7 +10464,7 @@ export const allItems: CraftingItem[] = [
     description: "A ring to bring the brawlin' bunnies.",
     image: "yotr_fightring_kit.png",
     category: ["structures"],
-    station: "none",
+    station: "yotr_rabbitshrine",
     materials: [
       { materialId: "boards", quantity: 2 },
     ],
@@ -10477,7 +10477,7 @@ export const allItems: CraftingItem[] = [
     description: "Tell a Bunnyman you'd like to try your hand at a pillow battle.",
     image: "yotr_token.png",
     category: ["structures"],
-    station: "none",
+    station: "yotr_rabbitshrine",
     materials: [
       { materialId: "goldnugget", quantity: 1 },
     ],
@@ -10490,7 +10490,7 @@ export const allItems: CraftingItem[] = [
     description: "No bunnies were harmed in the making of this cake.",
     image: "yotr_food1.png",
     category: ["structures"],
-    station: "none",
+    station: "yotr_rabbitshrine",
     materials: [
       { materialId: "lucky_goldnugget", quantity: 5 },
     ],
@@ -10503,7 +10503,7 @@ export const allItems: CraftingItem[] = [
     description: "It's \"blue\" flavored!",
     image: "yotr_food2.png",
     category: ["structures"],
-    station: "none",
+    station: "yotr_rabbitshrine",
     materials: [
       { materialId: "lucky_goldnugget", quantity: 5 },
     ],
@@ -10516,7 +10516,7 @@ export const allItems: CraftingItem[] = [
     description: "This dessert looks almost too good to eat.",
     image: "yotr_food3.png",
     category: ["structures"],
-    station: "none",
+    station: "yotr_rabbitshrine",
     materials: [
       { materialId: "lucky_goldnugget", quantity: 5 },
     ],
@@ -10529,7 +10529,7 @@ export const allItems: CraftingItem[] = [
     description: "Puffy balls of chewy goodness.",
     image: "yotr_food4.png",
     category: ["structures"],
-    station: "none",
+    station: "yotr_rabbitshrine",
     materials: [
       { materialId: "lucky_goldnugget", quantity: 5 },
     ],
@@ -10542,7 +10542,7 @@ export const allItems: CraftingItem[] = [
     description: "This lovable light makes any cave cozier.",
     image: "yotr_decor_1_item.png",
     category: ["structures"],
-    station: "none",
+    station: "yotr_rabbitshrine",
     materials: [
       { materialId: "lucky_goldnugget", quantity: 5 },
     ],
@@ -10555,7 +10555,7 @@ export const allItems: CraftingItem[] = [
     description: "A rabbit statue with a real fire in its belly!",
     image: "yotr_decor_2_item.png",
     category: ["structures"],
-    station: "none",
+    station: "yotr_rabbitshrine",
     materials: [
       { materialId: "lucky_goldnugget", quantity: 5 },
     ],
@@ -10568,7 +10568,7 @@ export const allItems: CraftingItem[] = [
     description: "A sculpture sketch of a playful Bunnyman.",
     image: "chesspiece_manrabbit_sketch.png",
     category: ["structures"],
-    station: "none",
+    station: "yotr_rabbitshrine",
     materials: [
       { materialId: "lucky_goldnugget", quantity: 8 },
     ],
@@ -10581,7 +10581,7 @@ export const allItems: CraftingItem[] = [
     description: "A cap for your sleepy head.",
     image: "nightcaphat.png",
     category: ["structures"],
-    station: "none",
+    station: "yotr_rabbitshrine",
     materials: [
       { materialId: "lucky_goldnugget", quantity: 4 },
     ],
@@ -10594,7 +10594,7 @@ export const allItems: CraftingItem[] = [
     description: "A pillow packed with flower power.",
     image: "handpillow_petals.png",
     category: ["structures"],
-    station: "none",
+    station: "yotr_rabbitshrine",
     materials: [
       { materialId: "silk", quantity: 2 },
       { materialId: "petals", quantity: 3 },
@@ -10608,7 +10608,7 @@ export const allItems: CraftingItem[] = [
     description: "Nobody likes a wet blanket. Wet pillows aren't much better.",
     image: "handpillow_kelp.png",
     category: ["structures"],
-    station: "none",
+    station: "yotr_rabbitshrine",
     materials: [
       { materialId: "lucky_goldnugget", quantity: 2 },
       { materialId: "silk", quantity: 2 },
@@ -10623,7 +10623,7 @@ export const allItems: CraftingItem[] = [
     description: "It packs a woolly wallop!",
     image: "handpillow_beefalowool.png",
     category: ["structures"],
-    station: "none",
+    station: "yotr_rabbitshrine",
     materials: [
       { materialId: "lucky_goldnugget", quantity: 3 },
       { materialId: "silk", quantity: 2 },
@@ -10638,7 +10638,7 @@ export const allItems: CraftingItem[] = [
     description: "For folks who take their pillow fighting seriously.",
     image: "handpillow_steelwool.png",
     category: ["structures"],
-    station: "none",
+    station: "yotr_rabbitshrine",
     materials: [
       { materialId: "lucky_goldnugget", quantity: 5 },
       { materialId: "silk", quantity: 2 },
@@ -10653,7 +10653,7 @@ export const allItems: CraftingItem[] = [
     description: "It offers minimal protection, but hopefully you'll still come out smelling like a rose.",
     image: "bodypillow_petals.png",
     category: ["structures"],
-    station: "none",
+    station: "yotr_rabbitshrine",
     materials: [
       { materialId: "silk", quantity: 2 },
       { materialId: "petals", quantity: 5 },
@@ -10667,7 +10667,7 @@ export const allItems: CraftingItem[] = [
     description: "A soggy suit of pillow armor.",
     image: "bodypillow_kelp.png",
     category: ["structures"],
-    station: "none",
+    station: "yotr_rabbitshrine",
     materials: [
       { materialId: "lucky_goldnugget", quantity: 3 },
       { materialId: "silk", quantity: 2 },
@@ -10682,7 +10682,7 @@ export const allItems: CraftingItem[] = [
     description: "Beef up your pillow defenses.",
     image: "bodypillow_beefalowool.png",
     category: ["structures"],
-    station: "none",
+    station: "yotr_rabbitshrine",
     materials: [
       { materialId: "lucky_goldnugget", quantity: 4 },
       { materialId: "silk", quantity: 2 },
@@ -10697,7 +10697,7 @@ export const allItems: CraftingItem[] = [
     description: "A wearable pillow that is as effective as it is unpleasant.",
     image: "bodypillow_steelwool.png",
     category: ["structures"],
-    station: "none",
+    station: "yotr_rabbitshrine",
     materials: [
       { materialId: "lucky_goldnugget", quantity: 6 },
       { materialId: "silk", quantity: 2 },
@@ -10712,7 +10712,7 @@ export const allItems: CraftingItem[] = [
     description: "Trust them to follow the scents.",
     image: "ticoon_builder.png",
     category: ["structures"],
-    station: "none",
+    station: "yot_catcoonshrine",
     materials: [
       { materialId: "lucky_goldnugget", quantity: 1 },
     ],
@@ -10725,7 +10725,7 @@ export const allItems: CraftingItem[] = [
     description: "A home for kitcoons of all stripes.",
     image: "kitcoonden_kit.png",
     category: ["structures"],
-    station: "none",
+    station: "yot_catcoonshrine",
     materials: [
       { materialId: "lucky_goldnugget", quantity: 1 },
     ],
@@ -10738,7 +10738,7 @@ export const allItems: CraftingItem[] = [
     description: "Put a name to a cute little face.",
     image: "kitcoon_nametag.png",
     category: ["structures"],
-    station: "none",
+    station: "yot_catcoonshrine",
     materials: [
       { materialId: "lucky_goldnugget", quantity: 6 },
     ],
@@ -10751,7 +10751,7 @@ export const allItems: CraftingItem[] = [
     description: "Start a game of cat and mouse.",
     image: "cattoy_mouse.png",
     category: ["structures"],
-    station: "none",
+    station: "yot_catcoonshrine",
     materials: [
       { materialId: "lucky_goldnugget", quantity: 6 },
     ],
@@ -10764,7 +10764,7 @@ export const allItems: CraftingItem[] = [
     description: "Feathered fun for feline friends.",
     image: "kitcoondecor1_kit.png",
     category: ["structures"],
-    station: "none",
+    station: "yot_catcoonshrine",
     materials: [
       { materialId: "lucky_goldnugget", quantity: 12 },
     ],
@@ -10777,7 +10777,7 @@ export const allItems: CraftingItem[] = [
     description: "A delightful exercise in futility.",
     image: "kitcoondecor2_kit.png",
     category: ["structures"],
-    station: "none",
+    station: "yot_catcoonshrine",
     materials: [
       { materialId: "lucky_goldnugget", quantity: 12 },
     ],
@@ -10790,7 +10790,7 @@ export const allItems: CraftingItem[] = [
     description: "A sculpture sketch of a playful catcoon.",
     image: "chesspiece_catcoon_sketch.png",
     category: ["structures"],
-    station: "none",
+    station: "yot_catcoonshrine",
     materials: [
       { materialId: "lucky_goldnugget", quantity: 8 },
     ],
@@ -10803,7 +10803,7 @@ export const allItems: CraftingItem[] = [
     description: "A sculpture sketch of a kitcoon tower.",
     image: "chesspiece_kitcoon_sketch.png",
     category: ["structures"],
-    station: "none",
+    station: "yot_catcoonshrine",
     materials: [
       { materialId: "lucky_goldnugget", quantity: 8 },
     ],
@@ -10816,7 +10816,7 @@ export const allItems: CraftingItem[] = [
     description: "Bring in an expert.",
     image: "yotb_stage_item.png",
     category: ["structures"],
-    station: "none",
+    station: "yotb_beefaloshrine",
     materials: [
       { materialId: "boards", quantity: 4 },
       { materialId: "beefalowool", quantity: 2 },
@@ -10831,7 +10831,7 @@ export const allItems: CraftingItem[] = [
     description: "Put your beefalo on center stage.",
     image: "yotb_post_item.png",
     category: ["structures"],
-    station: "none",
+    station: "yotb_beefaloshrine",
     materials: [
       { materialId: "boards", quantity: 2 },
       { materialId: "goldnugget", quantity: 1 },
@@ -10845,7 +10845,7 @@ export const allItems: CraftingItem[] = [
     description: "Prototype the perfect beefalo outfit.",
     image: "yotb_sewingmachine_item.png",
     category: ["structures"],
-    station: "none",
+    station: "yotb_beefaloshrine",
     materials: [
       { materialId: "stinger", quantity: 1 },
       { materialId: "goldnugget", quantity: 1 },
@@ -10860,7 +10860,7 @@ export const allItems: CraftingItem[] = [
     description: "Get some fearsome inspiration.",
     image: "yotb_pattern_fragment_1.png",
     category: ["structures"],
-    station: "none",
+    station: "yotb_beefaloshrine",
     materials: [
       { materialId: "lucky_goldnugget", quantity: 5 },
     ],
@@ -10873,7 +10873,7 @@ export const allItems: CraftingItem[] = [
     description: "Get some formal inspiration.",
     image: "yotb_pattern_fragment_2.png",
     category: ["structures"],
-    station: "none",
+    station: "yotb_beefaloshrine",
     materials: [
       { materialId: "lucky_goldnugget", quantity: 5 },
     ],
@@ -10886,7 +10886,7 @@ export const allItems: CraftingItem[] = [
     description: "Get some festive inspiration.",
     image: "yotb_pattern_fragment_3.png",
     category: ["structures"],
-    station: "none",
+    station: "yotb_beefaloshrine",
     materials: [
       { materialId: "lucky_goldnugget", quantity: 5 },
     ],
@@ -10899,7 +10899,7 @@ export const allItems: CraftingItem[] = [
     description: "A sculpture sketch of a charming beefalo.",
     image: "chesspiece_beefalo_sketch.png",
     category: ["structures"],
-    station: "none",
+    station: "yotb_beefaloshrine",
     materials: [
       { materialId: "lucky_goldnugget", quantity: 8 },
     ],
@@ -10912,7 +10912,7 @@ export const allItems: CraftingItem[] = [
     description: "Off to the races!",
     image: "yotc_carrat_race_start_item.png",
     category: ["structures"],
-    station: "none",
+    station: "yotc_carratshrine",
     materials: [
       { materialId: "goldnugget", quantity: 1 },
     ],
@@ -10925,7 +10925,7 @@ export const allItems: CraftingItem[] = [
     description: "End of the line.",
     image: "yotc_carrat_race_finish_item.png",
     category: ["structures"],
-    station: "none",
+    station: "yotc_carratshrine",
     materials: [
       { materialId: "goldnugget", quantity: 1 },
     ],
@@ -10938,7 +10938,7 @@ export const allItems: CraftingItem[] = [
     description: "Just one stop on the road to glory.",
     image: "yotc_carrat_race_checkpoint_item.png",
     category: ["structures"],
-    station: "none",
+    station: "yotc_carratshrine",
     materials: [
       { materialId: "lucky_goldnugget", quantity: 2 },
     ],
@@ -10951,7 +10951,7 @@ export const allItems: CraftingItem[] = [
     description: "Nimble, clever, and rich in beta carotene.",
     image: "carrat.png",
     category: ["structures"],
-    station: "none",
+    station: "yotc_carratshrine",
     materials: [
       { materialId: "goldnugget", quantity: 4 },
     ],
@@ -10964,7 +10964,7 @@ export const allItems: CraftingItem[] = [
     description: "Step up your carrat's speed.",
     image: "yotc_carrat_gym_speed_item.png",
     category: ["structures"],
-    station: "none",
+    station: "yotc_carratshrine",
     materials: [
       { materialId: "lucky_goldnugget", quantity: 4 },
     ],
@@ -10977,7 +10977,7 @@ export const allItems: CraftingItem[] = [
     description: "Accelerate your carrat's reaction time.",
     image: "yotc_carrat_gym_reaction_item.png",
     category: ["structures"],
-    station: "none",
+    station: "yotc_carratshrine",
     materials: [
       { materialId: "lucky_goldnugget", quantity: 4 },
     ],
@@ -10990,7 +10990,7 @@ export const allItems: CraftingItem[] = [
     description: "Boost your carrat's stamina.",
     image: "yotc_carrat_gym_stamina_item.png",
     category: ["structures"],
-    station: "none",
+    station: "yotc_carratshrine",
     materials: [
       { materialId: "lucky_goldnugget", quantity: 4 },
     ],
@@ -11003,7 +11003,7 @@ export const allItems: CraftingItem[] = [
     description: "Improve your carrat's sense of direction.",
     image: "yotc_carrat_gym_direction_item.png",
     category: ["structures"],
-    station: "none",
+    station: "yotc_carratshrine",
     materials: [
       { materialId: "lucky_goldnugget", quantity: 4 },
     ],
@@ -11016,7 +11016,7 @@ export const allItems: CraftingItem[] = [
     description: "Find out how your carrat measures up.",
     image: "yotc_carrat_scale_item.png",
     category: ["structures"],
-    station: "none",
+    station: "yotc_carratshrine",
     materials: [
       { materialId: "lucky_goldnugget", quantity: 1 },
     ],
@@ -11029,7 +11029,7 @@ export const allItems: CraftingItem[] = [
     description: "A humble pack of assorted seeds.",
     image: "yotc_seedpacket.png",
     category: ["structures"],
-    station: "none",
+    station: "yotc_carratshrine",
     materials: [
       { materialId: "lucky_goldnugget", quantity: 2 },
     ],
@@ -11042,7 +11042,7 @@ export const allItems: CraftingItem[] = [
     description: "A pack of high quality seeds.",
     image: "yotc_seedpacket_rare.png",
     category: ["structures"],
-    station: "none",
+    station: "yotc_carratshrine",
     materials: [
       { materialId: "lucky_goldnugget", quantity: 4 },
     ],
@@ -11055,7 +11055,7 @@ export const allItems: CraftingItem[] = [
     description: "A sculpture sketch of a victorious carrat.",
     image: "chesspiece_carrat_sketch.png",
     category: ["structures"],
-    station: "none",
+    station: "yotc_carratshrine",
     materials: [
       { materialId: "lucky_goldnugget", quantity: 8 },
     ],
@@ -11068,7 +11068,7 @@ export const allItems: CraftingItem[] = [
     description: "Extra lucky, extra large.",
     image: "perdfan.png",
     category: ["structures"],
-    station: "none",
+    station: "perdshrine",
     materials: [
       { materialId: "lucky_goldnugget", quantity: 3 },
     ],
@@ -11081,7 +11081,7 @@ export const allItems: CraftingItem[] = [
     description: "Blow the whistle on wild hounds.",
     image: "houndwhistle.png",
     category: ["structures"],
-    station: "none",
+    station: "wargshrine",
     materials: [
       { materialId: "lucky_goldnugget", quantity: 3 },
     ],
@@ -11094,7 +11094,7 @@ export const allItems: CraftingItem[] = [
     description: "A sculpture sketch of the Clay Hound.",
     image: "chesspiece_clayhound_sketch.png",
     category: ["structures"],
-    station: "none",
+    station: "wargshrine",
     materials: [
       { materialId: "lucky_goldnugget", quantity: 8 },
     ],
@@ -11107,7 +11107,7 @@ export const allItems: CraftingItem[] = [
     description: "A sculpture sketch of the Clay Varg.",
     image: "chesspiece_claywarg_sketch.png",
     category: ["structures"],
-    station: "none",
+    station: "wargshrine",
     materials: [
       { materialId: "lucky_goldnugget", quantity: 16 },
     ],
@@ -11120,7 +11120,7 @@ export const allItems: CraftingItem[] = [
     description: "Prosperity on a stick.",
     image: "yotp_food3.png",
     category: ["structures"],
-    station: "none",
+    station: "pigshrine",
     materials: [
       { materialId: "lucky_goldnugget", quantity: 4 },
     ],
@@ -11133,7 +11133,7 @@ export const allItems: CraftingItem[] = [
     description: "A roasted tribute to the Pig King.",
     image: "yotp_food1.png",
     category: ["structures"],
-    station: "none",
+    station: "pigshrine",
     materials: [
       { materialId: "lucky_goldnugget", quantity: 6 },
     ],
@@ -11146,7 +11146,7 @@ export const allItems: CraftingItem[] = [
     description: "What's hiding in there?",
     image: "yotp_food2.png",
     category: ["structures"],
-    station: "none",
+    station: "pigshrine",
     materials: [
       { materialId: "lucky_goldnugget", quantity: 1 },
     ],
@@ -11159,7 +11159,7 @@ export const allItems: CraftingItem[] = [
     description: "Celebrate with a BANG!",
     image: "firecrackers.png",
     category: ["structures"],
-    station: "none",
+    station: "yot_shrine",
     materials: [
       { materialId: "lucky_goldnugget", quantity: 1 },
     ],
@@ -11172,7 +11172,7 @@ export const allItems: CraftingItem[] = [
     description: "A fortuitous lantern to light your way.",
     image: "redlantern.png",
     category: ["structures"],
-    station: "none",
+    station: "yot_shrine",
     materials: [
       { materialId: "lucky_goldnugget", quantity: 3 },
     ],
@@ -11185,7 +11185,7 @@ export const allItems: CraftingItem[] = [
     description: "It flickers with a warm glow.",
     image: "miniboatlantern.png",
     category: ["structures"],
-    station: "none",
+    station: "yot_shrine",
     materials: [
       { materialId: "lucky_goldnugget", quantity: 3 },
     ],
@@ -11198,7 +11198,7 @@ export const allItems: CraftingItem[] = [
     description: "The front end of a beast costume.",
     image: "dragonheadhat.png",
     category: ["structures"],
-    station: "none",
+    station: "yot_shrine",
     materials: [
       { materialId: "lucky_goldnugget", quantity: 8 },
     ],
@@ -11211,7 +11211,7 @@ export const allItems: CraftingItem[] = [
     description: "The middle bit of a beast costume.",
     image: "dragonbodyhat.png",
     category: ["structures"],
-    station: "none",
+    station: "yot_shrine",
     materials: [
       { materialId: "lucky_goldnugget", quantity: 8 },
     ],
@@ -11224,7 +11224,7 @@ export const allItems: CraftingItem[] = [
     description: "The caboose of a beast costume.",
     image: "dragontailhat.png",
     category: ["structures"],
-    station: "none",
+    station: "yot_shrine",
     materials: [
       { materialId: "lucky_goldnugget", quantity: 8 },
     ],
@@ -11237,7 +11237,7 @@ export const allItems: CraftingItem[] = [
     description: "Perfect for munching on while spectating.",
     image: "corn_cooked.png",
     category: ["structures"],
-    station: "none",
+    station: "carnival_prizebooth",
     materials: [
       { materialId: "carnival_prizeticket", quantity: 12 },
     ],
@@ -11250,7 +11250,7 @@ export const allItems: CraftingItem[] = [
     description: "A crunchy Cawnival favorite.",
     image: "carnival_seedpacket.png",
     category: ["structures"],
-    station: "none",
+    station: "carnival_prizebooth",
     materials: [
       { materialId: "carnival_prizeticket", quantity: 12 },
     ],
@@ -11263,7 +11263,7 @@ export const allItems: CraftingItem[] = [
     description: "Surprisingly refreshing!",
     image: "carnivalfood_corntea.png",
     category: ["structures"],
-    station: "none",
+    station: "carnival_prizebooth",
     materials: [
       { materialId: "carnival_prizeticket", quantity: 12 },
     ],
@@ -11276,7 +11276,7 @@ export const allItems: CraftingItem[] = [
     description: "A whimsical scarf of foraged leaves.",
     image: "carnival_vest_a.png",
     category: ["structures"],
-    station: "none",
+    station: "carnival_prizebooth",
     materials: [
       { materialId: "carnival_prizeticket", quantity: 24 },
     ],
@@ -11289,7 +11289,7 @@ export const allItems: CraftingItem[] = [
     description: "It's truly something to crow about.",
     image: "carnival_vest_b.png",
     category: ["structures"],
-    station: "none",
+    station: "carnival_prizebooth",
     materials: [
       { materialId: "carnival_prizeticket", quantity: 48 },
     ],
@@ -11302,7 +11302,7 @@ export const allItems: CraftingItem[] = [
     description: "The customary capelet of a Cawnival-goer.",
     image: "carnival_vest_c.png",
     category: ["structures"],
-    station: "none",
+    station: "carnival_prizebooth",
     materials: [
       { materialId: "carnival_prizeticket", quantity: 48 },
     ],
@@ -11315,7 +11315,7 @@ export const allItems: CraftingItem[] = [
     description: "What could be inside this mysterious green box?",
     image: "carnivaldecor_figure_kit.png",
     category: ["structures"],
-    station: "none",
+    station: "carnival_prizebooth",
     materials: [
       { materialId: "carnival_prizeticket", quantity: 12 },
     ],
@@ -11328,7 +11328,7 @@ export const allItems: CraftingItem[] = [
     description: "What could be inside this mysterious gold box?",
     image: "carnivaldecor_figure_kit_season2.png",
     category: ["structures"],
-    station: "none",
+    station: "carnival_prizebooth",
     materials: [
       { materialId: "carnival_prizeticket", quantity: 12 },
     ],
@@ -11341,7 +11341,7 @@ export const allItems: CraftingItem[] = [
     description: "Start things off with a bang!",
     image: "carnivalcannon_confetti_kit.png",
     category: ["structures"],
-    station: "none",
+    station: "carnival_prizebooth",
     materials: [
       { materialId: "carnival_prizeticket", quantity: 18 },
     ],
@@ -11354,7 +11354,7 @@ export const allItems: CraftingItem[] = [
     description: "Add some sparkle to your surroundings.",
     image: "carnivalcannon_sparkle_kit.png",
     category: ["structures"],
-    station: "none",
+    station: "carnival_prizebooth",
     materials: [
       { materialId: "carnival_prizeticket", quantity: 18 },
     ],
@@ -11367,7 +11367,7 @@ export const allItems: CraftingItem[] = [
     description: "Create an explosion... of fun!",
     image: "carnivalcannon_streamer_kit.png",
     category: ["structures"],
-    station: "none",
+    station: "carnival_prizebooth",
     materials: [
       { materialId: "carnival_prizeticket", quantity: 18 },
     ],
@@ -11380,7 +11380,7 @@ export const allItems: CraftingItem[] = [
     description: "A little piece of the Cawnival.",
     image: "carnivaldecor_plant_kit.png",
     category: ["structures"],
-    station: "none",
+    station: "carnival_prizebooth",
     materials: [
       { materialId: "carnival_prizeticket", quantity: 24 },
     ],
@@ -11393,7 +11393,7 @@ export const allItems: CraftingItem[] = [
     description: "Take a shine to some bauble-strung branches.",
     image: "carnivaldecor_banner_kit.png",
     category: ["structures"],
-    station: "none",
+    station: "carnival_prizebooth",
     materials: [
       { materialId: "carnival_prizeticket", quantity: 24 },
     ],
@@ -11406,7 +11406,7 @@ export const allItems: CraftingItem[] = [
     description: "A cracking addition to your decor.",
     image: "carnivaldecor_eggride1_kit.png",
     category: ["structures"],
-    station: "none",
+    station: "carnival_prizebooth",
     materials: [
       { materialId: "carnival_prizeticket", quantity: 36 },
     ],
@@ -11419,7 +11419,7 @@ export const allItems: CraftingItem[] = [
     description: "Pint-sized eggcitement!",
     image: "carnivaldecor_eggride2_kit.png",
     category: ["structures"],
-    station: "none",
+    station: "carnival_prizebooth",
     materials: [
       { materialId: "carnival_prizeticket", quantity: 36 },
     ],
@@ -11432,7 +11432,7 @@ export const allItems: CraftingItem[] = [
     description: "Get in the swing of summer fun!",
     image: "carnivaldecor_eggride3_kit.png",
     category: ["structures"],
-    station: "none",
+    station: "carnival_prizebooth",
     materials: [
       { materialId: "carnival_prizeticket", quantity: 36 },
     ],
@@ -11445,7 +11445,7 @@ export const allItems: CraftingItem[] = [
     description: "The new height of Cawnival decor.",
     image: "carnivaldecor_eggride4_kit.png",
     category: ["structures"],
-    station: "none",
+    station: "carnival_prizebooth",
     materials: [
       { materialId: "carnival_prizeticket", quantity: 36 },
     ],
@@ -11458,7 +11458,7 @@ export const allItems: CraftingItem[] = [
     description: "A dreamy light for summer nights.",
     image: "carnivaldecor_lamp_kit.png",
     category: ["structures"],
-    station: "none",
+    station: "carnival_prizebooth",
     materials: [
       { materialId: "carnival_prizeticket", quantity: 48 },
     ],
@@ -11471,7 +11471,7 @@ export const allItems: CraftingItem[] = [
     description: "The centerpiece of every Cawnival.",
     image: "carnival_plaza_kit.png",
     category: ["structures"],
-    station: "none",
+    station: "carnival_host",
     materials: [
       { materialId: "goldnugget", quantity: 1 },
       { materialId: "seeds", quantity: 3 },
@@ -11485,7 +11485,7 @@ export const allItems: CraftingItem[] = [
     description: "See what prizes are in store.",
     image: "carnival_prizebooth_kit.png",
     category: ["structures"],
-    station: "none",
+    station: "carnival_host",
     materials: [
       { materialId: "goldnugget", quantity: 1 },
       { materialId: "seeds", quantity: 3 },
@@ -11499,7 +11499,7 @@ export const allItems: CraftingItem[] = [
     description: "Buy tokens, play games, win prizes!",
     image: "carnival_gametoken.png",
     category: ["structures"],
-    station: "none",
+    station: "carnival_host",
     materials: [
       { materialId: "seeds", quantity: 1 },
     ],
@@ -11512,7 +11512,7 @@ export const allItems: CraftingItem[] = [
     description: "Why buy one when you could buy three?",
     image: "carnival_gametoken.png",
     category: ["structures"],
-    station: "none",
+    station: "carnival_host",
     materials: [
       { materialId: "goldnugget", quantity: 1 },
     ],
@@ -11525,7 +11525,7 @@ export const allItems: CraftingItem[] = [
     description: "Count your eggs before they hatch.",
     image: "carnivalgame_memory_kit.png",
     category: ["structures"],
-    station: "none",
+    station: "carnival_host",
     materials: [
       { materialId: "goldnugget", quantity: 1 },
       { materialId: "seeds", quantity: 3 },
@@ -11539,7 +11539,7 @@ export const allItems: CraftingItem[] = [
     description: "Let them eat grubs!",
     image: "carnivalgame_feedchicks_kit.png",
     category: ["structures"],
-    station: "none",
+    station: "carnival_host",
     materials: [
       { materialId: "goldnugget", quantity: 1 },
       { materialId: "seeds", quantity: 3 },
@@ -11553,7 +11553,7 @@ export const allItems: CraftingItem[] = [
     description: "Whisk back runaway eggs.",
     image: "carnivalgame_herding_kit.png",
     category: ["structures"],
-    station: "none",
+    station: "carnival_host",
     materials: [
       { materialId: "goldnugget", quantity: 1 },
       { materialId: "seeds", quantity: 3 },
@@ -11567,7 +11567,7 @@ export const allItems: CraftingItem[] = [
     description: "Keep pests from bugging the nest.",
     image: "carnivalgame_shooting_kit.png",
     category: ["structures"],
-    station: "none",
+    station: "carnival_host",
     materials: [
       { materialId: "goldnugget", quantity: 1 },
       { materialId: "seeds", quantity: 3 },
@@ -11581,7 +11581,7 @@ export const allItems: CraftingItem[] = [
     description: "Spinning and winning in equal measure.",
     image: "carnivalgame_wheelspin_kit.png",
     category: ["structures"],
-    station: "none",
+    station: "carnival_host",
     materials: [
       { materialId: "goldnugget", quantity: 1 },
       { materialId: "seeds", quantity: 3 },
@@ -11595,7 +11595,7 @@ export const allItems: CraftingItem[] = [
     description: "Bounce the ball safely to its nest.",
     image: "carnivalgame_puckdrop_kit.png",
     category: ["structures"],
-    station: "none",
+    station: "carnival_host",
     materials: [
       { materialId: "goldnugget", quantity: 1 },
       { materialId: "seeds", quantity: 3 },
@@ -11724,7 +11724,7 @@ export const allItems: CraftingItem[] = [
     description: "It's all fired up for the holidays.",
     image: "wintersfeastoven.png",
     category: ["prototypers", "cooking", "structures"],
-    station: "none",
+    station: "winters_feast",
     materials: [
       { materialId: "cutstone", quantity: 1 },
       { materialId: "marble", quantity: 1 },
@@ -11738,7 +11738,7 @@ export const allItems: CraftingItem[] = [
     description: "Gather round for the Winter's Feast.",
     image: "table_winters_feast.png",
     category: ["structures"],
-    station: "none",
+    station: "winters_feast",
     materials: [
       { materialId: "boards", quantity: 1 },
       { materialId: "beefalowool", quantity: 1 },
@@ -11751,7 +11751,7 @@ export const allItems: CraftingItem[] = [
     description: "Plant and decorate a Winter's Feast tree!",
     image: "winter_treestand.png",
     category: ["structures", "decorations"],
-    station: "none",
+    station: "winters_feast",
     materials: [
       { materialId: "poop", quantity: 2 },
       { materialId: "boards", quantity: 1 },
@@ -11764,7 +11764,7 @@ export const allItems: CraftingItem[] = [
     description: "Wrap things up, nice and pretty!",
     image: "giftwrap.png",
     category: ["storage"],
-    station: "none",
+    station: "winters_feast",
     materials: [
       { materialId: "papyrus", quantity: 1 },
       { materialId: "petals", quantity: 1 },
@@ -11777,7 +11777,7 @@ export const allItems: CraftingItem[] = [
     description: "Fill your belly with a bowl full of jelly.",
     image: "berrysauce.png",
     category: ["structures"],
-    station: "none",
+    station: "wintersfeastoven",
     materials: [
       { materialId: "wintersfeastfuel", quantity: 1 },
       { materialId: "mosquitosack", quantity: 2 },
@@ -11791,7 +11791,7 @@ export const allItems: CraftingItem[] = [
     description: "This dish will leaf you wanting more.",
     image: "bibingka.png",
     category: ["structures"],
-    station: "none",
+    station: "wintersfeastoven",
     materials: [
       { materialId: "wintersfeastfuel", quantity: 1 },
       { materialId: "foliage", quantity: 2 },
@@ -11805,7 +11805,7 @@ export const allItems: CraftingItem[] = [
     description: "Get your holiday feast rolling.",
     image: "cabbagerolls.png",
     category: ["structures"],
-    station: "none",
+    station: "wintersfeastoven",
     materials: [
       { materialId: "wintersfeastfuel", quantity: 1 },
       { materialId: "cutreeds", quantity: 2 },
@@ -11819,7 +11819,7 @@ export const allItems: CraftingItem[] = [
     description: "It just isn't the holidays without it.",
     image: "festivefish.png",
     category: ["structures"],
-    station: "none",
+    station: "wintersfeastoven",
     materials: [
       { materialId: "wintersfeastfuel", quantity: 1 },
       { materialId: "spoiled_fish_small", quantity: 1 },
@@ -11834,7 +11834,7 @@ export const allItems: CraftingItem[] = [
     description: "All aboard the gravy train.",
     image: "gravy.png",
     category: ["structures"],
-    station: "none",
+    station: "wintersfeastoven",
     materials: [
       { materialId: "wintersfeastfuel", quantity: 1 },
       { materialId: "spoiled_food", quantity: 1 },
@@ -11849,7 +11849,7 @@ export const allItems: CraftingItem[] = [
     description: "You'll like them a latke.",
     image: "latkes.png",
     category: ["structures"],
-    station: "none",
+    station: "wintersfeastoven",
     materials: [
       { materialId: "wintersfeastfuel", quantity: 1 },
       { materialId: "twigs", quantity: 1 },
@@ -11864,7 +11864,7 @@ export const allItems: CraftingItem[] = [
     description: "Sea-son's eatings.",
     image: "lutefisk.png",
     category: ["structures"],
-    station: "none",
+    station: "wintersfeastoven",
     materials: [
       { materialId: "wintersfeastfuel", quantity: 1 },
       { materialId: "spoiled_fish", quantity: 1 },
@@ -11879,7 +11879,7 @@ export const allItems: CraftingItem[] = [
     description: "A hot drink for a cold winter.",
     image: "mulleddrink.png",
     category: ["structures"],
-    station: "none",
+    station: "wintersfeastoven",
     materials: [
       { materialId: "wintersfeastfuel", quantity: 1 },
       { materialId: "petals_evil", quantity: 1 },
@@ -11894,7 +11894,7 @@ export const allItems: CraftingItem[] = [
     description: "Like fruitcake, but edible!",
     image: "panettone.png",
     category: ["structures"],
-    station: "none",
+    station: "wintersfeastoven",
     materials: [
       { materialId: "wintersfeastfuel", quantity: 1 },
       { materialId: "rock_avocado_fruit", quantity: 2 },
@@ -11908,7 +11908,7 @@ export const allItems: CraftingItem[] = [
     description: "Light and crisp as new fallen snow.",
     image: "pavlova.png",
     category: ["structures"],
-    station: "none",
+    station: "wintersfeastoven",
     materials: [
       { materialId: "wintersfeastfuel", quantity: 1 },
       { materialId: "moon_tree_blossom", quantity: 2 },
@@ -11922,7 +11922,7 @@ export const allItems: CraftingItem[] = [
     description: "A salty seasonal supper.",
     image: "pickledherring.png",
     category: ["structures"],
-    station: "none",
+    station: "wintersfeastoven",
     materials: [
       { materialId: "wintersfeastfuel", quantity: 1 },
       { materialId: "flint", quantity: 1 },
@@ -11937,7 +11937,7 @@ export const allItems: CraftingItem[] = [
     description: "Just like babcia used to make.",
     image: "polishcookie.png",
     category: ["structures"],
-    station: "none",
+    station: "wintersfeastoven",
     materials: [
       { materialId: "wintersfeastfuel", quantity: 1 },
       { materialId: "butterflywings", quantity: 2 },
@@ -11951,7 +11951,7 @@ export const allItems: CraftingItem[] = [
     description: "Gourd tidings we bring.",
     image: "pumpkinpie.png",
     category: ["structures"],
-    station: "none",
+    station: "wintersfeastoven",
     materials: [
       { materialId: "wintersfeastfuel", quantity: 1 },
       { materialId: "ash", quantity: 1 },
@@ -11966,7 +11966,7 @@ export const allItems: CraftingItem[] = [
     description: "Gobble-gobble it up.",
     image: "roastturkey.png",
     category: ["structures"],
-    station: "none",
+    station: "wintersfeastoven",
     materials: [
       { materialId: "wintersfeastfuel", quantity: 1 },
       { materialId: "log", quantity: 1 },
@@ -11981,7 +11981,7 @@ export const allItems: CraftingItem[] = [
     description: "Stuff your face!",
     image: "stuffing.png",
     category: ["structures"],
-    station: "none",
+    station: "wintersfeastoven",
     materials: [
       { materialId: "wintersfeastfuel", quantity: 1 },
       { materialId: "beardhair", quantity: 2 },
@@ -11995,7 +11995,7 @@ export const allItems: CraftingItem[] = [
     description: "It's a marshmallow world in the winter.",
     image: "sweetpotato.png",
     category: ["structures"],
-    station: "none",
+    station: "wintersfeastoven",
     materials: [
       { materialId: "wintersfeastfuel", quantity: 1 },
       { materialId: "rocks", quantity: 2 },
@@ -12009,7 +12009,7 @@ export const allItems: CraftingItem[] = [
     description: "Spice up your holiday spread.",
     image: "tamales.png",
     category: ["structures"],
-    station: "none",
+    station: "wintersfeastoven",
     materials: [
       { materialId: "wintersfeastfuel", quantity: 1 },
       { materialId: "stinger", quantity: 2 },
@@ -12023,7 +12023,7 @@ export const allItems: CraftingItem[] = [
     description: "A savory seasonal pie.",
     image: "tourtiere.png",
     category: ["structures"],
-    station: "none",
+    station: "wintersfeastoven",
     materials: [
       { materialId: "wintersfeastfuel", quantity: 1 },
       { materialId: "acorn", quantity: 1 },
@@ -12038,7 +12038,7 @@ export const allItems: CraftingItem[] = [
     description: "Make offerings to the majestic Gobbler.",
     image: "perdshrine.png",
     category: ["prototypers", "structures"],
-    station: "none",
+    station: "yot_event",
     materials: [
       { materialId: "goldnugget", quantity: 4 },
       { materialId: "boards", quantity: 2 },
@@ -12051,7 +12051,7 @@ export const allItems: CraftingItem[] = [
     description: "Make offerings to the earthen Varg.",
     image: "wargshrine.png",
     category: ["prototypers", "structures"],
-    station: "none",
+    station: "yot_event",
     materials: [
       { materialId: "goldnugget", quantity: 4 },
       { materialId: "boards", quantity: 2 },
@@ -12064,7 +12064,7 @@ export const allItems: CraftingItem[] = [
     description: "Make offerings to the affluent Pig.",
     image: "pigshrine.png",
     category: ["prototypers", "structures"],
-    station: "none",
+    station: "yot_event",
     materials: [
       { materialId: "goldnugget", quantity: 4 },
       { materialId: "boards", quantity: 2 },
@@ -12077,7 +12077,7 @@ export const allItems: CraftingItem[] = [
     description: "Make offerings to the nimble carrat.",
     image: "yotc_carratshrine.png",
     category: ["prototypers", "structures"],
-    station: "none",
+    station: "yot_event",
     materials: [
       { materialId: "goldnugget", quantity: 4 },
       { materialId: "boards", quantity: 2 },
@@ -12090,7 +12090,7 @@ export const allItems: CraftingItem[] = [
     description: "Make offerings to the steadfast beefalo.",
     image: "yotb_beefaloshrine.png",
     category: ["prototypers", "structures"],
-    station: "none",
+    station: "yot_event",
     materials: [
       { materialId: "goldnugget", quantity: 4 },
       { materialId: "boards", quantity: 2 },
@@ -12103,7 +12103,7 @@ export const allItems: CraftingItem[] = [
     description: "Make offerings to the elusive catcoon.",
     image: "yot_catcoonshrine.png",
     category: ["prototypers", "structures"],
-    station: "none",
+    station: "yot_event",
     materials: [
       { materialId: "goldnugget", quantity: 4 },
       { materialId: "boards", quantity: 2 },
@@ -12116,7 +12116,7 @@ export const allItems: CraftingItem[] = [
     description: "Make offerings to the cozy Bunnyman.",
     image: "yotr_rabbitshrine.png",
     category: ["prototypers", "structures"],
-    station: "none",
+    station: "yot_event",
     materials: [
       { materialId: "goldnugget", quantity: 4 },
       { materialId: "boards", quantity: 2 },
@@ -12129,7 +12129,7 @@ export const allItems: CraftingItem[] = [
     description: "",
     image: "yotd_dragonshrine.png",
     category: ["prototypers", "structures"],
-    station: "none",
+    station: "yot_event",
     materials: [
       { materialId: "goldnugget", quantity: 4 },
       { materialId: "boards", quantity: 2 },
@@ -12142,7 +12142,7 @@ export const allItems: CraftingItem[] = [
     description: "",
     image: "yots_snakeshrine.png",
     category: ["prototypers", "structures"],
-    station: "none",
+    station: "yot_event",
     materials: [
       { materialId: "goldnugget", quantity: 4 },
       { materialId: "boards", quantity: 2 },
@@ -12155,7 +12155,7 @@ export const allItems: CraftingItem[] = [
     description: "Clockwork Knight Shrine",
     image: "yoth_knightshrine.png",
     category: ["prototypers", "structures"],
-    station: "none",
+    station: "yot_event",
     materials: [
       { materialId: "goldnugget", quantity: 4 },
       { materialId: "boards", quantity: 2 },
@@ -12801,7 +12801,7 @@ export const allItems: CraftingItem[] = [
     description: "What could be inside this mysterious red box?",
     image: "carnivaldecor_figure_kit_season3.png",
     category: ["structures"],
-    station: "none",
+    station: "carnival_prizebooth",
     materials: [
       { materialId: "carnival_prizeticket", quantity: 12 },
     ],
@@ -12814,7 +12814,7 @@ export const allItems: CraftingItem[] = [
     description: "A new spin on Canwival decor.",
     image: "carnivaldecor_eggride5_kit.png",
     category: ["structures"],
-    station: "none",
+    station: "carnival_prizebooth",
     materials: [
       { materialId: "carnival_prizeticket", quantity: 36 },
     ],
@@ -12827,7 +12827,7 @@ export const allItems: CraftingItem[] = [
     description: "A little eggstreme decor!",
     image: "carnivaldecor_eggride6_kit.png",
     category: ["structures"],
-    station: "none",
+    station: "carnival_prizebooth",
     materials: [
       { materialId: "carnival_prizeticket", quantity: 36 },
     ],
@@ -12840,7 +12840,7 @@ export const allItems: CraftingItem[] = [
     description: "Bring on the beginner!\nComes with four variations!",
     image: "carnivalgame_golfgame_kit_easy.png",
     category: ["structures"],
-    station: "none",
+    station: "carnival_host",
     materials: [
       { materialId: "goldnugget", quantity: 1 },
       { materialId: "seeds", quantity: 3 },
@@ -12854,7 +12854,7 @@ export const allItems: CraftingItem[] = [
     description: "For the casual mini-golfer.\nComes with four variations!",
     image: "carnivalgame_golfgame_kit_medium.png",
     category: ["structures"],
-    station: "none",
+    station: "carnival_host",
     materials: [
       { materialId: "goldnugget", quantity: 1 },
       { materialId: "seeds", quantity: 3 },
@@ -12868,7 +12868,7 @@ export const allItems: CraftingItem[] = [
     description: "For the professional putter.\nComes with four variations!",
     image: "carnivalgame_golfgame_kit_hard.png",
     category: ["structures"],
-    station: "none",
+    station: "carnival_host",
     materials: [
       { materialId: "goldnugget", quantity: 1 },
       { materialId: "seeds", quantity: 3 },
@@ -12882,7 +12882,7 @@ export const allItems: CraftingItem[] = [
     description: "Create a custom course!",
     image: "carnivalgame_golfgame_kit_diy.png",
     category: ["structures"],
-    station: "none",
+    station: "carnival_host",
     materials: [
       { materialId: "goldnugget", quantity: 1 },
       { materialId: "seeds", quantity: 3 },
