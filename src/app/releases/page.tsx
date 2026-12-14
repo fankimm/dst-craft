@@ -15,6 +15,31 @@ interface Release {
 
 const releases: Release[] = [
   {
+    version: "0.58.0",
+    date: "2026-12-14",
+    dev: [
+      "SkillTreePageContent.tsx (#217): 스킬 6개 미리보기 → 전체 스킬을 갈래별 섹션으로. 설명·선행 스킬(앵커 링크)·잠금 조건·해금 아이템 링크. FAQ는 공용 FaqSection, 내용 없는 반복 문장 제거",
+      "src/lib/skill-tree-text.ts 신설 — skillBranches()·lockLabel()·SKILL_POINT_XP. SkillLockIndicator.tsx의 잠금 문구 함수를 옮겨 시뮬레이터와 공용, 게임 문구 키가 다른 잠금 7개 연결",
+      "wortox.ts: 3단계 잠금 4개를 compound로 — lock_open이 2단계 스킬도 요구한다",
+      "translations.ts: WX-78 스킬 문구 13곳을 ko.po 원문으로. scripts/check-skill-texts.py 신설, sync-game-data.sh에 연결",
+      "skill-items.ts: wx78_deliverydrone_1(작은 휴대용 저장 장치) 해금 아이템 연결",
+    ],
+    changes: {
+      ko: [
+        "캐릭터별 스킬트리 페이지에서 모든 스킬을 볼 수 있어요 — 스킬마다 게임 속 설명, 먼저 배워야 하는 스킬, 해금 조건, 만들 수 있게 되는 아이템이 나와요.",
+        "스킬 포인트를 모으는 방법과 스킬을 초기화하는 방법을 적어 두었어요.",
+        "스킬트리 시뮬레이터에서 워톡스의 일부 스킬이 앞 단계 스킬 없이도 열리던 것을 고쳤어요.",
+        "WX-78 스킬 설명을 지금 게임 문구에 맞췄어요.",
+      ],
+      en: [
+        "Skill tree pages now list every skill — each with its in-game description, required skills, unlock conditions and the items it lets you craft.",
+        "Added how skill points are earned and how to reset your skills.",
+        "Fixed some of Wortox's skills opening in the simulator without the previous skill.",
+        "Updated WX-78's skill descriptions to match the current game text.",
+      ],
+    },
+  },
+  {
     version: "0.57.1",
     date: "2026-12-14",
     dev: [
