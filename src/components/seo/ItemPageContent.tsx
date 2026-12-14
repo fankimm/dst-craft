@@ -5,7 +5,7 @@ import { categories } from "@/data/categories";
 import { ko } from "@/data/locales/ko";
 import { stationImages } from "@/lib/crafting-data";
 import { stationName } from "@/lib/i18n";
-import { generateItemSeoText, generateItemSeoTextKo } from "@/lib/seo-text";
+import { generateItemSeoText, generateItemSeoTextKo, stationSentence } from "@/lib/seo-text";
 import { canonicalForBoss, canonicalForItem, resolveItemSlug } from "@/lib/slug";
 import { materialHref, materialIdsOf, scrapbookIdOf } from "@/lib/catalog-slug";
 import { scrapbookStats } from "@/data/scrapbook-stats";
@@ -21,42 +21,16 @@ import { JsonLd } from "./JsonLd";
 import { AdSlot } from "@/components/ads/AdSlot";
 import { AdBleed } from "@/components/ads/AdBleed";
 import { DroppedBySection, dropSourcesOf } from "./DroppedBy";
+import { celestialOrbItems, celestialOrbName, stationNames } from "@/data/station-names";
 import { tradeStationOf } from "@/data/trade-stations";
 
 const SITE_URL = "https://www.dstcraft.com";
 
-const stationLabelsEn: Record<string, string> = {
-  none: "Hand Craft",
-  science_1: "Science Machine",
-  science_2: "Alchemy Engine",
-  magic_1: "Prestihatitator",
-  magic_2: "Shadow Manipulator",
-  ancient: "Ancient Pseudoscience Station",
-  celestial: "Celestial Altar",
-  think_tank: "Think Tank",
-  cartography: "Cartography Desk",
-  tackle_station: "Tackle Receptacle",
-  potter_wheel: "Potter's Wheel",
-  bookstation: "Bookcase",
-  portableblender: "Portable Grinding Mill",
-  lunar_forge: "Lunar Forge",
-  shadow_forge: "Shadow Forge",
-  carpentry_station: "Carpentry Station",
-  turfcraftingstation: "Turf Crafting Station",
-  wagpunk_workstation: "Notional Fabricator",
-  critter_lab: "Rock Den",
-  hallowed_nights: "Hallowed Nights",
-  madscience_lab: "Mad Scientist Lab",
-  wanderingtradershop: "Wandering Trader (Trade)",
-  hermitcrabshop: "Crabby Hermit (Trade)",
-  character: "Character Specific",
-};
-
-function stationLabelFor(station: string, lang: SeoLang): string {
-  if (lang === "ko") {
-    return stationName(station as CraftingStation, "ko");
+function stationLabelFor(item: { id: string; station: CraftingStation }, lang: SeoLang): string {
+  if (item.station === "celestial") {
+    return (celestialOrbItems.includes(item.id) ? celestialOrbName : stationNames.celestial!.name)[lang];
   }
-  return stationLabelsEn[station] ?? station;
+  return stationName(item.station, lang);
 }
 
 export function ItemPageContent({ slug, lang }: { slug: string; lang: SeoLang }) {
@@ -78,7 +52,7 @@ export function ItemPageContent({ slug, lang }: { slug: string; lang: SeoLang })
     ? (lang === "ko" ? (character.nameKo ?? character.name) : character.name)
     : null;
   const stationImg = stationImages[item.station];
-  const stationLabel = stationLabelFor(item.station, lang);
+  const stationLabel = stationLabelFor(item, lang);
   // NPC 거래 품목(떠돌이 상인·게팍한 은둔자)은 제작법이 아니다 — 문구·구조화 데이터를 "거래"로 쓴다 (#192 #193)
   const trade = tradeStationOf(item.station);
   const isTrade = !!trade;
@@ -197,7 +171,8 @@ export function ItemPageContent({ slug, lang }: { slug: string; lang: SeoLang })
         requiredQuantity: m.quantity,
       };
     }),
-    tool: [{ "@type": "HowToTool", name: stationLabel }],
+    // 손 제작·캐릭터 전용·이벤트 아이템은 제작대가 없다
+    ...(trade || stationNames[item.station] ? { tool: [{ "@type": "HowToTool", name: stationLabel }] } : {}),
     step: lang === "ko"
       ? [
           {
@@ -209,11 +184,7 @@ export function ItemPageContent({ slug, lang }: { slug: string; lang: SeoLang })
             text:
               trade
                 ? trade.step.ko
-                : item.station === "none"
-                ? "손으로 제작합니다 (제작대 불필요)."
-                : item.station === "hallowed_nights"
-                  ? "신비의 밤 이벤트 기간에 손으로 제작합니다."
-                  : `${stationLabel}을(를) 사용하여 제작합니다.`,
+                : stationSentence(item.station, stationLabel, "ko"),
           },
         ]
       : [
@@ -226,11 +197,7 @@ export function ItemPageContent({ slug, lang }: { slug: string; lang: SeoLang })
             text:
               trade
                 ? trade.step.en
-                : item.station === "none"
-                ? "Craft by hand (no station required)."
-                : item.station === "hallowed_nights"
-                  ? "Craft by hand during the Hallowed Nights event."
-                  : `Use a ${stationLabel} to craft.`,
+                : stationSentence(item.station, stationLabel, "en"),
           },
         ],
   };
