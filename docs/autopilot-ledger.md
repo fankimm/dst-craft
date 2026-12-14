@@ -32,6 +32,12 @@
 
 ## 기록
 
+### 2026-12-15 · #222 · v0.58.2 · bugfix
+"손 제작"으로 적혀 있던 아이템 156종에 맞는 제작대·상점·이벤트를 부여 — 한여름 까악제 상점(코버스 차칸기털 14·경품 교환소 21), 설날 사당 10곳의 공물 제작 77, 설날 사당 자체 10, 겨울 축제 4·석조 오븐 18, 염합기 9, 자애로운 토끼왕 3. 아이템 페이지 문장·제목·구조화 데이터가 거래·이벤트·사당에 맞게 나온다(`stationSentence`·`trade-stations.ts`). 은둔자 거래 19종의 문장도 공용 틀로 합쳐 문구가 조금 바뀌었다. 재발 방지 검사 `scripts/check-craft-stations.py`(recipes.lua TECH ↔ `station`)를 sync 파이프라인에 추가. 제작 탭 상세의 제작대 배지와 제작대 검색에도 새 이름이 나온다.
+- 피드백: 없음
+- git 밖 변경: 없음
+- DB 변경: 없음
+
 ### 2026-12-14 · #219 · v0.58.1 · bugfix
 제작대 이름을 게임 이름으로 — 새 추출기 `scripts/extract-station-names.py` → `src/data/station-names.ts`(sync 파이프라인 포함), 흩어져 있던 이름표 4곳(i18n en·ko, ko.ts `stations`, `ItemPageContent`)을 하나로. 영문 Shadow Forge → Shadowcraft Plinth 등, 한글 그림자 공예 → 암영술 재단사 등, 영문 제작대 분류 4개(Brightsmithy·Shadowcraft·Critters·Ancient Pseudoscience)도 게임 이름으로. 아이템 페이지 문장도 바로잡음: 캐릭터 전용 아이템 217종의 "You need a Character Specific"(ko "캐릭터 고유이(가) 필요합니다"), 성소 대장간 아이템의 내부 id 노출(`vault_refiner`), "a Alchemy Engine" 관사. 제작대가 없는 아이템은 HowTo 구조화 데이터에서 `tool`을 뺐다.
 - 피드백: 없음

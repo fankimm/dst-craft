@@ -11,6 +11,9 @@ import type { Quest } from "@/data/quests";
 import { itemName } from "@/lib/i18n";
 import { HERMIT_TEAS, HERMIT_TRADES } from "@/data/hermit-trades";
 import { WANDERING_TRADER_RESTOCK_DAYS } from "@/data/wandering-trader";
+import { tradeStationOf } from "@/data/trade-stations";
+import { COMBRINER_TIER2_SCORE, combrinerTier2Items, stationEvents } from "@/data/station-names";
+import type { CraftingStation } from "@/lib/types";
 
 // ===========================
 // FOOD SEO
@@ -290,27 +293,51 @@ export interface ItemSeoContent {
 }
 
 /** 제작에 무엇이 필요한지 한 문장 — 본문·FAQ·HowTo 단계가 같이 쓴다 (#219) */
-export function stationSentence(station: string, label: string, lang: "en" | "ko"): string {
+export function stationSentence(station: string, label: string, lang: "en" | "ko", itemId?: string): string {
   if (station === "none") {
     return lang === "ko"
       ? "제작대 없이 손으로 만들 수 있습니다."
       : "It can be crafted by hand without any crafting station.";
   }
-  if (station === "hallowed_nights") {
+  // 이벤트 기간에만 열리는 손 제작 (#169 #222) — label 은 이벤트 이름
+  if (station === "hallowed_nights" || station === "winters_feast" || station === "yot_event") {
     return lang === "ko"
-      ? "신비의 밤 이벤트 기간에만 제작대 없이 손으로 만들 수 있습니다."
-      : "It can only be crafted during the Hallowed Nights event, by hand without any crafting station.";
+      ? `${label} 이벤트 기간에만 제작대 없이 손으로 만들 수 있습니다.`
+      : `It can only be crafted during the ${label} event, by hand without any crafting station.`;
+  }
+  if (station === "yot_shrine") {
+    return lang === "ko"
+      ? "설날 사당 아무 곳에나 공물을 바친 뒤 그 사당에서 만듭니다. 설날 사당은 설날 이벤트 기간에만 지을 수 있습니다."
+      : "Make an offering at any Lunar New Year Shrine, then craft it there. The shrines can only be built during a Lunar New Year event.";
+  }
+  const event = stationEvents[station as CraftingStation];
+  if (event && station.endsWith("shrine")) {
+    return lang === "ko"
+      ? `${label}에 공물을 바친 뒤 그 사당에서 만듭니다. 사당은 ${event.ko} 이벤트 기간에만 지을 수 있습니다.`
+      : `Make an offering at the ${label}, then craft it there. The shrine can only be built during the ${event.en} event.`;
   }
   // "캐릭터 고유"는 제작대 이름이 아니다
   if (station === "character") {
     return lang === "ko" ? "제작대는 필요하지 않습니다." : "No crafting station is required.";
   }
-  if (lang === "ko") return `제작에는 ${pp(label, "이", "가")} 필요합니다.`;
-  return `You need ${/^[AEIOU]/i.test(label) ? "an" : "a"} ${label} to craft this item.`;
+  // 그 제작대 자체가 이벤트 기간에만 지을 수 있거나(미치광이 과학 실험실·석조 오븐) 단계가 있을 때 덧붙인다
+  let extra = "";
+  if (event) {
+    extra = lang === "ko"
+      ? ` ${pp(label, "은", "는")} ${event.ko} 이벤트 기간에만 지을 수 있습니다.`
+      : ` The ${label} can only be built during the ${event.en} event.`;
+  } else if (itemId && combrinerTier2Items.includes(itemId)) {
+    extra = lang === "ko"
+      ? ` 게팍한 은둔자의 집 꾸미기 점수가 ${COMBRINER_TIER2_SCORE}점 이상이어야 열립니다.`
+      : ` It unlocks once the Crabby Hermit's home decoration score reaches ${COMBRINER_TIER2_SCORE}.`;
+  }
+  if (lang === "ko") return `제작에는 ${pp(label, "이", "가")} 필요합니다.${extra}`;
+  return `You need ${/^[AEIOU]/i.test(label) ? "an" : "a"} ${label} to craft this item.${extra}`;
 }
 
 export function generateItemSeoText(
   item: {
+    id: string;
     name: string;
     description: string;
     station: string;
@@ -355,24 +382,25 @@ export function generateItemSeoText(
     }
     return { howToCraft, usesAndTips, faq };
   }
-  if (item.station === "hermitcrabshop") {
-    // 게팍한 은둔자와의 병 교환 (#193) — recipes.lua `hermitshop_*`, 해금 조건은 hermit-trades.ts
+  const trade = tradeStationOf(item.station);
+  if (trade) {
+    // 은둔자(#193)·까악제·토끼왕(#222) — 상대 이름과 거래 조건은 trade-stations.ts
     const avail = tradeAvailability ? ` ${tradeAvailability}` : "";
     const howToCraft =
-      `${item.name} is obtained by trading with the Crabby Hermit in Don't Starve Together — this is a trade, not a crafting recipe. ` +
-      `She asks for ${matList}.${avail}`;
+      `${item.name} is obtained by trading ${trade.trading.en} in Don't Starve Together — this is a trade, not a crafting recipe. ` +
+      `The price is ${matList}.${avail}`;
     let usesAndTips = item.description ? `${item.description} ` : "";
     if (usedInNames && usedInNames.length > 0) {
       usesAndTips += `${item.name} is used as a crafting material for: ${usedInNames.join(", ")}.`;
     }
     const faq = [
       {
-        question: `How do you get ${item.name} from the Crabby Hermit in DST?`,
-        answer: `The Crabby Hermit trades ${item.name} for ${matList}. It is a trade, so no crafting station is involved.`,
+        question: `How do you get ${item.name} from ${trade.from.en} in DST?`,
+        answer: `You get ${item.name} for ${matList} by trading ${trade.trading.en}. It is a trade, so no crafting station is involved.`,
       },
       {
-        question: `When does the Crabby Hermit start trading ${item.name}?`,
-        answer: `${tradeAvailability ?? "Once it is unlocked in her shop."} The price is ${matList}.`,
+        question: `When can you get ${item.name} from ${trade.from.en}?`,
+        answer: `${tradeAvailability ?? trade.step.en} The price is ${matList}.`,
       },
     ];
     if (usedInNames && usedInNames.length > 0) {
@@ -383,7 +411,7 @@ export function generateItemSeoText(
     }
     return { howToCraft, usesAndTips, faq };
   }
-  const stationNote = stationSentence(item.station, stationLabel, "en");
+  const stationNote = stationSentence(item.station, stationLabel, "en", item.id);
 
   // How to craft
   let howToCraft = `${item.name} is a craftable item in Don't Starve Together. `;
@@ -397,9 +425,6 @@ export function generateItemSeoText(
   }
   if (item.sanityCost) {
     howToCraft += ` Crafting costs ${item.sanityCost} sanity.`;
-  }
-  if (item.station === "madscience_lab") {
-    howToCraft += ` The Mad Scientist Lab can only be built during the Hallowed Nights event.`;
   }
 
   // Uses and tips
@@ -890,6 +915,7 @@ export function generateBossSeoTextKo(
 
 export function generateItemSeoTextKo(
   item: {
+    id: string;
     nameKo: string;
     descriptionKo: string;
     station: string;
@@ -934,10 +960,11 @@ export function generateItemSeoTextKo(
     }
     return { howToCraft, usesAndTips, faq };
   }
-  if (item.station === "hermitcrabshop") {
+  const trade = tradeStationOf(item.station);
+  if (trade) {
     const avail = tradeAvailability ? ` ${tradeAvailability}` : "";
     const howToCraft =
-      `${pp(item.nameKo, "은", "는")} Don't Starve Together에서 게팍한 은둔자와 거래해 얻습니다. 제작법이 아니라 거래입니다. ` +
+      `${pp(item.nameKo, "은", "는")} Don't Starve Together에서 ${trade.trading.ko} 거래해 얻습니다. 제작법이 아니라 거래입니다. ` +
       `값은 ${matList}입니다.${avail}`;
     let usesAndTips = item.descriptionKo ? `${item.descriptionKo} ` : "";
     if (usedInKoNames && usedInKoNames.length > 0) {
@@ -945,12 +972,12 @@ export function generateItemSeoTextKo(
     }
     const faq = [
       {
-        question: `DST에서 게팍한 은둔자에게 ${pp(item.nameKo, "을", "를")} 어떻게 얻나요?`,
-        answer: `게팍한 은둔자가 ${pp(item.nameKo, "을", "를")} ${matList}에 바꿔 줍니다. 거래라서 제작대는 필요 없습니다.`,
+        question: `DST에서 ${trade.from.ko} ${pp(item.nameKo, "을", "를")} 어떻게 얻나요?`,
+        answer: `${trade.trading.ko} 거래해 ${pp(item.nameKo, "을", "를")} ${matList}에 얻습니다. 거래라서 제작대는 필요 없습니다.`,
       },
       {
-        question: `게팍한 은둔자는 ${pp(item.nameKo, "을", "를")} 언제부터 거래하나요?`,
-        answer: `${tradeAvailability ?? "거래 목록에 열린 뒤부터입니다."} 값은 ${matList}입니다.`,
+        question: `${pp(item.nameKo, "은", "는")} 언제 거래할 수 있나요?`,
+        answer: `${tradeAvailability ?? trade.step.ko} 값은 ${matList}입니다.`,
       },
     ];
     if (usedInKoNames && usedInKoNames.length > 0) {
@@ -961,7 +988,7 @@ export function generateItemSeoTextKo(
     }
     return { howToCraft, usesAndTips, faq };
   }
-  const stationNote = stationSentence(item.station, stationLabelKo, "ko");
+  const stationNote = stationSentence(item.station, stationLabelKo, "ko", item.id);
 
   // How to craft
   let howToCraft = `${pp(item.nameKo, "은", "는")} Don't Starve Together에서 제작 가능한 아이템입니다. `;
@@ -975,9 +1002,6 @@ export function generateItemSeoTextKo(
   }
   if (item.sanityCost) {
     howToCraft += ` 제작 시 정신력 ${item.sanityCost}을(를) 소모합니다.`;
-  }
-  if (item.station === "madscience_lab") {
-    howToCraft += ` 미치광이 과학 실험실은 신비의 밤 이벤트 기간에만 지을 수 있습니다.`;
   }
 
   // Uses and tips
