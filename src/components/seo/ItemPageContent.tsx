@@ -21,7 +21,7 @@ import { JsonLd } from "./JsonLd";
 import { AdSlot } from "@/components/ads/AdSlot";
 import { AdBleed } from "@/components/ads/AdBleed";
 import { DroppedBySection, dropSourcesOf } from "./DroppedBy";
-import { celestialOrbItems, celestialOrbName, stationNames } from "@/data/station-names";
+import { celestialOrbItems, celestialOrbName, stationEvents, stationNames } from "@/data/station-names";
 import { tradeStationOf } from "@/data/trade-stations";
 
 const SITE_URL = "https://www.dstcraft.com";
@@ -29,6 +29,10 @@ const SITE_URL = "https://www.dstcraft.com";
 function stationLabelFor(item: { id: string; station: CraftingStation }, lang: SeoLang): string {
   if (item.station === "celestial") {
     return (celestialOrbItems.includes(item.id) ? celestialOrbName : stationNames.celestial!.name)[lang];
+  }
+  // 설날 사당은 사당마다 이벤트가 다르다 — 표는 사당 id 로 되어 있다
+  if (item.station === "yot_event") {
+    return stationEvents[item.id as CraftingStation]?.[lang] ?? stationName(item.station, lang);
   }
   return stationName(item.station, lang);
 }
@@ -92,6 +96,7 @@ export function ItemPageContent({ slug, lang }: { slug: string; lang: SeoLang })
   const seo = lang === "ko"
     ? generateItemSeoTextKo(
         {
+          id: item.id,
           nameKo: nameKo ?? item.name,
           descriptionKo: descKo ?? item.description,
           station: item.station,
@@ -108,6 +113,7 @@ export function ItemPageContent({ slug, lang }: { slug: string; lang: SeoLang })
       )
     : generateItemSeoText(
         {
+          id: item.id,
           name: item.name,
           description: item.description,
           station: item.station,
@@ -147,10 +153,10 @@ export function ItemPageContent({ slug, lang }: { slug: string; lang: SeoLang })
     "@type": "HowTo",
     name: lang === "ko"
       ? trade
-        ? `Don't Starve Together에서 ${trade.name.ko}에게 ${displayName} ${trade.getVerbKo}`
+        ? `Don't Starve Together에서 ${trade.from.ko} ${displayName} ${trade.getVerbKo}`
         : `Don't Starve Together에서 ${displayName} 만드는 법`
       : trade
-        ? `How to get ${displayName} from the ${trade.name.en} in Don't Starve Together`
+        ? `How to get ${displayName} from ${trade.from.en} in Don't Starve Together`
         : `How to craft ${displayName} in Don't Starve Together`,
     description,
     image: `${SITE_URL}/images/game-items/${item.image}`,
@@ -184,7 +190,7 @@ export function ItemPageContent({ slug, lang }: { slug: string; lang: SeoLang })
             text:
               trade
                 ? trade.step.ko
-                : stationSentence(item.station, stationLabel, "ko"),
+                : stationSentence(item.station, stationLabel, "ko", item.id),
           },
         ]
       : [
@@ -197,7 +203,7 @@ export function ItemPageContent({ slug, lang }: { slug: string; lang: SeoLang })
             text:
               trade
                 ? trade.step.en
-                : stationSentence(item.station, stationLabel, "en"),
+                : stationSentence(item.station, stationLabel, "en", item.id),
           },
         ],
   };
@@ -537,12 +543,12 @@ export function buildItemMetadata(slug: string, lang: SeoLang) {
       : `${displayName} — Don't Starve Together Crafting Recipe`;
   const desc = lang === "ko"
     ? trade
-      ? `Don't Starve Together에서 ${trade.name.ko}에게 ${displayName} ${trade.getVerbKo}. 값: ${matList}. ${trade.descTail.ko}`
+      ? `Don't Starve Together에서 ${trade.from.ko} ${displayName} ${trade.getVerbKo}. 값: ${matList}. ${trade.descTail.ko}`
       : wx78Priority
       ? `Don't Starve Together WX-78 회로 ${displayName}. ${description} 재료: ${matList}. WX-78 스킬트리 해금 조건, 효과, 추천 빌드를 확인하세요.`
       : `Don't Starve Together에서 ${displayName} 만드는 법. ${description} 재료: ${matList}. 제작대, 용도, 팁을 확인하세요.`
     : trade
-      ? `How to get ${displayName} from the ${trade.name.en} in Don't Starve Together. Price: ${matList}. ${trade.descTail.en}`
+      ? `How to get ${displayName} from ${trade.from.en} in Don't Starve Together. Price: ${matList}. ${trade.descTail.en}`
       : wx78Priority
       ? `WX-78 circuit ${displayName} in Don't Starve Together. ${description} Materials: ${matList}. See unlock requirements in the WX-78 skill tree, effects, and build tips.`
       : `How to craft ${displayName} in Don't Starve Together. ${description} Materials: ${matList}. See crafting station, uses, and tips.`;

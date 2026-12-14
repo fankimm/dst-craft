@@ -15,6 +15,26 @@ interface Release {
 
 const releases: Release[] = [
   {
+    version: "0.58.2",
+    date: "2026-12-15",
+    dev: [
+      "bugfix (#222): items.ts station 156개 — none으로 적혀 있던 상점·이벤트·사당·염합기 아이템을 recipes.lua TECH 기준으로. CraftingStation 18개 추가",
+      "scripts/check-craft-stations.py 신설 — TECH ↔ station 대조, sync-game-data.sh에 연결",
+      "extract-station-names.py: 설날 사당·석조 오븐·염합기 이름, stationEvents(이벤트 이름), 염합기 2단계 품목·점수 생성",
+      "seo-text stationSentence(): 이벤트·사당·단계 문장. 거래 문장은 trade-stations.ts를 쓰는 공용 틀로(은둔자 포함), 까악제·토끼왕 거래 추가",
+    ],
+    changes: {
+      ko: [
+        "이벤트·상점 아이템 156종이 '손 제작'으로 잘못 적혀 있던 것을 바로잡았어요 — 까악제 상점, 설날 사당, 석조 오븐, 염합기, 토끼왕 거래처럼 실제로 얻는 곳이 나와요.",
+        "이벤트 아이템 페이지에 어느 이벤트 기간에 만들 수 있는지 적어 두었어요.",
+      ],
+      en: [
+        "Fixed 156 event and shop items that were wrongly listed as Hand Craft — they now show where you really get them: Cawnival shops, Lunar New Year shrines, the Masonry Oven, the Combriner and the Rabbit King.",
+        "Event item pages now say which event they belong to.",
+      ],
+    },
+  },
+  {
     version: "0.58.1",
     date: "2026-12-14",
     dev: [

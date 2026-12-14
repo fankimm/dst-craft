@@ -171,6 +171,9 @@ python3 scripts/check-craft-item-names.py
 echo "═══ extract-station-names ═══"
 python3 scripts/extract-station-names.py
 
+echo "═══ check-craft-stations ═══"
+python3 scripts/check-craft-stations.py
+
 echo "═══ extract-creature-loot ═══"
 python3 scripts/extract-creature-loot.py
 
