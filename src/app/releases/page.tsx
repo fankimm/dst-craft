@@ -15,6 +15,26 @@ interface Release {
 
 const releases: Release[] = [
   {
+    version: "0.58.1",
+    date: "2026-12-14",
+    dev: [
+      "bugfix (#219): scripts/extract-station-names.py 신설 → src/data/station-names.ts — 제작대 이름·메뉴 분류 이름을 ko.po·recipes.lua에서 추출, sync-game-data.sh에 연결. i18n·ko.ts stations·ItemPageContent에 흩어져 있던 이름표 제거",
+      "bugfix (#219): seo-text stationSentence() — 캐릭터 전용 아이템의 'You need a Character Specific', vault_refiner 내부 id 노출, 'a Alchemy Engine' 관사 수정. 제작대가 없으면 HowTo JSON-LD의 tool 생략",
+      "천상 아이템 4종은 제단이 아니라 천상의 구체로 표기(TECH.CELESTIAL_ONE). 제작대 검색은 메뉴 분류 이름(향신료·목공 등)으로도 된다",
+      "categories.ts: 영문 제작대 분류 4개를 게임 이름으로",
+    ],
+    changes: {
+      ko: [
+        "제작대 이름을 게임 속 이름에 맞췄어요 — 암영술 재단사, 휴대용 제분기, 관념 조립기 등.",
+        "캐릭터 전용 아이템 페이지에서 제작대 안내가 어색하게 나오던 것을 고쳤어요.",
+      ],
+      en: [
+        "Crafting station names now match the game — Shadowcraft Plinth, Brightsmithy, Sawhorse, Terra Firma Tamper and more.",
+        "Fixed a garbled crafting station line on character-exclusive item pages.",
+      ],
+    },
+  },
+  {
     version: "0.58.0",
     date: "2026-12-14",
     dev: [
