@@ -277,7 +277,7 @@ export function CharacterPageContent({ slug, lang }: { slug: string; lang: SeoLa
             </p>
             <p className="text-xs text-muted-foreground">
               {lang === "ko"
-                ? `${displayName}의 스킬 분기를 살펴보고 빌드를 계획하세요`
+                ? `${displayName}의 스킬 갈래를 살펴보고 빌드를 계획하세요`
                 : `Explore ${displayName}'s skill branches and plan your build`}
             </p>
             <Link

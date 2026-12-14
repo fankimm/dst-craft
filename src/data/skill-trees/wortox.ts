@@ -15,10 +15,10 @@ export const wortox: CharacterSkillTree = {
     { id: "wortox_inclination_naughty", group: "neutral", pos: [176, 228.4], root: true, icon: "wortox_inclination_naughty", lockType: { type: "manual", desc_ko: "악한/중립 스킬 총합 5개 이상 습득 필요", desc_en: "Requires 5+ Naughty/Neutral skills" }, tags: ["neutral", "infographic", "lock"] },
 
     // ── Locks ──
-    { id: "wortox_lifebringer_lock", group: "nice", pos: [-225, 106], root: true, lockType: { type: "skill_count", tag: "nice1", count: 5 }, tags: ["nice", "lock"] },
-    { id: "wortox_soulprotector_lock", group: "nice", pos: [-175, 95], root: true, lockType: { type: "skill_count", tag: "nice1", count: 5 }, tags: ["nice", "lock"] },
-    { id: "wortox_souldecoy_lock", group: "naughty", pos: [225, 106], root: true, lockType: { type: "skill_count", tag: "naughty1", count: 5 }, tags: ["naughty", "lock"] },
-    { id: "wortox_thief_lock", group: "naughty", pos: [175, 95], root: true, lockType: { type: "skill_count", tag: "naughty1", count: 5 }, tags: ["naughty", "lock"] },
+    { id: "wortox_lifebringer_lock", group: "nice", pos: [-225, 106], root: true, lockType: { type: "compound", required_skills: ["wortox_lifebringer_2"], tag_counts: { tags: ["nice1"], count: 5 } }, tags: ["nice", "lock"] },
+    { id: "wortox_soulprotector_lock", group: "nice", pos: [-175, 95], root: true, lockType: { type: "compound", required_skills: ["wortox_soulprotector_2"], tag_counts: { tags: ["nice1"], count: 5 } }, tags: ["nice", "lock"] },
+    { id: "wortox_souldecoy_lock", group: "naughty", pos: [225, 106], root: true, lockType: { type: "compound", required_skills: ["wortox_souldecoy_2"], tag_counts: { tags: ["naughty1"], count: 5 } }, tags: ["naughty", "lock"] },
+    { id: "wortox_thief_lock", group: "naughty", pos: [175, 95], root: true, lockType: { type: "compound", required_skills: ["wortox_thief_2"], tag_counts: { tags: ["naughty1"], count: 5 } }, tags: ["naughty", "lock"] },
 
     // ── Nice: Lifebringer ──
     { id: "wortox_lifebringer_1", group: "nice", pos: [-225, 32], root: true, icon: "wortox_lifebringer_1", connects: ["wortox_lifebringer_2"], tags: ["nice", "nice1"] },

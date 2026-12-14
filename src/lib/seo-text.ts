@@ -6,7 +6,9 @@
 import type { CookingRecipe } from "@/data/recipes";
 import type { Boss } from "@/data/bosses";
 import type { CharacterSkillTree } from "@/data/skill-trees/types";
+import { MAX_SKILL_POINTS, MAX_SKILL_XP, SKILL_POINT_XP, skillBranches, skillTitle, type SkillBranch } from "@/lib/skill-tree-text";
 import type { Quest } from "@/data/quests";
+import { itemName } from "@/lib/i18n";
 import { HERMIT_TEAS, HERMIT_TRADES } from "@/data/hermit-trades";
 import { WANDERING_TRADER_RESTOCK_DAYS } from "@/data/wandering-trader";
 
@@ -534,92 +536,73 @@ export function generateCharacterSeoText(
 
 export interface SkillTreeSeoContent {
   overview: string;
-  branchesDescription: string;
-  howToUse: string;
+  pointsDescription: string;
   faq: { question: string; answer: string }[];
 }
 
-export function generateSkillTreeSeoText(
-  char: {
-    name: string;
-    health: number;
-    hunger: number;
-    sanity: number;
-    difficulty: "easy" | "normal" | "hard";
-  },
-  tree: CharacterSkillTree,
-  groupNames: Record<string, string>,
-  skillCount: number,
-  unlockedItemCount: number,
-): SkillTreeSeoContent {
-  const branchNames = tree.groups.map((g) => groupNames[g.id] ?? g.id);
-  const branchList = branchNames.join(", ");
-  const hasAllegiance = tree.groups.some((g) => g.id === "allegiance");
+/** 두 진영 친화 스킬이 모두 있고 서로를 막는 트리인가 (웜우드는 달 쪽만, 위노나는 보스 조건이 없다) */
+function hasRivalAffinities(tree: CharacterSkillTree): boolean {
+  const locks = tree.nodes.flatMap((n) => (n.lockType ? [n.lockType] : []));
+  const bosses = new Set(locks.flatMap((l) => (l.type === "boss_kill" ? [l.boss] : [])));
+  const factions = new Set(locks.flatMap((l) => (l.type === "no_opposing_faction" ? [l.faction] : [])));
+  return bosses.size === 2 && factions.size === 2;
+}
 
-  // Overview
-  let overview = `${char.name}'s Skill Tree in Don't Starve Together contains ${skillCount} learnable skills across ${tree.groups.length} branches: ${branchList}. `;
-  overview += `Skills are earned by gaining experience points and each skill provides unique passive or active bonuses. `;
-  if (unlockedItemCount > 0) {
-    overview += `${char.name}'s skill tree also unlocks ${unlockedItemCount} exclusive craftable items that become available as specific skills are learned. `;
-  }
-  if (hasAllegiance) {
-    overview += `The tree includes an Affinity branch, allowing ${char.name} to align with either Lunar or Shadow forces for powerful late-game abilities.`;
+function unlockedItemsList(branches: SkillBranch[], locale: "en" | "ko"): { count: number; list: string } {
+  // 모양만 다른 같은 이름(베리 덤불 둘)은 하나로 센다
+  const entries = branches
+    .flatMap((b) => b.skills)
+    .filter((s) => s.items.length > 0)
+    .map((s) => ({ skill: s.node.id, names: [...new Set(s.items.map((i) => itemName(i, locale)))] }));
+  return {
+    count: new Set(entries.flatMap((e) => e.names)).size,
+    list: entries
+      .map((e) => `${e.names.join(", ")} (${skillTitle(e.skill, locale)})`)
+      .join(locale === "ko" ? " · " : "; "),
+  };
+}
+
+// 경험치·포인트 상한은 SKILL_POINT_XP 주석의 게임 파일, 초기화 버튼은 widgets/redux/loadoutselect.lua
+// (스킬트리 버튼을 `not ThePlayer`일 때만 보인다)와 skilltreebuilder.lua(`fromfrontend`에서만 초기화 버튼)에서 왔다.
+export function generateSkillTreeSeoText(name: string, tree: CharacterSkillTree): SkillTreeSeoContent {
+  const branches = skillBranches(tree, "en");
+  const skillCount = branches.reduce((n, b) => n + b.skills.length, 0);
+  const branchList = branches.map((b) => `${b.name} (${b.skills.length})`).join(", ");
+  const items = unlockedItemsList(branches, "en");
+
+  let overview = `${name}'s skill tree has ${skillCount} skills in ${branches.length} branches: ${branchList}. `;
+  overview += `You can hold at most ${MAX_SKILL_POINTS} skill points, so a build can't include all of them.`;
+  if (items.count > 0) {
+    overview += ` ${items.count} craftable item${items.count === 1 ? " is" : "s are"} unlocked by learning skills.`;
   }
 
-  // Branches description
-  const branchDescParts: string[] = [];
-  for (const group of tree.groups) {
-    const groupName = groupNames[group.id] ?? group.id;
-    const nodesInGroup = tree.nodes.filter(
-      (n) => n.group === group.id && n.icon,
-    );
-    branchDescParts.push(
-      `The ${groupName} branch has ${nodesInGroup.length} skills`,
-    );
-  }
-  let branchesDescription = `${char.name}'s skill tree is divided into ${tree.groups.length} distinct branches. `;
-  branchesDescription += branchDescParts.join(". ") + ". ";
-  branchesDescription += `Players can mix and match skills from different branches to create builds that complement their playstyle.`;
+  const pointsDescription =
+    `You earn 1 experience for every in-game day you spend as ${name}. The first skill point (called Insight in-game) takes ${SKILL_POINT_XP[0]} experience, ` +
+    `and all ${MAX_SKILL_POINTS} take ${MAX_SKILL_XP}. Each skill costs one point.`;
 
-  // How to use
-  let howToUse = `To use ${char.name}'s skill tree in Don't Starve Together, earn experience points by surviving and completing activities. `;
-  howToUse += `Spend skill points to unlock nodes in any branch. Some advanced skills require prerequisite skills to be learned first. `;
-  if (hasAllegiance) {
-    howToUse += `The Affinity branch requires defeating specific bosses (Ancient Fuelweaver or Celestial Champion) and choosing between Lunar and Shadow allegiance — you cannot have both. `;
-  }
-  howToUse += `Use the skill tree simulator on this site to plan your build before committing in-game.`;
-
-  // FAQ
-  const faq: { question: string; answer: string }[] = [
+  const faq = [
     {
-      question: `How many skills does ${char.name} have in DST?`,
-      answer: `${char.name} has ${skillCount} learnable skills spread across ${tree.groups.length} branches: ${branchList}.`,
+      question: `How many skill points can ${name} get in DST?`,
+      answer: `${MAX_SKILL_POINTS}. Experience comes at 1 per in-game day, and reaching the maximum takes ${MAX_SKILL_XP} days in total. The tree has ${skillCount} skills, so you have to choose.`,
     },
     {
-      question: `What are ${char.name}'s skill tree branches?`,
-      answer: `${char.name}'s skill tree branches are: ${branchList}. Each branch focuses on different aspects of the character's abilities.`,
-    },
-    {
-      question: `How do you unlock skills for ${char.name}?`,
-      answer: `Earn experience points by surviving and completing activities in Don't Starve Together, then spend skill points on nodes in ${char.name}'s skill tree. Some nodes require prerequisite skills.`,
+      question: `Can you reset ${name}'s skills?`,
+      answer: `Yes. Open the skill tree on the character select screen before you enter the world and press "Reset Insight". The skill tree you open while playing doesn't have that button.`,
     },
   ];
-
-  if (unlockedItemCount > 0) {
+  if (items.count > 0) {
     faq.push({
-      question: `Does ${char.name}'s skill tree unlock new items?`,
-      answer: `Yes. ${char.name}'s skill tree unlocks ${unlockedItemCount} exclusive craftable items as you learn specific skills.`,
+      question: `What items does ${name}'s skill tree unlock?`,
+      answer: `${items.list}.`,
     });
   }
-
-  if (hasAllegiance) {
+  if (hasRivalAffinities(tree)) {
     faq.push({
-      question: `Can ${char.name} have both Lunar and Shadow allegiance?`,
-      answer: `No. ${char.name} must choose between Lunar and Shadow allegiance. Each path requires defeating a different boss and excludes the other faction.`,
+      question: `Can ${name} have both Lunar and Shadow affinity?`,
+      answer: `No. Shadow affinity skills require defeating the Ancient Fuelweaver and having no lunar affinity. Lunar affinity skills require defeating the Celestial Champion and having no shadow affinity.`,
     });
   }
-
-  return { overview, branchesDescription, howToUse, faq };
+  return { overview, pointsDescription, faq };
 }
 
 // ===========================================================================
@@ -632,6 +615,9 @@ function hasJongseong(s: string): boolean {
   if (last >= 0xac00 && last <= 0xd7a3) {
     return ((last - 0xac00) % 28) !== 0;
   }
+  // 숫자는 한자어 읽기로 — WX-78(팔)은
+  const digit = s[s.length - 1];
+  if (/[0-9]/.test(digit)) return /[013678]/.test(digit);
   // Non-Hangul fallback: rough heuristic on last letter
   const c = s[s.length - 1].toLowerCase();
   if (/[aeiouy]/.test(c)) return false;
@@ -1122,73 +1108,45 @@ export function generateCharacterSeoTextKo(
 // SKILL TREE SEO (KO)
 // ===========================
 
-export function generateSkillTreeSeoTextKo(
-  char: { nameKo: string; difficulty: "easy" | "normal" | "hard" },
-  tree: CharacterSkillTree,
-  groupNamesKo: Record<string, string>,
-  skillCount: number,
-  unlockedItemCount: number,
-): SkillTreeSeoContent {
-  const branchNames = tree.groups.map((g) => groupNamesKo[g.id] ?? g.id);
-  const branchList = branchNames.join(", ");
-  const hasAllegiance = tree.groups.some((g) => g.id === "allegiance");
+export function generateSkillTreeSeoTextKo(name: string, tree: CharacterSkillTree): SkillTreeSeoContent {
+  const branches = skillBranches(tree, "ko");
+  const skillCount = branches.reduce((n, b) => n + b.skills.length, 0);
+  const branchList = branches.map((b) => `${b.name} ${b.skills.length}개`).join(", ");
+  const items = unlockedItemsList(branches, "ko");
 
-  let overview = `${char.nameKo}의 Don't Starve Together 스킬트리에는 ${tree.groups.length}개 분기에 걸쳐 ${skillCount}개의 학습 가능한 스킬이 있습니다: ${branchList}. `;
-  overview += `스킬은 경험치를 모아 획득하며, 각 스킬은 고유한 패시브 또는 액티브 보너스를 제공합니다. `;
-  if (unlockedItemCount > 0) {
-    overview += `${char.nameKo}의 스킬트리는 특정 스킬을 학습할 때 해금되는 ${unlockedItemCount}개의 전용 제작 아이템도 포함합니다. `;
-  }
-  if (hasAllegiance) {
-    overview += `스킬트리에는 친밀도 분기가 있어 ${char.nameKo}이(가) 달의 군세 또는 그림자 군세 중 한쪽에 정렬해 강력한 후반 능력을 얻을 수 있습니다.`;
+  let overview = `${name}의 스킬트리에는 ${branches.length}개 갈래에 스킬 ${skillCount}개가 있습니다: ${branchList}. `;
+  overview += `스킬 포인트는 최대 ${MAX_SKILL_POINTS}점이라 모든 스킬을 한 번에 배울 수는 없습니다.`;
+  if (items.count > 0) {
+    overview += ` 스킬을 배우면 제작할 수 있게 되는 아이템은 ${items.count}개입니다.`;
   }
 
-  const branchDescParts: string[] = [];
-  for (const group of tree.groups) {
-    const groupName = groupNamesKo[group.id] ?? group.id;
-    const nodesInGroup = tree.nodes.filter((n) => n.group === group.id && n.icon);
-    branchDescParts.push(`${groupName} 분기에는 ${nodesInGroup.length}개의 스킬이 있습니다`);
-  }
-  let branchesDescription = `${char.nameKo}의 스킬트리는 ${tree.groups.length}개의 독립된 분기로 나뉩니다. `;
-  branchesDescription += branchDescParts.join(". ") + ". ";
-  branchesDescription += `여러 분기의 스킬을 자유롭게 조합하여 자신의 플레이 스타일에 맞는 빌드를 만들 수 있습니다.`;
+  const pointsDescription =
+    `${name}의 스킬 경험치는 그 캐릭터로 게임 속 하루를 보낼 때마다 1씩 쌓입니다. 첫 스킬 포인트(인게임 이름은 통찰력)에는 경험치 ${SKILL_POINT_XP[0]}, ` +
+    `${MAX_SKILL_POINTS}점을 모두 모으려면 ${MAX_SKILL_XP}이 필요합니다. 스킬 하나를 배우는 데 1점이 듭니다.`;
 
-  let howToUse = `${char.nameKo}의 스킬트리를 활용하려면 Don't Starve Together에서 생존 활동을 통해 경험치를 모으세요. `;
-  howToUse += `스킬 포인트로 원하는 분기의 노드를 해금할 수 있으며, 일부 고급 스킬은 선행 스킬이 필요합니다. `;
-  if (hasAllegiance) {
-    howToUse += `친밀도 분기는 특정 보스(고대 연료 직조꾼 또는 천상의 챔피언)를 처치한 뒤 달과 그림자 중 하나를 선택하는 방식이며 — 두 진영을 동시에 가질 수는 없습니다. `;
-  }
-  howToUse += `이 사이트의 스킬트리 시뮬레이터로 인게임에 적용하기 전에 빌드를 미리 계획해 보세요.`;
-
-  const faq: { question: string; answer: string }[] = [
+  const faq = [
     {
-      question: `${char.nameKo}은(는) DST에서 스킬을 몇 개 가지고 있나요?`,
-      answer: `${char.nameKo}은(는) ${tree.groups.length}개 분기에 걸쳐 총 ${skillCount}개의 학습 가능한 스킬을 가지고 있습니다: ${branchList}.`,
+      question: `${pp(name, "은", "는")} 스킬 포인트를 몇 점까지 얻을 수 있나요?`,
+      answer: `${MAX_SKILL_POINTS}점입니다. 경험치는 게임 속 하루에 1씩 쌓이고, 최대치까지는 모두 ${MAX_SKILL_XP}일이 걸립니다. 스킬은 ${skillCount}개라 골라서 배워야 합니다.`,
     },
     {
-      question: `${char.nameKo}의 스킬트리 분기는 무엇인가요?`,
-      answer: `${char.nameKo}의 스킬트리 분기는 다음과 같습니다: ${branchList}. 각 분기는 캐릭터 능력의 서로 다른 측면에 집중되어 있습니다.`,
-    },
-    {
-      question: `${char.nameKo}의 스킬은 어떻게 해금하나요?`,
-      answer: `Don't Starve Together에서 생존 활동을 통해 경험치를 모은 뒤 스킬 포인트를 ${char.nameKo}의 스킬트리 노드에 사용하세요. 일부 노드는 선행 스킬이 필요합니다.`,
+      question: `${name}의 스킬을 초기화할 수 있나요?`,
+      answer: `네. 월드에 들어가기 전 캐릭터 선택 화면에서 스킬트리를 열고 "통찰력 초기화"를 누르면 됩니다. 플레이 중에 여는 스킬트리에는 이 버튼이 없습니다.`,
     },
   ];
-
-  if (unlockedItemCount > 0) {
+  if (items.count > 0) {
     faq.push({
-      question: `${char.nameKo}의 스킬트리는 새 아이템을 해금하나요?`,
-      answer: `네. ${char.nameKo}의 스킬트리는 특정 스킬을 학습하면 ${unlockedItemCount}개의 전용 제작 아이템이 해금됩니다.`,
+      question: `${name}의 스킬트리로 해금되는 아이템은 무엇인가요?`,
+      answer: `${items.list}. 괄호 안은 필요한 스킬입니다.`,
     });
   }
-
-  if (hasAllegiance) {
+  if (hasRivalAffinities(tree)) {
     faq.push({
-      question: `${char.nameKo}이(가) 달과 그림자 양쪽 친밀도를 동시에 가질 수 있나요?`,
-      answer: `아니요. ${char.nameKo}은(는) 달과 그림자 중 하나를 선택해야 하며, 각 경로는 서로 다른 보스를 처치해야 하고 다른 진영을 배제합니다.`,
+      question: `${pp(name, "은", "는")} 달과 그림자 친화 스킬을 둘 다 배울 수 있나요?`,
+      answer: `아니요. 그림자 친화 스킬은 고대의 연료직공을 쓰러뜨리고 달 진영 스킬을 배우지 않아야, 달 친화 스킬은 천상의 대변자를 쓰러뜨리고 그림자 진영 스킬을 배우지 않아야 열립니다.`,
     });
   }
-
-  return { overview, branchesDescription, howToUse, faq };
+  return { overview, pointsDescription, faq };
 }
 
 // ===========================
