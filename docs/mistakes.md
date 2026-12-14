@@ -1196,6 +1196,11 @@ Monumetric 1만+셋업비 — 전부 문턱이 있고 **Ezoic만 무제한이다
 - **해결**: `extract-ocean-fish.py`가 이 파일에 실린 물고기의 태그를 게임 값과 대조해 다르면 exit 1. 나머지 재료(`AddIngredientValues` 직접 호출분)는 아직 대조 검사가 없다 — 다음 후보
 - **교훈**: 손으로 관리하는 게임 데이터 파일은 "출처가 적혀 있다"와 "출처와 같다"가 다르다. 새 추출기를 만들 때 같은 사실을 담은 손 데이터가 있으면 대조 검사를 같이 넣는다
 
+### 문장 틀에 분류 이름을 끼워 넣어 217개 페이지가 말이 안 되는 문장을 냈다 (2026-12-14, #219)
+- **무엇이**: 캐릭터 전용 아이템 페이지가 "You need a Character Specific to craft this item"을 냈고, 나중에 더한 제작대(`vault_refiner`)는 페이지 쪽 이름표에만 빠져 내부 id가 그대로 나갔다
+- **왜**: 제작대 이름표가 4곳에 따로 있어 하나만 고쳐졌고, 제작대가 아닌 값(`character`)이 "제작대 이름" 자리에 들어갔다
+- **교훈**: 문장 틀에 값을 끼울 땐 그 자리에 올 수 있는 값을 전부 한 번씩 뽑아 읽는다. 이름표는 `extract-station-names.py` 한 곳에서만 나오고, 문장은 `stationSentence()`가 만든다
+
 ### "자동 생성" 머리말이 붙은 스킬 문구가 게임과 달랐다 — WX-78 11개 스킬 (2026-12-14, #217)
 - **문제**: `skill-trees/translations.ts`는 "Auto-generated … Do not edit manually"라고 적혀 있지만 새 스킬을 채우는 `fill-skill-translations.py`가 **이미 있는 항목은 건너뛴다.** 게임·한글모드가 문구를 고쳐도 사이트는 처음 값 그대로였고, "신호 증폭기"는 한국어 이름이 영어인 채였다. `check-skill-translations.py`는 대상 목록에 WX-78이 없어 "누락 0"이라고 했다
 - **해결**: ko.po와 전부 대조하는 `scripts/check-skill-texts.py`를 sync에 연결

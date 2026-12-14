@@ -4,6 +4,7 @@ import { characters } from "@/data/characters";
 import { materials } from "@/data/materials";
 import { allItems } from "@/data/items";
 import { allLocales } from "@/data/locales";
+import { stationNames } from "@/data/station-names";
 import { stationName, supportedLocales, itemName, materialName, categoryName, characterName } from "@/lib/i18n";
 
 export function getItemsByCategory(categoryId: CategoryId): CraftingItem[] {
@@ -85,6 +86,12 @@ function getStationNameMap(): Map<CraftingStation, string[]> {
     const nameSet = new Set<string>();
     for (const locale of supportedLocales) {
       nameSet.add(stationName(id, locale).toLowerCase());
+    }
+    // 제작 메뉴의 분류 이름("향신료"·"목공" 등)으로도 찾을 수 있게 한다
+    const menu = stationNames[id]?.menu;
+    if (menu) {
+      nameSet.add(menu.en.toLowerCase());
+      nameSet.add(menu.ko);
     }
     _stationNameMap.set(id, [...nameSet]);
   }

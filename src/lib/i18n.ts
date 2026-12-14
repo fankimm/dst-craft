@@ -1,8 +1,8 @@
 import type { CraftingItem, CraftingStation, Material, Category, Character } from "@/lib/types";
 import { allLocales } from "@/data/locales";
 import type { LocaleData } from "@/data/locales/types";
-import { allItems } from "@/data/items";
 import { skillNames } from "@/data/skill-names";
+import { stationNames } from "@/data/station-names";
 
 export type Locale =
   | "ko" | "en"
@@ -34,30 +34,10 @@ const translations = {
     korean: "한국어",
     english: "English",
     station_none: "손 제작",
-    station_science_1: "과학 기계",
-    station_science_2: "연금술 엔진",
-    station_magic_1: "요술 모자",
-    station_magic_2: "그림자 조종기",
-    station_ancient: "고대 유사과학",
-    station_celestial: "천상",
-    station_think_tank: "싱크 탱크",
-    station_cartography: "지도 제작대",
-    station_tackle_station: "낚시도구 거치대",
-    station_potter_wheel: "도예가의 돌림판",
-    station_bookstation: "책장",
-    station_portableblender: "향신료",
-    station_lunar_forge: "대황간",
-    station_shadow_forge: "그림자 공예",
-    station_carpentry_station: "목공 작업대",
-    station_turfcraftingstation: "땅다지개",
-    station_wagpunk_workstation: "관념 조립기",
-    station_vault_refiner: "성소 대장간",
-    station_critter_lab: "동물 친구",
     station_hallowed_nights: "신비의 밤",
-    station_madscience_lab: "미치광이 과학 실험실",
     station_wanderingtradershop: "떠돌이 상인 거래",
     station_hermitcrabshop: "게팍한 은둔자 거래",
-    station_character: "생존자 아이템",
+    station_character: "캐릭터 고유",
     tab_crafting: "제작",
     tab_cooking: "요리",
     tab_cookpot: "요리솥",
@@ -313,27 +293,7 @@ const translations = {
     korean: "한국어",
     english: "English",
     station_none: "Hand Craft",
-    station_science_1: "Science Machine",
-    station_science_2: "Alchemy Engine",
-    station_magic_1: "Prestihatitator",
-    station_magic_2: "Shadow Manipulator",
-    station_ancient: "Ancient",
-    station_celestial: "Celestial",
-    station_think_tank: "Think Tank",
-    station_cartography: "Cartography Desk",
-    station_tackle_station: "Tackle Receptacle",
-    station_potter_wheel: "Potter's Wheel",
-    station_bookstation: "Bookcase",
-    station_portableblender: "Portable Grinding Mill",
-    station_lunar_forge: "Lunar Forge",
-    station_shadow_forge: "Shadow Forge",
-    station_carpentry_station: "Carpentry Station",
-    station_turfcraftingstation: "Turf Crafting Station",
-    station_wagpunk_workstation: "Notional Fabricator",
-    station_vault_refiner: "Sanctum Smithy",
-    station_critter_lab: "Rock Den",
     station_hallowed_nights: "Hallowed Nights",
-    station_madscience_lab: "Mad Scientist Lab",
     station_wanderingtradershop: "Wandering Trader (Trade)",
     station_hermitcrabshop: "Crabby Hermit (Trade)",
     station_character: "Character Specific",
@@ -692,41 +652,30 @@ const stationItemId: Partial<Record<CraftingStation, string>> = {
   think_tank: "seafaring_prototyper",
   cartography: "cartographydesk",
   tackle_station: "tacklestation",
+  potter_wheel: "sculptingtable",
+  portableblender: "portableblender_item",
   bookstation: "bookstation",
   carpentry_station: "carpentry_station",
   turfcraftingstation: "turfcraftingstation",
   madscience_lab: "madscience_lab",
 };
 
-// Lazy-built English name lookup (from items.ts)
-let _itemEnNames: Map<string, string> | null = null;
-function getItemEnName(itemId: string): string | undefined {
-  if (!_itemEnNames) {
-    _itemEnNames = new Map(allItems.map((i) => [i.id, i.name]));
-  }
-  return _itemEnNames.get(itemId);
-}
-
 /**
  * Get localized station name.
- * Priority: locale stations section → item name (for stations with items) → English fallback.
+ * 제작대 이름은 게임에서 뽑은 stationNames 한 곳에서 나온다 (#219). 순서:
+ * 제작대가 아이템이면 그 언어의 아이템 이름 → stationNames → 번역 키(손 제작·거래·이벤트 등 제작대가 아닌 것).
+ * 천상은 구체·제단 어느 쪽에서든 만들 수 있어 제작 메뉴의 분류 이름을 쓴다.
  */
 export function stationName(station: CraftingStation, locale: string): string {
-  // 1. Check locale stations section (ko.ts stations)
-  const stationLabel = locales[locale]?.stations?.[station]?.name;
-  if (stationLabel) return stationLabel;
-
-  // 2. Derive from item name (for stations that have a corresponding item)
   const itemId = stationItemId[station];
-  if (itemId) {
-    const localeName = locales[locale]?.items[itemId]?.name;
-    if (localeName) return localeName;
-    return getItemEnName(itemId) ?? station;
-  }
+  const localeItemName = itemId && locales[locale]?.items[itemId]?.name;
+  if (localeItemName) return localeItemName;
 
-  // 3. English fallback from translations
-  const key = `station_${station}` as TranslationKey;
-  return translations.en[key] ?? station;
+  const lang = locale === "ko" ? "ko" : "en";
+  const game = stationNames[station];
+  if (game) return (station === "celestial" && game.menu ? game.menu : game.name)[lang];
+
+  return translations[lang][`station_${station}` as TranslationKey] ?? station;
 }
 
 /**

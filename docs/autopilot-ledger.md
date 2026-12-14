@@ -32,6 +32,12 @@
 
 ## 기록
 
+### 2026-12-14 · #219 · v0.58.1 · bugfix
+제작대 이름을 게임 이름으로 — 새 추출기 `scripts/extract-station-names.py` → `src/data/station-names.ts`(sync 파이프라인 포함), 흩어져 있던 이름표 4곳(i18n en·ko, ko.ts `stations`, `ItemPageContent`)을 하나로. 영문 Shadow Forge → Shadowcraft Plinth 등, 한글 그림자 공예 → 암영술 재단사 등, 영문 제작대 분류 4개(Brightsmithy·Shadowcraft·Critters·Ancient Pseudoscience)도 게임 이름으로. 아이템 페이지 문장도 바로잡음: 캐릭터 전용 아이템 217종의 "You need a Character Specific"(ko "캐릭터 고유이(가) 필요합니다"), 성소 대장간 아이템의 내부 id 노출(`vault_refiner`), "a Alchemy Engine" 관사. 제작대가 없는 아이템은 HowTo 구조화 데이터에서 `tool`을 뺐다.
+- 피드백: 없음
+- git 밖 변경: 없음
+- DB 변경: 없음
+
 ### 2026-12-14 · #217 · v0.58.0 · feature
 스킬트리 페이지(`/skill-tree/<캐릭터>`·ko, 12명)에 전체 스킬을 갈래별로 싣기 — 전에는 앞의 6개만 있었다. 스킬마다 인게임 설명·선행 스킬·잠금 조건·해금 아이템 링크. 반복 문장과 틀린 보스 이름이 든 안내문을 게임 소스 근거 문장(스킬 포인트 15점·경험치 68, 초기화 위치)으로 교체. 같이 바로잡은 데이터(bugfix 성격 — 되돌릴 때 유지 권장): WX-78 스킬 문구 13곳을 게임 문구로, 잠금 문구 7곳(`LOCK_TEXT_KEYS`), 운송기 I의 해금 아이템 연결, 워톡스 3단계 스킬 4개의 잠금이 2단계 스킬을 요구하지 않던 것(시뮬레이터에도 적용). 대조 검사 `scripts/check-skill-texts.py`를 sync 파이프라인에 추가.
 - 피드백: 없음
