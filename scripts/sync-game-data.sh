@@ -165,6 +165,9 @@ python3 scripts/extract-books.py
 echo "═══ extract-item-names ═══"
 python3 scripts/extract-item-names.py
 
+echo "═══ check-craft-item-names ═══"
+python3 scripts/check-craft-item-names.py
+
 echo "═══ extract-creature-loot ═══"
 python3 scripts/extract-creature-loot.py
 

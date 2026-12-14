@@ -7,7 +7,9 @@ import { stationImages } from "@/lib/crafting-data";
 import { stationName } from "@/lib/i18n";
 import { generateItemSeoText, generateItemSeoTextKo } from "@/lib/seo-text";
 import { canonicalForBoss, canonicalForItem, resolveItemSlug } from "@/lib/slug";
-import { materialHref, materialIdsOf } from "@/lib/catalog-slug";
+import { materialHref, materialIdsOf, scrapbookIdOf } from "@/lib/catalog-slug";
+import { scrapbookStats } from "@/data/scrapbook-stats";
+import { ItemStatsPanel } from "@/components/crafting/ItemStatsPanel";
 import { bosses } from "@/data/bosses";
 import { figureSketchSources, figureSketchId, sketchIcon, sketchName, sculptResultImages, sketchSourceLabel } from "@/data/sketches";
 import { isWx78PriorityItem } from "@/lib/seo-priority";
@@ -80,6 +82,7 @@ export function ItemPageContent({ slug, lang }: { slug: string; lang: SeoLang })
   // NPC 거래 품목(떠돌이 상인·게팍한 은둔자)은 제작법이 아니다 — 문구·구조화 데이터를 "거래"로 쓴다 (#192 #193)
   const trade = tradeStationOf(item.station);
   const isTrade = !!trade;
+  const scrapbookId = scrapbookIdOf(item.id);
   const tradeAvailability = trade?.availability(item.id, lang);
   const itemCategories = categories.filter((c) =>
     item.category.includes(c.id as never),
@@ -423,6 +426,17 @@ export function ItemPageContent({ slug, lang }: { slug: string; lang: SeoLang })
                 return <li key={i}>{sketchSourceLabel(src, lang)}</li>;
               })}
             </ul>
+          </section>
+        )}
+
+        {scrapbookId && (
+          <section>
+            <h2 className="text-base font-semibold text-foreground mb-3">
+              {displayName} {L.catalogItemScrapbook[lang]}
+            </h2>
+            <div className="rounded-lg border border-border bg-surface p-4">
+              <ItemStatsPanel itemId={scrapbookId} stats={scrapbookStats[scrapbookId]} locale={lang} />
+            </div>
           </section>
         )}
 
