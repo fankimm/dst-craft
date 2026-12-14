@@ -1,20 +1,93 @@
 import { SkillIcon } from "@/components/ui/SkillIcon";
 import { characters } from "@/data/characters";
 import { CHARACTERS_WITH_SKILLS, skillTrees } from "@/data/skill-trees/registry";
-import { groupTranslations, skillTranslations } from "@/data/skill-trees/translations";
-import { getItemsBySkill } from "@/data/skill-trees/skill-items";
-import { allItems } from "@/data/items";
-import { ko } from "@/data/locales/ko";
+import { skillTranslations } from "@/data/skill-trees/translations";
+import { itemName } from "@/lib/i18n";
+import { skillBranches, skillTitle, type SkillEntry } from "@/lib/skill-tree-text";
+import { assetPath } from "@/lib/asset-path";
 import { generateSkillTreeSeoText, generateSkillTreeSeoTextKo } from "@/lib/seo-text";
 import { canonicalForItem } from "@/lib/slug";
 import { notFound } from "next/navigation";
 import Link from "next/link";
+import { Fragment } from "react";
 import { L, type SeoLang } from "./labels";
 import { JsonLd } from "./JsonLd";
+import { DataSourceNote, FaqSection, faqLd } from "./list-schema";
 import { AdSlot } from "@/components/ads/AdSlot";
 import { AdBleed } from "@/components/ads/AdBleed";
 
 const SITE_URL = "https://www.dstcraft.com";
+
+const skillCountText = (n: number, lang: SeoLang) =>
+  lang === "ko" ? `스킬 ${n}개` : `${n} skill${n === 1 ? "" : "s"}`;
+
+/** 스킬 한 개 — 설명은 인게임 문구 그대로, 선행 스킬은 같은 페이지의 그 스킬로 이어진다 */
+function SkillCard({ entry, lang, routePrefix }: { entry: SkillEntry; lang: SeoLang; routePrefix: string }) {
+  const { node, requires, conditions, items } = entry;
+  const tr = skillTranslations[node.id];
+  const title = skillTitle(node.id, lang);
+  const titleEn = lang === "ko" ? tr?.title.en : null;
+  return (
+    <div id={node.id} className="scroll-mt-4 flex items-start gap-3 rounded-lg border border-border bg-surface px-4 py-3">
+      {node.icon && <SkillIcon icon={node.icon} alt={title} className="size-10" />}
+      <div className="min-w-0 flex-1">
+        <h3 className="text-sm font-medium text-foreground leading-tight">{title}</h3>
+        {titleEn && titleEn !== title && <p className="text-[10px] text-muted-foreground">{titleEn}</p>}
+        {tr?.desc && <p className="text-xs text-foreground/80 mt-1 leading-relaxed whitespace-pre-line">{tr.desc[lang]}</p>}
+        {tr?.details && (
+          <p className="text-[11px] text-muted-foreground mt-1.5 leading-relaxed whitespace-pre-line rounded-md bg-muted/50 px-2.5 py-1.5">
+            {tr.details[lang]}
+          </p>
+        )}
+        {requires.length > 0 && (
+          <p className="text-[11px] text-muted-foreground mt-1.5">
+            {L.skillRequires[lang]}:{" "}
+            {requires.map((anyOf, i) => (
+              <Fragment key={i}>
+                {i > 0 && ", "}
+                {anyOf.map((id, j) => (
+                  <Fragment key={id}>
+                    {j > 0 && L.skillRequiresOr[lang]}
+                    <a href={`#${id}`} className="underline decoration-dotted hover:text-foreground">
+                      {skillTitle(id, lang)}
+                    </a>
+                  </Fragment>
+                ))}
+              </Fragment>
+            ))}
+          </p>
+        )}
+        {conditions.length > 0 && (
+          <ul className="mt-1.5 space-y-0.5">
+            {conditions.map((c) => (
+              <li key={c} className="flex items-start gap-1.5 text-[11px] text-muted-foreground">
+                <img src={assetPath("/images/ui/skill_lock_large.webp")} alt="" className="size-3.5 shrink-0" loading="lazy" />
+                <span className="whitespace-pre-line">{c}</span>
+              </li>
+            ))}
+          </ul>
+        )}
+        {items.length > 0 && (
+          <div className="mt-2">
+            <p className="text-[11px] text-muted-foreground mb-1">{L.skillUnlocks[lang]}</p>
+            <div className="flex flex-wrap gap-1.5">
+              {items.map((item) => (
+                <Link
+                  key={item.id}
+                  href={`${routePrefix}/item/${canonicalForItem(item.id)}`}
+                  className="inline-flex items-center gap-1.5 rounded-md border border-border bg-background px-2 py-1 text-xs text-foreground hover:border-ring transition-colors"
+                >
+                  <img src={assetPath(`/images/game-items/${item.image}`)} alt="" className="size-6 object-contain" loading="lazy" />
+                  {itemName(item, lang)}
+                </Link>
+              ))}
+            </div>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
 
 export function SkillTreePageContent({ slug, lang }: { slug: string; lang: SeoLang }) {
   const char = characters.find((c) => c.id === slug);
@@ -24,38 +97,16 @@ export function SkillTreePageContent({ slug, lang }: { slug: string; lang: SeoLa
   const displayName = lang === "ko" ? (char.nameKo ?? char.name) : char.name;
   const subtitle = lang === "ko" ? char.name : null;
 
-  const skillNodes = tree.nodes.filter((n) => n.icon);
-  const skillCount = skillNodes.length;
-
-  const unlockedItemIds = new Set<string>();
-  for (const node of skillNodes) {
-    for (const itemId of getItemsBySkill(node.id)) {
-      unlockedItemIds.add(itemId);
-    }
-  }
-  const unlockedItems = allItems.filter((i) => unlockedItemIds.has(i.id)).slice(0, 12);
-
-  const groupNamesEn: Record<string, string> = {};
-  const groupNamesKo: Record<string, string> = {};
-  for (const g of tree.groups) {
-    groupNamesEn[g.id] = groupTranslations[g.id]?.en ?? g.id;
-    groupNamesKo[g.id] = groupTranslations[g.id]?.ko ?? groupTranslations[g.id]?.en ?? g.id;
-  }
-
+  const branches = skillBranches(tree, lang);
+  const skillCount = branches.reduce((n, b) => n + b.skills.length, 0);
   const seo = lang === "ko"
-    ? generateSkillTreeSeoTextKo(
-        { nameKo: char.nameKo ?? char.name, difficulty: char.difficulty },
-        tree,
-        groupNamesKo,
-        skillCount,
-        unlockedItemIds.size,
-      )
-    : generateSkillTreeSeoText(char, tree, groupNamesEn, skillCount, unlockedItemIds.size);
+    ? generateSkillTreeSeoTextKo(displayName, tree)
+    : generateSkillTreeSeoText(displayName, tree);
 
-  const otherChars = CHARACTERS_WITH_SKILLS
-    .filter((id) => id !== slug)
-    .sort(() => 0.5 - Math.random())
-    .slice(0, 4)
+  // 목록에서 다음 순서의 캐릭터 넷 — 페이지마다 다르고 빌드마다 같다
+  const at = CHARACTERS_WITH_SKILLS.indexOf(slug);
+  const otherChars = [1, 2, 3, 4]
+    .map((step) => CHARACTERS_WITH_SKILLS[(at + step) % CHARACTERS_WITH_SKILLS.length])
     .map((id) => characters.find((c) => c.id === id)!)
     .filter(Boolean);
 
@@ -95,7 +146,7 @@ export function SkillTreePageContent({ slug, lang }: { slug: string; lang: SeoLa
     name: lang === "ko"
       ? `${displayName} 스킬트리 시뮬레이터 — Don't Starve Together`
       : `${displayName} Skill Tree Simulator — Don't Starve Together`,
-    description: seo.howToUse,
+    description: L.skillSimulatorHelper[lang],
     url: pageUrl,
     applicationCategory: "GameApplication",
     operatingSystem: "Web",
@@ -105,22 +156,11 @@ export function SkillTreePageContent({ slug, lang }: { slug: string; lang: SeoLa
     about: videoGame,
   };
 
-  const faqLd = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    inLanguage,
-    mainEntity: seo.faq.map((q) => ({
-      "@type": "Question",
-      name: q.question,
-      acceptedAnswer: { "@type": "Answer", text: q.answer },
-    })),
-  };
-
   return (
     <div className="min-h-screen bg-background text-foreground">
       <JsonLd data={jsonLd} />
       <JsonLd data={softwareAppLd} />
-      <JsonLd data={faqLd} />
+      <JsonLd data={faqLd(seo.faq, lang)} />
 
       <header className="border-b border-border px-4 py-3">
         <div className="max-w-2xl mx-auto flex items-center justify-between">
@@ -150,10 +190,10 @@ export function SkillTreePageContent({ slug, lang }: { slug: string; lang: SeoLa
             )}
             <div className="flex items-center gap-3 mt-2">
               <span className="text-xs font-semibold px-2 py-0.5 rounded-full border border-primary/30 bg-primary/10 text-primary">
-                {skillCount} {L.skillsCount[lang]}
+                {skillCountText(skillCount, lang)}
               </span>
               <span className="text-xs font-semibold px-2 py-0.5 rounded-full border border-muted-foreground/30 bg-muted text-muted-foreground">
-                {tree.groups.length} {L.branchesCount[lang]}
+                {lang === "ko" ? `갈래 ${branches.length}개` : `${branches.length} branches`}
               </span>
             </div>
           </div>
@@ -165,129 +205,48 @@ export function SkillTreePageContent({ slug, lang }: { slug: string; lang: SeoLa
 
         <section>
           <h2 className="text-base font-semibold text-foreground mb-2">
-            {L.about[lang]} {displayName}{lang === "ko" ? "의 스킬트리" : "'s Skill Tree"}
+            {lang === "ko" ? `${displayName} 스킬트리 소개` : `About ${displayName}'s Skill Tree`}
           </h2>
           <p className="text-sm text-foreground/80 leading-relaxed">{seo.overview}</p>
         </section>
 
         <section>
-          <h2 className="text-xs font-semibold text-muted-foreground uppercase tracking-wide mb-3">
-            {L.skillBranches[lang]}
-          </h2>
-          <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
-            {tree.groups.map((group) => {
-              const nodesInGroup = tree.nodes.filter((n) => n.group === group.id && n.icon);
-              const groupNameEn = groupTranslations[group.id]?.en ?? group.id;
-              const groupNameKo = groupTranslations[group.id]?.ko;
-              const primary = lang === "ko" ? (groupNameKo ?? groupNameEn) : groupNameEn;
-              const secondary = lang === "ko" ? groupNameEn : null;
-              return (
-                <div key={group.id} className="rounded-lg border border-border bg-surface px-3 py-3 text-center">
-                  <div className="size-3 rounded-full mx-auto mb-1.5" style={{ backgroundColor: group.color }} />
-                  <p className="text-xs font-medium text-foreground">{primary}</p>
-                  {secondary && secondary !== primary && (
-                    <p className="text-[10px] text-muted-foreground">{secondary}</p>
-                  )}
-                  <p className="text-sm font-bold text-foreground mt-1">
-                    {nodesInGroup.length} {L.skillsCount[lang]}
-                  </p>
-                </div>
-              );
-            })}
-          </div>
+          <h2 className="text-base font-semibold text-foreground mb-2">{L.skillPointsTitle[lang]}</h2>
+          <p className="text-sm text-foreground/80 leading-relaxed">{seo.pointsDescription}</p>
         </section>
 
-        <section>
-          <h2 className="text-base font-semibold text-foreground mb-2">
-            {L.skillBranchBreakdown[lang]}
-          </h2>
-          <p className="text-sm text-foreground/80 leading-relaxed">{seo.branchesDescription}</p>
-        </section>
+        <nav aria-label={L.skillBranches[lang]} className="flex flex-wrap gap-2">
+          {branches.map((b) => (
+            <a
+              key={b.id}
+              href={`#branch-${b.id}`}
+              className="inline-flex items-center gap-1.5 rounded-full border border-border bg-surface px-3 py-1.5 text-xs font-medium text-foreground hover:border-ring transition-colors"
+            >
+              <span className="size-2 rounded-full" style={{ backgroundColor: b.color }} />
+              {b.name}
+              <span className="text-muted-foreground">{b.skills.length}</span>
+            </a>
+          ))}
+        </nav>
 
-        <section>
-          <h2 className="text-xs font-semibold text-muted-foreground uppercase tracking-wide mb-3">
-            {L.notableSkills[lang]}
-          </h2>
-          <div className="space-y-2">
-            {skillNodes.slice(0, 6).map((node) => {
-              const tr = skillTranslations[node.id];
-              const titlePrimary = lang === "ko" ? (tr?.title.ko ?? tr?.title.en ?? node.id) : (tr?.title.en ?? node.id);
-              const titleSecondary = lang === "ko" ? tr?.title.en : tr?.title.ko;
-              const descPrimary = lang === "ko" ? (tr?.desc.ko ?? tr?.desc.en) : tr?.desc.en;
-              const group = tree.groups.find((g) => g.id === node.group);
-              return (
-                <div key={node.id} className="flex items-start gap-3 rounded-lg border border-border bg-surface px-4 py-3">
-                  {node.icon && <SkillIcon icon={node.icon} alt={titlePrimary} className="size-10" />}
-                  <div className="min-w-0 flex-1">
-                    <div className="flex items-center gap-2">
-                      <p className="text-sm font-medium text-foreground leading-tight">{titlePrimary}</p>
-                      {group && (
-                        <span className="size-2 rounded-full shrink-0" style={{ backgroundColor: group.color }} />
-                      )}
-                    </div>
-                    {titleSecondary && titleSecondary !== titlePrimary && (
-                      <p className="text-[10px] text-muted-foreground">{titleSecondary}</p>
-                    )}
-                    {descPrimary && (
-                      <p className="text-xs text-foreground/70 mt-1 line-clamp-2">{descPrimary}</p>
-                    )}
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        </section>
-
-        <section>
-          <h2 className="text-base font-semibold text-foreground mb-2">
-            {L.howToUseSkillTree[lang]} {lang === "en" ? `${displayName}'s Skill Tree` : ""}
-          </h2>
-          <p className="text-sm text-foreground/80 leading-relaxed">{seo.howToUse}</p>
-        </section>
-
-        {unlockedItems.length > 0 && (
-          <section>
-            <h2 className="text-xs font-semibold text-muted-foreground uppercase tracking-wide mb-3">
-              {L.skillTreeItems[lang]} ({unlockedItemIds.size})
+        {branches.map((b) => (
+          <section key={b.id} id={`branch-${b.id}`} className="scroll-mt-4">
+            <h2 className="flex items-center gap-2 text-base font-semibold text-foreground mb-3">
+              <span className="size-3 rounded-full shrink-0" style={{ backgroundColor: b.color }} />
+              {b.name}
+              <span className="text-xs font-normal text-muted-foreground">
+                {skillCountText(b.skills.length, lang)}
+              </span>
             </h2>
-            <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
-              {unlockedItems.map((item) => {
-                const itemKo = ko.items[item.id]?.name;
-                const primary = lang === "ko" ? (itemKo ?? item.name) : item.name;
-                const secondary = lang === "ko" ? item.name : null;
-                return (
-                  <Link
-                    key={item.id}
-                    href={`${routePrefix}/item/${canonicalForItem(item.id)}`}
-                    className="flex items-center gap-3 rounded-lg border border-border bg-surface px-3 py-2 hover:border-ring transition-colors"
-                  >
-                    <img src={`/images/game-items/${item.image}`} alt={primary} className="size-10 object-contain shrink-0" loading="lazy" />
-                    <div className="min-w-0">
-                      <p className="text-xs font-medium text-foreground leading-tight truncate">{primary}</p>
-                      {secondary && secondary !== primary && (
-                        <p className="text-[10px] text-muted-foreground truncate">{secondary}</p>
-                      )}
-                    </div>
-                  </Link>
-                );
-              })}
+            <div className="space-y-2">
+              {b.skills.map((entry) => (
+                <SkillCard key={entry.node.id} entry={entry} lang={lang} routePrefix={routePrefix} />
+              ))}
             </div>
           </section>
-        )}
+        ))}
 
-        <section>
-          <h2 className="text-base font-semibold text-foreground mb-3">{L.faq[lang]}</h2>
-          <div className="space-y-3">
-            {seo.faq.map((q, i) => (
-              <details key={i} className="rounded-lg border border-border bg-surface group">
-                <summary className="px-4 py-3 text-sm font-medium text-foreground cursor-pointer select-none">
-                  {q.question}
-                </summary>
-                <p className="px-4 pb-3 text-sm text-foreground/80 leading-relaxed">{q.answer}</p>
-              </details>
-            ))}
-          </div>
-        </section>
+        <FaqSection title={L.faq[lang]} faq={seo.faq} />
 
         <section>
           <h2 className="text-xs font-semibold text-muted-foreground uppercase tracking-wide mb-3">
@@ -330,6 +289,8 @@ export function SkillTreePageContent({ slug, lang }: { slug: string; lang: SeoLa
             {L.openSkillTreeSimulator[lang]}
           </Link>
         </section>
+
+        <DataSourceNote kind="verified" lang={lang} />
       </main>
     </div>
   );
@@ -341,18 +302,16 @@ export function buildSkillTreeMetadata(slug: string, lang: SeoLang) {
   if (!char || !tree) return {};
 
   const displayName = lang === "ko" ? (char.nameKo ?? char.name) : char.name;
-  const skillCount = tree.nodes.filter((n) => n.icon).length;
-  const branchNames = tree.groups.map((g) => {
-    const tr = groupTranslations[g.id];
-    return lang === "ko" ? (tr?.ko ?? tr?.en ?? g.id) : (tr?.en ?? g.id);
-  });
+  const branches = skillBranches(tree, lang);
+  const skillCount = branches.reduce((n, b) => n + b.skills.length, 0);
+  const branchNames = branches.map((b) => b.name);
 
   const title = lang === "ko"
     ? `${displayName} 스킬트리 — Don't Starve Together 스킬트리 시뮬레이터`
     : `${displayName} Skill Tree — Don't Starve Together Skill Tree Simulator`;
   const description = lang === "ko"
-    ? `Don't Starve Together ${displayName} 스킬트리 가이드. ${tree.groups.length}개 분기에 ${skillCount}개의 스킬: ${branchNames.join(", ")}. 인터랙티브 스킬트리 시뮬레이터로 빌드를 계획해보세요.`
-    : `${displayName} skill tree guide for Don't Starve Together. ${skillCount} skills across ${tree.groups.length} branches: ${branchNames.join(", ")}. Plan your build with the interactive skill tree simulator.`;
+    ? `${displayName}의 스킬 ${skillCount}개 전체: 인게임 설명, 선행 스킬, 해금 조건과 아이템. 갈래는 ${branchNames.join(", ")}. 시뮬레이터로 빌드도 짜 보세요.`
+    : `All ${skillCount} of ${displayName}'s skills in Don't Starve Together: what each one does, what it requires and the items it unlocks. Branches: ${branchNames.join(", ")}.`;
 
   const enUrl = `${SITE_URL}/skill-tree/${slug}`;
   const koUrl = `${SITE_URL}/ko/skill-tree/${slug}`;

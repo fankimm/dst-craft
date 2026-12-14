@@ -181,6 +181,9 @@ echo
 echo "═══ verify-skill-trees ═══"
 python3 scripts/verify-skill-trees.py || echo "(verify-skill-trees reported divergences — review above)"
 
+echo "═══ check-skill-texts ═══"
+python3 scripts/check-skill-texts.py
+
 echo
 echo "═══ extract-skin-icons ═══"
 python3 scripts/extract-skin-icons.py

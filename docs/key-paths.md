@@ -17,6 +17,7 @@
 - `src/components/ads/AdSlot.tsx` — Google AdSense 광고 자리 (#134). 상수(게시자 ID·slot id·테스트 모드)는 `src/lib/adsense.ts`, `?admock=`로 목업 미리보기. 자리 목록·규격·콘솔 설정 권장값은 `docs/ui.md` 참조. **beta 빌드는 항상 테스트 광고 모드**(`data-adtest`, 자동 광고 꺼짐)
 - `scripts/check-adsense-beta.mjs` — AdSense 자리 headless 검증 (로더 1회·자리별 ins·테스트 플래그·채움·콘솔 오류·띠 CLS). 자리를 건드렸으면 beta 배포 뒤 돌릴 것
 - `src/data/skill-trees/` — 스킬트리 데이터 (11캐릭터, 번역, 타입)
+- `src/lib/skill-tree-text.ts` — 스킬트리를 갈래별 스킬 목록으로(`skillBranches`: 선행 스킬·잠금 조건·해금 아이템), 잠금 문구(`lockLabel` — 시뮬레이터와 SEO 페이지 공용), 갈래·스킬 이름, 스킬 포인트 상수 (#217)
 - `src/data/sketches.ts` — 체스기물 조각상 ↔ 도면(sketch) 매핑 + 도면 입수처 (보스/제작/회전초/석상/돼지왕/신월/성소) + 조각 재료별 결과물 이미지. 조각상 상세(`ItemDetail`)·SEO 아이템 페이지·보스탭 전리품 이름/아이콘이 모두 여기서 파생 (#111)
 - `src/hooks/` — 커스텀 훅 (use-crafting-state, use-settings, use-search, use-auth, use-favorites, use-skill-tree)
 - `src/lib/` — 유틸리티 (types, i18n, crafting-data, utils, favorites-api)
@@ -68,6 +69,7 @@
 - `src/data/ocean-fish.ts` — 바다 물고기 16종의 낚시 수치(무게 범위·묵직한 전리품 기준 무게·떼 크기·굽기/부패 결과·요리솥 값) (#212)과 나타나는 계절·미끼 종류별 관심 배수(#216 — 바다 타일은 인게임 이름이 없어 싣지 않는다. 루어로 쓰는 아이템이 늘면 추출기의 `LURE_ITEMS`·`LURE_USES` 검사가 멈춘다) — `scripts/extract-ocean-fish.py` 자동 생성, 수정 금지. 이 데이터가 있는 물고기는 체력·설명이 없어도 `/creature/<slug>` 페이지가 생긴다(`creature-slug.ts`). 추출기는 손으로 관리하는 `cookpot-ingredients.ts`의 물고기 태그가 게임과 다르면 exit 1 — 그 파일을 고치고 `cookpot-reachable.ts`를 재생성한다(개발 모드 self-check가 import에서 throw하므로 `NODE_ENV=production`을 앞에 붙여 돌린다, 약 2분)
 - `scripts/check-cookpot-ingredients.py` — 손으로 관리하는 `src/data/cookpot-ingredients.ts`를 게임 `cooking.lua`의 `AddIngredientValues` 전체와 대조 (#213). 태그 값·구운/말린 변형·누락 재료가 다르면 exit 1. 바다 물고기 누락·값은 `extract-ocean-fish.py`가 본다(#214). 일부러 싣지 않는 것(prefab이 없는 `honey_cooked` 등)은 스크립트의 `GAME_ONLY`/`SITE_ONLY`에 이유와 함께 — 낡은 예외도 실패로 잡는다. `sync-game-data.sh`가 돌린다. 물고기 값은 `extract-ocean-fish.py` 담당. **재료를 더하면 `cookpot-reachable.ts` 재생성**
 - `scripts/check-craft-item-names.py` — 손으로 관리하는 `src/data/items.ts`·`materials.ts`의 영문 이름을 게임 이름(제작 메뉴와 같은 순서로 고른 `STRINGS.NAMES`)과 대조 (#218). 다르면 exit 1, `--fix`로 고친다. 이름이 바뀌면 `/item/<slug>` 주소도 바뀌므로 id로 만들 수 없는 옛 주소는 `slug.ts`의 `RENAMED_ITEM_SLUGS`에 넣을 것
+- `scripts/check-skill-texts.py` — 스킬 문구(`src/data/skill-trees/translations.ts`)와 스킬 포인트 경험치(`src/lib/skill-tree-text.ts`)를 게임과 대조, 다르면 exit 1 (`--fix`는 스킬 제목·설명만). sync 파이프라인 포함 (#217)
 - `src/data/wandering-trader.ts` — 떠돌이 상인 거래 품목의 재고 조건 (#192). 게임 `prefabs/wanderingtrader.lua`의 `WARES` 표를 **손으로 옮긴 값** — 패치로 표가 바뀌면 같이 고친다. 거래 품목은 `items.ts`에서 `station: "wanderingtradershop"`이고, 아이템 페이지(`ItemPageContent`·`seo-text`)가 이 값으로 "제작"이 아니라 "거래" 문구를 쓴다. 게팍한 은둔자 상점 19종(`hermitshop_*`)은 `station: "hermitcrabshop"`(#193) — 해금 조건은 `src/data/hermit-trades.ts`의 `hermitTradeAvailability`. 거래 NPC별 제목·메타 문구는 `src/data/trade-stations.ts`(`tradeStationOf`), 본문·FAQ는 `seo-text.ts` — 새 거래 NPC는 이 두 곳에 더한다
 - `src/data/book-sanity.ts` — 책별 읽기/워트 정독 정신력 (#143) — `scripts/extract-books.py` 자동 생성, 수정 금지. assert 실패는 패치로 코드 경로가 바뀌었다는 뜻
 - `src/lib/farming-combos.ts` — 계절별 무비료 조합 계산 (`farmCombos`), 일반 씨앗 확률 (`randomSeedChances`)

@@ -3,8 +3,8 @@
 import Image from "next/image";
 import { cn } from "@/lib/utils";
 import type { LockCondition } from "@/data/skill-trees/types";
-import { lockTranslations } from "@/data/skill-trees/translations";
-import { t, type Locale, type TranslationKey } from "@/lib/i18n";
+import type { Locale } from "@/lib/i18n";
+import { lockLabel } from "@/lib/skill-tree-text";
 
 interface Props {
   lockId?: string;
@@ -12,41 +12,6 @@ interface Props {
   isSatisfied: boolean;
   locale: Locale;
   onToggle?: () => void;
-}
-
-function genericLockLabel(lock: LockCondition, locale: Locale): string {
-  switch (lock.type) {
-    case "skill_count": {
-      const template = t(locale, "skills_gate_skill_count" as TranslationKey);
-      return template.replace("{count}", String(lock.count));
-    }
-    case "total_skills": {
-      const template = t(locale, "skills_gate_total_skills" as TranslationKey);
-      return template.replace("{count}", String(lock.count));
-    }
-    case "boss_kill":
-      return lock.boss === "fuelweaver"
-        ? t(locale, "skills_gate_boss_fuelweaver" as TranslationKey)
-        : t(locale, "skills_gate_boss_celestialchampion" as TranslationKey);
-    case "no_opposing_faction":
-      return lock.faction === "lunar"
-        ? t(locale, "skills_gate_no_shadow" as TranslationKey)
-        : t(locale, "skills_gate_no_lunar" as TranslationKey);
-    case "manual":
-      return locale === "ko" ? lock.desc_ko : lock.desc_en;
-    case "disabled":
-      return locale === "ko" ? lock.desc_ko : lock.desc_en;
-    default:
-      return "";
-  }
-}
-
-export function lockLabel(lock: LockCondition, locale: Locale, lockId?: string): string {
-  if (lockId) {
-    const tr = lockTranslations[lockId];
-    if (tr) return locale === "ko" ? tr.ko : tr.en;
-  }
-  return genericLockLabel(lock, locale);
 }
 
 interface PillProps {

@@ -1,6 +1,6 @@
 import { characters } from "@/data/characters";
 import { CHARACTERS_WITH_SKILLS, skillTrees } from "@/data/skill-trees/registry";
-import { groupTranslations } from "@/data/skill-trees/translations";
+import { skillBranches } from "@/lib/skill-tree-text";
 import Link from "next/link";
 import { L, type SeoLang } from "./labels";
 import { JsonLd } from "./JsonLd";
@@ -15,10 +15,7 @@ function skillTreeRows(lang: SeoLang) {
     const char = characters.find((c) => c.id === id);
     const tree = skillTrees[id];
     if (!char || !tree) return [];
-    const branches = tree.groups.map((g) => {
-      const tr = groupTranslations[g.id];
-      return lang === "ko" ? (tr?.ko ?? tr?.en ?? g.id) : (tr?.en ?? g.id);
-    });
+    const branches = skillBranches(tree, lang).map((b) => b.name);
     return [{
       char,
       name: lang === "ko" ? (char.nameKo ?? char.name) : char.name,
@@ -130,7 +127,7 @@ export function buildSkillTreesListMetadata(lang: SeoLang) {
     ? "모든 스킬트리 — Don't Starve Together 캐릭터별 스킬트리 시뮬레이터"
     : "All Skill Trees — Don't Starve Together Skill Tree Simulator";
   const description = lang === "ko"
-    ? `Don't Starve Together 스킬트리가 있는 ${CHARACTERS_WITH_SKILLS.length}명의 캐릭터별 스킬 수, 분기, 해금 아이템을 한 곳에서 비교하고 빌드를 계획하세요.`
+    ? `Don't Starve Together 스킬트리가 있는 ${CHARACTERS_WITH_SKILLS.length}명의 캐릭터별 스킬 수, 갈래, 해금 아이템을 한 곳에서 비교하고 빌드를 계획하세요.`
     : `Every Don't Starve Together skill tree in one place: skills, branches and unlockable items for all ${CHARACTERS_WITH_SKILLS.length} characters, with an interactive build planner.`;
 
   const enUrl = `${SITE_URL}/skill-trees`;
