@@ -32,6 +32,12 @@
 
 ## 기록
 
+### 2026-12-14 · #218 · v0.57.1 · bugfix
+영문 아이템 이름 바로잡기 — `items.ts` 127개·`materials.ts` 10개가 내부 id를 띄어 쓴 것이어서 게임 이름(ko.po msgid)으로 교체. 주소가 바뀐 129개는 옛 주소가 301로 이어진다(id로 만들 수 없는 24개는 `RENAMED_ITEM_SLUGS`). 재발 방지 검사 `scripts/check-craft-item-names.py`를 sync 파이프라인에 추가. 이름이 같아진 도감 페이지 6개(Coat of Carrots 등)가 제작 페이지로 합쳐지며 능력치가 사라지지 않도록 **제작 아이템 페이지에 스크랩북 능력치·설명 섹션을 추가**했다(`ItemPageContent`의 `scrapbookId` 블록 — feature 성격이지만 되돌릴 때 이 블록만 빼면 된다). 보여 줄 수치가 없는 도감 페이지 35종의 빈 상자도 없앰.
+- 피드백: 없음
+- git 밖 변경: 없음 (301 표는 배포 스크립트가 반영)
+- DB 변경: 없음
+
 ### 2026-12-13 · #216 · v0.57.0 · feature
 바다 물고기 16종 상세 페이지에 나타나는 계절(4종은 한 계절 전용)과 미끼 선호도(루어 종류별 관심 배수, 미끼 아이템 링크) 추가. `extract-ocean-fish.py`가 `oceanfishdef.lua` SCHOOL_WEIGHTS와 `TUNING.OCEANFISH_LURE_PREFERENCE`·`OCEANFISHING_LURE`에서 생성. 떼로 나오지 않는 물고기(`oceanfish_small_9`)는 떼 크기 대신 나오는 곳(바다풀)을 적는다. #145 32단계.
 - 피드백: 없음 (#145의 `1786706814363-hl9jum`은 #149 때 답변 완료)

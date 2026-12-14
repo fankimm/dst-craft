@@ -15,6 +15,26 @@ interface Release {
 
 const releases: Release[] = [
   {
+    version: "0.57.1",
+    date: "2026-12-14",
+    dev: [
+      "src/data/items.ts 127개·materials.ts 10개의 영문 이름을 게임 이름(ko.po STRINGS.NAMES msgid)으로 교체 (#218). 고르는 순서는 craftingmenu_details.lua 와 같다",
+      "scripts/check-craft-item-names.py 신설 — 영문 이름이 게임과 다르면 exit 1, --fix 로 교체. sync-game-data.sh 에 연결",
+      "slug.ts RENAMED_ITEM_SLUGS 에 24개 추가 — 이름이 바뀌며 사라진 주소가 301 로 이어진다",
+      "ItemPageContent.tsx: 제작 아이템 페이지에 스크랩북 능력치·설명 섹션 추가. catalog-slug.ts 에 scrapbookIdOf·hasVisibleStats, CatalogItemPageContent 의 빈 상자 제거",
+    ],
+    changes: {
+      ko: [
+        "영어 화면에서 일부 아이템 이름이 게임과 다르게 나오던 것을 고쳤어요 — 아이템 127개와 재료 10개가 이제 게임 속 영어 이름으로 나와요.",
+        "아이템 페이지에 공격력·방어력·내구도 같은 수치와 스크랩북 설명이 함께 나와요.",
+      ],
+      en: [
+        "Fixed item names that didn't match the game — 127 items and 10 ingredients now use their in-game English names (for example, Void Cowl, Cursed Vexation and Dark Tatters).",
+        "Item pages now show stats such as damage, armor and durability, along with the in-game Scrapbook description.",
+      ],
+    },
+  },
+  {
     version: "0.57.0",
     date: "2026-12-13",
     dev: [

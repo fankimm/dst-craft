@@ -1,4 +1,4 @@
-import { scrapbookStats } from "@/data/scrapbook-stats";
+import { scrapbookStats, type ScrapbookStats } from "@/data/scrapbook-stats";
 import { itemNames } from "@/data/item-names";
 import { allItems } from "@/data/items";
 import { materials } from "@/data/materials";
@@ -99,4 +99,29 @@ export function itemHref(id: string, routePrefix: string): string | undefined {
   const slug = itemSlugs.idToSlug.get(id) ?? idToSlug.get(id);
   if (slug) return `${routePrefix}/item/${slug}`;
   return itemNames[id] ? `${routePrefix}/items#${id}` : undefined;
+}
+
+/** `ItemStatsPanel`이 한 줄이라도 그리는 항목인가 — 빈 상자를 막는다. 패널에 행을 더하면 여기도 더한다 */
+export function hasVisibleStats(s: ScrapbookStats): boolean {
+  return Boolean(
+    s.health != null || s.damage != null || s.weapondamage != null || s.sanityaura || s.weaponrange || s.finiteuses ||
+      s.armor || s.armor_planardefense || s.forgerepairable || s.repairitems || s.waterproofer || s.insulator ||
+      s.dapperness || (s.fueledmax != null && s.fueledrate != null) || s.sewable || s.perishable ||
+      s.shadow_aligned || s.lunar_aligned || s.specialinfo_en,
+  );
+}
+
+/**
+ * 제작 아이템 → 능력치를 보여 줄 스크랩북 항목 id. 레시피 id와 결과물 id가 다르면
+ * (`rabbitkingshop_rabbitkinghorn` → `rabbitkinghorn`) 영문 이름이 같은 스크랩북 아이템이 **하나뿐일 때만** 잇는다.
+ * 보여 줄 것이 없으면 undefined (#218)
+ */
+export function scrapbookIdOf(craftedId: string): string | undefined {
+  let id: string | undefined = scrapbookStats[craftedId] ? craftedId : undefined;
+  if (!id) {
+    const name = allItems.find((i) => i.id === craftedId)?.name;
+    const matches = Object.keys(itemNames).filter((x) => itemNames[x][0] === name && scrapbookStats[x]);
+    if (matches.length === 1) id = matches[0];
+  }
+  return id && hasVisibleStats(scrapbookStats[id]) ? id : undefined;
 }

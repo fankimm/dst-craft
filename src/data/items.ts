@@ -539,7 +539,7 @@ export const allItems: CraftingItem[] = [
   },
   {
     id: "ghostlyelixir_shadow",
-    name: "Ghostlyelixir Shadow",
+    name: "Cursed Vexation",
     description: "",
     image: "ghostlyelixir_shadow.png",
     category: ["character"],
@@ -554,7 +554,7 @@ export const allItems: CraftingItem[] = [
   },
   {
     id: "ghostlyelixir_lunar",
-    name: "Ghostlyelixir Lunar",
+    name: "Luminous Wrath",
     description: "",
     image: "ghostlyelixir_lunar.png",
     category: ["character"],
@@ -569,7 +569,7 @@ export const allItems: CraftingItem[] = [
   },
   {
     id: "graveurn",
-    name: "Graveurn",
+    name: "Spirit Vessel",
     description: "",
     image: "graveurn.png",
     category: ["character"],
@@ -584,7 +584,7 @@ export const allItems: CraftingItem[] = [
   },
   {
     id: "wendy_gravestone",
-    name: "Wendy Recipe Gravestone",
+    name: "Headstone",
     description: "",
     image: "dug_gravestone.png",
     category: ["character"],
@@ -599,7 +599,7 @@ export const allItems: CraftingItem[] = [
   },
   {
     id: "elixir_container",
-    name: "Elixir Container",
+    name: "Picnic Casket",
     description: "",
     image: "elixir_container.png",
     category: ["character", "storage"],
@@ -615,7 +615,7 @@ export const allItems: CraftingItem[] = [
   },
   {
     id: "ghostflowerhat",
-    name: "Ghostflowerhat",
+    name: "Wraith's Wreath",
     description: "",
     image: "ghostflowerhat.png",
     category: ["character"],
@@ -659,7 +659,7 @@ export const allItems: CraftingItem[] = [
   },
   {
     id: "wendy_resurrectiongrave",
-    name: "Wendy Resurrectiongrave",
+    name: "Perennial Altar",
     description: "",
     image: "wendy_resurrectiongrave.png",
     category: ["character"],
@@ -717,7 +717,7 @@ export const allItems: CraftingItem[] = [
   },
   {
     id: "leif_idol",
-    name: "Leif Idol",
+    name: "Treeguard Idol",
     description: "",
     image: "leif_idol.png",
     category: ["character", "magic"],
@@ -747,7 +747,7 @@ export const allItems: CraftingItem[] = [
   },
   {
     id: "woodcarvedhat",
-    name: "Woodcarvedhat",
+    name: "Hardwood Hat",
     description: "",
     image: "woodcarvedhat.png",
     category: ["character", "armor"],
@@ -762,7 +762,7 @@ export const allItems: CraftingItem[] = [
   },
   {
     id: "walking_stick",
-    name: "Walking Stick",
+    name: "Wooden Walking Stick",
     description: "",
     image: "walking_stick.png",
     category: ["character", "tools", "clothing"],
@@ -911,7 +911,7 @@ export const allItems: CraftingItem[] = [
   },
   {
     id: "battlesong_instant_revive",
-    name: "Battlesong Instant Revive",
+    name: "Warrior's Reprise",
     description: "",
     image: "battlesong_instant_revive.png",
     category: ["character"],
@@ -927,7 +927,7 @@ export const allItems: CraftingItem[] = [
   },
   {
     id: "battlesong_lunaraligned",
-    name: "Battlesong Lunaraligned",
+    name: "Enlightened Lullaby",
     description: "",
     image: "battlesong_lunaraligned.png",
     category: ["character"],
@@ -943,7 +943,7 @@ export const allItems: CraftingItem[] = [
   },
   {
     id: "battlesong_shadowaligned",
-    name: "Battlesong Shadowaligned",
+    name: "Dark Lament",
     description: "",
     image: "battlesong_shadowaligned.png",
     category: ["character"],
@@ -959,7 +959,7 @@ export const allItems: CraftingItem[] = [
   },
   {
     id: "spear_wathgrithr_lightning",
-    name: "Spear Wathgrithr Lightning",
+    name: "Elding Spear",
     description: "",
     image: "spear_wathgrithr_lightning.png",
     category: ["character", "weapons"],
@@ -975,7 +975,7 @@ export const allItems: CraftingItem[] = [
   },
   {
     id: "wathgrithr_improvedhat",
-    name: "Wathgrithr Improvedhat",
+    name: "Commander's Helm",
     description: "",
     image: "wathgrithr_improvedhat.png",
     category: ["character", "armor"],
@@ -991,7 +991,7 @@ export const allItems: CraftingItem[] = [
   },
   {
     id: "saddle_wathgrithr",
-    name: "Saddle Wathgrithr",
+    name: "Battle Saddle",
     description: "",
     image: "saddle_wathgrithr.png",
     category: ["character", "beefalo"],
@@ -1007,7 +1007,7 @@ export const allItems: CraftingItem[] = [
   },
   {
     id: "battlesong_container",
-    name: "Battlesong Container",
+    name: "Battle Call Canister",
     description: "",
     image: "battlesong_container.png",
     category: ["character", "storage"],
@@ -1024,7 +1024,7 @@ export const allItems: CraftingItem[] = [
   },
   {
     id: "wathgrithr_shield",
-    name: "Wathgrithr Shield",
+    name: "Battle Rönd",
     description: "",
     image: "wathgrithr_shield.png",
     category: ["character", "weapons", "armor"],
@@ -1329,7 +1329,7 @@ export const allItems: CraftingItem[] = [
   },
   {
     id: "slingshotmodkit",
-    name: "Slingshotmodkit",
+    name: "Slingshot Field Kit",
     description: "",
     image: "slingshotmodkit.png",
     category: ["character", "tools"],
@@ -1345,7 +1345,7 @@ export const allItems: CraftingItem[] = [
   },
   {
     id: "slingshot_band_pigskin",
-    name: "Slingshot Band Pigskin",
+    name: "Pig Skin Slingshot Band",
     description: "",
     image: "slingshot_band_pigskin.png",
     category: ["character"],
@@ -1360,7 +1360,7 @@ export const allItems: CraftingItem[] = [
   },
   {
     id: "slingshot_band_tentacle",
-    name: "Slingshot Band Tentacle",
+    name: "Flailing Slingshot Band",
     description: "",
     image: "slingshot_band_tentacle.png",
     category: ["character"],
@@ -1376,7 +1376,7 @@ export const allItems: CraftingItem[] = [
   },
   {
     id: "slingshot_frame_bone",
-    name: "Slingshot Frame Bone",
+    name: "Bony Slingshot Frame",
     description: "",
     image: "slingshot_frame_bone.png",
     category: ["character"],
@@ -1392,7 +1392,7 @@ export const allItems: CraftingItem[] = [
   },
   {
     id: "slingshot_frame_wagpunk_0",
-    name: "Slingshot Frame Wagpunk 0",
+    name: "Scrappy Slingshot Frame",
     description: "",
     image: "slingshot_frame_wagpunk_0.png",
     category: ["character"],
@@ -1409,7 +1409,7 @@ export const allItems: CraftingItem[] = [
   },
   {
     id: "slingshot_frame_wagpunk_1",
-    name: "Slingshot Frame Wagpunk",
+    name: "Scrappier Slingshot Frame",
     description: "",
     image: "slingshot_frame_wagpunk.png",
     category: ["character"],
@@ -1425,7 +1425,7 @@ export const allItems: CraftingItem[] = [
   },
   {
     id: "slingshot_handle_sticky",
-    name: "Slingshot Handle Sticky",
+    name: "Slingshot Sticky Grip",
     description: "",
     image: "slingshot_handle_sticky.png",
     category: ["character"],
@@ -1440,7 +1440,7 @@ export const allItems: CraftingItem[] = [
   },
   {
     id: "slingshot_handle_jelly",
-    name: "Slingshot Handle Jelly",
+    name: "Slingshot Jelly Grip",
     description: "",
     image: "slingshot_handle_jelly.png",
     category: ["character"],
@@ -1455,7 +1455,7 @@ export const allItems: CraftingItem[] = [
   },
   {
     id: "slingshot_handle_silk",
-    name: "Slingshot Handle Silk",
+    name: "Slingshot Grip Tape",
     description: "",
     image: "slingshot_handle_silk.png",
     category: ["character"],
@@ -1470,7 +1470,7 @@ export const allItems: CraftingItem[] = [
   },
   {
     id: "slingshot_frame_gems",
-    name: "Slingshot Frame Gems",
+    name: "Thulecite Slingshot Frame",
     description: "",
     image: "slingshot_frame_gems.png",
     category: ["character", "ancient"],
@@ -1488,7 +1488,7 @@ export const allItems: CraftingItem[] = [
   },
   {
     id: "slingshot_handle_voidcloth",
-    name: "Slingshot Handle Voidcloth",
+    name: "Slingshot Void Wrap",
     description: "",
     image: "slingshot_handle_voidcloth.png",
     category: ["character", "shadow_forge"],
@@ -1503,7 +1503,7 @@ export const allItems: CraftingItem[] = [
   },
   {
     id: "woby_treat",
-    name: "Woby Treat",
+    name: "Woby Snacks",
     description: "",
     image: "woby_treat.png",
     category: ["character"],
@@ -1517,7 +1517,7 @@ export const allItems: CraftingItem[] = [
   },
   {
     id: "bandage_butterflywings",
-    name: "Bandage Butterflywings",
+    name: "Flutter Strip",
     description: "",
     image: "bandage_butterflywings.png",
     category: ["character", "healing"],
@@ -1531,7 +1531,7 @@ export const allItems: CraftingItem[] = [
   },
   {
     id: "slingshotammo_container",
-    name: "Slingshotammo Container",
+    name: "Ammo Pouch",
     description: "",
     image: "slingshotammo_container.png",
     category: ["character", "storage"],
@@ -1547,7 +1547,7 @@ export const allItems: CraftingItem[] = [
   },
   {
     id: "portablefirepit_item",
-    name: "Portablefirepit Item",
+    name: "Portable Campfire",
     description: "",
     image: "portablefirepit_item.png",
     category: ["character", "light", "cooking", "winter"],
@@ -1683,7 +1683,7 @@ export const allItems: CraftingItem[] = [
   },
   {
     id: "wolfgang_whistle",
-    name: "Wolfgang Whistle",
+    name: "Coaching Whistle",
     description: "",
     image: "wolfgang_whistle.png",
     category: ["character"],
@@ -1972,7 +1972,7 @@ export const allItems: CraftingItem[] = [
   },
   {
     id: "tophat_magician",
-    name: "Top Hat",
+    name: "Magician's Top Hat",
     description: "Black magic goes with everything.",
     image: "tophat.png",
     category: ["character", "clothing", "magic", "rain"],
@@ -2409,7 +2409,7 @@ export const allItems: CraftingItem[] = [
   },
   {
     id: "ipecacsyrup",
-    name: "Ipecacsyrup",
+    name: "Syrup of Ipecaca",
     description: "Keeps you regular.",
     image: "ipecacsyrup.png",
     category: ["character"],
@@ -2520,7 +2520,7 @@ export const allItems: CraftingItem[] = [
   },
   {
     id: "wormwood_carrat",
-    name: "Wormwood Mutantproxy Carrat",
+    name: "Carrat",
     description: "Transform a plain old Carrot into a helpful Carrat!",
     image: "wormwood_mutantproxy_carrat.png",
     category: ["character"],
@@ -2535,7 +2535,7 @@ export const allItems: CraftingItem[] = [
   },
   {
     id: "wormwood_lightflier",
-    name: "Wormwood Mutantproxy Lightflier",
+    name: "Bulbous Lightbug",
     description: "Transform an ordinary Light Bulb into a loyal Bulbous Lightbug!",
     image: "wormwood_mutantproxy_lightflier.png",
     category: ["character"],
@@ -2550,7 +2550,7 @@ export const allItems: CraftingItem[] = [
   },
   {
     id: "wormwood_fruitdragon",
-    name: "Wormwood Mutantproxy Fruitdragon",
+    name: "Saladmander",
     description: "Transform a dreary Dragon Fruit into a fierce Saladmander!",
     image: "wormwood_mutantproxy_fruitdragon.png",
     category: ["character"],
@@ -2565,7 +2565,7 @@ export const allItems: CraftingItem[] = [
   },
   {
     id: "armor_lunarplant_husk",
-    name: "Armor Lunarplant Husk",
+    name: "Brambleshade Armor",
     description: "",
     image: "armor_lunarplant_husk.png",
     category: ["character"],
@@ -2940,7 +2940,7 @@ export const allItems: CraftingItem[] = [
   },
   {
     id: "carpentry_station",
-    name: "Carpentry Station",
+    name: "Sawhorse",
     description: "",
     image: "carpentry_station.png",
     category: ["prototypers", "structures"],
@@ -3225,7 +3225,7 @@ export const allItems: CraftingItem[] = [
   },
   {
     id: "healingsalve_acid",
-    name: "Healingsalve Acid",
+    name: "Slimy Salve",
     description: "",
     image: "healingsalve_acid.png",
     category: ["healing"],
@@ -5131,7 +5131,7 @@ export const allItems: CraftingItem[] = [
   },
   {
     id: "support_pillar_scaffold",
-    name: "Support Pillar Scaffold",
+    name: "Pillar Scaffold",
     description: "",
     image: "support_pillar_scaffold.png",
     category: ["structures"],
@@ -5146,7 +5146,7 @@ export const allItems: CraftingItem[] = [
   },
   {
     id: "support_pillar_dreadstone_scaffold",
-    name: "Support Pillar Dreadstone Scaffold",
+    name: "Dreadstone Pillar Scaffold",
     description: "",
     image: "support_pillar_dreadstone_scaffold.png",
     category: ["structures"],
@@ -5244,7 +5244,7 @@ export const allItems: CraftingItem[] = [
   },
   {
     id: "saltlick_improved",
-    name: "Saltlick Improved",
+    name: "Gourmet Salt Lick",
     description: "",
     image: "saltlick_improved.png",
     category: ["structures", "beefalo"],
@@ -5451,7 +5451,7 @@ export const allItems: CraftingItem[] = [
   },
   {
     id: "fence_electric_item",
-    name: "Fence Electric Item",
+    name: "T.I.N.G.L.E. Node",
     description: "",
     image: "fence_electric_item.png",
     category: ["structures"],
@@ -5479,7 +5479,7 @@ export const allItems: CraftingItem[] = [
   },
   {
     id: "rope_bridge_kit",
-    name: "Rope Bridge Kit",
+    name: "Spelunker's Bridge Kit",
     description: "",
     image: "rope_bridge_kit.png",
     category: ["structures"],
@@ -5517,7 +5517,7 @@ export const allItems: CraftingItem[] = [
   },
   {
     id: "boatpatch_kelp",
-    name: "Boatpatch Kelp",
+    name: "Kelp Patch",
     description: "",
     image: "boatpatch_kelp.png",
     category: ["seafaring"],
@@ -5803,7 +5803,7 @@ export const allItems: CraftingItem[] = [
   },
   {
     id: "flotationcushion",
-    name: "Flotationcushion",
+    name: "Personal Floater",
     description: "",
     image: "flotationcushion.png",
     category: ["seafaring"],
@@ -7690,7 +7690,7 @@ export const allItems: CraftingItem[] = [
   },
   {
     id: "shadow_forge_kit",
-    name: "Shadow Forge Kit",
+    name: "Shadowcraft Plinth Kit",
     description: "Create horrors for your convenience.",
     image: "shadow_forge_kit.png",
     category: ["ancient", "prototypers"],
@@ -7954,7 +7954,7 @@ export const allItems: CraftingItem[] = [
   },
   {
     id: "carpentry_blade_moonglass",
-    name: "Carpentry Blade Moonglass",
+    name: "Moon Glass Saw Blade",
     description: "",
     image: "carpentry_blade_moonglass.png",
     category: ["celestial"],
@@ -8135,7 +8135,7 @@ export const allItems: CraftingItem[] = [
   },
   {
     id: "beargerfur_sack",
-    name: "Beargerfur Sack",
+    name: "Polar Bearger Bin",
     description: "",
     image: "beargerfur_sack.png",
     category: ["lunar_forge", "storage"],
@@ -8151,7 +8151,7 @@ export const allItems: CraftingItem[] = [
   },
   {
     id: "deerclopseyeball_sentryward_kit",
-    name: "Deerclopseyeball Sentryward Kit",
+    name: "Ice Crystaleyezer Kit",
     description: "",
     image: "deerclopseyeball_sentryward_kit.png",
     category: ["lunar_forge", "structures"],
@@ -8167,7 +8167,7 @@ export const allItems: CraftingItem[] = [
   },
   {
     id: "houndstooth_blowpipe",
-    name: "Houndstooth Blowpipe",
+    name: "Howlitzer",
     description: "",
     image: "houndstooth_blowpipe.png",
     category: ["lunar_forge", "weapons"],
@@ -8183,7 +8183,7 @@ export const allItems: CraftingItem[] = [
   },
   {
     id: "wagpunkhat",
-    name: "Wagpunkhat",
+    name: "W.A.R.B.I.S. Head Gear",
     description: "",
     image: "wagpunkhat.png",
     category: ["armor"],
@@ -8199,7 +8199,7 @@ export const allItems: CraftingItem[] = [
   },
   {
     id: "armorwagpunk",
-    name: "Armorwagpunk",
+    name: "W.A.R.B.I.S. Armor",
     description: "",
     image: "armorwagpunk.png",
     category: ["armor"],
@@ -8215,7 +8215,7 @@ export const allItems: CraftingItem[] = [
   },
   {
     id: "wagpunkbits_kit",
-    name: "Wagpunkbits Kit",
+    name: "Auto-Mat-O-Chanic",
     description: "",
     image: "wagpunkbits_kit.png",
     category: ["tools"],
@@ -8230,7 +8230,7 @@ export const allItems: CraftingItem[] = [
   },
   {
     id: "armor_voidcloth",
-    name: "Armor Voidcloth",
+    name: "Void Robe",
     description: "",
     image: "armor_voidcloth.png",
     category: ["shadow_forge", "armor"],
@@ -8244,7 +8244,7 @@ export const allItems: CraftingItem[] = [
   },
   {
     id: "voidclothhat",
-    name: "Voidclothhat",
+    name: "Void Cowl",
     description: "",
     image: "voidclothhat.png",
     category: ["shadow_forge", "armor"],
@@ -8258,7 +8258,7 @@ export const allItems: CraftingItem[] = [
   },
   {
     id: "voidcloth_umbrella",
-    name: "Voidcloth Umbrella",
+    name: "Umbralla",
     description: "",
     image: "voidcloth_umbrella.png",
     category: ["shadow_forge", "clothing", "rain"],
@@ -8272,7 +8272,7 @@ export const allItems: CraftingItem[] = [
   },
   {
     id: "voidcloth_scythe",
-    name: "Voidcloth Scythe",
+    name: "Shadow Reaper",
     description: "",
     image: "voidcloth_scythe.png",
     category: ["shadow_forge", "tools"],
@@ -8286,7 +8286,7 @@ export const allItems: CraftingItem[] = [
   },
   {
     id: "voidcloth_boomerang",
-    name: "Voidcloth Boomerang",
+    name: "Gloomerang",
     description: "",
     image: "voidcloth_boomerang.png",
     category: ["shadow_forge", "weapons"],
@@ -8300,7 +8300,7 @@ export const allItems: CraftingItem[] = [
   },
   {
     id: "voidcloth_kit",
-    name: "Voidcloth Kit",
+    name: "Void Repair Kit",
     description: "",
     image: "voidcloth_kit.png",
     category: ["shadow_forge"],
@@ -8314,7 +8314,7 @@ export const allItems: CraftingItem[] = [
   },
   {
     id: "beeswax_spray",
-    name: "Beeswax Spray",
+    name: "Embalming Spritz",
     description: "",
     image: "beeswax_spray.png",
     category: ["shadow_forge"],
@@ -8329,7 +8329,7 @@ export const allItems: CraftingItem[] = [
   },
   {
     id: "shadow_beef_bell",
-    name: "Shadow Beef Bell",
+    name: "Beefalo Gloom Bell",
     description: "",
     image: "shadow_beef_bell.png",
     category: ["shadow_forge", "beefalo"],
@@ -8345,7 +8345,7 @@ export const allItems: CraftingItem[] = [
   },
   {
     id: "saddle_shadow",
-    name: "Saddle Shadow",
+    name: "Nightmare Saddle",
     description: "",
     image: "saddle_shadow.png",
     category: ["shadow_forge", "beefalo"],
@@ -8361,7 +8361,7 @@ export const allItems: CraftingItem[] = [
   },
   {
     id: "shadow_battleaxe",
-    name: "Shadow Battleaxe",
+    name: "Shadow Maul",
     description: "",
     image: "shadow_battleaxe.png",
     category: ["shadow_forge", "weapons"],
@@ -8377,7 +8377,7 @@ export const allItems: CraftingItem[] = [
   },
   {
     id: "gelblob_storage_kit",
-    name: "Gelblob Storage Kit",
+    name: "Icker Preserve Kit",
     description: "",
     image: "gelblob_storage_kit.png",
     category: ["shadow_forge", "storage"],
@@ -9122,7 +9122,7 @@ export const allItems: CraftingItem[] = [
   },
   {
     id: "chesspiece_yoth_builder",
-    name: "Gilded Knight's Figure",
+    name: "Gilded Knight Figure",
     description: "Shining armor included.",
     image: "chesspiece_yoth.png",
     category: ["decorations"],
@@ -9387,7 +9387,7 @@ export const allItems: CraftingItem[] = [
   },
   {
     id: "hermitcrab_relocation_kit",
-    name: "Hermitcrab Relocation Kit",
+    name: "Hermit Rehomer",
     description: "",
     image: "hermitcrab_relocation_kit.png",
     category: ["structures"],
@@ -9418,7 +9418,7 @@ export const allItems: CraftingItem[] = [
   },
   {
     id: "shellweaver",
-    name: "Shellweaver",
+    name: "Combriner",
     description: "Combriner",
     image: "shellweaver.png",
     category: ["structures"],
@@ -9434,7 +9434,7 @@ export const allItems: CraftingItem[] = [
   },
   {
     id: "hermitcrab_lightpost",
-    name: "Hermitcrab Lightpost",
+    name: "Pearl's Light Post",
     description: "Pearl's Light Post",
     image: "hermitcrab_lightpost.png",
     category: ["structures"],
@@ -9450,7 +9450,7 @@ export const allItems: CraftingItem[] = [
   },
   {
     id: "hermithotspring_constr",
-    name: "Hermithotspring Constr",
+    name: "Hot Spring",
     description: "Hot Spring",
     image: "hermithotspring_constr.png",
     category: ["structures"],
@@ -9463,7 +9463,7 @@ export const allItems: CraftingItem[] = [
   },
   {
     id: "meatrack_hermit_multi",
-    name: "Meatrack Hermit Multi",
+    name: "Large Drying Rack",
     description: "Large Drying Rack",
     image: "meatrack_hermit_multi.png",
     category: ["structures"],
@@ -9479,7 +9479,7 @@ export const allItems: CraftingItem[] = [
   },
   {
     id: "hermithouse_ornament",
-    name: "Hermithouse Ornament",
+    name: "Wind Charm",
     description: "Wind Charm",
     image: "hermithouse_ornament.png",
     category: ["structures"],
@@ -9509,7 +9509,7 @@ export const allItems: CraftingItem[] = [
   },
   {
     id: "shellweaver_icestaff2",
-    name: "Icestaff2",
+    name: "Flash Freeze Staff",
     description: "Flash Freeze Staff",
     image: "icestaff2.png",
     category: ["structures"],
@@ -9523,7 +9523,7 @@ export const allItems: CraftingItem[] = [
   },
   {
     id: "shellweaver_icestaff3",
-    name: "Icestaff3",
+    name: "Deep Freeze Staff",
     description: "Deep Freeze Staff",
     image: "icestaff3.png",
     category: ["structures"],
@@ -9537,7 +9537,7 @@ export const allItems: CraftingItem[] = [
   },
   {
     id: "shellweaver_nonslipgrit",
-    name: "Nonslipgrit",
+    name: "Grit Duster",
     description: "Grit Duster",
     image: "nonslipgrit.png",
     category: ["structures"],
@@ -9551,7 +9551,7 @@ export const allItems: CraftingItem[] = [
   },
   {
     id: "shellweaver_nonslipgritboosted",
-    name: "Nonslipgritboosted",
+    name: "Grit Grinder",
     description: "Grit Grinder",
     image: "nonslipgritboosted.png",
     category: ["structures"],
@@ -9565,7 +9565,7 @@ export const allItems: CraftingItem[] = [
   },
   {
     id: "shellweaver_desiccant",
-    name: "Damp",
+    name: "Desiccant Pouch",
     description: "Desiccant Pouch",
     image: "desiccant.png",
     category: ["structures"],
@@ -9579,7 +9579,7 @@ export const allItems: CraftingItem[] = [
   },
   {
     id: "shellweaver_desiccantboosted",
-    name: "Desiccantboosted",
+    name: "Desiccant Sack",
     description: "Desiccant Sack",
     image: "desiccantboosted.png",
     category: ["structures"],
@@ -9593,7 +9593,7 @@ export const allItems: CraftingItem[] = [
   },
   {
     id: "shellweaver_salty_doghat",
-    name: "Salty Doghat",
+    name: "Salty Dog's Hat",
     description: "Salty Dog's Hat",
     image: "salty_doghat.png",
     category: ["structures"],
@@ -9607,7 +9607,7 @@ export const allItems: CraftingItem[] = [
   },
   {
     id: "shellweaver_hermitcrab_shell",
-    name: "Hermitcrab Shell",
+    name: "Portage Conch",
     description: "Portage Conch",
     image: "hermitcrab_shell.png",
     category: ["structures"],
@@ -9622,7 +9622,7 @@ export const allItems: CraftingItem[] = [
   },
   {
     id: "rabbitkingshop_armor_carrotlure",
-    name: "Armor Carrotlure",
+    name: "Coat of Carrots",
     description: "",
     image: "armor_carrotlure.png",
     category: ["structures"],
@@ -9636,7 +9636,7 @@ export const allItems: CraftingItem[] = [
   },
   {
     id: "rabbitkingshop_rabbitkinghorn",
-    name: "Rabbitkinghorn",
+    name: "Burrowing Horn",
     description: "",
     image: "rabbitkinghorn.png",
     category: ["structures"],
@@ -9650,7 +9650,7 @@ export const allItems: CraftingItem[] = [
   },
   {
     id: "rabbitkingshop_hat_rabbit",
-    name: "Rabbithat",
+    name: "Warren Wreath",
     description: "",
     image: "rabbithat.png",
     category: ["structures"],
@@ -9830,7 +9830,7 @@ export const allItems: CraftingItem[] = [
   },
   {
     id: "wagpunk_floor_kit",
-    name: "Wagpunk Floor Kit",
+    name: "Substrate Extrapolator",
     description: "",
     image: "wagpunk_floor_kit.png",
     category: ["seafaring", "structures", "decorations"],
@@ -9845,7 +9845,7 @@ export const allItems: CraftingItem[] = [
   },
   {
     id: "gestalt_cage",
-    name: "Gestalt Cage",
+    name: "Phasmo-Encapsulator",
     description: "",
     image: "gestalt_cage.png",
     category: ["tools"],
@@ -9859,7 +9859,7 @@ export const allItems: CraftingItem[] = [
   },
   {
     id: "wagboss_robot_constructionsite_kit",
-    name: "Wagboss Robot Constructionsite Kit",
+    name: "W.A.R.B.O.T. Base Kit",
     description: "",
     image: "wagboss_robot_constructionsite_kit.png",
     category: ["structures"],
@@ -9874,7 +9874,7 @@ export const allItems: CraftingItem[] = [
   },
   {
     id: "wagboss_robot_creation_parts",
-    name: "Wagboss Robot Creation Parts",
+    name: "W.A.R.B.O.T. Parts",
     description: "",
     image: "wagboss_robot_creation_parts.png",
     category: ["structures"],
@@ -9888,7 +9888,7 @@ export const allItems: CraftingItem[] = [
   },
   {
     id: "wagpunk_workstation_moonstorm_static_catcher",
-    name: "Moonstorm Static Catcher",
+    name: "Static Restrainer",
     description: "",
     image: "moonstorm_static_catcher.png",
     category: ["structures"],
@@ -9902,7 +9902,7 @@ export const allItems: CraftingItem[] = [
   },
   {
     id: "wagpunk_workstation_security_pulse_cage",
-    name: "Security Pulse Cage",
+    name: "Spark Ark",
     description: "",
     image: "security_pulse_cage.png",
     category: ["structures"],
@@ -9962,7 +9962,7 @@ export const allItems: CraftingItem[] = [
   },
   {
     id: "hermit_chair_rocking",
-    name: "Hermit Chair Rocking",
+    name: "Driftwood Rocker",
     description: "Driftwood Rocker",
     image: "hermit_chair_rocking.png",
     category: ["decorations"],
@@ -9974,7 +9974,7 @@ export const allItems: CraftingItem[] = [
   },
   {
     id: "wood_chair",
-    name: "Wood Chair",
+    name: "Wooden Chair",
     description: "",
     image: "wood_chair.png",
     category: ["decorations"],
@@ -9986,7 +9986,7 @@ export const allItems: CraftingItem[] = [
   },
   {
     id: "wood_stool",
-    name: "Wood Stool",
+    name: "Wooden Stool",
     description: "",
     image: "wood_stool.png",
     category: ["decorations"],
@@ -9998,7 +9998,7 @@ export const allItems: CraftingItem[] = [
   },
   {
     id: "wood_table_round",
-    name: "Wood Table Round",
+    name: "Round Wooden Table",
     description: "",
     image: "wood_table_round.png",
     category: ["decorations"],
@@ -10011,7 +10011,7 @@ export const allItems: CraftingItem[] = [
   },
   {
     id: "wood_table_square",
-    name: "Wood Table Square",
+    name: "Square Wooden Table",
     description: "",
     image: "wood_table_square.png",
     category: ["decorations"],
@@ -10024,7 +10024,7 @@ export const allItems: CraftingItem[] = [
   },
   {
     id: "decor_centerpiece",
-    name: "Decor Centerpiece",
+    name: "Art?",
     description: "",
     image: "decor_centerpiece.png",
     category: ["decorations"],
@@ -10039,7 +10039,7 @@ export const allItems: CraftingItem[] = [
   },
   {
     id: "decor_lamp",
-    name: "Decor Lamp",
+    name: "Table Lamp",
     description: "",
     image: "decor_lamp.png",
     category: ["decorations"],
@@ -10053,7 +10053,7 @@ export const allItems: CraftingItem[] = [
   },
   {
     id: "decor_flowervase",
-    name: "Decor Flowervase",
+    name: "Table Vase",
     description: "",
     image: "decor_flowervase.png",
     category: ["decorations"],
@@ -10066,7 +10066,7 @@ export const allItems: CraftingItem[] = [
   },
   {
     id: "decor_pictureframe",
-    name: "Decor Pictureframe",
+    name: "Empty Frame",
     description: "",
     image: "decor_pictureframe.png",
     category: ["decorations"],
@@ -10079,7 +10079,7 @@ export const allItems: CraftingItem[] = [
   },
   {
     id: "decor_portraitframe",
-    name: "Decor Portraitframe",
+    name: "Pleasant Portrait",
     description: "",
     image: "decor_portraitframe.png",
     category: ["decorations"],
@@ -10120,7 +10120,7 @@ export const allItems: CraftingItem[] = [
   },
   {
     id: "stone_table_round",
-    name: "Stone Table Round",
+    name: "Stone Round Table",
     description: "",
     image: "stone_table_round.png",
     category: ["decorations"],
@@ -10133,7 +10133,7 @@ export const allItems: CraftingItem[] = [
   },
   {
     id: "stone_table_square",
-    name: "Stone Table Square",
+    name: "Stone Square Table",
     description: "",
     image: "stone_table_square.png",
     category: ["decorations"],
@@ -10146,7 +10146,7 @@ export const allItems: CraftingItem[] = [
   },
   {
     id: "boards_bunch",
-    name: "Boards",
+    name: "Bunch o' Boards",
     description: "Like logs, but flatter.",
     image: "boards.png",
     category: ["structures"],
@@ -10159,7 +10159,7 @@ export const allItems: CraftingItem[] = [
   },
   {
     id: "cutstone_bunch",
-    name: "Cut Stone",
+    name: "Bunch o' Stone",
     description: "Nicely squared rocks.",
     image: "cutstone.png",
     category: ["structures"],
@@ -10172,7 +10172,7 @@ export const allItems: CraftingItem[] = [
   },
   {
     id: "phonograph",
-    name: "Phonograph",
+    name: "Gramophone",
     description: "",
     image: "phonograph.png",
     category: ["decorations"],
@@ -10213,7 +10213,7 @@ export const allItems: CraftingItem[] = [
   },
   {
     id: "floatinglantern",
-    name: "Floatinglantern",
+    name: "Sky Lantern",
     description: "Sky Lantern",
     image: "floatinglantern.png",
     category: ["structures"],
@@ -10226,7 +10226,7 @@ export const allItems: CraftingItem[] = [
   },
   {
     id: "yoth_knightstick",
-    name: "Yoth Knightstick",
+    name: "Shtick Horse",
     description: "Shtick Horse",
     image: "yoth_knightstick.png",
     category: ["structures"],
@@ -10239,7 +10239,7 @@ export const allItems: CraftingItem[] = [
   },
   {
     id: "yoth_chair_rocking_item",
-    name: "Yoth Chair Rocking Item",
+    name: "Rocking Mare Kit",
     description: "Rocking Mare Kit",
     image: "yoth_chair_rocking_item.png",
     category: ["structures"],
@@ -10265,7 +10265,7 @@ export const allItems: CraftingItem[] = [
   },
   {
     id: "yots_lantern_post_item",
-    name: "Yots Lantern Post Item",
+    name: "Jubilantern Post Kit",
     description: "",
     image: "yots_lantern_post_item.png",
     category: ["structures"],
@@ -10291,7 +10291,7 @@ export const allItems: CraftingItem[] = [
   },
   {
     id: "dragonboat_kit",
-    name: "Dragonboat Kit",
+    name: "Dragonfly Boat Kit",
     description: "",
     image: "boat_yotd_item.png",
     category: ["structures"],
@@ -10304,7 +10304,7 @@ export const allItems: CraftingItem[] = [
   },
   {
     id: "yotd_oar",
-    name: "Yotd Oar",
+    name: "Claw Oar",
     description: "",
     image: "yotd_oar.png",
     category: ["structures"],
@@ -10317,7 +10317,7 @@ export const allItems: CraftingItem[] = [
   },
   {
     id: "boatrace_start_throwable_deploykit",
-    name: "Boatrace Start Throwable Deploykit",
+    name: "Start Tower Kit",
     description: "",
     image: "boatrace_start_throwable_deploykit.png",
     category: ["structures"],
@@ -10330,7 +10330,7 @@ export const allItems: CraftingItem[] = [
   },
   {
     id: "boatrace_checkpoint_throwable_deploykit",
-    name: "Boatrace Checkpoint Throwable Deploykit",
+    name: "Race Checkpoint Kit",
     description: "",
     image: "boatrace_checkpoint_throwable_deploykit.png",
     category: ["structures"],
@@ -10343,7 +10343,7 @@ export const allItems: CraftingItem[] = [
   },
   {
     id: "boatrace_seastack_throwable_deploykit",
-    name: "Boatrace Seastack Throwable Deploykit",
+    name: "Golden Buoy Kit",
     description: "",
     image: "boatrace_seastack_throwable_deploykit.png",
     category: ["structures"],
@@ -10356,7 +10356,7 @@ export const allItems: CraftingItem[] = [
   },
   {
     id: "dragonboat_pack",
-    name: "Dragonboat Pack",
+    name: "Decked-Out Dragonfly Boat Kit",
     description: "",
     image: "dragonboat_pack.png",
     category: ["structures"],
@@ -10369,7 +10369,7 @@ export const allItems: CraftingItem[] = [
   },
   {
     id: "yotd_steeringwheel_item",
-    name: "Yotd Steeringwheel Item",
+    name: "Dragonfly Boat Wheel Kit",
     description: "",
     image: "yotd_steeringwheel_item.png",
     category: ["structures"],
@@ -10382,7 +10382,7 @@ export const allItems: CraftingItem[] = [
   },
   {
     id: "yotd_anchor_item",
-    name: "Yotd Anchor Item",
+    name: "Claw Anchor Kit",
     description: "",
     image: "yotd_anchor_item.png",
     category: ["structures"],
@@ -10395,7 +10395,7 @@ export const allItems: CraftingItem[] = [
   },
   {
     id: "mast_yotd_item",
-    name: "Mast Yotd Item",
+    name: "Dragonfly Wing Mast Kit",
     description: "",
     image: "mast_yotd_item.png",
     category: ["structures"],
@@ -10408,7 +10408,7 @@ export const allItems: CraftingItem[] = [
   },
   {
     id: "mastupgrade_lamp_item_yotd",
-    name: "Mastupgrade Lamp Item Yotd",
+    name: "Dragonfly Light Kit",
     description: "",
     image: "mastupgrade_lamp_item_yotd.png",
     category: ["structures"],
@@ -10421,7 +10421,7 @@ export const allItems: CraftingItem[] = [
   },
   {
     id: "boat_bumper_yotd_kit",
-    name: "Boat Bumper Yotd Kit",
+    name: "Fanged Bumper Kit",
     description: "",
     image: "boat_bumper_yotd_kit.png",
     category: ["structures"],
@@ -11324,7 +11324,7 @@ export const allItems: CraftingItem[] = [
   },
   {
     id: "carnivaldecor_figure_kit_season2",
-    name: "Gold Mystery Box",
+    name: "Yellow Mystery Box",
     description: "What could be inside this mysterious gold box?",
     image: "carnivaldecor_figure_kit_season2.png",
     category: ["structures"],
@@ -11508,7 +11508,7 @@ export const allItems: CraftingItem[] = [
   },
   {
     id: "carnival_gametoken_multiple",
-    name: "Cawnival Token",
+    name: "Cawnival Tokens",
     description: "Why buy one when you could buy three?",
     image: "carnival_gametoken.png",
     category: ["structures"],
@@ -12125,7 +12125,7 @@ export const allItems: CraftingItem[] = [
   },
   {
     id: "yotd_dragonshrine",
-    name: "Yotd Dragonshrine",
+    name: "Dragonfly Shrine",
     description: "",
     image: "yotd_dragonshrine.png",
     category: ["prototypers", "structures"],
@@ -12138,7 +12138,7 @@ export const allItems: CraftingItem[] = [
   },
   {
     id: "yots_snakeshrine",
-    name: "Yots Snakeshrine",
+    name: "Depths Worm Shrine",
     description: "",
     image: "yots_snakeshrine.png",
     category: ["prototypers", "structures"],
@@ -12151,7 +12151,7 @@ export const allItems: CraftingItem[] = [
   },
   {
     id: "yoth_knightshrine",
-    name: "Yoth Knightshrine",
+    name: "Clockwork Knight Shrine",
     description: "Clockwork Knight Shrine",
     image: "yoth_knightshrine.png",
     category: ["prototypers", "structures"],
