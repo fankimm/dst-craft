@@ -5,7 +5,7 @@ import { ko } from "@/data/locales/ko";
 import { scrapbookStats } from "@/data/scrapbook-stats";
 import { itemNames, itemSubcatNames } from "@/data/item-names";
 import { canonicalForItem } from "@/lib/slug";
-import { catalogItemSlugs, resolveCatalogItemSlug } from "@/lib/catalog-slug";
+import { catalogItemSlugs, hasVisibleStats, resolveCatalogItemSlug } from "@/lib/catalog-slug";
 import { pp } from "@/lib/seo-text";
 import { assetPath } from "@/lib/asset-path";
 import { ItemStatsPanel } from "@/components/crafting/ItemStatsPanel";
@@ -120,14 +120,16 @@ export function CatalogItemPageContent({ slug, lang }: { slug: string; lang: Seo
           <AdSlot variant="top" />
         </AdBleed>
 
-        <section>
-          <h2 className="text-base font-semibold text-foreground mb-3">
-            {item.name} {L.catalogItemScrapbook[lang]}
-          </h2>
-          <div className="rounded-lg border border-border bg-surface p-4">
-            <ItemStatsPanel itemId={item.id} stats={item.stats} locale={lang} />
-          </div>
-        </section>
+        {hasVisibleStats(item.stats) && (
+          <section>
+            <h2 className="text-base font-semibold text-foreground mb-3">
+              {item.name} {L.catalogItemScrapbook[lang]}
+            </h2>
+            <div className="rounded-lg border border-border bg-surface p-4">
+              <ItemStatsPanel itemId={item.id} stats={item.stats} locale={lang} />
+            </div>
+          </section>
+        )}
 
         <DroppedBySection sources={dropSources} lang={lang} />
 
