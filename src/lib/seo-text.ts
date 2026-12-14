@@ -289,6 +289,26 @@ export interface ItemSeoContent {
   faq: { question: string; answer: string }[];
 }
 
+/** 제작에 무엇이 필요한지 한 문장 — 본문·FAQ·HowTo 단계가 같이 쓴다 (#219) */
+export function stationSentence(station: string, label: string, lang: "en" | "ko"): string {
+  if (station === "none") {
+    return lang === "ko"
+      ? "제작대 없이 손으로 만들 수 있습니다."
+      : "It can be crafted by hand without any crafting station.";
+  }
+  if (station === "hallowed_nights") {
+    return lang === "ko"
+      ? "신비의 밤 이벤트 기간에만 제작대 없이 손으로 만들 수 있습니다."
+      : "It can only be crafted during the Hallowed Nights event, by hand without any crafting station.";
+  }
+  // "캐릭터 고유"는 제작대 이름이 아니다
+  if (station === "character") {
+    return lang === "ko" ? "제작대는 필요하지 않습니다." : "No crafting station is required.";
+  }
+  if (lang === "ko") return `제작에는 ${pp(label, "이", "가")} 필요합니다.`;
+  return `You need ${/^[AEIOU]/i.test(label) ? "an" : "a"} ${label} to craft this item.`;
+}
+
 export function generateItemSeoText(
   item: {
     name: string;
@@ -363,7 +383,7 @@ export function generateItemSeoText(
     }
     return { howToCraft, usesAndTips, faq };
   }
-  const isHandCraft = item.station === "none";
+  const stationNote = stationSentence(item.station, stationLabel, "en");
 
   // How to craft
   let howToCraft = `${item.name} is a craftable item in Don't Starve Together. `;
@@ -371,13 +391,7 @@ export function generateItemSeoText(
     howToCraft += `This item is exclusive to ${characterName} and cannot be crafted by other characters. `;
   }
   howToCraft += `To craft ${item.name}, you need: ${matList}. `;
-  if (isHandCraft) {
-    howToCraft += `It can be crafted by hand without any crafting station.`;
-  } else if (item.station === "hallowed_nights") {
-    howToCraft += `It can only be crafted during the Hallowed Nights event, by hand without any crafting station.`;
-  } else {
-    howToCraft += `You need a ${stationLabel} to craft this item.`;
-  }
+  howToCraft += stationNote;
   if (item.healthCost) {
     howToCraft += ` Crafting costs ${item.healthCost} health.`;
   }
@@ -403,7 +417,7 @@ export function generateItemSeoText(
   const faq: { question: string; answer: string }[] = [
     {
       question: `How do you craft ${item.name} in DST?`,
-      answer: `To craft ${item.name}, you need ${matList}. ${isHandCraft ? "It can be crafted by hand." : item.station === "hallowed_nights" ? "It can be crafted by hand only during the Hallowed Nights event." : `Use a ${stationLabel} to craft it.`}`,
+      answer: `To craft ${item.name}, you need ${matList}. ${stationNote}`,
     },
     {
       question: `What materials are needed for ${item.name}?`,
@@ -947,7 +961,7 @@ export function generateItemSeoTextKo(
     }
     return { howToCraft, usesAndTips, faq };
   }
-  const isHandCraft = item.station === "none";
+  const stationNote = stationSentence(item.station, stationLabelKo, "ko");
 
   // How to craft
   let howToCraft = `${pp(item.nameKo, "은", "는")} Don't Starve Together에서 제작 가능한 아이템입니다. `;
@@ -955,13 +969,7 @@ export function generateItemSeoTextKo(
     howToCraft += `이 아이템은 ${characterNameKo} 전용이며, 다른 캐릭터는 제작할 수 없습니다. `;
   }
   howToCraft += `${pp(item.nameKo, "을", "를")} 제작하려면 다음 재료가 필요합니다: ${matList}. `;
-  if (isHandCraft) {
-    howToCraft += `제작대 없이 손으로 만들 수 있습니다.`;
-  } else if (item.station === "hallowed_nights") {
-    howToCraft += `신비의 밤 이벤트 기간에만 제작대 없이 손으로 만들 수 있습니다.`;
-  } else {
-    howToCraft += `제작에는 ${stationLabelKo}이(가) 필요합니다.`;
-  }
+  howToCraft += stationNote;
   if (item.healthCost) {
     howToCraft += ` 제작 시 체력 ${item.healthCost}을(를) 소모합니다.`;
   }
@@ -987,7 +995,7 @@ export function generateItemSeoTextKo(
   const faq: { question: string; answer: string }[] = [
     {
       question: `DST에서 ${item.nameKo}은(는) 어떻게 만드나요?`,
-      answer: `${item.nameKo}을(를) 만들려면 ${matList}이(가) 필요합니다. ${isHandCraft ? "손으로 제작할 수 있습니다." : item.station === "hallowed_nights" ? "신비의 밤 이벤트 기간에만 손으로 제작할 수 있습니다." : `${stationLabelKo}을(를) 사용하여 제작하세요.`}`,
+      answer: `${item.nameKo}을(를) 만들려면 ${matList}이(가) 필요합니다. ${stationNote}`,
     },
     {
       question: `${item.nameKo} 제작에는 어떤 재료가 필요한가요?`,
