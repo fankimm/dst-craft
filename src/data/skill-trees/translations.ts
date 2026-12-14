@@ -1351,7 +1351,7 @@ export const skillTranslations: Record<
   // WX-78
   wx78_circuitry_betterunplug: {
     title: { en: "Right To Modify", ko: "개조할 권리" },
-    desc: { en: "Gain the ability to unplug any circuit in the bar stack, and circuits will lose half the usual amount of durability when unplugged.", ko: "회로를 자유롭게 탈거할 수 있습니다. 또한 회로 제거 시의 내구도 소모가 원래의 절반으로 줄어듭니다." },
+    desc: { en: "Gain the ability to unplug any circuit in the bar stack, and circuits will lose half the usual amount of durability when unplugged.", ko: "회로를 자유롭게 탈거할 수 있습니다. 또한 회로 제거 시의 내구도 소모량이 절반으로 줄어듭니다." },
     details: {
       en: "Durability loss on unplug: 25% → 12.5%",
       ko: "탈거 시 내구도 소모: 25% → 12.5%",
@@ -1367,7 +1367,7 @@ export const skillTranslations: Record<
   },
   wx78_circuitry_alphabuffs_1: {
     title: { en: "Alpha Circuits Tinkering I", ko: "알파 회로 제조 I" },
-    desc: { en: "Processing Circuits gain a new effect in addition to their original effect. Gastrogain Circuits are boosted.", ko: "연산 회로에 새로운 기능이 추가됩니다. 소화기 확장 회로의 성능이 강화됩니다." },
+    desc: { en: "Processing Circuits gain a new effect in addition to their original effect. Gastrogain Circuits are boosted.", ko: "(초)연산 회로에 새로운 기능이 추가됩니다. 소화기 (초)확장 회로의 성능이 강화됩니다." },
     details: {
       en: "Processing: negative sanity auras -20% (per circuit)\nSuper-Processing: negative sanity auras -50% (per circuit)\nBeanbooster: negative sanity auras -50%\nGastrogain: Hunger drain -5% (per circuit)\nSuper-Gastrogain: Hunger drain -25% (per circuit)",
       ko: "연산 회로: 적의 정신력 감소 오라 20% 상쇄 (회로당)\n초연산 회로: 적의 정신력 감소 오라 50% 상쇄 (회로당)\n빈부스터 회로: 적의 정신력 감소 오라 50% 상쇄\n소화기 확장 회로: 허기 감소 속도 -5% (회로당)\n소화기 초확장 회로: 허기 감소 속도 -25% (회로당)",
@@ -1375,7 +1375,7 @@ export const skillTranslations: Record<
   },
   wx78_circuitry_alphabuffs_2: {
     title: { en: "Alpha Circuits Tinkering II", ko: "알파 회로 제조 II" },
-    desc: { en: "Hardy Circuits, Processing Circuits, and Beanbooster Circuit gain a new effect in addition to their original effect. Gastrogain Circuits are boosted.", ko: "체력 증진 회로, 연산 회로, 빈부스터 회로에 새로운 기능이 추가됩니다. 소화기 확장 회로의 성능이 강화됩니다." },
+    desc: { en: "Hardy Circuits, Processing Circuits, and Beanbooster Circuit gain a new effect in addition to their original effect. Gastrogain Circuits are boosted.", ko: "체력 (초)증진 회로, (초)연산 회로, 빈부스터 회로에 새로운 기능이 추가됩니다. 소화기 확장 회로의 성능이 강화됩니다." },
     details: {
       en: "Hardy: damage taken -2.5% (per circuit)\nSuper-Hardy: damage taken -5% (per circuit)\nProcessing: Sanity from clothing +10% (per circuit)\nSuper-Processing: Sanity from clothing +30% (per circuit)\nBeanbooster: shield = 20% max Health × circuits, regen 0.25/s; Sanity from clothing +30%\nGastrogain: Hunger drain -10% (per circuit)\nSuper-Gastrogain: Hunger drain -30% (per circuit)",
       ko: "체력 증진 회로: 받는 피해 2.5% 감소 (회로당)\n체력 초증진 회로: 받는 피해 5% 감소 (회로당)\n연산 회로: 정신력 회복 장비 효율 +10% (회로당)\n초연산 회로: 정신력 회복 장비 효율 +30% (회로당)\n빈부스터 회로: 보호막 = 최대 체력 20% × 회로 수, 초당 0.25 재생, 정신력 회복 장비 효율 +30%\n소화기 확장 회로: 허기 감소 속도 -10% (회로당)\n소화기 초확장 회로: 허기 감소 속도 -30% (회로당)",
@@ -1399,7 +1399,7 @@ export const skillTranslations: Record<
   },
   wx78_circuitry_gammabuffs_1: {
     title: { en: "Gamma Circuits Tinkering I", ko: "감마 회로 제조 I" },
-    desc: { en: "Redigestion Circuit and Sonic-Invoker Circuit gain a new effect in addition to their original effect.", ko: "재소화 회로와 음파 발진 회로에 새로운 효과가 추가됩니다." },
+    desc: { en: "Chessmaster Circuit, Redigestion Circuit, and Sonic-Invoker Circuit gain a new effect in addition to their original effect.", ko: "체스마스터 회로, 재소화 회로, 음파 발진 회로에 새로운 효과가 추가됩니다." },
     details: {
       en: "Redigestion: even nearly-spoiled food counts toward Nutribrick\nSonic-Invoker: emits sonic wave continuously until cancelled\nChessmaster: Clockworks become neutral, can be recruited without electric stun",
       ko: "재소화 회로: 상하기 직전의 음식도 영양 블록 카운트에 포함\n음파 발진 회로: 입력으로 멈출 때까지 음파 무한 방출\n체스 마스터 회로: 시계태엽 몬스터 중립화, 전기로 그로기 시키지 않아도 동료화 가능",
@@ -1423,11 +1423,11 @@ export const skillTranslations: Record<
   },
   wx78_extrabody_1: {
     title: { en: "Cold Standby I", ko: "콜드 스탠바이 I" },
-    desc: { en: "Learn to craft a reliable Backup Chassis.", ko: "믿음직한 '예비 동체'를 제작할 수 있습니다." },
+    desc: { en: "Learn to craft a reliable Backup Chassis.", ko: "안정적인 '예비 동체'를 제작할 수 있습니다." },
   },
   wx78_ghostrevive_1: {
     title: { en: "Inhabited Machine I", ko: "거주하는 기계 I" },
-    desc: { en: "Haunting a Backup Chassis transfers your consciousness into it, consuming all of the chassis' charge units.", ko: "예비 동체에 빙의하면 예비 동체의 전력을 모두 소모하고 의식을 해당 예비 동체로 이전합니다." },
+    desc: { en: "Haunting a Backup Chassis transfers your consciousness into it, consuming all of the chassis' charge units.", ko: "예비 동체에 빙의하면 해당 예비 동체로 의식을 이전하고 저장된 전력을 모두 소모합니다." },
   },
   wx78_ghostrevive_2: {
     title: { en: "Inhabited Machine II", ko: "거주하는 기계 II" },
@@ -1447,11 +1447,11 @@ export const skillTranslations: Record<
   },
   wx78_remotebodyswap: {
     title: { en: "Remote Transfer", ko: "원격 전송" },
-    desc: { en: "Remotely Transfer Consciousness to any Backup Chassis on the map.", ko: "지도상에서 예비 동체에 원격으로 의식을 이전할 수 있습니다." },
+    desc: { en: "Remotely Transfer Consciousness to any Backup Chassis on the map.", ko: "지도를 통해 예비 동체에 원격으로 의식을 이전할 수 있습니다." },
   },
   wx78_bodycircuits: {
     title: { en: "Warm Standby", ko: "웜 스탠바이" },
-    desc: { en: "Backup Chassis keep their Beta Circuits active even when powered down.", ko: "예비 동체 전원이 꺼져 있어도 베타 회로가 작동합니다." },
+    desc: { en: "Backup Chassis keep their Beta Circuits active even when powered down.", ko: "예비 동체가 전원이 꺼진 상태에서도 베타 회로의 효과를 유지합니다." },
   },
   wx78_scoutdrone_1: {
     title: { en: "Field Survey", ko: "현장 조사" },
@@ -1462,8 +1462,8 @@ export const skillTranslations: Record<
     },
   },
   wx78_extradronerange: {
-    title: { en: "Signal Booster", ko: "Signal Booster" },
-    desc: { en: "Expands the Bio Scanalyzer's scan radius, and extends the range of the Roto-Mapper, Zaptrocuter, Auto-Grabber, and Exploiterator.", ko: "생체 분석기의 스캔 반경을 넓히고, 회전익 탐사기, 전격 구축기, 자동 수집기, 착취기의 범위를 확장합니다." },
+    title: { en: "Signal Booster", ko: "신호 증폭기" },
+    desc: { en: "Expands the Bio Scanalyzer's scan radius, and extends the range of the Roto-Mapper, Zaptrocuter, Auto-Grabber, and Exploiterator.", ko: "생체 스캔 분석기 스캔, 회전익 탐사기, 자동 회수기, 취약점 분석기의 범위가 증가합니다." },
     details: {
       en: "Roto-Mapper range ×2.5\nZaptrocuter range ×2\nBio Scanalyzer: +3 Rangebooster Circuit equivalent",
       ko: "탐사 드론 범위 2.5배\n전격 드론 범위 2배\n스캐너: 시야 확장 회로 3개분 효과",
@@ -1471,7 +1471,7 @@ export const skillTranslations: Record<
   },
   wx78_deliverydrone_1: {
     title: { en: "Transport I", ko: "운송기 I" },
-    desc: { en: "Learn to craft a Portable Storage Unit to send items to any mapped location.", ko: "지정된 지도 위치로 물건을 배송할 수 있는 '휴대용 저장 장치'를 제작할 수 있습니다." },
+    desc: { en: "Learn to craft a Portable Storage Unit to send items to any mapped location.", ko: "원하는 지도상의 밝혀진 위치로 물건을 배송할 수 있는 '휴대용 저장 장치'를 제작할 수 있습니다." },
     details: {
       en: "Storage: 3 slots",
       ko: "저장 공간: 3칸",
@@ -1495,7 +1495,7 @@ export const skillTranslations: Record<
   },
   wx78_zapdrone_2: {
     title: { en: "Telemechanical Enthusiast II", ko: "원격 조종 애호가 II" },
-    desc: { en: "Learn to craft a Zaptrocuter with greater range and capacity.", ko: "범위와 배터리 용량이 향상된 '찌릿콥터'를 제작할 수 있습니다." },
+    desc: { en: "Learn to craft a Zaptrocuter with greater capacity.", ko: "범위와 배터리 용량이 향상된 '찌릿콥터'를 제작할 수 있습니다." },
     details: {
       en: "Uses per attack: 2 → 1 (doubled effective capacity)",
       ko: "공격당 소모: 2 → 1 (실질 용량 2배)",

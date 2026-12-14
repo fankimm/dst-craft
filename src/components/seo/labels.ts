@@ -128,7 +128,6 @@ export const L = {
   whereToGet: { en: "Where to Get", ko: "얻는 곳" },
   howToDefeat: { en: "How to Defeat", ko: "공략" },
   howToPlay: { en: "How to Play", ko: "플레이 방법" },
-  howToUseSkillTree: { en: "How to Use", ko: "스킬트리 활용 방법" },
 
   about: { en: "About", ko: "소개" },
   stats: { en: "Stats", ko: "스탯" },
@@ -150,10 +149,11 @@ export const L = {
   usedIn: { en: "Used In", ko: "사용처" },
   drops: { en: "Drops / Loot", ko: "전리품" },
   lootAndDrops: { en: "Loot and Drops", ko: "전리품 및 드롭" },
-  skillBranches: { en: "Skill Branches", ko: "스킬 분기" },
-  skillBranchBreakdown: { en: "Skill Branch Breakdown", ko: "스킬 분기 상세" },
-  notableSkills: { en: "Notable Skills", ko: "주요 스킬" },
-  skillTreeItems: { en: "Skill Tree Items", ko: "스킬트리 해금 아이템" },
+  skillBranches: { en: "Skill Branches", ko: "스킬 갈래" },
+  skillPointsTitle: { en: "How Skill Points Work", ko: "스킬 포인트 모으기" },
+  skillRequires: { en: "Requires", ko: "선행 스킬" },
+  skillRequiresOr: { en: " or ", ko: " 또는 " },
+  skillUnlocks: { en: "Unlocks", ko: "해금 아이템" },
   otherSkillTrees: { en: "Other Skill Trees", ko: "다른 스킬트리" },
   otherCharacters: { en: "Other Characters", ko: "다른 캐릭터" },
   viewAllCharacters: { en: "View all characters →", ko: "모든 캐릭터 보기 →" },
@@ -231,10 +231,7 @@ export const L = {
     ko: "인게임 적용 전에 빌드를 인터랙티브하게 계획해보세요",
   },
 
-  skillsCount: { en: "Skills", ko: "스킬" },
-  branchesCount: { en: "Branches", ko: "분기" },
   skillTreeOfX: { en: "Skill Tree", ko: "스킬트리" },
-  notableSkillsList: { en: "Notable Skills", ko: "주요 스킬" },
 
   charactersTitle: {
     en: "Don't Starve Together Characters",
@@ -368,9 +365,9 @@ export const L = {
   skillTreesTitle: { en: "Don't Starve Together Skill Trees", ko: "Don't Starve Together 스킬트리" },
   skillTreesIntro: {
     en: "{n} characters have a skill tree. Pick a survivor to see every skill, branch and unlockable item.",
-    ko: "스킬트리가 있는 캐릭터는 {n}명입니다. 캐릭터를 골라 모든 스킬과 분기, 해금 아이템을 확인하세요.",
+    ko: "스킬트리가 있는 캐릭터는 {n}명입니다. 캐릭터를 골라 모든 스킬과 갈래, 해금 아이템을 확인하세요.",
   },
-  skillTreeCardSummary: { en: "{skills} skills · {branches} branches", ko: "스킬 {skills}개 · 분기 {branches}개" },
+  skillTreeCardSummary: { en: "{skills} skills · {branches} branches", ko: "스킬 {skills}개 · 갈래 {branches}개" },
   skillTreesWhichQ: {
     en: "Which characters have a skill tree in Don't Starve Together?",
     ko: "굶지마 투게더에서 스킬트리가 있는 캐릭터는 누구인가요?",

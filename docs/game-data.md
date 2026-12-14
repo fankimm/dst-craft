@@ -95,3 +95,4 @@ jihwan-kim3 (macOS):
   - `--dry-run` 으로 미리보기
 - 인게임 소스 추출: `unzip <scripts.zip> 'scripts/prefabs/skilltree_*.lua' -d /tmp/dst-extract/`
 - 스킬트리 데이터 변경 후 항상 verify 실행
+- `scripts/check-skill-texts.py` (#217) — `translations.ts`의 스킬 제목·설명·잠금 조건을 ko.po 원문(en·ko)과, `SKILL_POINT_XP`를 `tuning.lua` SKILL_THRESHOLDS와 대조. sync 파이프라인이 돌린다. 스킬 문구는 `--fix`로 교체, 잠금 문구는 게임 코드를 보고 손으로
