@@ -15,6 +15,19 @@ interface Release {
 
 const releases: Release[] = [
   {
+    version: "0.58.3",
+    date: "2026-12-15",
+    dev: [
+      "feature (#223): bun-api /track — pv_human_day와 같은 봇 판정(looksHuman)으로 analytics_uv에 scope='day_human' 방문자를 쌓는다. IP당 하루 상한과 무관",
+      "통계 API dailyTrend에 humanPv·humanUv 추가(excludeCountry 반영), UvScope 타입",
+      "stats/page.tsx AreaChart: 집계가 시작된 날부터 '봇 제외 UV' 점선",
+    ],
+    changes: {
+      ko: ["통계 화면의 접속자 추이에 검색 로봇을 뺀 실제 방문자 수를 점선으로 함께 보여 줘요."],
+      en: ["The visitor trend chart on the stats page now also shows real visitors, excluding search crawlers, as a dashed line."],
+    },
+  },
+  {
     version: "0.58.2",
     date: "2026-12-15",
     dev: [

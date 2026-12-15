@@ -104,6 +104,7 @@ CREATE TABLE IF NOT EXISTS analytics_counters (
 --   scope='total'  bucket=''           country=''|cc  ← dst:uv:total[:cc]
 --   scope='day'    bucket='YYYY-MM-DD' country=''|cc  ← dst:uv:<date>[:cc]
 --   scope='month'  bucket='YYYY-MM'    country=''|cc  ← dst:uv:m:<month>[:cc]
+--   scope='day_human' bucket='YYYY-MM-DD' country=''|cc — 봇·UA 없는 요청을 뺀 일별 방문자 (#223, 2026-12-15부터)
 CREATE TABLE IF NOT EXISTS analytics_uv (
   scope TEXT NOT NULL,
   bucket TEXT NOT NULL DEFAULT '',

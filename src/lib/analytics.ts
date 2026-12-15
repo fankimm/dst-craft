@@ -15,7 +15,8 @@ export interface AnalyticsData {
   totalUniqueVisitors: number;
   todayPageViews: number;
   todayUniqueVisitors: number;
-  dailyTrend: { date: string; pv: number; uv: number }[];
+  /** humanPv·humanUv = 봇을 뺀 수치 (#223). 옛 API 응답·집계 시작 전 날짜에는 없거나 0. */
+  dailyTrend: { date: string; pv: number; uv: number; humanPv?: number; humanUv?: number }[];
   countries: Record<string, number>;
   recentVisitors: {
     id?: number;
