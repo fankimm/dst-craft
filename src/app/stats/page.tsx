@@ -394,7 +394,7 @@ function CumulativeChart({ data }: { data: { date: string; pv: number; uv: numbe
 }
 
 /** SVG Area Chart for daily trend */
-function AreaChart({ data }: { data: { date: string; pv: number; uv: number }[] }) {
+function AreaChart({ data }: { data: AnalyticsData["dailyTrend"] }) {
   const days = [...data].reverse(); // oldest → newest
   if (days.length < 2) return null;
   const maxVal = Math.max(...days.map((d) => Math.max(d.pv, d.uv)), 1);
@@ -430,6 +430,11 @@ function AreaChart({ data }: { data: { date: string; pv: number; uv: number }[] 
 
   const showValues = days.length <= 14;
 
+  // 봇 제외 방문자 (#223) — 집계가 시작된 날부터만 선을 긋는다 (그 전은 0이라 바닥에 붙는다).
+  const humanFrom = days.findIndex((d) => (d.humanUv ?? 0) > 0);
+  const humanPts =
+    humanFrom === -1 ? [] : days.slice(humanFrom).map((d, i) => ({ i: humanFrom + i, v: d.humanUv ?? 0, date: d.date }));
+
   return (
     <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto" preserveAspectRatio="xMidYMid meet">
       {/* PV area */}
@@ -438,6 +443,24 @@ function AreaChart({ data }: { data: { date: string; pv: number; uv: number }[] 
       {/* UV area */}
       <path d={areaPath("uv")} className="fill-green-500/20" />
       <path d={linePath("uv")} className="stroke-green-500/60" fill="none" strokeWidth="2" />
+      {/* 봇 제외 UV — 면 없이 점선 */}
+      {humanPts.length > 1 && (
+        <path
+          d={`M${humanPts.map((p) => `${x(p.i)},${y(p.v)}`).join(" L")}`}
+          className="stroke-amber-500"
+          fill="none"
+          strokeWidth="2"
+          strokeDasharray="4 3"
+        />
+      )}
+      {humanPts.map((p) => (
+        <g key={`h-${p.date}`}>
+          <circle cx={x(p.i)} cy={y(p.v)} r={showValues ? 3 : 2} className="fill-amber-500" />
+          {showValues && (
+            <text x={x(p.i)} y={y(p.v) + 14} textAnchor="middle" className="fill-amber-600 dark:fill-amber-400 text-[10px] font-medium">{p.v}</text>
+          )}
+        </g>
+      ))}
       {/* Data points + labels */}
       {days.map((d, i) => (
         <g key={d.date}>
@@ -714,6 +737,7 @@ export default function StatsPage() {
               <div className="flex gap-4 text-xs text-muted-foreground">
                 <span className="flex items-center gap-1"><span className="inline-block w-3 h-2 bg-primary/60 rounded" /> PV (페이지뷰)</span>
                 <span className="flex items-center gap-1"><span className="inline-block w-3 h-2 bg-green-500/60 rounded" /> UV (순 방문자)</span>
+                <span className="flex items-center gap-1"><span className="inline-block w-3 h-2 bg-amber-500 rounded" /> 봇 제외 UV</span>
               </div>
             </div>
 

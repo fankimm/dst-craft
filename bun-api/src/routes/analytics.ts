@@ -50,10 +50,10 @@ const trackHandler = async (c: Context) => {
   // 한 IP가 하루 상한을 넘기면 더 세지 않는다 (#220) — 2026-12-10에 한 IP가 같은 화면을
   // 0.4초마다 다시 열어 이 카운터가 평소의 30배가 됐다. 분당 제한만으로는 하루 4만 건까지 샌다.
   // 인메모리라 API 재시작 때 그 IP의 셈이 0으로 돌아간다(그날 상한만큼 더 셀 수 있음) — 감수한다.
+  // 봇 판정(looksHuman)과 상한을 나눠 둔다 (#223) — 사람 UV는 IP 1개가 1명이라 상한과 무관하다.
+  const looksHuman = !isBot && os !== "Unknown";
   const isHuman =
-    !isBot &&
-    os !== "Unknown" &&
-    !checkRateLimit(`pvh:${date}:${ip}`, PV_HUMAN_DAILY_CAP_PER_IP, 86400);
+    looksHuman && !checkRateLimit(`pvh:${date}:${ip}`, PV_HUMAN_DAILY_CAP_PER_IP, 86400);
   if (isHuman) bumpCounter("pv_human_day", date, "");
   bumpCounter("device", device, "");
   bumpCounter("os", os, "");
@@ -72,6 +72,11 @@ const trackHandler = async (c: Context) => {
   addUv("total", "", "", ip);
   addUv("day", date, "", ip);
   addUv("month", month, "", ip);
+  // 봇을 뺀 일 방문자 (#223). `day` UV는 크롤러가 섞여 부풀려진다 — "방문자가 늘었나"는 이쪽으로 본다.
+  if (looksHuman) {
+    addUv("day_human", date, "", ip);
+    if (countryCode) addUv("day_human", date, countryCode, ip);
+  }
   if (countryCode) {
     addUv("total", "", countryCode, ip);
     addUv("day", date, countryCode, ip);
@@ -402,6 +407,9 @@ app.get("/stats", async (c) => {
     date: d,
     pv: getCounter("pv_day", d, ""),
     uv: countUv("day", d, ""),
+    // 봇을 뺀 수치. humanPv는 2026-12-07(#206), humanUv는 2026-12-15(#223)부터 쌓였다 — 그 전은 0.
+    humanPv: getCounter("pv_human_day", d, ""),
+    humanUv: countUv("day_human", d, ""),
   }));
 
   const monthlyTrend = months
@@ -450,6 +458,8 @@ app.get("/stats", async (c) => {
       date: day.date,
       pv: Math.max(0, day.pv - getCounter("pv_day", day.date, excludeCountry)),
       uv: countUvExcludingCountry("day", day.date, excludeCountry),
+      humanPv: Math.max(0, day.humanPv - getCounter("pv_human_day", day.date, excludeCountry)),
+      humanUv: countUvExcludingCountry("day_human", day.date, excludeCountry),
     }));
     todayUV = dailyTrend[0]?.uv ?? 0;
 
