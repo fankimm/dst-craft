@@ -15,6 +15,27 @@ interface Release {
 
 const releases: Release[] = [
   {
+    version: "0.58.6",
+    date: "2026-12-15",
+    dev: [
+      "feat (#226): src/lib/boss-stats.ts 신설 — 보스 id → scrapbook-stats 수치(bossScrapbookId·bossStatLines·bossStatSentence·bossStatShort). BossesApp의 BOSS_SCRAPBOOK_MAP을 이쪽으로 옮김. 공포의 쌍둥이·그림자 체스 말은 BOSS_PARTS로 구성원별 수치",
+      "seo-text 보스(en/ko): 개요에 스크랩북 수치 문장, FAQ '어떻게 잡나요'(전 보스 공통 문구) → '체력과 공격력은'(수치 있을 때만). strategy 필드·'공략' 절·전리품 상투 문장 제거, ko 조사 pp()",
+      "BossPageContent: 스탯 표, 메타 설명에 수치, 이미지 여러 장인 보스의 모바일 헤더 flex-wrap(제목이 세로로 쪼개지던 것)",
+    ],
+    changes: {
+      ko: [
+        "보스 페이지에 체력·공격력(차원 피해 포함)을 넣었어요. 수치는 인게임 스크랩북 기준이에요.",
+        "모든 보스에 똑같이 나오던 공략 문구는 뺐어요.",
+        "그림자 체스 말처럼 이미지가 여러 장인 보스 페이지에서 휴대폰으로 볼 때 제목이 세로로 쪼개지던 것을 고쳤어요.",
+      ],
+      en: [
+        "Boss pages now show health and damage (including planar damage), taken from the in-game Scrapbook.",
+        "Removed the generic strategy text that was identical on every boss page.",
+        "Fixed the title breaking into a vertical column on phones for bosses with several images, such as Shadow Pieces.",
+      ],
+    },
+  },
+  {
     version: "0.58.5",
     date: "2026-12-15",
     dev: [
