@@ -7,6 +7,7 @@ import { bosses, bossCategories, lootImage, lootDisplayName, type Boss, type Bos
 import { figureSketchSources, sketchBuilderId } from "@/data/sketches";
 import { useBossesState, type BossesCategoryValue } from "@/hooks/use-bosses-state";
 import { scrapbookStats } from "@/data/scrapbook-stats";
+import { bossScrapbookId } from "@/lib/boss-stats";
 import { SearchWithSuggestions, type SearchSuggestion } from "@/components/ui/SearchWithSuggestions";
 import { useSettings } from "@/hooks/use-settings";
 import { t, type Locale, type TranslationKey } from "@/lib/i18n";
@@ -535,14 +536,8 @@ function formatSanityAura(perSec: number, locale: Locale): string {
   return `${perMin}/${locale === "ko" ? "분" : "min"}`;
 }
 
-const BOSS_SCRAPBOOK_MAP: Record<string, string> = {
-  shadow_chess: "shadow_rook",
-  alterguardian_phase3: "alterguardian_phase1",
-  twinsofterror: "twinofterror1",
-};
-
 function BossCombatStats({ bossId, locale }: { bossId: string; locale: Locale }) {
-  const lookupId = BOSS_SCRAPBOOK_MAP[bossId] ?? bossId;
+  const lookupId = bossScrapbookId(bossId);
   const stats = scrapbookStats[lookupId];
   if (!stats) return null;
 

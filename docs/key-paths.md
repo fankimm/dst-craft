@@ -25,6 +25,7 @@
 - `src/data/game-version.ts` — DST 게임 데이터 기준 버전 (릴리즈 번호, Steam buildid, 갱신일)
 - `src/app/releases/page.tsx` — 릴리즈 노트 페이지
 - `src/lib/seo-text.ts` — SEO 텍스트 자동 생성 (food/boss/item/character)
+- `src/lib/boss-stats.ts` — 보스 id → 인게임 스크랩북 수치(체력·공격력·차원 피해) (#226). 보스 탭 상세(`BossCombatStats`)와 정적 보스 페이지(문장·스탯 표·FAQ·메타 설명)가 같이 쓴다. 한 페이지가 여러 개체를 묶는 보스(공포의 쌍둥이·그림자 체스말)는 `BOSS_PARTS`에 구성원을 적는다 — 이름은 strings.lua/ko.po에서. 수치가 없는 보스는 문장을 내지 않는다
 - `src/app/character/[slug]/page.tsx` — 캐릭터 개별 SEO 페이지
 - `src/app/characters/page.tsx` — 캐릭터 목록 페이지
 - `bun-api/src/index.ts` — Bun API 서버 엔트리포인트
