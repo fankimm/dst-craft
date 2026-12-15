@@ -5,6 +5,7 @@ import {
   checkClaudeMdSize,
   bossImageSourceViolation,
   bossImageHtmlViolations,
+  koLangViolation,
 } from "./check-rules.mjs";
 
 test("CLAUDE.md 상한 — 넘으면 잡고, 안 넘으면 통과", () => {
@@ -38,4 +39,13 @@ test("빌드 HTML — <img>의 보스 원본만 잡는다", () => {
     bossImageHtmlViolations('<meta property="og:image" content="https://www.dstcraft.com/images/bosses/deerclops.png"/>'),
     [],
   );
+});
+
+test("한국어 페이지 lang — ko가 아니면 잡고, 영어 페이지는 보지 않는다", () => {
+  assert.equal(koLangViolation("ko/item/axe.html", '<!DOCTYPE html><html lang="en" class="x">'), true);
+  assert.equal(koLangViolation("ko.html", '<html lang="en">'), true);
+  assert.equal(koLangViolation("ko/item/axe.html", "<html>"), true);
+  assert.equal(koLangViolation("ko/item/axe.html", '<html lang="ko" class="x">'), false);
+  assert.equal(koLangViolation("item/axe.html", '<html lang="en">'), false);
+  assert.equal(koLangViolation("kofi.html", '<html lang="en">'), false);
 });

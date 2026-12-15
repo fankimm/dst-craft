@@ -3,6 +3,8 @@
 // Uses template + data approach. No manual writing needed.
 // ---------------------------------------------------------------------------
 
+import { cookSeconds } from "./cook-time";
+import { ko } from "@/data/locales/ko";
 import type { CookingRecipe } from "@/data/recipes";
 import type { Boss } from "@/data/bosses";
 import type { CharacterSkillTree } from "@/data/skill-trees/types";
@@ -100,11 +102,13 @@ export function generateFoodSeoText(
   // How to cook
   let howToCook = `${recipe.name} is ${typeDesc} that can be cooked in the ${stationName} in Don't Starve Together. `;
   howToCook += `To make ${recipe.name}, the recipe requires: ${recipe.requirements}. `;
-  howToCook += `It takes ${recipe.cookTime} seconds to cook`;
+  const secs = cookSeconds(recipe);
+  const cookParts: string[] = [];
+  if (secs !== null) cookParts.push(`takes ${secs} seconds to cook`);
   if (recipe.priority > 1) {
-    howToCook += ` and has a priority of ${recipe.priority}, which means it takes precedence over lower-priority recipes with similar ingredients`;
+    cookParts.push(`has a priority of ${recipe.priority}, which means it takes precedence over lower-priority recipes with similar ingredients`);
   }
-  howToCook += ". ";
+  if (cookParts.length > 0) howToCook += `It ${cookParts.join(" and ")}. `;
   if (recipe.perishDays !== null) {
     howToCook += `${recipe.name} will spoil after ${recipe.perishDays} days, so plan your cooking accordingly.`;
   } else {
@@ -735,11 +739,13 @@ export function generateFoodSeoTextKo(
   // How to cook
   let howToCook = `${pp(nameKo, "은", "는")} Don't Starve Together에서 ${stationKo}으로 만들 수 있는 ${typeKo}입니다. `;
   howToCook += `${pp(nameKo, "을", "를")} 만들려면 다음 재료가 필요합니다: ${recipe.requirements}. `;
-  howToCook += `조리 시간은 ${recipe.cookTime}초이며`;
+  const secs = cookSeconds(recipe);
+  const cookPartsKo: string[] = [];
+  if (secs !== null) cookPartsKo.push(`조리 시간은 ${secs}초입니다.`);
   if (recipe.priority > 1) {
-    howToCook += `, 우선순위는 ${recipe.priority}이라 비슷한 재료의 다른 레시피보다 우선해서 만들어집니다`;
+    cookPartsKo.push(`우선순위는 ${recipe.priority}이라 비슷한 재료의 다른 레시피보다 우선해서 만들어집니다.`);
   }
-  howToCook += ". ";
+  if (cookPartsKo.length > 0) howToCook += `${cookPartsKo.join(" ")} `;
   if (recipe.perishDays !== null) {
     howToCook += `${pp(nameKo, "은", "는")} ${recipe.perishDays}일이 지나면 상하므로 보관에 주의하세요.`;
   } else {
@@ -1008,8 +1014,8 @@ export function generateItemSeoTextKo(
   let usesAndTips = `${item.descriptionKo} `;
   const cats = item.category.filter((c) => c !== "all" && c !== "character");
   if (cats.length > 0) {
-    const catLabels = cats.map((c) => c.replace(/_/g, " "));
-    usesAndTips += `${item.nameKo}은(는) ${catLabels.join(", ")} 카테고리에 속합니다. `;
+    const catLabels = cats.map((c) => ko.categories[c]?.name ?? c.replace(/_/g, " "));
+    usesAndTips += `${pp(item.nameKo, "은", "는")} ${catLabels.join(", ")} 카테고리에 속합니다. `;
   }
   if (usedInKoNames && usedInKoNames.length > 0) {
     usesAndTips += `${item.nameKo}은(는) 다음 아이템의 제작 재료로도 사용됩니다: ${usedInKoNames.join(", ")}.`;
