@@ -1,4 +1,5 @@
 import { sketchIcon, sketchName } from "./sketches";
+import { bossLootNames } from "./boss-loot-names";
 
 export interface BossLoot {
   item: string;
@@ -753,59 +754,6 @@ export const bosses: Boss[] = [
   },
 ];
 
-/** Korean names for loot items (from ko.po) */
-export const lootNameKo: Record<string, string> = {
-  meat: "고기", monstermeat: "괴물고기", charcoal: "숯", goldnugget: "금", horrorfuel: "순수한 공포",
-  sandblock: "모래성", antliontrinket: "모래놀이 장난감", townportaltalisman: "사막석",
-  redgem: "붉은 보석", orangegem: "주황 보석", purplegem: "보라 보석",
-  silk: "거미줄", bluegem: "푸른 보석", yellowgem: "노란 보석",
-  nightmarefuel: "악몽 연료", honey: "꿀", honeycomb: "벌집", stinger: "벌침",
-  deerclops_eyeball: "외눈사슴의 눈알", drumstick: "닭다리",
-  goose_feather: "솜깃", bearger_fur: "두꺼운 모피",
-  dragon_scales: "비늘", lavae_egg: "용암이 알",
-  royal_jelly: "로열 젤리", hivehat: "여왕벌 왕관",
-  winter_food3: "지팡이 사탕", shroom_skin: "버섯 가죽",
-  shadowheart: "그림자 심장", thurible: "그림자 향로",
-  armorskeleton: "뼈 갑옷", skeletonhat: "뼈 투구",
-  malbatross_beak: "꽉새치 부리",
-  shieldofterror: "공포의 방패", milkywhites: "우유빛 흰자위", eyemaskhat: "눈알 가면",
-  gears: "톱니바퀴", transistor: "전기 장치", greengem: "초록 보석", trinket_6: "낡아빠진 전선",
-  minotaurhorn: "수호자의 뿔", atrium_key: "고대의 열쇠",
-  orangestaff: "게으른 탐험가", yellowstaff: "별부름 지팡이",
-  orangeamulet: "게으른 약탈자", yellowamulet: "마광",
-  thulecite: "툴레사이트", thulecite_pieces: "툴레사이트 파편",
-  armorruins: "툴레사이트 갑옷", ruinshat: "툴레사이트 왕관", ruins_bat: "툴레사이트 몽둥이",
-  spidereggsack: "거미 알", spiderhat: "거미 모자",
-  dragonflyfurnace: "용비늘 화로", bundlewrap: "포장지",
-  trident: "시끄러운 삼지창", townportal: "게으른 도망자", antlionhat: "땅엎기 투구",
-  klaussackkey: "수사슴의 뿔", amulet: "생명의 부적", krampus_sack: "크람푸스 보따리",
-  mandrake: "맨드레이크", steelwool: "강철 털",
-  tallbirdegg: "키다리새 알",
-  armordreadstone: "공포석 갑옷", dreadstonehat: "공포석 투구",
-  wall_dreadstone_item: "공포석 벽",
-  support_pillar_dreadstone_scaffold: "공포석 기둥 비계",
-  support_pillar_scaffold: "기둥 비계",
-  red_mushroomhat: "빨간 버섯갓", green_mushroomhat: "녹색 버섯갓", blue_mushroomhat: "파란 버섯갓",
-  mushroom_light: "버섯등", mushroom_light2: "발광갓", sleepbomb: "잠주머니",
-  // 추가된 보스 전리품
-  alterguardianhat: "계몽의 왕관", alterguardianhatshard: "계몽의 조각", moonglass: "달 파편", moonglass_charged: "충전된 달 파편",
-  moonrocknugget: "월석", wagpunk_bits: "고철더미", scrap_monoclehat: "지평확장기",
-  armor_sanity: "밤의 갑옷", nightsword: "어둠의 검", bootleg: "해적판 도주기",
-  livinglog: "생목", houndstooth: "사냥개 이빨",
-  purebrilliance: "순수한 광휘", spoiled_food: "부패물",
-  plantmeat: "풀고기", fruitflyfruit: "친절한 초파리의 과일",
-  wormlight: "발광 베리",
-  beardhair: "수염",
-  rabbitkingspear: "토끼왕의 곤봉",
-  rocks: "돌", boat_bumper_crabking_kit: "대게왕 범퍼 키트", barnacle: "거북순", messagebottle: "편지가 든 병",
-  singingshell_octave3: "바리톤 소리고둥", singingshell_octave4: "알토 소리고둥", singingshell_octave5: "소프라노 소리고둥",
-  ice: "얼음", lunar_seed: "천상의 보석",
-  // Cursed Confrontation Part 2 (#138)
-  dreadstone: "공포석", voidcloth: "어둠의 넝마", flint: "부싯돌", nitre: "초석",
-  armor_rocky: "우락부락 껍데기", bat_bosscorpsehat: "박쥐 모자", fused_shadeling_bomb: "공포진드기",
-  atrium_ritual_organ_bat: "먹빛 목울대", atrium_ritual_organ_rocky: "먹빛 집게발", atrium_ritual_organ_worm: "먹빛 창자",
-};
-
 /** Resolve image path for a loot item */
 export function lootImage(itemId: string): string {
   const base = itemId.replace(/_blueprint$/, "");
@@ -813,14 +761,13 @@ export function lootImage(itemId: string): string {
   return `/images/game-items/${base}.png`;
 }
 
-/** Resolve loot display name */
+/** Resolve loot display name — 이름은 `boss-loot-names.ts`(게임 STRINGS.NAMES, 자동 생성)에서만 온다 */
 export function lootDisplayName(itemId: string, locale: string): string {
   const baseId = itemId.replace(/_blueprint$/, "");
   if (baseId.endsWith("_sketch")) return sketchName(baseId, locale);
-  if (locale === "ko") {
-    return lootNameKo[baseId] ?? lootNameKo[itemId] ?? baseId.replace(/_/g, " ");
-  }
-  return baseId.replace(/_/g, " ");
+  const names = bossLootNames[baseId];
+  if (!names) return baseId.replace(/_/g, " ");
+  return locale === "ko" ? names[1] : names[0];
 }
 
 export const bossCategories: { id: BossCategoryId; representativeBoss: string }[] = [

@@ -15,6 +15,22 @@ interface Release {
 
 const releases: Release[] = [
   {
+    version: "0.58.7",
+    date: "2026-12-16",
+    dev: [
+      "fix (#237): lootDisplayName(id, \"en\")이 내부 id를 돌려주던 것 → src/data/boss-loot-names.ts(scripts/extract-item-names.py가 ko.po STRINGS.NAMES에서 생성, 109종)에서 en/ko 이름을 읽는다. 손으로 적던 lootNameKo 삭제(생성값과 전부 일치)",
+      "check-rules.mjs 규칙 4: bosses.ts 전리품 id가 이름표에 없으면 빌드 중단 + 테스트",
+    ],
+    changes: {
+      ko: [
+        "영어 화면에서 보스 전리품 이름이 게임 속 이름으로 나와요. 전에는 'townportal'처럼 내부 이름이 그대로 보였어요.",
+      ],
+      en: [
+        "Boss loot now shows its in-game name (for example The Lazy Deserter) instead of an internal id like 'townportal'.",
+      ],
+    },
+  },
+  {
     version: "0.58.6",
     date: "2026-12-15",
     dev: [
