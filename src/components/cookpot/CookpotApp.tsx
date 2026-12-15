@@ -1,5 +1,6 @@
 "use client";
 
+import { cookSeconds } from "@/lib/cook-time";
 import { useState, useMemo, useCallback, useEffect, useRef } from "react";
 import Image from "next/image";
 import { ChevronRight, X, RotateCcw, Shuffle, ExternalLink, Star } from "lucide-react";
@@ -43,7 +44,6 @@ function readModeFromUrl(): CookpotMode {
 // ---------------------------------------------------------------------------
 
 
-const COOK_TIME_BASE = 40;
 
 // 내 조합 (#167) — 즐겨찾기 저장소를 그대로 쓴다(로그인하면 계정에 동기화). 키: `combo:<station>:<id,id,id,id>`
 // 재료 순서는 결과에 영향이 없어 정렬해 둔다 → 같은 조합을 순서만 바꿔 두 번 저장하지 않는다
@@ -624,7 +624,7 @@ function ResultCard({
 
   const localName = foodName(recipe, locale);
   const showAltName = locale !== "en" && localName !== recipe.name;
-  const cookSeconds = recipe.cookTime * COOK_TIME_BASE;
+  const cookSecs = cookSeconds(recipe);
   const canNavigate = !isWetGoop && !!onViewRecipe && ready;
 
   return (
@@ -667,10 +667,12 @@ function ResultCard({
             <p className="text-[10px] text-muted-foreground">{recipe.name}</p>
           )}
           <div className="flex items-center gap-2 mt-0.5 text-[10px] text-muted-foreground">
-            <span className="inline-flex items-center gap-0.5">
-              <img src={assetPath("/images/ui/cooktime.webp")} alt="" className="size-3.5 object-contain" loading="lazy" />
-              {cookSeconds}{t(locale, "cooking_seconds")}
-            </span>
+            {cookSecs !== null && (
+              <span className="inline-flex items-center gap-0.5">
+                <img src={assetPath("/images/ui/cooktime.webp")} alt="" className="size-3.5 object-contain" loading="lazy" />
+                {cookSecs}{t(locale, "cooking_seconds")}
+              </span>
+            )}
             <span className="inline-flex items-center gap-0.5">
               <img src={assetPath("/images/ui/perish.webp")} alt="" className="size-3.5 object-contain" loading="lazy" />
               {recipe.perishDays == null

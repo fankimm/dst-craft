@@ -1,5 +1,6 @@
 "use client";
 
+import { cookSeconds } from "@/lib/cook-time";
 import { useState, useMemo, useCallback, useRef, useEffect } from "react";
 import Image from "next/image";
 import { ChevronRight } from "lucide-react";
@@ -49,8 +50,6 @@ interface CookingCategory {
   image: string; // path relative to /images/
   count: number;
 }
-
-const COOK_TIME_BASE = 40; // seconds per cookTime unit
 
 const HEALTH_THRESHOLD = 40;
 const SANITY_THRESHOLD = 15;
@@ -937,7 +936,7 @@ function RecipeDetail({
 }) {
   const localName = foodName(recipe, locale);
   const showAltName = locale !== "en" && localName !== recipe.name;
-  const cookSeconds = recipe.cookTime * COOK_TIME_BASE;
+  const cookSecs = cookSeconds(recipe);
 
   const [activeTab, setActiveTab] = useState<"detail" | "combos">("detail");
   const [combos, setCombos] = useState<{ ingredients: string[]; count: number }[]>([]);
@@ -1118,11 +1117,11 @@ function RecipeDetail({
                 <div className="text-[10px] text-muted-foreground leading-tight">{t(locale, "cooking_perish")}</div>
               </div>
             </div>
-            {recipe.station !== "teashop" && (
+            {cookSecs !== null && (
               <div className="flex-1 flex items-center justify-center gap-1.5 border-l border-border">
                 <img src={assetPath("/images/ui/cooktime.webp")} alt="" className="size-4 object-contain" loading="lazy" />
                 <div>
-                  <div className="font-semibold tabular-nums leading-tight">{cookSeconds}<span className="text-muted-foreground font-normal">{t(locale, "cooking_seconds")}</span></div>
+                  <div className="font-semibold tabular-nums leading-tight">{cookSecs}<span className="text-muted-foreground font-normal">{t(locale, "cooking_seconds")}</span></div>
                   <div className="text-[10px] text-muted-foreground leading-tight">{t(locale, "cooking_cooktime")}</div>
                 </div>
               </div>
