@@ -10,6 +10,7 @@ import { LootCard, chancePercent } from "./LootCard";
 import { AdSlot } from "@/components/ads/AdSlot";
 import { AdBleed } from "@/components/ads/AdBleed";
 import { bossImageSrc } from "@/lib/asset-path";
+import { bossStatLines, bossStatShort } from "@/lib/boss-stats";
 
 const SITE_URL = "https://www.dstcraft.com";
 
@@ -66,6 +67,8 @@ export function BossPageContent({ slug, lang }: { slug: string; lang: SeoLang })
           nameEn: lootDisplayName(l.item, "en"),
         })),
       );
+
+  const statLines = bossStatLines(boss.id, lang);
 
   const relatedBosses = bosses
     .filter(
@@ -156,6 +159,47 @@ export function BossPageContent({ slug, lang }: { slug: string; lang: SeoLang })
           <p className="text-sm text-foreground/80 leading-relaxed">{seo.overview}</p>
         </section>
 
+        {statLines.length > 0 && (
+          <section>
+            <h2 className="text-xs font-semibold text-muted-foreground uppercase tracking-wide mb-3">
+              {L.stats[lang]}
+            </h2>
+            <div className="overflow-x-auto rounded-lg border border-border bg-surface">
+              <table className="w-full text-sm">
+                <thead>
+                  <tr className="text-xs text-muted-foreground text-left">
+                    {statLines[0].part && <th className="px-3 py-2 font-medium">{lang === "ko" ? "이름" : "Name"}</th>}
+                    <th className="px-3 py-2 font-medium">{lang === "ko" ? "체력" : "Health"}</th>
+                    <th className="px-3 py-2 font-medium">{lang === "ko" ? "공격력" : "Damage"}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {statLines.map((l, i) => (
+                    <tr key={i} className="border-t border-border">
+                      {l.part && <td className="px-3 py-2 text-foreground">{l.part}</td>}
+                      <td className="px-3 py-2 font-semibold tabular-nums text-foreground">
+                        {l.health ?? "—"}
+                        {l.healthNote && <span className="font-normal text-muted-foreground ml-1">({l.healthNote})</span>}
+                      </td>
+                      <td className="px-3 py-2 font-semibold tabular-nums text-foreground">
+                        {l.damage ?? "—"}
+                        {l.planar && (
+                          <span className="font-normal text-muted-foreground ml-1">
+                            +{l.planar} {lang === "ko" ? "차원" : "planar"}
+                          </span>
+                        )}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <p className="text-xs text-muted-foreground mt-2">
+              {lang === "ko" ? "수치는 인게임 스크랩북 기준입니다." : "Figures are from the in-game Scrapbook."}
+            </p>
+          </section>
+        )}
+
         <section>
           <h2 className="text-xs font-semibold text-muted-foreground uppercase tracking-wide mb-3">
             {L.drops[lang]}
@@ -208,13 +252,6 @@ export function BossPageContent({ slug, lang }: { slug: string; lang: SeoLang })
             {displayName} {L.lootAndDrops[lang]}
           </h2>
           <p className="text-sm text-foreground/80 leading-relaxed">{seo.lootDescription}</p>
-        </section>
-
-        <section>
-          <h2 className="text-base font-semibold text-foreground mb-2">
-            {L.howToDefeat[lang]} {displayName}
-          </h2>
-          <p className="text-sm text-foreground/80 leading-relaxed">{seo.strategy}</p>
         </section>
 
         <section>
@@ -291,9 +328,10 @@ export function buildBossMetadata(slug: string, lang: SeoLang) {
   const title = lang === "ko"
     ? `${displayName} — Don't Starve Together 보스 가이드`
     : `${displayName} — Don't Starve Together Boss Guide`;
+  const statShort = bossStatShort(boss.id, lang);
   const description = lang === "ko"
-    ? `Don't Starve Together에서 ${displayName}을(를) 잡는 법. ${categoryLabel} — 드롭: ${lootList}. 공략, 전리품 표, 팁.`
-    : `How to defeat ${displayName} in Don't Starve Together. ${categoryLabel} — drops: ${lootList}. Strategy, loot table, and tips.`;
+    ? `Don't Starve Together ${categoryLabel} ${displayName}${statShort ? ` — ${statShort}` : ""}. 드롭: ${lootList}.`
+    : `${displayName}, ${categoryLabel} in Don't Starve Together${statShort ? ` — ${statShort}` : ""}. Drops: ${lootList}.`;
 
   const image = Array.isArray(boss.image) ? boss.image[0] : boss.image;
   const enUrl = `${SITE_URL}/boss/${canonicalSlug}`;
