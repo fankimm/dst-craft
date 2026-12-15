@@ -15,6 +15,12 @@ import { checkRateLimit } from "../lib/rate-limit";
 
 const app = new Hono();
 
+/**
+ * 한 IP가 하루에 `pv_human_day`로 세어질 수 있는 최대 페이지뷰 (#220).
+ * 한 사람은 많아야 수십 건이다. 학교·통신사 공유 IP를 고려해 넉넉하게 잡는다.
+ */
+export const PV_HUMAN_DAILY_CAP_PER_IP = 300;
+
 // POST /track (legacy) / POST /_t — page view
 // 두 경로 모두 동일 핸들러. /_t는 광고차단 필터(EasyPrivacy/uBlock 등) 회피용 별칭.
 // 기존 SW가 캐시한 클라이언트 호환을 위해 /track도 유지.
@@ -41,7 +47,13 @@ const trackHandler = async (c: Context) => {
   bumpCounter("pv_day", date, "");
   bumpCounter("pv_month", month, "");
   // 봇·UA 없는 요청을 뺀 페이지뷰 (#206). pv_day는 봇을 포함하므로 "방문이 늘었나"는 이쪽으로 본다.
-  const isHuman = !isBot && os !== "Unknown";
+  // 한 IP가 하루 상한을 넘기면 더 세지 않는다 (#220) — 2026-12-10에 한 IP가 같은 화면을
+  // 0.4초마다 다시 열어 이 카운터가 평소의 30배가 됐다. 분당 제한만으로는 하루 4만 건까지 샌다.
+  // 인메모리라 API 재시작 때 그 IP의 셈이 0으로 돌아간다(그날 상한만큼 더 셀 수 있음) — 감수한다.
+  const isHuman =
+    !isBot &&
+    os !== "Unknown" &&
+    !checkRateLimit(`pvh:${date}:${ip}`, PV_HUMAN_DAILY_CAP_PER_IP, 86400);
   if (isHuman) bumpCounter("pv_human_day", date, "");
   bumpCounter("device", device, "");
   bumpCounter("os", os, "");
