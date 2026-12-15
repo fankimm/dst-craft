@@ -54,6 +54,18 @@ export function bossImageHtmlViolations(html) {
   return found;
 }
 
+// ── 규칙 3: 한국어 페이지의 <html lang>은 ko ─────────────────────────────
+// 루트 레이아웃이 하나라 정적 HTML은 lang="en"으로 나온다. scripts/fix-ko-lang.mjs가
+// 빌드 뒤에 고친다 (#225). 그 단계가 빠지면 여기서 잡는다.
+
+/** 빌드된 HTML 한 장: out 기준 경로가 한국어 페이지인데 lang이 ko가 아닌가 */
+export function koLangViolation(relPath, html) {
+  const p = relPath.split("\\").join("/");
+  if (p !== "ko.html" && !p.startsWith("ko/")) return false;
+  const m = /<html\b[^>]*\blang="([^"]*)"/.exec(html);
+  return !m || m[1] !== "ko";
+}
+
 // ── 실행 ──────────────────────────────────────────────────────────────────
 function walk(dir, exts, acc = []) {
   for (const e of readdirSync(dir, { withFileTypes: true })) {
@@ -88,14 +100,20 @@ function checkOut() {
   // 검사가 헛돌지 않는지: 보스 페이지가 실제로 스캔 대상에 있어야 한다
   const bossPages = files.filter((f) => /[\\/]boss[\\/]/.test(f)).length;
   const problems = [];
+  const koPages = files.filter((f) => /^ko([\\/]|\.html$)/.test(relative(outDir, f))).length;
+  if (koPages === 0) problems.push("out/ 에 한국어 페이지(ko/)가 하나도 없다 — 검사 대상 경로가 바뀌었는지 확인할 것");
   if (bossPages === 0) problems.push("out/ 에 보스 페이지(boss/)가 하나도 없다 — 검사 대상 경로가 바뀌었는지 확인할 것");
   for (const f of files) {
-    const hits = bossImageHtmlViolations(readFileSync(f, "utf8"));
+    const html = readFileSync(f, "utf8");
+    if (koLangViolation(relative(outDir, f), html)) {
+      problems.push(`${relative(ROOT, f)} 한국어 페이지인데 <html lang>이 ko가 아니다 — scripts/fix-ko-lang.mjs가 빌드에서 돌았는지 확인할 것`);
+    }
+    const hits = bossImageHtmlViolations(html);
     if (hits.length) {
       problems.push(`${relative(ROOT, f)} <img>가 보스 원본을 직접 가리킨다: ${[...new Set(hits)].slice(0, 3).join(", ")}`);
     }
   }
-  return { problems, scanned: `out/**/*.html ${files.length}개 (보스 페이지 ${bossPages}개)` };
+  return { problems, scanned: `out/**/*.html ${files.length}개 (보스 페이지 ${bossPages}개, 한국어 페이지 ${koPages}개)` };
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {

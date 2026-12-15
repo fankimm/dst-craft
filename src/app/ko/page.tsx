@@ -97,7 +97,7 @@ export default function HomeKo() {
     <>
       <JsonLd data={faqJsonLd} />
       <AppShell />
-      <SeoFooterLinks />
+      <SeoFooterLinks lang="ko" />
     </>
   );
 }

@@ -1,3 +1,4 @@
+import { cookSeconds } from "@/lib/cook-time";
 import { cookingRecipes } from "@/data/recipes";
 import { cookpotIngredients } from "@/data/cookpot-ingredients";
 import { ko } from "@/data/locales/ko";
@@ -46,6 +47,7 @@ export function FoodPageContent({ slug, lang }: { slug: string; lang: SeoLang })
     ? (isWarlyOnly ? "휴대용 요리솥" : "요리솥")
     : (isWarlyOnly ? "Portable Crock Pot" : "Crock Pot");
   const stationImg = isWarlyOnly ? "portablecookpot_item.png" : "cookpot.png";
+  const cookSecs = cookSeconds(recipe);
 
   // Generate SEO text
   const ingredientNames = cookpotIngredients.map((i) => ({ id: i.id, name: i.name }));
@@ -84,9 +86,11 @@ export function FoodPageContent({ slug, lang }: { slug: string; lang: SeoLang })
       name: "DST Craft",
       url: SITE_URL,
     },
-    cookTime: `PT${Math.round(recipe.cookTime * 60)}S`,
-    prepTime: "PT0S",
-    totalTime: `PT${Math.round(recipe.cookTime * 60)}S`,
+    ...(cookSecs !== null && {
+      cookTime: `PT${Math.round(cookSecs)}S`,
+      prepTime: "PT0S",
+      totalTime: `PT${Math.round(cookSecs)}S`,
+    }),
     recipeYield: lang === "ko" ? "1인분" : "1 serving",
     recipeCategory: L[foodTypeKey[recipe.foodType]]?.[lang] ?? recipe.foodType,
     recipeCuisine: "Don't Starve Together",
@@ -94,12 +98,12 @@ export function FoodPageContent({ slug, lang }: { slug: string; lang: SeoLang })
     recipeInstructions: lang === "ko"
       ? [
           { "@type": "HowToStep", text: `${stationLabel}에 다음 재료를 넣습니다: ${ingredientList.join(", ")}` },
-          { "@type": "HowToStep", text: `${stationLabel}을 작동시키고 ${Math.round(recipe.cookTime * 60)}초간 조리합니다.` },
+          { "@type": "HowToStep", text: cookSecs !== null ? `${stationLabel}을 작동시키고 ${cookSecs}초간 조리합니다.` : `${stationLabel}을 작동시켜 조리합니다.` },
           { "@type": "HowToStep", text: `${displayName} 완성. 효과: 체력 ${recipe.health}, 허기 ${recipe.hunger}, 정신력 ${recipe.sanity}.` },
         ]
       : [
           { "@type": "HowToStep", text: `Add to the ${stationLabel}: ${ingredientList.join(", ")}` },
-          { "@type": "HowToStep", text: `Activate the ${stationLabel} and cook for ${Math.round(recipe.cookTime * 60)} seconds.` },
+          { "@type": "HowToStep", text: cookSecs !== null ? `Activate the ${stationLabel} and cook for ${cookSecs} seconds.` : `Activate the ${stationLabel} and wait for it to finish.` },
           { "@type": "HowToStep", text: `${displayName} is ready. Effects: Health ${recipe.health}, Hunger ${recipe.hunger}, Sanity ${recipe.sanity}.` },
         ],
     keywords: [
@@ -132,7 +136,7 @@ export function FoodPageContent({ slug, lang }: { slug: string; lang: SeoLang })
       <header className="border-b border-border px-4 py-3">
         <div className="max-w-2xl mx-auto flex items-center justify-between">
           <Link
-            href={`/?tab=cooking&cat=all&recipe=${recipe.id}`}
+            href={`${routePrefix}/?tab=cooking&cat=all&recipe=${recipe.id}`}
             className="text-sm text-muted-foreground hover:text-foreground transition-colors"
           >
             {L.backHome[lang]}
@@ -212,10 +216,12 @@ export function FoodPageContent({ slug, lang }: { slug: string; lang: SeoLang })
               {recipe.perishDays === null ? L.never[lang] : `${recipe.perishDays} ${L.days[lang]}`}
             </p>
           </div>
-          <div className="rounded-lg border border-border bg-surface px-4 py-3">
-            <p className="text-xs text-muted-foreground">{L.cookTime[lang]}</p>
-            <p className="text-sm font-semibold mt-0.5">{recipe.cookTime}s</p>
-          </div>
+          {cookSecs !== null && (
+            <div className="rounded-lg border border-border bg-surface px-4 py-3">
+              <p className="text-xs text-muted-foreground">{L.cookTime[lang]}</p>
+              <p className="text-sm font-semibold mt-0.5">{cookSecs}s</p>
+            </div>
+          )}
           {recipe.temperature !== undefined && (
             <div className="rounded-lg border border-border bg-surface px-4 py-3">
               <p className="text-xs text-muted-foreground">{L.temperature[lang]}</p>
@@ -361,7 +367,7 @@ export function FoodPageContent({ slug, lang }: { slug: string; lang: SeoLang })
           <p className="text-sm font-medium text-foreground">{L.findMoreCookpot[lang]}</p>
           <p className="text-xs text-muted-foreground">{L.ctaCookHelper[lang]}</p>
           <Link
-            href={`/?tab=cooking&cat=all&recipe=${recipe.id}`}
+            href={`${routePrefix}/?tab=cooking&cat=all&recipe=${recipe.id}`}
             className="inline-block mt-1 rounded-lg bg-foreground text-background text-sm font-semibold px-5 py-2 hover:opacity-80 transition-opacity"
           >
             {L.openCookingGuide[lang]}

@@ -109,7 +109,7 @@ export function BossPageContent({ slug, lang }: { slug: string; lang: SeoLang })
       <header className="border-b border-border px-4 py-3">
         <div className="max-w-2xl mx-auto flex items-center justify-between">
           <Link
-            href={`/?tab=bosses&boss=${boss.id}`}
+            href={`${routePrefix}/?tab=bosses&boss=${boss.id}`}
             className="text-sm text-muted-foreground hover:text-foreground transition-colors"
           >
             {L.backHome[lang]}
@@ -263,7 +263,7 @@ export function BossPageContent({ slug, lang }: { slug: string; lang: SeoLang })
           <p className="text-sm font-medium text-foreground">{L.seeAllBossGuides[lang]}</p>
           <p className="text-xs text-muted-foreground">{L.bossGuideHelper[lang]}</p>
           <Link
-            href={`/?tab=bosses&boss=${boss.id}`}
+            href={`${routePrefix}/?tab=bosses&boss=${boss.id}`}
             className="inline-block mt-1 rounded-lg bg-foreground text-background text-sm font-semibold px-5 py-2 hover:opacity-80 transition-opacity"
           >
             {L.openBossGuide[lang]}

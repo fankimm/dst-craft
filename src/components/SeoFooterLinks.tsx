@@ -35,7 +35,11 @@ function pickRepresentativeItems(count: number) {
  * Server-rendered footer with internal links to SEO pages.
  * Helps Google discover and prioritize crawling of individual pages.
  */
-export function SeoFooterLinks() {
+export function SeoFooterLinks({ lang = "en" }: { lang?: "en" | "ko" }) {
+  const isKo = lang === "ko";
+  /** 한국어 홈에서는 한국어 페이지끼리 이어져야 한다 (#225) */
+  const P = isKo ? "/ko" : "";
+  const T = (en: string, koText: string) => (isKo ? koText : en);
   const featuredItems = pickRepresentativeItems(60);
   const featuredRecipes = cookingRecipes.slice(0, 40);
   const catNames: Record<string, string> = {};
@@ -46,31 +50,31 @@ export function SeoFooterLinks() {
       <div className="max-w-5xl mx-auto space-y-6">
         <div className="flex items-center justify-between">
           <h2 className="text-sm font-semibold text-foreground/70">
-            Don&apos;t Starve Together Guide
+            {T("Don't Starve Together Guide", "굶지마 투게더 가이드")}
           </h2>
           <Link
-            href="/browse"
+            href={`${P}/browse`}
             className="text-xs text-foreground/60 hover:text-foreground hover:underline"
           >
-            Browse All Items &amp; Recipes →
+            {T("Browse All Items & Recipes →", "모든 아이템·요리 둘러보기 →")}
           </Link>
         </div>
 
         {/* Characters */}
         <section>
           <h3 className="font-medium text-foreground/60 mb-1">
-            <Link href="/characters" className="hover:underline">
-              Characters ({characters.length})
+            <Link href={`${P}/characters`} className="hover:underline">
+              {T("Characters", "캐릭터")} ({characters.length})
             </Link>
           </h3>
           <div className="flex flex-wrap gap-x-3 gap-y-0.5">
             {characters.map((c) => (
               <Link
                 key={c.id}
-                href={`/character/${c.id}`}
+                href={`${P}/character/${c.id}`}
                 className="hover:text-foreground hover:underline"
               >
-                {c.name}
+                {isKo ? c.nameKo : c.name}
               </Link>
             ))}
           </div>
@@ -79,18 +83,21 @@ export function SeoFooterLinks() {
         {/* Skill Trees */}
         <section>
           <h3 className="font-medium text-foreground/60 mb-1">
-            <Link href="/skill-trees" className="hover:underline">
-              Skill Trees ({CHARACTERS_WITH_SKILLS.length})
+            <Link href={`${P}/skill-trees`} className="hover:underline">
+              {T("Skill Trees", "스킬트리")} ({CHARACTERS_WITH_SKILLS.length})
             </Link>
           </h3>
           <div className="flex flex-wrap gap-x-3 gap-y-0.5">
             {CHARACTERS_WITH_SKILLS.map((id) => (
               <Link
                 key={id}
-                href={`/skill-tree/${id}`}
+                href={`${P}/skill-tree/${id}`}
                 className="hover:text-foreground hover:underline"
               >
-                {characters.find((c) => c.id === id)?.name ?? id} Skill Tree
+                {(() => {
+                  const c = characters.find((ch) => ch.id === id);
+                  return isKo ? `${c?.nameKo ?? id} 스킬트리` : `${c?.name ?? id} Skill Tree`;
+                })()}
               </Link>
             ))}
           </div>
@@ -99,8 +106,8 @@ export function SeoFooterLinks() {
         {/* Item catalog */}
         <section>
           <h3 className="font-medium text-foreground/60 mb-1">
-            <Link href="/items" className="hover:underline">
-              Item Catalog — Every Scrapbook Item
+            <Link href={`${P}/items`} className="hover:underline">
+              {T("Item Catalog — Every Scrapbook Item", "아이템 도감 — 스크랩북의 모든 아이템")}
             </Link>
           </h3>
         </section>
@@ -108,8 +115,8 @@ export function SeoFooterLinks() {
         {/* Creature catalog */}
         <section>
           <h3 className="font-medium text-foreground/60 mb-1">
-            <Link href="/creatures" className="hover:underline">
-              Creature Catalog — Mob Health &amp; Damage
+            <Link href={`${P}/creatures`} className="hover:underline">
+              {T("Creature Catalog — Mob Health & Damage", "생물 도감 — 체력과 공격력")}
             </Link>
           </h3>
         </section>
@@ -117,26 +124,26 @@ export function SeoFooterLinks() {
         {/* Farming */}
         <section>
           <h3 className="font-medium text-foreground/60 mb-1">
-            <Link href="/farming" className="hover:underline">
-              Farming Guide — Crop Combos by Season
+            <Link href={`${P}/farming`} className="hover:underline">
+              {T("Farming Guide — Crop Combos by Season", "농사 가이드 — 계절별 작물 조합")}
             </Link>
           </h3>
-          <p>{FARM_CROPS.map((c) => c.name.en).join(", ")}</p>
+          <p>{FARM_CROPS.map((c) => c.name[lang]).join(", ")}</p>
         </section>
 
         {/* Bosses */}
         <section>
           <h3 className="font-medium text-foreground/60 mb-1">
-            Bosses ({bosses.length})
+            {T("Bosses", "보스")} ({bosses.length})
           </h3>
           <div className="flex flex-wrap gap-x-3 gap-y-0.5">
             {bosses.map((b) => (
               <Link
                 key={b.id}
-                href={`/boss/${canonicalForBoss(b.id)}`}
+                href={`${P}/boss/${canonicalForBoss(b.id)}`}
                 className="hover:text-foreground hover:underline"
               >
-                {b.name}
+                {isKo ? b.nameKo : b.name}
               </Link>
             ))}
           </div>
@@ -145,18 +152,18 @@ export function SeoFooterLinks() {
         {/* Quests */}
         <section>
           <h3 className="font-medium text-foreground/60 mb-1">
-            <Link href="/quests" className="hover:underline">
-              Quest Checklists ({quests.length})
+            <Link href={`${P}/quests`} className="hover:underline">
+              {T("Quest Checklists", "퀘스트 체크리스트")} ({quests.length})
             </Link>
           </h3>
           <div className="flex flex-wrap gap-x-3 gap-y-0.5">
             {quests.map((q) => (
               <Link
                 key={q.id}
-                href={`/quest/${canonicalForQuest(q.id)}`}
+                href={`${P}/quest/${canonicalForQuest(q.id)}`}
                 className="hover:text-foreground hover:underline"
               >
-                {q.titleEn}
+                {isKo ? q.titleKo : q.titleEn}
               </Link>
             ))}
           </div>
@@ -165,25 +172,25 @@ export function SeoFooterLinks() {
         {/* Cooking Recipes */}
         <section>
           <h3 className="font-medium text-foreground/60 mb-1">
-            <Link href="/cookpot" className="hover:underline">
-              Crock Pot Recipes
+            <Link href={`${P}/cookpot`} className="hover:underline">
+              {T("Crock Pot Recipes", "요리솥 레시피")}
             </Link>
           </h3>
           <div className="flex flex-wrap gap-x-3 gap-y-0.5">
             {featuredRecipes.map((r) => (
               <Link
                 key={r.id}
-                href={`/food/${canonicalForFood(r.id)}`}
+                href={`${P}/food/${canonicalForFood(r.id)}`}
                 className="hover:text-foreground hover:underline"
               >
-                {r.name}
+                {isKo ? (ko.foods?.[r.id]?.name ?? r.name) : r.name}
               </Link>
             ))}
             <Link
-              href="/browse"
+              href={`${P}/browse`}
               className="text-foreground/50 hover:text-foreground hover:underline"
             >
-              +{cookingRecipes.length - featuredRecipes.length} more
+              +{cookingRecipes.length - featuredRecipes.length} {T("more", "개 더")}
             </Link>
           </div>
         </section>
@@ -191,35 +198,35 @@ export function SeoFooterLinks() {
         {/* Crafting Items */}
         <section>
           <h3 className="font-medium text-foreground/60 mb-1">
-            Crafting Items
+            {T("Crafting Items", "제작 아이템")}
           </h3>
           <div className="flex flex-wrap gap-x-3 gap-y-0.5">
             {featuredItems.map((item) => (
               <Link
                 key={item.id}
-                href={`/item/${canonicalForItem(item.id)}`}
+                href={`${P}/item/${canonicalForItem(item.id)}`}
                 className="hover:text-foreground hover:underline"
               >
-                {item.name}
-                {ko.items[item.id]?.name && (
-                  <span className="ml-0.5 opacity-60">
-                    {ko.items[item.id].name}
-                  </span>
-                )}
+                {isKo ? (ko.items[item.id]?.name ?? item.name) : item.name}
+                <span className="ml-0.5 opacity-60">
+                  {isKo ? item.name : ko.items[item.id]?.name}
+                </span>
               </Link>
             ))}
             <Link
-              href="/browse"
+              href={`${P}/browse`}
               className="text-foreground/50 hover:text-foreground hover:underline"
             >
-              +{allItems.length - featuredItems.length} more
+              +{allItems.length - featuredItems.length} {T("more", "개 더")}
             </Link>
           </div>
         </section>
 
         <p className="text-center text-[10px] opacity-40 pt-2">
-          Don&apos;t Craft Without Recipes — A complete crafting &amp; cooking
-          guide for Don&apos;t Starve Together
+          {T(
+            "Don't Craft Without Recipes — A complete crafting & cooking guide for Don't Starve Together",
+            "Don't Craft Without Recipes — 굶지마 투게더 제작·요리 가이드",
+          )}
         </p>
       </div>
     </footer>
