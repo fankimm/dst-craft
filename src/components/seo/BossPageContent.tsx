@@ -122,7 +122,7 @@ export function BossPageContent({ slug, lang }: { slug: string; lang: SeoLang })
       </header>
 
       <main className="max-w-2xl mx-auto px-4 py-8 space-y-8">
-        <section className="flex gap-6 items-start">
+        <section className="flex flex-wrap gap-x-6 gap-y-3 items-start">
           <div className="shrink-0 flex gap-1">
             {images.map((img) => (
               <div
@@ -133,7 +133,7 @@ export function BossPageContent({ slug, lang }: { slug: string; lang: SeoLang })
               </div>
             ))}
           </div>
-          <div className="flex-1 min-w-0 pt-1">
+          <div className="flex-1 min-w-[60%] pt-1">
             <h1 className="text-2xl font-bold text-foreground leading-tight">
               {lang === "ko"
                 ? `${displayName} | Don't Starve Together 보스 가이드`
