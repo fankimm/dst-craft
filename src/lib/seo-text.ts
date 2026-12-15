@@ -7,6 +7,7 @@ import { cookSeconds } from "./cook-time";
 import { ko } from "@/data/locales/ko";
 import type { CookingRecipe } from "@/data/recipes";
 import type { Boss } from "@/data/bosses";
+import { bossStatSentence } from "@/lib/boss-stats";
 import type { CharacterSkillTree } from "@/data/skill-trees/types";
 import { MAX_SKILL_POINTS, MAX_SKILL_XP, SKILL_POINT_XP, skillBranches, skillTitle, type SkillBranch } from "@/lib/skill-tree-text";
 import type { Quest } from "@/data/quests";
@@ -213,7 +214,6 @@ const categoryTips: Record<string, string> = {
 export interface BossSeoContent {
   overview: string;
   lootDescription: string;
-  strategy: string;
   faq: { question: string; answer: string }[];
 }
 
@@ -238,11 +238,12 @@ export function generateBossSeoText(
     });
 
   // Overview
+  const statSentence = bossStatSentence(boss.id, boss.name, "en");
   let overview = `${boss.name} is ${catDesc} in Don't Starve Together. `;
+  if (statSentence) overview += `${statSentence} `;
   overview += `Defeating ${boss.name} rewards players with valuable loot including ${uniqueItems.slice(0, 5).join(", ")}`;
   if (uniqueItems.length > 5) overview += `, and more`;
-  overview += ". ";
-  overview += catTip;
+  overview += ".";
 
   // Loot description
   let lootDescription = "";
@@ -252,20 +253,7 @@ export function generateBossSeoText(
   if (rareLoot.length > 0) {
     lootDescription += `Rare drops include: ${rareLoot.join(", ")}. `;
   }
-  lootDescription += `Some of these drops are used in crafting powerful items and structures.`;
-
-  // Strategy
-  let strategy = `When fighting ${boss.name}, preparation is key. `;
-  strategy += `Bring strong armor and weapons, along with healing food. `;
-  if (boss.categories.includes("seasonal")) {
-    strategy += `As a seasonal boss, ${boss.name} will appear regardless of player readiness, so prepare in advance.`;
-  } else if (boss.categories.includes("ocean")) {
-    strategy += `Since ${boss.name} is an ocean boss, ensure your boat is repaired and bring boat-repair supplies.`;
-  } else if (boss.categories.includes("raid")) {
-    strategy += `${boss.name} is a challenging raid boss. Consider fighting with a team for the best results.`;
-  } else {
-    strategy += `Study ${boss.name}'s attack patterns and use kiting to avoid damage.`;
-  }
+  lootDescription = lootDescription.trim();
 
   // FAQ
   const faq: { question: string; answer: string }[] = [
@@ -277,13 +265,15 @@ export function generateBossSeoText(
       question: `What type of boss is ${boss.name}?`,
       answer: `${boss.name} is ${catDesc} in Don't Starve Together. ${catTip}`,
     },
-    {
-      question: `How do you beat ${boss.name} in DST?`,
-      answer: `To defeat ${boss.name}, bring armor, healing food, and strong weapons. Use kiting techniques to dodge attacks and deal damage during openings.`,
-    },
   ];
+  if (statSentence) {
+    faq.push({
+      question: `How much health does ${boss.name} have in DST?`,
+      answer: statSentence,
+    });
+  }
 
-  return { overview, lootDescription, strategy, faq };
+  return { overview, lootDescription, faq };
 }
 
 // ===========================
@@ -868,51 +858,41 @@ export function generateBossSeoTextKo(
     });
 
   // Overview
-  let overview = `${nameKo}은(는) Don't Starve Together의 ${catKo}입니다. `;
-  overview += `${nameKo}을(를) 처치하면 ${uniqueItems.slice(0, 5).join(", ")}`;
+  const statSentence = bossStatSentence(boss.id, nameKo, "ko");
+  let overview = `${pp(nameKo, "은", "는")} Don't Starve Together의 ${catKo}입니다. `;
+  if (statSentence) overview += `${statSentence} `;
+  overview += `${pp(nameKo, "을", "를")} 처치하면 ${uniqueItems.slice(0, 5).join(", ")}`;
   if (uniqueItems.length > 5) overview += ` 등`;
-  overview += ` 같은 귀중한 전리품을 얻을 수 있습니다. `;
-  overview += catTipKo;
+  overview += ` 같은 전리품을 얻을 수 있습니다.`;
 
   // Loot
   let lootDescription = "";
   if (guaranteedLoot.length > 0) {
-    lootDescription += `${nameKo}은(는) 항상 다음을 떨어뜨립니다: ${guaranteedLoot.join(", ")}. `;
+    lootDescription += `${pp(nameKo, "은", "는")} 항상 다음을 떨어뜨립니다: ${guaranteedLoot.join(", ")}. `;
   }
   if (rareLoot.length > 0) {
     lootDescription += `희귀 드롭: ${rareLoot.join(", ")}. `;
   }
-  lootDescription += `이 드롭들 중 일부는 강력한 아이템과 구조물 제작에 사용됩니다.`;
-
-  // Strategy
-  let strategy = `${nameKo}와(과) 전투할 때는 준비가 핵심입니다. `;
-  strategy += `튼튼한 갑옷과 무기, 회복 음식을 챙기세요. `;
-  if (boss.categories.includes("seasonal")) {
-    strategy += `계절 보스이므로 ${nameKo}은(는) 플레이어의 준비 상태와 무관하게 등장하니 미리 대비해야 합니다.`;
-  } else if (boss.categories.includes("ocean")) {
-    strategy += `${nameKo}은(는) 바다 보스이므로 배를 수리하고 보트 수리 자재를 챙기세요.`;
-  } else if (boss.categories.includes("raid")) {
-    strategy += `${nameKo}은(는) 도전적인 레이드 보스입니다. 팀을 꾸려 함께 싸우는 것을 추천합니다.`;
-  } else {
-    strategy += `${nameKo}의 공격 패턴을 익히고 카이팅으로 피해를 회피하세요.`;
-  }
+  lootDescription = lootDescription.trim();
 
   const faq: { question: string; answer: string }[] = [
     {
-      question: `${nameKo}은(는) 무엇을 떨어뜨리나요?`,
-      answer: `${nameKo}은(는) ${uniqueItems.join(", ")}을(를) 떨어뜨립니다. ${guaranteedLoot.length > 0 ? `확정 드롭: ${guaranteedLoot.join(", ")}.` : ""}`,
+      question: `${pp(nameKo, "은", "는")} 무엇을 떨어뜨리나요?`,
+      answer: `${pp(nameKo, "이", "가")} 떨어뜨리는 전리품: ${uniqueItems.join(", ")}. ${guaranteedLoot.length > 0 ? `확정 드롭: ${guaranteedLoot.join(", ")}.` : ""}`.trim(),
     },
     {
-      question: `${nameKo}은(는) 어떤 종류의 보스인가요?`,
-      answer: `${nameKo}은(는) Don't Starve Together의 ${catKo}입니다. ${catTipKo}`,
-    },
-    {
-      question: `DST에서 ${nameKo}은(는) 어떻게 잡나요?`,
-      answer: `${nameKo}을(를) 잡으려면 갑옷, 회복 음식, 강력한 무기를 챙기세요. 카이팅으로 공격을 피하고 빈틈에 피해를 누적시키세요.`,
+      question: `${pp(nameKo, "은", "는")} 어떤 종류의 보스인가요?`,
+      answer: `${pp(nameKo, "은", "는")} Don't Starve Together의 ${catKo}입니다. ${catTipKo}`,
     },
   ];
+  if (statSentence) {
+    faq.push({
+      question: `${nameKo}의 체력과 공격력은 얼마인가요?`,
+      answer: statSentence,
+    });
+  }
 
-  return { overview, lootDescription, strategy, faq };
+  return { overview, lootDescription, faq };
 }
 
 // ===========================

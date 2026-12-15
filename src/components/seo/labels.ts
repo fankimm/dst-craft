@@ -126,7 +126,6 @@ export const L = {
   howToCraft: { en: "How to Craft", ko: "제작 방법" },
   howToGet: { en: "How to Get", ko: "얻는 방법" },
   whereToGet: { en: "Where to Get", ko: "얻는 곳" },
-  howToDefeat: { en: "How to Defeat", ko: "공략" },
   howToPlay: { en: "How to Play", ko: "플레이 방법" },
 
   about: { en: "About", ko: "소개" },
