@@ -15,6 +15,19 @@ interface Release {
 
 const releases: Release[] = [
   {
+    version: "0.58.4",
+    date: "2026-12-15",
+    dev: [
+      "feature (#224): src/lib/share.ts 신설 — copyShareLink(복사+계측+토스트), skillSharePath, skillShareChar. ShareButton·SkillSimulatorApp의 중복 복사 코드 제거",
+      "trackEvent(\"share\", …, kind) + bun-api eventHandler가 event 카운터 share:<종류>(item·recipe·trainer·skill)를 올림 — 그동안 share 호출처가 0곳이었다",
+      "스킬 빌드 공유 주소를 /ko/skill-tree/<캐릭터>?b=… 로. SharedBuildRedirect가 캐릭터 페이지에서 /?tab=skills&char=… 로 넘김. 옛 형식 링크·가져오기 호환",
+    ],
+    changes: {
+      ko: ["스킬 빌드 공유 링크를 붙여넣으면 미리보기에 그 캐릭터의 스킬트리 제목과 이미지가 나와요. 예전에 공유한 링크도 그대로 열려요."],
+      en: ["Shared skill build links now preview with that character's skill tree title and image. Links shared before still work."],
+    },
+  },
+  {
     version: "0.58.3",
     date: "2026-12-15",
     dev: [
