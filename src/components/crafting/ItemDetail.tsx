@@ -97,6 +97,7 @@ export function ItemDetail({ item, onMaterialClick, onCategoryClick, onCharacter
             </button>
             <ShareButton
               url={`/?cat=${item.category[0] || "tools"}&item=${item.id}`}
+              kind="item"
               toastMessage={resolvedLocale === "ko" ? "링크가 복사되었습니다" : "Link copied"}
             />
           </div>

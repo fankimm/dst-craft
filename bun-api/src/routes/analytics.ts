@@ -156,6 +156,9 @@ function adState(body: Record<string, any>): AdState {
   return "nofill";
 }
 
+/** 공유 종류 — 프론트 `src/lib/share.ts`의 ShareKind와 같은 목록. */
+const SHARE_KINDS = ["item", "recipe", "trainer", "skill"];
+
 // POST /event (legacy) / POST /_e
 // 두 경로 모두 동일 핸들러. /_e는 광고차단 필터(EasyPrivacy/uBlock 등) 회피용 별칭.
 // 광고 도달 계측(adstate)은 반드시 /_e로 와야 한다 — /event가 필터에 걸리면
@@ -170,7 +173,11 @@ const eventHandler = async (c: Context) => {
 
   if (type === "search") bumpCounter("event", "search", "");
   else if (type === "pwa_install") bumpCounter("event", "pwa_install", "");
-  else if (type === "share") bumpCounter("event", "share", "");
+  else if (type === "share") {
+    bumpCounter("event", "share", "");
+    // 종류별 (#224) — 어떤 화면이 공유되는지 본다. 옛 클라이언트는 kind 없이 온다.
+    if (SHARE_KINDS.includes(body.kind)) bumpCounter("event", `share:${body.kind}`, "");
+  }
   else if (type === "github_star_click") bumpCounter("event", "github_star_click", "");
   else if (type === "item_click" && typeof body.itemId === "string") {
     const itemId = (body.itemId as string).slice(0, 100);

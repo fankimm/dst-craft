@@ -837,6 +837,7 @@ function RawFoodDetail({
             </button>
             <ShareButton
               url={`/?tab=cooking&cat=raw&recipe=${food.id}`}
+              kind="recipe"
               toastMessage={locale === "ko" ? "링크가 복사되었습니다" : "Link copied"}
             />
           </div>
@@ -984,6 +985,7 @@ function RecipeDetail({
             </button>
             <ShareButton
               url={`/?tab=cooking&cat=all&recipe=${recipe.id}`}
+              kind="recipe"
               toastMessage={locale === "ko" ? "링크가 복사되었습니다" : "Link copied"}
             />
           </div>

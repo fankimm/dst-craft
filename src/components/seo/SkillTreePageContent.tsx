@@ -15,6 +15,7 @@ import { JsonLd } from "./JsonLd";
 import { DataSourceNote, FaqSection, faqLd } from "./list-schema";
 import { AdSlot } from "@/components/ads/AdSlot";
 import { AdBleed } from "@/components/ads/AdBleed";
+import { SharedBuildRedirect } from "./SharedBuildRedirect";
 
 const SITE_URL = "https://www.dstcraft.com";
 
@@ -158,6 +159,7 @@ export function SkillTreePageContent({ slug, lang }: { slug: string; lang: SeoLa
 
   return (
     <div className="min-h-screen bg-background text-foreground">
+      <SharedBuildRedirect charId={char.id} />
       <JsonLd data={jsonLd} />
       <JsonLd data={softwareAppLd} />
       <JsonLd data={faqLd(seo.faq, lang)} />

@@ -1005,6 +1005,7 @@ function ResultScreen({
             <span className="text-[11px] text-muted-foreground tabular-nums">{tt("seed", locale)} {round.seed.toString(36)}</span>
             <ShareButton
               url={challengeUrl(round)}
+              kind="trainer"
               toastMessage={tt("shareCopied", locale)}
               label={tt("share", locale)}
               className="inline-flex items-center gap-1 h-8 px-3 rounded-full border border-border bg-background text-foreground text-xs font-semibold"

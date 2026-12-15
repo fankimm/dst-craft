@@ -3,38 +3,24 @@
 import { useCallback } from "react";
 import { Link2 } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { copyShareLink, type ShareKind } from "@/lib/share";
 
 interface ShareButtonProps {
   url: string;
+  /** 무엇을 공유하는지 — 종류별 공유 횟수 집계에 쓴다 */
+  kind: ShareKind;
   toastMessage?: string;
   className?: string;
   /** 아이콘 옆 텍스트 (없으면 아이콘만) */
   label?: string;
 }
 
-/**
- * Copy a deep-link URL to clipboard and show a brief toast.
- * Falls back to navigator.share on supported devices.
- */
-export function ShareButton({ url, toastMessage = "링크가 복사되었습니다", className, label }: ShareButtonProps) {
-  const handleShare = useCallback(async () => {
-    const fullUrl = `${window.location.origin}${url}`;
-    try {
-      await navigator.clipboard.writeText(fullUrl);
-    } catch {
-      // fallback for older browsers
-      const ta = document.createElement("textarea");
-      ta.value = fullUrl;
-      ta.style.position = "fixed";
-      ta.style.opacity = "0";
-      document.body.appendChild(ta);
-      ta.select();
-      document.execCommand("copy");
-      document.body.removeChild(ta);
-    }
-    // Dispatch toast event for AppShell to pick up
-    window.dispatchEvent(new CustomEvent("dst-toast", { detail: toastMessage }));
-  }, [url, toastMessage]);
+/** 딥링크를 클립보드에 복사하고 토스트를 띄운다. 복사·계측은 `copyShareLink`가 한다. */
+export function ShareButton({ url, kind, toastMessage = "링크가 복사되었습니다", className, label }: ShareButtonProps) {
+  const handleShare = useCallback(
+    () => copyShareLink(`${window.location.origin}${url}`, kind, toastMessage),
+    [url, kind, toastMessage],
+  );
 
   return (
     <button

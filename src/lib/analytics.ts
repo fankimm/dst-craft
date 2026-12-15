@@ -375,10 +375,15 @@ export async function deleteFeedback(token: string, id: string): Promise<boolean
 }
 
 /** Track a generic event */
-export function trackEvent(type: "search" | "pwa_install" | "share" | "github_star_click", skipTracking?: boolean) {
+export function trackEvent(
+  type: "search" | "pwa_install" | "share" | "github_star_click",
+  skipTracking?: boolean,
+  /** share 전용 — 무엇을 공유했는지 (`src/lib/share.ts`의 ShareKind) */
+  kind?: string,
+) {
   const url = analyticsUrl("/event");
   if (!url || skipTracking) return;
-  navigator.sendBeacon(url, JSON.stringify({ type }));
+  navigator.sendBeacon(url, JSON.stringify(kind ? { type, kind } : { type }));
 }
 
 /**
