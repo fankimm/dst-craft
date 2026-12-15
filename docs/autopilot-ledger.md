@@ -32,6 +32,12 @@
 
 ## 기록
 
+### 2026-12-15 · #223 · v0.58.3 · feature
+봇을 뺀 일 방문자 집계 — `/track`이 `pv_human_day`와 같은 봇 판정으로 `analytics_uv`에 `scope='day_human'` 행을 쌓는다(IP당 하루 상한과 무관, IP 1개 = 1명). 통계 API `dailyTrend`에 `humanPv`·`humanUv` 추가, 통계 화면 "접속자 추이"에 "봇 제외 UV" 점선. 과거 날짜는 채우지 않는다(12/15 배포 시각 이후부터, 당일은 부분 집계).
+- 피드백: 없음
+- git 밖 변경: 없음 (main push 때 bun-api 자동 재시작)
+- DB 변경: 스키마 변경 없음 — `analytics_uv`에 새 scope 값 `day_human` 행이 쌓인다. 되돌린 뒤 지우려면 `DELETE FROM analytics_uv WHERE scope='day_human'`
+
 ### 2026-12-15 · #220 · v— · infra
 방문 통계 `pv_human_day`에 IP당 하루 상한(300건) — 한 IP가 같은 화면을 반복해 열어 카운터가 부풀던 것(12/10, 평소의 30배)을 막는다. `bun-api/src/routes/analytics.ts`에서 기존 인메모리 rate limiter를 날짜·IP 키로 재사용. 다른 카운터(`pv_day`·UV 등)와 스키마는 그대로. 인메모리라 API 재시작 때 그 IP의 셈이 0으로 돌아간다. 이미 부풀어 기록된 12/10~11 수치는 고치지 않았다(DB 수정은 하지 않는다) — 그 이틀은 추이를 볼 때 빼고 읽는다. 화면 변화 없음.
 - 피드백: 없음

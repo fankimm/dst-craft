@@ -82,8 +82,11 @@ export function getCounterMap(scope: string, country = ""): Record<string, numbe
   return map;
 }
 
+// day_human = 봇·UA 없는 요청을 뺀 일별 방문자 (#223). 나머지는 봇을 포함한다.
+export type UvScope = "total" | "day" | "month" | "day_human";
+
 // PFADD 대체 — 이미 있으면 무시
-export function addUv(scope: "total" | "day" | "month", bucket: string, country: string, ip: string): void {
+export function addUv(scope: UvScope, bucket: string, country: string, ip: string): void {
   if (!ip || ip === "unknown") return;
   db.query(
     `INSERT OR IGNORE INTO analytics_uv(scope, bucket, country, ip) VALUES (?, ?, ?, ?)`,
@@ -91,7 +94,7 @@ export function addUv(scope: "total" | "day" | "month", bucket: string, country:
 }
 
 // PFCOUNT 대체 — 정확한 distinct count
-export function countUv(scope: "total" | "day" | "month", bucket: string, country: string): number {
+export function countUv(scope: UvScope, bucket: string, country: string): number {
   const row = db
     .query<{ c: number }, [string, string, string]>(
       `SELECT COUNT(*) AS c FROM analytics_uv WHERE scope = ? AND bucket = ? AND country = ?`,
@@ -101,7 +104,7 @@ export function countUv(scope: "total" | "day" | "month", bucket: string, countr
 }
 
 // PFMERGE+PFCOUNT 대체 — 특정 country를 제외한 합계
-export function countUvExcludingCountry(scope: "total" | "day" | "month", bucket: string, excludeCountry: string): number {
+export function countUvExcludingCountry(scope: UvScope, bucket: string, excludeCountry: string): number {
   const row = db
     .query<{ c: number }, [string, string, string]>(
       `SELECT COUNT(DISTINCT ip) AS c FROM analytics_uv
