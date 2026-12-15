@@ -15,6 +15,26 @@ interface Release {
 
 const releases: Release[] = [
   {
+    version: "0.58.5",
+    date: "2026-12-15",
+    dev: [
+      "bugfix (#225): src/lib/cook-time.ts 신설 — cookSeconds() = BASE_COOK_TIME(약 20초) × cookTime 배수 × 솥 배수(휴대용 0.8). CookingApp·CookpotApp(×40), FoodPageContent JSON-LD(×60), seo-text(배수 그대로)를 전부 교체. 모닥불·건조대·찻집은 null → 표기 생략",
+      "scripts/check-cook-time.py — 상수 2개와 요리 81개 배수를 tuning.lua·preparedfoods*.lua와 대조, sync-game-data.sh에 연결",
+      "scripts/fix-ko-lang.mjs — 빌드 뒤 out/ko/** 의 <html lang>을 ko로. check-rules --out 에 koLangViolation 규칙 + 테스트",
+      "SeoFooterLinks lang prop — /ko 홈 숨김 푸터를 한국어 이름·/ko 경로로. Food/BossPageContent 앱 링크에 routePrefix",
+      "seo-text ko 아이템: 분류를 ko.categories 이름으로, 조사 pp()",
+    ],
+    changes: {
+      ko: [
+        "요리의 조리 시간이 실제 게임과 다르게(2배로) 나오던 것을 바로잡았어요 — 예를 들어 미트볼은 30초가 아니라 15초예요. 월리의 휴대용 요리솥 전용 요리는 그 솥의 빠른 조리 시간으로 나와요.",
+        "한국어 요리·보스 페이지에서 앱으로 넘어갈 때 한국어 화면으로 열려요.",
+      ],
+      en: [
+        "Fixed cooking times that were shown at double the real in-game value — Meatballs take 15 seconds, not 30. Warly's Portable Crock Pot dishes now show that pot's faster time.",
+      ],
+    },
+  },
+  {
     version: "0.58.4",
     date: "2026-12-15",
     dev: [
