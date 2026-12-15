@@ -66,6 +66,21 @@ export function koLangViolation(relPath, html) {
   return !m || m[1] !== "ko";
 }
 
+// ── 규칙 4: 보스 전리품은 전부 게임 이름표에 있다 ─────────────────────────
+// 전리품 이름은 src/data/boss-loot-names.ts(scripts/extract-item-names.py 생성)에서만 온다.
+// bosses.ts에 전리품을 더하고 이름표를 다시 만들지 않으면 화면에 내부 id가 나간다 (#237).
+
+/** bosses.ts에 있는데 이름표에 없는 전리품 id (도면은 본 아이템 이름, 스케치는 sketches.ts가 만든다) */
+export function bossLootNameMissing(bossesSrc, namesSrc) {
+  const ids = new Set(
+    [...bossesSrc.matchAll(/\bitem: "([a-z0-9_]+)"/g)]
+      .map((m) => m[1].replace(/_blueprint$/, ""))
+      .filter((id) => !id.endsWith("_sketch")),
+  );
+  const named = new Set([...namesSrc.matchAll(/^  ([a-z0-9_]+): \[/gm)].map((m) => m[1]));
+  return [...ids].filter((id) => !named.has(id)).sort();
+}
+
 // ── 실행 ──────────────────────────────────────────────────────────────────
 function walk(dir, exts, acc = []) {
   for (const e of readdirSync(dir, { withFileTypes: true })) {
@@ -90,7 +105,15 @@ function checkSource() {
       }
     });
   }
-  return { problems, scanned: `CLAUDE.md + src/**/*.tsx ${files.length}개` };
+  const bossesSrc = readFileSync(join(ROOT, "src/data/bosses.ts"), "utf8");
+  const lootIds = new Set([...bossesSrc.matchAll(/\bitem: "([a-z0-9_]+)"/g)].map((m) => m[1]));
+  // 검사가 헛돌지 않는지: 전리품이 실제로 읽혀야 한다
+  if (lootIds.size < 50) problems.push(`bosses.ts에서 전리품을 ${lootIds.size}개만 읽었다 — 데이터 형식이 바뀌었는지 확인할 것`);
+  const missing = bossLootNameMissing(bossesSrc, readFileSync(join(ROOT, "src/data/boss-loot-names.ts"), "utf8"));
+  if (missing.length) {
+    problems.push(`보스 전리품 ${missing.length}개가 이름표에 없다 (${missing.slice(0, 5).join(", ")}) — python3 scripts/extract-item-names.py 를 다시 돌릴 것`);
+  }
+  return { problems, scanned: `CLAUDE.md + src/**/*.tsx ${files.length}개 + 보스 전리품 ${lootIds.size}종` };
 }
 
 function checkOut() {

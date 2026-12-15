@@ -6,6 +6,7 @@ import {
   bossImageSourceViolation,
   bossImageHtmlViolations,
   koLangViolation,
+  bossLootNameMissing,
 } from "./check-rules.mjs";
 
 test("CLAUDE.md 상한 — 넘으면 잡고, 안 넘으면 통과", () => {
@@ -48,4 +49,11 @@ test("한국어 페이지 lang — ko가 아니면 잡고, 영어 페이지는 �
   assert.equal(koLangViolation("ko/item/axe.html", '<html lang="ko" class="x">'), false);
   assert.equal(koLangViolation("item/axe.html", '<html lang="en">'), false);
   assert.equal(koLangViolation("kofi.html", '<html lang="en">'), false);
+});
+
+test("보스 전리품 이름표 — 이름표에 없는 id만 잡는다 (도면은 본 아이템, 스케치는 제외)", () => {
+  const bosses = `{ item: "meat", chance: 1 }, { item: "townportal_blueprint", chance: 1 }, { item: "chesspiece_x_sketch", chance: 1 }, { item: "newthing", chance: 1 }`;
+  const names = `export const bossLootNames = {\n  meat: ["Meat", "고기"],\n  townportal: ["The Lazy Deserter", "게으른 도망자"],\n};\n`;
+  assert.deepEqual(bossLootNameMissing(bosses, names), ["newthing"]);
+  assert.deepEqual(bossLootNameMissing(bosses, names + `  newthing: ["New", "새것"],\n`), []);
 });
