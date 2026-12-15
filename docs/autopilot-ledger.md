@@ -32,6 +32,12 @@
 
 ## 기록
 
+### 2026-12-15 · #224 · v0.58.4 · feature
+공유 계측 복구 + 스킬 빌드 공유 주소 변경 — 공유 버튼(아이템·요리·트레이너·스킬 빌드)이 `src/lib/share.ts`의 `copyShareLink`를 거쳐 `event` 카운터 `share`·`share:<종류>`를 올린다. 스킬 빌드 공유 링크는 `/ko/skill-tree/<캐릭터>?b=…` 형식(붙여넣었을 때 미리보기에 캐릭터 제목·이미지), 캐릭터 페이지가 시뮬레이터로 넘긴다. 옛 형식 링크는 그대로 열린다. 근거: 2026-12-15 마케터 진단(커뮤니티 유입 1위가 스킬 빌드 글, `trackEvent("share")` 호출처 0곳).
+- 피드백: 없음
+- git 밖 변경: 없음 (main push 때 bun-api 자동 재시작)
+- DB 변경: 스키마 변경 없음 — `analytics_counters`의 `event` scope에 `share:<종류>` 버킷이 새로 쌓인다
+
 ### 2026-12-15 · #223 · v0.58.3 · feature
 봇을 뺀 일 방문자 집계 — `/track`이 `pv_human_day`와 같은 봇 판정으로 `analytics_uv`에 `scope='day_human'` 행을 쌓는다(IP당 하루 상한과 무관, IP 1개 = 1명). 통계 API `dailyTrend`에 `humanPv`·`humanUv` 추가, 통계 화면 "접속자 추이"에 "봇 제외 UV" 점선. 과거 날짜는 채우지 않는다(12/15 배포 시각 이후부터, 당일은 부분 집계).
 - 피드백: 없음
