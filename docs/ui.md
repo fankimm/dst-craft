@@ -419,6 +419,11 @@ DevMenu에서 접근하는 단일 화면 dev 페이지. `BackToHome` 헤더 + �
 
 ## 공유 유틸리티
 
+### copyShareLink / skillSharePath / skillShareChar (`src/lib/share.ts`) (#224)
+- **공유 버튼은 전부 `copyShareLink(fullUrl, kind, toast)`를 거친다** — 클립보드 복사 + 종류별 공유 횟수(`event`의 `share`, `share:<kind>`) + 토스트. 따로 복사 코드를 쓰면 계측에서 빠진다. 아이콘 버튼은 `ShareButton`(`kind` 필수)
+- 새 공유 종류를 더하면 `ShareKind`와 `bun-api/src/routes/analytics.ts`의 `SHARE_KINDS`에 같이 넣는다
+- 스킬 빌드 공유 주소는 `skillSharePath()` — `/ko/skill-tree/<캐릭터>?b=…`(영문은 `/skill-tree/…`). 캐릭터 페이지의 `SharedBuildRedirect`(`src/components/seo/`)가 `/?tab=skills&char=…`로 넘긴다. 옛 형식(`/?tab=skills&char=…&b=…`)도 그대로 열리고, "가져오기"는 `skillShareChar()`로 두 형식을 다 읽는다
+
 ### statColor / formatStat (`src/lib/stat-utils.ts`)
 - **용도**: 체력/허기/정신력 등 스탯 값의 색상 클래스 및 +/- 포맷
 - **사용처**: CookingApp, CookpotApp

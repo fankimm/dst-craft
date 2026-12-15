@@ -21,6 +21,7 @@ import { useUrlStateSync } from "@/hooks/use-url-state";
 import { SkillCharacterGrid } from "./SkillCharacterGrid";
 import { AdSlot } from "@/components/ads/AdSlot";
 import { SkillTreeView } from "./SkillTreeView";
+import { copyShareLink, skillShareChar, skillSharePath } from "@/lib/share";
 
 interface Props {
   onViewCraftingItem?: (itemId: string) => void;
@@ -284,27 +285,14 @@ export function SkillSimulatorApp({ onViewCraftingItem }: Props) {
     const hasCircuits = tree.characterId === "wx-78"
       && Object.values(circuitCounts).some((n) => n > 0);
     if (!hasSkills && !hasCircuits) return;
-    const params = new URLSearchParams({ tab: "skills", char: tree.characterId });
+    const params = new URLSearchParams();
     if (hasSkills) params.set("b", encodeBuild(tree, activatedSkills));
     if (hasCircuits) params.set("c", encodeCircuits(circuitCounts));
     if (unlimited) params.set("u", "1");
-    const url = `${window.location.origin}/?${params.toString()}`;
-    try {
-      await navigator.clipboard.writeText(url);
-    } catch {
-      const ta = document.createElement("textarea");
-      ta.value = url;
-      ta.style.position = "fixed";
-      ta.style.opacity = "0";
-      document.body.appendChild(ta);
-      ta.select();
-      document.execCommand("copy");
-      document.body.removeChild(ta);
-    }
-    window.dispatchEvent(
-      new CustomEvent("dst-toast", {
-        detail: t(resolvedLocale, "skills_share_copied" as TranslationKey),
-      }),
+    await copyShareLink(
+      `${window.location.origin}${skillSharePath(tree.characterId, resolvedLocale, params)}`,
+      "skill",
+      t(resolvedLocale, "skills_share_copied" as TranslationKey),
     );
   }, [tree, activatedSkills, circuitCounts, resolvedLocale, unlimited]);
 
@@ -316,7 +304,7 @@ export function SkillSimulatorApp({ onViewCraftingItem }: Props) {
       const url = new URL(text);
       const build = url.searchParams.get("b");
       const circuits = url.searchParams.get("c");
-      const char = url.searchParams.get("char");
+      const char = skillShareChar(url);
       const unlim = url.searchParams.get("u") === "1";
       if (!char || !CHARACTERS_WITH_SKILLS.includes(char)) {
         toast("skills_import_invalid");
