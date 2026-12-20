@@ -15,6 +15,27 @@ interface Release {
 
 const releases: Release[] = [
   {
+    version: "0.59.0",
+    date: "2026-12-21",
+    dev: [
+      "feat (#238): bosses.ts에 toadstool_dark(비참해진 독꺼비버섯)·stalker(되살아난 해골, 동굴·지상 두 형태를 한 항목으로) 추가. 전리품은 toadstool.lua·stalker.lua, 수치는 scrapbook-stats, boss-loot-names 재생성(117종), sketches.ts 독꺼비버섯 조각상 출처에 toadstool_dark 추가",
+      "bugfix: toadstool 전리품을 toadstool.lua 표대로 교체 — 잠주머니 도면은 toadstool_dark 전용, 버섯 모자 도면은 3종 중 1개, 조명 도면은 2종 중 1개, 고기·개구리 다리·버섯·포자 누락 추가. stalker_atrium에 fossil_piece 8개 추가(공용 표 'stalker')",
+      "scripts/render-boss-image.py — 게임 anim(build.bin·anim.bin)에서 보스 이미지 렌더. 새 이미지 3장이 이걸로 나왔다",
+    ],
+    changes: {
+      ko: [
+        "보스 탭에 비참해진 독꺼비버섯과 되살아난 해골(동굴·지상)을 추가했어요.",
+        "독꺼비버섯 전리품을 게임과 맞췄어요. 버섯 모자 도면은 3종 중 1개만 나오고, 잠주머니 도면은 비참해진 독꺼비버섯만 줘요. 빠져 있던 고기·버섯·포자도 넣었어요.",
+        "고대의 연료직공 전리품에 빠져 있던 화석 조각 8개를 넣었어요.",
+      ],
+      en: [
+        "Added Misery Toadstool and the Reanimated Skeleton (Caves and surface) to the Bosses tab.",
+        "Corrected Toadstool's loot: it drops only one of the three Funcap blueprints, and the Napsack blueprint comes only from Misery Toadstool. Missing meat, mushrooms and spores are listed too.",
+        "Added the 8 Fossil Fragments missing from the Ancient Fuelweaver's loot.",
+      ],
+    },
+  },
+  {
     version: "0.58.8",
     date: "2026-12-20",
     dev: [

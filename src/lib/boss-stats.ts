@@ -25,6 +25,11 @@ const BOSS_PARTS: Record<string, { id: string; en: string; ko: string }[]> = {
     { id: "twinofterror1", en: "Retinazor", ko: "레티나이저" },
     { id: "twinofterror2", en: "Spazmatism", ko: "스파즈마티즘" },
   ],
+  // 이름이 같은 두 형태라 되살린 곳으로 구분한다. 지상 형태는 근접 공격이 없어 스크랩북에도 공격력이 없다
+  stalker: [
+    { id: "stalker", en: "Reanimated Skeleton (Caves)", ko: "되살아난 해골(동굴)" },
+    { id: "stalker_forest", en: "Reanimated Skeleton (surface)", ko: "되살아난 해골(지상)" },
+  ],
   shadow_chess: [
     { id: "shadow_knight", en: "Shadow Knight", ko: "그림자 나이트" },
     { id: "shadow_bishop", en: "Shadow Bishop", ko: "그림자 비숍" },
