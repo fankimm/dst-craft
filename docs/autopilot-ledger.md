@@ -32,6 +32,12 @@
 
 ## 기록
 
+### 2026-12-21 · #238 · v0.59.0 · feature
+보스 2종 추가 — 비참해진 독꺼비버섯(`toadstool_dark`)·되살아난 해골(`stalker`, 동굴·지상 두 형태를 한 페이지로). 보스 탭 + `/boss/misery-toadstool`·`/boss/reanimated-skeleton`(ko 포함). 같이 바로잡은 데이터(bugfix 성격 — 되돌릴 때 유지 권장): 독꺼비버섯 전리품(잠주머니 도면은 비참해진 쪽 전용, 버섯 모자 도면 3종 중 1개, 조명 도면 2종 중 1개, 고기·개구리 다리·버섯·포자 누락), 고대의 연료직공의 화석 조각 8개. 보스 이미지는 `scripts/render-boss-image.py`로 게임 파일에서 렌더.
+- 피드백: `1797435160266-jtmixm` — 이전(status=new, 답변 "Thanks for the kind words and the suggestions! Misery Toadstool and the Reanimated Skeleton (the caves/surface forms of the Fuelweaver) aren't on the site yet, so I've added both to the review list. Dragonfly, Klaus and Bee Queen are already in the Bosses tab, and the Quests tab covers the Celestial and Ancient Fuelweaver questlines. For updates, the release notes live at dstcraft.com/releases; a page for game update news is on the review list too.") → 등록(status=new 유지, 업데이트 소식 페이지 #234가 남음) "Misery Toadstool and the Reanimated Skeleton (Caves and surface forms) are now in the Bosses tab as of v0.59.0, with health, damage and full loot. While adding them I also corrected the regular Toadstool's loot list. The Quests tab already covers the Celestial and Ancient Fuelweaver questlines, and Dragonfly, Klaus and Bee Queen are in the Bosses tab. A page for game update news is still on the review list. Thanks for the suggestions!"
+- git 밖 변경: 없음
+- DB 변경: 없음
+
 ### 2026-12-20 · #240 · v0.58.8 · data-sync
 게임 데이터 동기화 — DST buildid 27075228 → 27462381(2026-12 패치, 겨울 축제). 새 이름: Bell Hum Bug·Chimetin·Chiming Armor·Elf Cap·Frosted Fin Cap·Humdinger·Jingle Shells(한글모드 미번역이라 영문 fallback)·보스 장식품 9종(근사한 장식품). 스크랩북 수치: 새 아이템 스탯, 호박·거대 호박 신선도 절반, 도구류 다수의 스크랩북 분류(subcat) 정리. 스킨 16종 추가(디저트·겨울 양말 등). 릴리즈 번호(`release`)는 manifest에 없어 그대로 둠. 주소 변화 없음.
 - 피드백: 없음
