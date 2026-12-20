@@ -229,7 +229,11 @@ export function generateBossSeoText(
   const uniqueItems = [...new Set(lootNames.map((l) => l.nameEn))];
   const guaranteedLoot = boss.loot
     .filter((l, i, arr) => l.chance >= 1 && arr.findIndex((x) => x.item === l.item) === i)
-    .map((l) => lootNames.find((n) => n.item === l.item)?.nameEn ?? l.item);
+    .map((l) => {
+      const name = lootNames.find((n) => n.item === l.item)?.nameEn ?? l.item;
+      // 조건부 전리품(형태·상태별)은 조건을 같이 적는다 — "항상 떨어뜨린다"가 틀린 말이 되지 않게
+      return l.label ? `${name} (${l.labelEn ?? l.label})` : name;
+    });
   const rareLoot = boss.loot
     .filter((l, i, arr) => l.chance < 1 && arr.findIndex((x) => x.item === l.item) === i)
     .map((l) => {
@@ -849,7 +853,11 @@ export function generateBossSeoTextKo(
   const uniqueItems = [...new Set(lootKoNames.map((l) => l.nameKo))];
   const guaranteedLoot = boss.loot
     .filter((l, i, arr) => l.chance >= 1 && arr.findIndex((x) => x.item === l.item) === i)
-    .map((l) => lootKoNames.find((n) => n.item === l.item)?.nameKo ?? l.item);
+    .map((l) => {
+      const name = lootKoNames.find((n) => n.item === l.item)?.nameKo ?? l.item;
+      // 조건부 전리품(형태·상태별)은 조건을 같이 적는다 — "항상 떨어뜨린다"가 틀린 말이 되지 않게
+      return l.label ? `${name} (${l.label})` : name;
+    });
   const rareLoot = boss.loot
     .filter((l, i, arr) => l.chance < 1 && arr.findIndex((x) => x.item === l.item) === i)
     .map((l) => {
