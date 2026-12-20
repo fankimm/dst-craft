@@ -48,7 +48,7 @@ export const figureSketchSources: Record<string, SketchSource[]> = {
   chesspiece_moosegoose_builder: [boss("moose")],
   chesspiece_dragonfly_builder: [boss("dragonfly")],
   chesspiece_minotaur_builder: [boss("minotaur")],
-  chesspiece_toadstool_builder: [boss("toadstool")],
+  chesspiece_toadstool_builder: [boss("toadstool"), boss("toadstool_dark")],
   chesspiece_beequeen_builder: [boss("beequeen")],
   chesspiece_klaus_builder: [boss("klaus")],
   chesspiece_antlion_builder: [boss("antlion")],
