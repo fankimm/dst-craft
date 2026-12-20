@@ -15,6 +15,21 @@ interface Release {
 
 const releases: Release[] = [
   {
+    version: "0.58.8",
+    date: "2026-12-20",
+    dev: [
+      "data-sync (#240): DST buildid 27075228 → 27462381 (겨울 축제 2026). scripts/sync-game-data.sh 재생성 — item-names·creature-names·creature-loot(wintersfeastbug), scrapbook-stats(새 아이템 스탯, 호박 신선도 절반, 도구 subcat 정리), skins.ts + 스킨 아이콘 16종",
+    ],
+    changes: {
+      ko: [
+        "12월 게임 업데이트(겨울 축제)를 반영했어요. Bell Hum Bug·Chiming Armor·Frosted Fin Cap 같은 새 항목(아직 한국어 이름이 없어 영어로 나와요)과 스킨 16종이 추가됐고, 호박 신선도 같은 바뀐 수치도 맞췄어요.",
+      ],
+      en: [
+        "Updated for the December game update (Winter's Feast): new entries like the Bell Hum Bug, Chiming Armor and the Frosted Fin Cap, 16 new skins, and changed values such as pumpkin spoilage.",
+      ],
+    },
+  },
+  {
     version: "0.58.7",
     date: "2026-12-16",
     dev: [

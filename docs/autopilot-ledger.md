@@ -32,6 +32,12 @@
 
 ## 기록
 
+### 2026-12-20 · #240 · v0.58.8 · data-sync
+게임 데이터 동기화 — DST buildid 27075228 → 27462381(2026-12 패치, 겨울 축제). 새 이름: Bell Hum Bug·Chimetin·Chiming Armor·Elf Cap·Frosted Fin Cap·Humdinger·Jingle Shells(한글모드 미번역이라 영문 fallback)·보스 장식품 9종(근사한 장식품). 스크랩북 수치: 새 아이템 스탯, 호박·거대 호박 신선도 절반, 도구류 다수의 스크랩북 분류(subcat) 정리. 스킨 16종 추가(디저트·겨울 양말 등). 릴리즈 번호(`release`)는 manifest에 없어 그대로 둠. 주소 변화 없음.
+- 피드백: 없음
+- git 밖 변경: 없음
+- DB 변경: 없음
+
 ### 2026-12-16 · #237 · v0.58.7 · bugfix
 보스 전리품 영문 이름이 내부 id("townportal", "antlionhat")로 나가던 것을 게임 이름("The Lazy Deserter", "Turf-Raiser Helm")으로 — 영문 보스 페이지 본문·메타 설명·FAQ, 보스 탭 전리품 카드·검색. 이름표 `src/data/boss-loot-names.ts`를 `scripts/extract-item-names.py`가 ko.po에서 생성(109종)하고, 손으로 적던 `lootNameKo`는 지웠다(한글 이름은 생성값과 109종 전부 같아 화면 변화 없음). 이름표에 없는 전리품이 생기면 `check-rules.mjs`가 빌드를 멈춘다.
 - 피드백: 없음
