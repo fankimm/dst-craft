@@ -1,5 +1,11 @@
 import type { TranslationKey } from "@/lib/i18n";
 
+/**
+ * 콘솔 명령어 — 콘솔 탭과 `/console` 페이지가 같이 쓴다.
+ * 명령과 설명은 게임 `consolecommands.lua`·`components/*.lua`를 읽고 적은 것이다 (#229).
+ * `scripts/check-console-commands.py`가 함수·이벤트·선택값이 게임에 있는지, 함수 본문이 그대로인지 본다.
+ */
+
 // ---------------------------------------------------------------------------
 // Console command category & command types
 // ---------------------------------------------------------------------------
@@ -56,11 +62,15 @@ const seasonOptions: CommandParam["options"] = [
   { value: "summer", labelKo: "여름", labelEn: "Summer" },
 ];
 
-const timeOptions: CommandParam["options"] = [
-  { value: "0", labelKo: "밤 (0)", labelEn: "Night (0)" },
-  { value: "0.25", labelKo: "새벽 (0.25)", labelEn: "Dawn (0.25)" },
-  { value: "0.5", labelKo: "정오 (0.5)", labelEn: "Noon (0.5)" },
-  { value: "0.75", labelKo: "황혼 (0.75)", labelEn: "Dusk (0.75)" },
+const phaseOptions: CommandParam["options"] = [
+  { value: "day", labelKo: "낮", labelEn: "Day" },
+  { value: "dusk", labelKo: "황혼", labelEn: "Dusk" },
+  { value: "night", labelKo: "밤", labelEn: "Night" },
+];
+
+const moonPhaseOptions: CommandParam["options"] = [
+  { value: "full", labelKo: "보름달", labelEn: "Full moon" },
+  { value: "new", labelKo: "달 없는 밤", labelEn: "New moon" },
 ];
 
 export const consoleCommands: Record<CommandCategoryId, ConsoleCommand[]> = {
@@ -98,8 +108,8 @@ export const consoleCommands: Record<CommandCategoryId, ConsoleCommand[]> = {
       nameKo: "슈퍼 갓모드",
       nameEn: "Super God Mode",
       command: "c_supergodmode()",
-      descKo: "무적 + 스탯 무한",
-      descEn: "Invincible + infinite stats",
+      descKo: "무적을 켜고 체력·허기·정신력을 채운 뒤 젖음 제거, 체온 25로. 다시 입력하면 무적 해제",
+      descEn: "Invincible, plus health, hunger and sanity filled, wetness cleared and temperature set to 25. Enter again to turn invincibility off",
       icon: "game-items/armor_ruins_arcane.png",
     },
     {
@@ -107,17 +117,17 @@ export const consoleCommands: Record<CommandCategoryId, ConsoleCommand[]> = {
       nameKo: "갓모드",
       nameEn: "God Mode",
       command: "c_godmode()",
-      descKo: "무적 (피해 0)",
-      descEn: "Invincible (no damage)",
+      descKo: "무적. 다시 입력하면 해제되고, 유령일 때는 부활",
+      descEn: "Invincible. Enter again to turn it off; as a ghost it revives you instead",
       icon: "game-items/armorruins.png",
     },
     {
       id: "revive",
       nameKo: "부활",
       nameEn: "Revive",
-      command: "c_revive()",
-      descKo: "유령 → 부활",
-      descEn: "Ghost → revive",
+      command: 'ThePlayer:PushEvent("respawnfromghost")',
+      descKo: "유령 상태에서 부활",
+      descEn: "Revives you when you are a ghost",
       icon: "game-items/reviver.png",
     },
     {
@@ -133,17 +143,41 @@ export const consoleCommands: Record<CommandCategoryId, ConsoleCommand[]> = {
       nameKo: "무료 제작",
       nameEn: "Free Crafting",
       command: "c_freecrafting()",
-      descKo: "재료 없이 모든 아이템 제작",
-      descEn: "Craft anything without materials",
+      descKo: "재료 없이 모든 아이템 제작. 다시 입력하면 해제",
+      descEn: "Craft anything without materials. Enter again to turn it off",
       icon: "game-items/blueprint.png",
     },
     {
-      id: "reset",
-      nameKo: "캐릭터 리셋",
-      nameEn: "Reset Character",
-      command: "c_reset()",
-      descKo: "캐릭터 선택으로 돌아감",
-      descEn: "Return to character select",
+      id: "settemperature",
+      nameKo: "체온 설정",
+      nameEn: "Set Temperature",
+      command: "c_settemperature({temp})",
+      icon: "game-items/heatrock.png",
+      params: [{ key: "temp", label: "체온", defaultValue: "25" }],
+    },
+    {
+      id: "maintainall",
+      nameKo: "상태 계속 유지",
+      nameEn: "Keep Stats Full",
+      command: "c_maintainall()",
+      descKo: "3초마다 체력·정신력·허기를 채우고 젖음 0, 체온 25로 되돌림",
+      descEn: "Every 3 seconds refills health, sanity and hunger, and resets wetness to 0 and temperature to 25",
+      icon: "game-items/reviver.png",
+    },
+    {
+      id: "cancelmaintaintasks",
+      nameKo: "상태 유지 끄기",
+      nameEn: "Stop Keeping Stats Full",
+      command: "c_cancelmaintaintasks()",
+      icon: "game-items/reviver.png",
+    },
+    {
+      id: "despawn",
+      nameKo: "캐릭터 다시 고르기",
+      nameEn: "Change Character",
+      command: "c_despawn()",
+      descKo: "캐릭터 선택 화면으로 돌아감",
+      descEn: "Return to the character select screen",
       icon: "game-items/townportal.png",
     },
   ],
@@ -180,19 +214,20 @@ export const consoleCommands: Record<CommandCategoryId, ConsoleCommand[]> = {
       ],
     },
     {
-      id: "settime",
-      nameKo: "시간 변경",
-      nameEn: "Set Time",
-      command: "c_settime({time})",
+      id: "setphase",
+      nameKo: "낮·황혼·밤 바꾸기",
+      nameEn: "Set Time of Day",
+      command: 'TheWorld:PushEvent("ms_setphase", "{phase}")',
       icon: "game-items/moondial.png",
-      params: [
-        {
-          key: "time",
-          label: "시간",
-          defaultValue: "0.5",
-          options: timeOptions,
-        },
-      ],
+      params: [{ key: "phase", label: "시간대", defaultValue: "day", options: phaseOptions }],
+    },
+    {
+      id: "setmoonphase",
+      nameKo: "달 모양 바꾸기",
+      nameEn: "Set Moon Phase",
+      command: 'TheWorld:PushEvent("ms_setmoonphase", {moonphase="{moon}", iswaxing=true})',
+      icon: "game-items/moondial.png",
+      params: [{ key: "moon", label: "달", defaultValue: "full", options: moonPhaseOptions }],
     },
     {
       id: "precipitation",
@@ -233,10 +268,21 @@ export const consoleCommands: Record<CommandCategoryId, ConsoleCommand[]> = {
       icon: "game-items/cookbook.png",
     },
     {
+      id: "reset",
+      nameKo: "마지막 저장으로 되돌리기",
+      nameEn: "Reload Last Save",
+      command: "c_reset()",
+      descKo: "마지막 저장 시점으로 월드를 다시 불러옴",
+      descEn: "Reloads the world from the last save",
+      icon: "game-items/pocketwatch_portal.png",
+    },
+    {
       id: "rollback",
       nameKo: "롤백",
       nameEn: "Rollback",
       command: "c_rollback({count})",
+      descKo: "입력한 횟수만큼 이전 저장으로 되돌림",
+      descEn: "Rolls back that many saves",
       icon: "game-items/nightmare_timepiece_warn.png",
       params: [{ key: "count", label: "횟수", defaultValue: "1" }],
     },
@@ -269,8 +315,8 @@ export const consoleCommands: Record<CommandCategoryId, ConsoleCommand[]> = {
       nameKo: "월드 재생성",
       nameEn: "Regenerate World",
       command: "c_regenerateworld()",
-      descKo: "주의: 월드 초기화",
-      descEn: "Warning: resets world",
+      descKo: "주의: 지상·동굴 월드를 모두 지우고 새로 만듦",
+      descEn: "Warning: permanently deletes every world on the server and generates new ones",
       icon: "game-items/moon_altar_idol.png",
     },
   ],
@@ -281,6 +327,8 @@ export const consoleCommands: Record<CommandCategoryId, ConsoleCommand[]> = {
       nameKo: "엔티티로 텔포",
       nameEn: "Teleport to Entity",
       command: 'c_gonext("{prefab}")',
+      descKo: "월드에 있는 해당 개체로 이동. 다시 입력하면 다음 개체로",
+      descEn: "Moves you to one in the world. Enter again to go to the next one",
       icon: "game-items/telestaff.png",
       params: [{ key: "prefab", label: "프리팹 ID", defaultValue: "pigking" }],
     },
@@ -307,18 +355,26 @@ export const consoleCommands: Record<CommandCategoryId, ConsoleCommand[]> = {
       nameKo: "커서 아래 선택",
       nameEn: "Select Under Cursor",
       command: "c_select()",
-      descKo: "콘솔에서 TheInput:GetWorldEntityUnderMouse() 대체",
-      descEn: "Selects entity under mouse",
+      descKo: "커서 아래 개체를 선택. 플레이어를 선택하면 상태 명령이 그 플레이어에게 적용됨",
+      descEn: "Selects the entity under the cursor. If it is a player, the status commands then apply to them",
       icon: "game-items/compass.png",
     },
     {
-      id: "maintainall",
-      nameKo: "전체 내구도 복구",
-      nameEn: "Repair All Items",
-      command: "c_maintainall()",
-      descKo: "인벤토리 전체 내구도 100%",
-      descEn: "Repair all inventory items",
-      icon: "game-items/sewing_kit.png",
+      id: "giveingredients",
+      nameKo: "제작 재료 받기",
+      nameEn: "Get Recipe Ingredients",
+      command: 'c_giveingredients("{prefab}")',
+      descKo: "입력한 아이템의 제작 재료를 인벤토리에 넣음",
+      descEn: "Puts the crafting materials for that item in your inventory",
+      icon: "game-items/blueprint.png",
+      params: [{ key: "prefab", label: "프리팹 ID", defaultValue: "researchlab2" }],
     },
   ],
 };
+
+/** 자리표시자를 채운 명령. 값을 안 주면 기본값 */
+export function resolveCommand(cmd: ConsoleCommand, values: Record<string, string> = {}): string {
+  let result = cmd.command;
+  for (const p of cmd.params ?? []) result = result.replace(`{${p.key}}`, values[p.key] ?? p.defaultValue);
+  return result;
+}

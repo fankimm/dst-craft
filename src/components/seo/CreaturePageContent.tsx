@@ -14,6 +14,7 @@ import { DataSourceNote, fillTemplate as fill } from "./list-schema";
 import { hasGameItemImage } from "./ItemsCatalogContent";
 import { buildRelated, lootRows, RelatedChip } from "./CreaturesCatalogContent";
 import { LootCard, chancePercent } from "./LootCard";
+import { SpawnCodeSection } from "./SpawnCodeSection";
 import { creatureLoot } from "@/data/creature-loot";
 import { itemHref, materialHref } from "@/lib/catalog-slug";
 import {
@@ -317,6 +318,8 @@ export function CreaturePageContent({ slug, lang }: { slug: string; lang: SeoLan
             </div>
           </section>
         )}
+
+        <SpawnCodeSection ids={[c.id]} lang={lang} />
 
         {related.length > 0 && (
           <section>

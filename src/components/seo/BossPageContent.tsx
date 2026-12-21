@@ -10,7 +10,8 @@ import { LootCard, chancePercent } from "./LootCard";
 import { AdSlot } from "@/components/ads/AdSlot";
 import { AdBleed } from "@/components/ads/AdBleed";
 import { bossImageSrc } from "@/lib/asset-path";
-import { bossStatLines, bossStatShort } from "@/lib/boss-stats";
+import { bossPrefabs, bossStatLines, bossStatShort } from "@/lib/boss-stats";
+import { SpawnCodeSection } from "./SpawnCodeSection";
 
 const SITE_URL = "https://www.dstcraft.com";
 
@@ -253,6 +254,12 @@ export function BossPageContent({ slug, lang }: { slug: string; lang: SeoLang })
           </h2>
           <p className="text-sm text-foreground/80 leading-relaxed">{seo.lootDescription}</p>
         </section>
+
+        <SpawnCodeSection
+          ids={bossPrefabs(boss.id).map((p) => p.id)}
+          names={bossPrefabs(boss.id).map((p) => p[lang])}
+          lang={lang}
+        />
 
         <section>
           <h2 className="text-base font-semibold text-foreground mb-3">{L.faq[lang]}</h2>

@@ -207,6 +207,7 @@ AppShell 의 탭 래퍼에는 `data-tab-root="<tabId>"` 가 붙어 있어 탭 �
 - `/browse` — 전체 목록 디렉토리
 - `/cookpot` — 요리솥 랜딩페이지
 - `/farming` — 농사 가이드 (`seo/FarmingContent` — 계절별 조합을 빌드 시 계산해 표로 담는다. 참고표는 탭의 `FarmingGuide`를 그대로 재사용 + 계절별 FAQ + 농사 관련 아이템 링크)
+- `/console` — 콘솔 명령어·소환 코드 (`seo/ConsoleContent`, #229). 명령은 콘솔 탭과 같은 `console-commands.ts`, 소환 코드 목록은 `lib/spawn-code.ts`의 `spawnGroups()`. 아이템·요리·보스·생물 상세에는 `seo/SpawnCodeSection`이 한 줄로 들어간다
 - `/items` — 아이템 도감 (`seo/ItemsCatalogContent` — 스크랩북 `type: "item"` 전부를 스크랩북 분류(subcat)별로. 제작 아이템은 제작법 페이지 링크 카드, 제작 불가 아이템 중 상세 페이지가 있는 것(#159, 아래)은 상세 링크 카드, 나머지는 그 자리에서 `ItemStatsPanel`. 이름·분류명은 `src/data/item-names.ts`(자동 생성). 아이콘은 `ItemSlot`과 같은 40px 상자에 이름을 오른쪽에 둔 파일 내부 `IconBox` — ItemSlot 라벨은 60px에서 잘려 도감 목록엔 안 맞는다. #148, 후속은 #144)
 - `/item/<slug>` (제작 아이템) — `seo/ItemPageContent`. 제작법 아래에 스크랩북 능력치·설명(`ItemStatsPanel`)을 보인다 (#218). 레시피 id와 결과물 id가 다르면 `catalog-slug.ts`의 `scrapbookIdOf`가 이름으로 잇고, 보여 줄 수치가 없으면 섹션을 그리지 않는다(`hasVisibleStats`)
 - `/item/<slug>` (제작 불가 아이템) — `seo/CatalogItemPageContent` (#159). 제작 아이템과 주소를 같이 쓰고 `item/[slug]/page.tsx`가 `resolveCatalogItemSlug`로 갈라 보낸다. 대상은 `src/lib/catalog-slug.ts`가 정한다: 스크랩북 설명이 있고, 제작 아이템과 이름이 겹치지 않고, 도감 안에서 이름이 유일한 것(136개). 구성: 이름·이미지·분류 칩 → `ItemStatsPanel` → 이 아이템을 재료로 쓰는 제작법 → 스크랩북 관련 항목(`buildRelated`·`RelatedChip`, 생물 도감과 공유). 아이템 id로 링크를 걸 땐 `itemHref()`
@@ -273,6 +274,10 @@ DevMenu에서 접근하는 단일 화면 dev 페이지. `BackToHome` 헤더 + �
 - **용도**: 콘솔명(프리팹 ID) 표시 + 클릭 시 클립보드 복사
 - **사용처**: ItemDetail, RecipeDetail(CookingApp), BossDetail(BossesApp)
 - **Props**: `id`, `locale?`
+
+### CopyCommandArea (`src/components/ui/CopyCommandArea.tsx`)
+- **용도**: 안쪽 버튼 클릭을 한 곳에서 받아 콘솔 명령을 복사 (서버 렌더링 페이지에서 버튼 수백 개를 클라이언트 컴포넌트로 만들지 않으려고). `data-copy` 또는 조상의 `data-copy-template`
+- **사용처**: `/console`, `SpawnCodeSection`
 
 ### ViewCount (`src/components/ui/ViewCount.tsx`)
 - **용도**: 조회수 표시 (겨울거인 눈알 아이콘 + 숫자)
