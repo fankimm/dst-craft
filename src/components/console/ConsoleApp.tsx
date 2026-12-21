@@ -13,6 +13,7 @@ import { materials } from "@/data/materials";
 import {
   commandCategories,
   consoleCommands,
+  resolveCommand,
   type ConsoleCommand,
   type CommandCategoryId,
 } from "@/data/console-commands";
@@ -472,15 +473,7 @@ function CommandCard({
     return init;
   });
 
-  const resolvedCommand = useMemo(() => {
-    let result = cmd.command;
-    if (cmd.params) {
-      for (const p of cmd.params) {
-        result = result.replace(`{${p.key}}`, paramValues[p.key] ?? p.defaultValue);
-      }
-    }
-    return result;
-  }, [cmd, paramValues]);
+  const resolvedCommand = useMemo(() => resolveCommand(cmd, paramValues), [cmd, paramValues]);
 
   const name = locale === "ko" ? cmd.nameKo : cmd.nameEn;
   const desc = locale === "ko" ? cmd.descKo : cmd.descEn;

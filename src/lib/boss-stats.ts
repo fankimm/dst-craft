@@ -37,6 +37,11 @@ const BOSS_PARTS: Record<string, { id: string; en: string; ko: string }[]> = {
   ],
 };
 
+/** 보스 페이지가 다루는 개체의 prefab id — 소환 코드용. 이름은 구성원이 여럿일 때만 있다 */
+export function bossPrefabs(bossId: string): { id: string; en: string; ko: string }[] {
+  return BOSS_PARTS[bossId] ?? [{ id: bossScrapbookId(bossId), en: "", ko: "" }];
+}
+
 /** 수치에 붙는 단서. 스크랩북의 천상의 대변자 체력은 tuning.lua의 세 단계(10000+13000+14000) 합이다 */
 const HEALTH_NOTE: Record<string, { en: string; ko: string }> = {
   alterguardian_phase3: { en: "across all three phases", ko: "세 단계 합계" },
@@ -61,7 +66,7 @@ function fmt(v: number | string): string {
 }
 
 export function bossStatLines(bossId: string, lang: "en" | "ko"): BossStatLine[] {
-  const parts = BOSS_PARTS[bossId] ?? [{ id: bossScrapbookId(bossId), en: "", ko: "" }];
+  const parts = bossPrefabs(bossId);
   const lines: BossStatLine[] = [];
   for (const p of parts) {
     const s = scrapbookStats[p.id];

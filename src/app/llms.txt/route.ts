@@ -32,6 +32,7 @@ export function GET() {
     `- Crock Pot ingredients: each ingredient has a page at ${SITE_URL}/ingredient/<name-slug> with its Crock Pot tag values, stats when eaten raw/cooked/dried, and every dish that can be cooked with it`,
     `- [Crock Pot simulator & recipes](${SITE_URL}/cookpot): ingredient rules and stats for every crock pot dish, plus a trainer minigame (random ingredients, time limit, score vs optimal plan)`,
     `- [Farming guide](${SITE_URL}/farming): no-fertilizer crop combinations for each season, nutrients and water for ${FARM_CROPS.length} crops`,
+    `- [Console commands & spawn codes](${SITE_URL}/console): console commands checked against the game's scripts, plus the prefab ID (spawn code) of every item, food, creature and boss`,
     `- [Characters](${SITE_URL}/characters): stats, perks and exclusive items for every survivor`,
     `- [Skill trees](${SITE_URL}/skill-trees): skills and branches for ${CHARACTERS_WITH_SKILLS.length} characters`,
     `- [Quest checklists](${SITE_URL}/quests): step-by-step checklists for multi-stage content`,

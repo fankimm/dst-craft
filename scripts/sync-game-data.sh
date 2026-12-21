@@ -189,6 +189,9 @@ python3 scripts/check-cookpot-ingredients.py
 echo "═══ check-cook-time ═══"
 python3 scripts/check-cook-time.py
 
+echo "═══ check-console-commands ═══"
+python3 scripts/check-console-commands.py
+
 echo
 echo "═══ verify-skill-trees ═══"
 python3 scripts/verify-skill-trees.py || echo "(verify-skill-trees reported divergences — review above)"

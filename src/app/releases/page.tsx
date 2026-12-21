@@ -15,6 +15,30 @@ interface Release {
 
 const releases: Release[] = [
   {
+    version: "0.60.0",
+    date: "2026-12-21",
+    dev: [
+      "feature (#229): /console·/ko/console 정적 페이지(ConsoleContent) — 콘솔 명령 + 스크랩북 prefab 소환 코드 목록. sitemap·llms.txt·SeoFooterLinks·BrowseContent 링크",
+      "src/lib/spawn-code.ts, SpawnCodeSection(아이템·도감 아이템·요리·보스·생물 상세), CopyCommandArea(클릭 위임 복사)",
+      "bugfix: console-commands.ts의 게임에 없는 함수 c_revive·c_settime 교체(respawnfromghost, ms_setphase), c_reset·c_maintainall·c_supergodmode 등 설명 정정, c_despawn·c_settemperature·c_giveingredients·ms_setmoonphase 추가",
+      "scripts/check-console-commands.py — 함수·이벤트·선택값·함수 본문 지문 대조, sync-game-data.sh에 연결",
+    ],
+    changes: {
+      ko: [
+        "콘솔 명령어·소환 코드 페이지를 만들었어요(dstcraft.com/ko/console). 아이템·음식·생물·보스 코드를 누르면 바로 복사돼요.",
+        "아이템·요리·보스·생물 페이지에 소환 코드가 나와요.",
+        "콘솔 탭에서 작동하지 않던 부활·시간 변경 명령을 고쳤고, 실제 동작과 다르던 설명을 바로잡았어요.",
+        "콘솔 탭에 캐릭터 다시 고르기, 체온 설정, 달 모양 바꾸기, 제작 재료 받기를 추가했어요.",
+      ],
+      en: [
+        "New console commands and spawn codes page (dstcraft.com/console). Click any item, food, creature or boss code to copy it.",
+        "Item, food, boss and creature pages now show their spawn code.",
+        "Fixed the Revive and Set Time commands in the Console tab, which did not work, and corrected descriptions that did not match what the commands do.",
+        "Added Change Character, Set Temperature, Set Moon Phase and Get Recipe Ingredients to the Console tab.",
+      ],
+    },
+  },
+  {
     version: "0.59.1",
     date: "2026-12-21",
     dev: [

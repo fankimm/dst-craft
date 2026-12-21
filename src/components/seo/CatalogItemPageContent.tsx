@@ -16,6 +16,7 @@ import { JsonLd } from "./JsonLd";
 import { DataSourceNote, fillTemplate as fill } from "./list-schema";
 import { hasGameItemImage } from "./ItemsCatalogContent";
 import { buildRelated, RelatedChip } from "./CreaturesCatalogContent";
+import { SpawnCodeSection } from "./SpawnCodeSection";
 import { DroppedBySection, dropSourcesOf } from "./DroppedBy";
 
 /**
@@ -130,6 +131,8 @@ export function CatalogItemPageContent({ slug, lang }: { slug: string; lang: Seo
             </div>
           </section>
         )}
+
+        <SpawnCodeSection ids={[item.id]} lang={lang} />
 
         <DroppedBySection sources={dropSources} lang={lang} />
 
