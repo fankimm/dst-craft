@@ -32,6 +32,12 @@
 
 ## 기록
 
+### 2026-12-21 · #241 · v0.59.1 · bugfix
+보스 전리품을 게임 코드와 전부 대조해 정정 — 공유 표 밖에서 함수가 넣는 전리품 누락(개미사자 잡동사니, 고철덩이 늑대돼지 도면, 달 변종 3종의 빙정 형성 유체, 천상의 귀공자 첫 처치, 대게왕 천상의 공물), 개수 오류(악몽화된 늑대돼지, 천상의 대변자 잔해, 그림자 체스 말 단계별), 서리턱상어는 처치가 아니라 물고기 거래로 준다는 조건, 클라우스 보따리·고대의 수호자 상자의 구성과 확률. 재발 방지 검사 `scripts/check-boss-loot.py`를 sync 파이프라인에 추가.
+- 피드백: 없음
+- git 밖 변경: 없음
+- DB 변경: 없음
+
 ### 2026-12-21 · #238 · v0.59.0 · feature
 보스 2종 추가 — 비참해진 독꺼비버섯(`toadstool_dark`)·되살아난 해골(`stalker`, 동굴·지상 두 형태를 한 페이지로). 보스 탭 + `/boss/misery-toadstool`·`/boss/reanimated-skeleton`(ko 포함). 같이 바로잡은 데이터(bugfix 성격 — 되돌릴 때 유지 권장): 독꺼비버섯 전리품(잠주머니 도면은 비참해진 쪽 전용, 버섯 모자 도면 3종 중 1개, 조명 도면 2종 중 1개, 고기·개구리 다리·버섯·포자 누락), 고대의 연료직공의 화석 조각 8개. 보스 이미지는 `scripts/render-boss-image.py`로 게임 파일에서 렌더.
 - 피드백: `1797435160266-jtmixm` — 이전(status=new, 답변 "Thanks for the kind words and the suggestions! Misery Toadstool and the Reanimated Skeleton (the caves/surface forms of the Fuelweaver) aren't on the site yet, so I've added both to the review list. Dragonfly, Klaus and Bee Queen are already in the Bosses tab, and the Quests tab covers the Celestial and Ancient Fuelweaver questlines. For updates, the release notes live at dstcraft.com/releases; a page for game update news is on the review list too.") → 등록(status=new 유지, 업데이트 소식 페이지 #234가 남음) "Misery Toadstool and the Reanimated Skeleton (Caves and surface forms) are now in the Bosses tab as of v0.59.0, with health, damage and full loot. While adding them I also corrected the regular Toadstool's loot list. The Quests tab already covers the Celestial and Ancient Fuelweaver questlines, and Dragonfly, Klaus and Bee Queen are in the Bosses tab. A page for game update news is still on the review list. Thanks for the suggestions!"

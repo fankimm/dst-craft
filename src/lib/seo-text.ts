@@ -238,7 +238,8 @@ export function generateBossSeoText(
     .filter((l, i, arr) => l.chance < 1 && arr.findIndex((x) => x.item === l.item) === i)
     .map((l) => {
       const name = lootNames.find((n) => n.item === l.item)?.nameEn ?? l.item;
-      return `${name} (${Math.round(l.chance * 100)}%)`;
+      const chance = `${Math.round(l.chance * 100)}%`;
+      return l.label ? `${name} (${chance} — ${l.labelEn ?? l.label})` : `${name} (${chance})`;
     });
 
   // Overview
@@ -862,7 +863,8 @@ export function generateBossSeoTextKo(
     .filter((l, i, arr) => l.chance < 1 && arr.findIndex((x) => x.item === l.item) === i)
     .map((l) => {
       const name = lootKoNames.find((n) => n.item === l.item)?.nameKo ?? l.item;
-      return `${name} (${Math.round(l.chance * 100)}%)`;
+      const chance = `${Math.round(l.chance * 100)}%`;
+      return l.label ? `${name} (${chance} — ${l.label})` : `${name} (${chance})`;
     });
 
   // Overview

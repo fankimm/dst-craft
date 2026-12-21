@@ -15,6 +15,29 @@ interface Release {
 
 const releases: Release[] = [
   {
+    version: "0.59.1",
+    date: "2026-12-21",
+    dev: [
+      "scripts/check-boss-loot.py (#241) — bosses.ts 전리품을 prefab의 공유 표·local 목록과 대조하고, 함수가 상황에 따라 넣는 전리품은 코드 조각 지문으로 고정. sync 파이프라인 포함",
+      "bugfix: 보스 11종 전리품을 게임 코드대로 — 개미사자·대게왕·악몽화된 늑대돼지·천상의 대변자·고철덩이 늑대돼지·그림자 체스 말·서리턱상어·달 변종 3종·천상의 귀공자. 초파리 대왕의 열매는 조건 표기. 클라우스 보따리(klaussackloot.lua)·고대의 수호자 상자(minotaur.lua chest_loot)도 정정",
+      "seo-text 보스(en/ko): 확률 드롭 문장에도 조건(label) 표기. iceskaterhat 아이콘 추가, boss-loot-names 재생성(129종)",
+    ],
+    changes: {
+      ko: [
+        "보스 전리품을 전부 게임 코드와 대조해서 틀리거나 빠진 것을 고쳤어요.",
+        "악몽화된 늑대돼지의 악몽 연료·순수한 공포 개수, 그림자 체스 말의 단계별 전리품, 쓰러진 천상의 대변자를 채굴해서 얻는 전리품이 정확해졌어요.",
+        "특정 조건에서만 나오는 전리품(도면, 빙정 형성 유체 등)에 조건을 함께 적었어요.",
+        "클라우스의 전리품 보따리와 고대의 수호자 상자의 구성·확률도 바로잡았어요.",
+      ],
+      en: [
+        "Checked every boss's loot against the game code and fixed what was wrong or missing.",
+        "Corrected Nightmare Werepig fuel amounts, Shadow Piece loot by level, and what you get from mining the Defeated Celestial Champion.",
+        "Loot that only drops under certain conditions (blueprints, Nucleation Fluid and more) now says so.",
+        "Fixed the contents and odds of Klaus's Loot Stash and the Ancient Guardian's chest.",
+      ],
+    },
+  },
+  {
     version: "0.59.0",
     date: "2026-12-21",
     dev: [

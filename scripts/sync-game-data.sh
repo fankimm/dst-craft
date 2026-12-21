@@ -180,6 +180,9 @@ python3 scripts/extract-creature-loot.py
 echo "═══ extract-ocean-fish ═══"
 python3 scripts/extract-ocean-fish.py
 
+echo "═══ check-boss-loot ═══"
+python3 scripts/check-boss-loot.py
+
 echo "═══ check-cookpot-ingredients ═══"
 python3 scripts/check-cookpot-ingredients.py
 

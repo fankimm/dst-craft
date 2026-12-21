@@ -108,6 +108,12 @@ export const bosses: Boss[] = [
       { item: "meat", chance: 1, count: 4 },
       { item: "rocks", chance: 1, count: 2 },
       { item: "rocks", chance: 0.5, count: 2 },
+      // AddRandomLoot 가중치 2·2·2·2·1, numrandomloot = 2 — 1개 이상 나올 확률 1-(7/9)²=40%, 1-(8/9)²=21%
+      { item: "trinket_1", chance: 0.4, label: "잡동사니 2개 (무작위, 겹칠 수 있음)", labelEn: "2 random trinkets (may repeat)" },
+      { item: "trinket_3", chance: 0.4, label: "잡동사니 2개 (무작위, 겹칠 수 있음)", labelEn: "2 random trinkets (may repeat)" },
+      { item: "trinket_8", chance: 0.4, label: "잡동사니 2개 (무작위, 겹칠 수 있음)", labelEn: "2 random trinkets (may repeat)" },
+      { item: "trinket_9", chance: 0.4, label: "잡동사니 2개 (무작위, 겹칠 수 있음)", labelEn: "2 random trinkets (may repeat)" },
+      { item: "antliontrinket", chance: 0.21, label: "잡동사니 2개 (무작위, 겹칠 수 있음)", labelEn: "2 random trinkets (may repeat)" },
     ],
   },
   {
@@ -187,8 +193,10 @@ export const bosses: Boss[] = [
           items: [
             { item: "amulet", chance: 0.5 },
             { item: "goldnugget", chance: 1 },
-            { item: "charcoal", chance: 1, count: 2 },
-            { item: "charcoal", chance: 0.5 },
+            // FillItems: 묶음이 3~4개가 될 때까지 숯 — 부적이 나오면 숯이 하나 줄어든다
+            { item: "charcoal", chance: 1 },
+            { item: "charcoal", chance: 0.75 },
+            { item: "charcoal", chance: 0.25 },
           ],
         },
         {
@@ -196,19 +204,21 @@ export const bosses: Boss[] = [
           items: [
             { item: "krampus_sack", chance: 0.1 },
             { item: "goldnugget", chance: 1 },
-            { item: "charcoal", chance: 1, count: 2 },
-            { item: "charcoal", chance: 0.5 },
+            { item: "charcoal", chance: 1 },
+            { item: "charcoal", chance: 0.95 },
+            { item: "charcoal", chance: 0.45 },
           ],
         },
         {
           label: "번들 4", labelEn: "Bundle 4",
           items: [
-            // giant_loot1: pick 1 from 5
+            // giant_loot1: pick 1 from 6
             { item: "deerclops_eyeball", chance: 1, pool: "giant1" },
             { item: "dragon_scales", chance: 1, pool: "giant1" },
             { item: "hivehat", chance: 1, pool: "giant1" },
             { item: "shroom_skin", chance: 1, pool: "giant1" },
-            { item: "mandrake", chance: 1, pool: "giant1" },
+            { item: "armor_rocky", chance: 1, pool: "giant1" },
+            { item: "bat_bosscorpsehat", chance: 1, pool: "giant1" },
             // giant_loot2: 50% chance, pick 1 from 9
             { item: "dragonflyfurnace_blueprint", chance: 1, pool: "giant2", poolChance: 0.5, blueprint: true },
             { item: "red_mushroomhat_blueprint", chance: 1, pool: "giant2", blueprint: true },
@@ -219,16 +229,15 @@ export const bosses: Boss[] = [
             { item: "townportal_blueprint", chance: 1, pool: "giant2", blueprint: true },
             { item: "bundlewrap_blueprint", chance: 1, pool: "giant2", blueprint: true },
             { item: "trident_blueprint", chance: 1, pool: "giant2", blueprint: true },
-            // giant_loot3: pick 2 from 9
+            // giant_loot3: pick 2 from 8
             { item: "bearger_fur", chance: 1, pool: "giant3", poolCount: 2 },
             { item: "royal_jelly", chance: 1, pool: "giant3" },
-            { item: "goose_feather", chance: 1, pool: "giant3" },
+            { item: "goose_feather", chance: 1, count: 5, pool: "giant3" },
             { item: "lavae_egg", chance: 1, pool: "giant3" },
             { item: "spiderhat", chance: 1, pool: "giant3" },
             { item: "steelwool", chance: 1, pool: "giant3" },
             { item: "townportaltalisman", chance: 1, pool: "giant3" },
             { item: "malbatross_beak", chance: 1, pool: "giant3" },
-            { item: "tallbirdegg", chance: 1, pool: "giant3" },
           ],
         },
       ],
@@ -354,6 +363,8 @@ export const bosses: Boss[] = [
       { item: "singingshell_octave5", chance: 1, count: 3 },
       { item: "singingshell_octave5", chance: 0.5 },
       { item: "singingshell_octave5", chance: 0.25 },
+      // SGcrabking deathtimeline — gemcount.pearl >= 1
+      { item: "moon_altar_crown", chance: 1, label: "진주의 진주를 끼우고 처치하면 추가", labelEn: "Extra if Pearl's Pearl was socketed" },
     ],
   },
   {
@@ -364,14 +375,14 @@ export const bosses: Boss[] = [
     image: "daywalker.png",
     loot: [
       { item: "horrorfuel", chance: 1, count: 4 },
-      { item: "horrorfuel", chance: 0.5, count: 2 },
-      { item: "nightmarefuel", chance: 1, count: 4 },
-      { item: "nightmarefuel", chance: 0.5, count: 2 },
+      { item: "horrorfuel", chance: 0.5 },
+      { item: "nightmarefuel", chance: 0.5 },
       { item: "armordreadstone_blueprint", chance: 1, blueprint: true },
       { item: "dreadstonehat_blueprint", chance: 1, blueprint: true },
       { item: "wall_dreadstone_item_blueprint", chance: 1, blueprint: true },
-      { item: "support_pillar_dreadstone_scaffold_blueprint", chance: 1, blueprint: true },
       { item: "chesspiece_daywalker_sketch", chance: 1 },
+      // LootSetupFn(daywalker.lua) — 갇혀 있던 기둥이 모두 없어져 "prison" 위치를 잊었을 때
+      { item: "support_pillar_dreadstone_scaffold_blueprint", chance: 1, blueprint: true, label: "금 간 기둥이 모두 없어진 뒤 처치하면 추가", labelEn: "Extra if its Cracked Pillars are all gone" },
     ],
   },
   {
@@ -404,29 +415,30 @@ export const bosses: Boss[] = [
     stashLoot: {
       label: "크고 화려한 상자",
       labelEn: "Large Ornate Chest",
-      note: "처치 후 출현하는 상자에서 획득",
-      noteEn: "Spawns after defeating the Ancient Guardian",
+      note: "처치 후 출현하는 상자에서 획득. 고대의 열쇠는 그 월드에서 아직 얻은 적이 없을 때만 들어 있고, 나머지 9종은 그중 7~9종만 나온다. 개수는 평균값",
+      noteEn: "Spawns after defeating the Ancient Guardian. The Ancient Key is only inside if it has not been found in that world yet; 7–9 of the other 9 entries appear. Amounts are averages",
       icon: "treasurechest_ancient.png",
       items: [
         // Always guaranteed (placed first, outside random selection)
         { item: "atrium_key", chance: 1 },
+        // chest_loot 9종에서 PickSome(7~9) — 종류마다 들어 있을 확률 평균 8/9 = 89%
         // Pool: thulecite equipment (pick 1 from 3)
-        { item: "armorruins", chance: 1, pool: "thulecite_equip" },
+        { item: "armorruins", chance: 1, pool: "thulecite_equip", poolChance: 0.89 },
         { item: "ruinshat", chance: 1, pool: "thulecite_equip" },
         { item: "ruins_bat", chance: 1, pool: "thulecite_equip" },
         // Pool: staves (pick 1 from 2)
-        { item: "orangestaff", chance: 1, pool: "staff" },
+        { item: "orangestaff", chance: 1, pool: "staff", poolChance: 0.89 },
         { item: "yellowstaff", chance: 1, pool: "staff" },
         // Pool: amulets (pick 1 from 2)
-        { item: "orangeamulet", chance: 1, pool: "amulet" },
+        { item: "orangeamulet", chance: 1, pool: "amulet", poolChance: 0.89 },
         { item: "yellowamulet", chance: 1, pool: "amulet" },
         // Gems & materials (each is its own slot)
-        { item: "yellowgem", chance: 1, count: 3 },
-        { item: "orangegem", chance: 1, count: 3 },
-        { item: "greengem", chance: 1, count: 2 },
-        { item: "thulecite", chance: 1, count: 11 },
-        { item: "thulecite_pieces", chance: 1, count: 24 },
-        { item: "gears", chance: 1, count: 4 },
+        { item: "yellowgem", chance: 0.89, count: 3 },
+        { item: "orangegem", chance: 0.89, count: 3 },
+        { item: "greengem", chance: 0.89, count: 2 },
+        { item: "thulecite", chance: 0.89, count: 11 },
+        { item: "thulecite_pieces", chance: 0.89, count: 24 },
+        { item: "gears", chance: 0.89, count: 4 },
       ],
     },
   },
@@ -494,17 +506,23 @@ export const bosses: Boss[] = [
     categories: ["story", "raid"],
     image: "alterguardian_phase3.png",
     loot: [
-      { item: "alterguardianhat", chance: 1 },
       { item: "alterguardianhatshard", chance: 1 },
       { item: "chesspiece_guardianphase3_sketch", chance: 1 },
-      { item: "moonglass", chance: 1, count: 13 },
-      { item: "moonglass", chance: 0.66, count: 8 },
+      { item: "moonglass", chance: 1, count: 9 },
+      { item: "moonglass", chance: 0.66, count: 5 },
       { item: "moonglass", chance: 0.33, count: 5 },
       { item: "moonglass_charged", chance: 1, count: 6 },
       { item: "moonglass_charged", chance: 0.66, count: 3 },
       { item: "moonglass_charged", chance: 0.33, count: 3 },
       { item: "moonrocknugget", chance: 1, count: 4 },
       { item: "moonrocknugget", chance: 0.66, count: 2 },
+      // alterguardian_phase3dead.lua — 남은 잔해를 캐면 나오는 표
+      { item: "alterguardianhat", chance: 1, label: "쓰러진 천상의 대변자를 채굴하면", labelEn: "From mining the Defeated Celestial Champion" },
+      { item: "moonglass", chance: 1, count: 4, label: "쓰러진 천상의 대변자를 채굴하면", labelEn: "From mining the Defeated Celestial Champion" },
+      { item: "moonglass", chance: 0.66, count: 3, label: "쓰러진 천상의 대변자를 채굴하면", labelEn: "From mining the Defeated Celestial Champion" },
+      { item: "moonglass", chance: 0.33, count: 3, label: "쓰러진 천상의 대변자를 채굴하면", labelEn: "From mining the Defeated Celestial Champion" },
+      { item: "moonrocknugget", chance: 1, count: 4, label: "쓰러진 천상의 대변자를 채굴하면", labelEn: "From mining the Defeated Celestial Champion" },
+      { item: "moonrocknugget", chance: 0.66, count: 4, label: "쓰러진 천상의 대변자를 채굴하면", labelEn: "From mining the Defeated Celestial Champion" },
     ],
   },
   {
@@ -519,6 +537,12 @@ export const bosses: Boss[] = [
       { item: "scrap_monoclehat", chance: 1 },
       { item: "gears", chance: 0.5 },
       { item: "chesspiece_daywalker2_sketch", chance: 1 },
+      // lootsetfn(daywalker2.lua) — GetLunarRiftsEnabled 이면 WAGPUNK_ITEMS 도면 중 1개(근처 플레이어가 못 배운 것 우선), 아니면 자동 수리-0 1개
+      { item: "wagpunkbits_kit", chance: 1, label: "달 균열이 열리기 전", labelEn: "Before lunar rifts are active" },
+      { item: "wagpunkhat_blueprint", chance: 0.25, blueprint: true, label: "달 균열이 열린 월드: 4종 중 1개", labelEn: "If lunar rifts are active: one of four" },
+      { item: "armorwagpunk_blueprint", chance: 0.25, blueprint: true, label: "달 균열이 열린 월드: 4종 중 1개", labelEn: "If lunar rifts are active: one of four" },
+      { item: "chestupgrade_stacksize_blueprint", chance: 0.25, blueprint: true, label: "달 균열이 열린 월드: 4종 중 1개", labelEn: "If lunar rifts are active: one of four" },
+      { item: "wagpunkbits_kit_blueprint", chance: 0.25, blueprint: true, label: "달 균열이 열린 월드: 4종 중 1개", labelEn: "If lunar rifts are active: one of four" },
     ],
   },
   {
@@ -528,10 +552,15 @@ export const bosses: Boss[] = [
     categories: ["raid"],
     image: ["shadow_rook.png", "shadow_knight.png", "shadow_bishop.png"],
     loot: [
-      { item: "shadowheart", chance: 1 },
+      // shadowchesspieces.lua — 공유 표(모든 단계) + lootsetfn 의 단계별 추가. 다른 말이 쓰러질 때마다 한 단계씩 오른다
       { item: "nightmarefuel", chance: 1 },
-      { item: "armor_sanity", chance: 1 },
-      { item: "nightsword", chance: 1 },
+      { item: "nightmarefuel", chance: 0.5 },
+      { item: "nightmarefuel", chance: 1, count: 2, label: "2단계 이상이면 추가", labelEn: "Extra at level 2 or higher" },
+      { item: "nightmarefuel", chance: 0.5, label: "2단계 이상이면 추가", labelEn: "Extra at level 2 or higher" },
+      { item: "shadowheart", chance: 1, label: "3단계면 추가", labelEn: "Extra at level 3" },
+      { item: "armor_sanity", chance: 1, label: "3단계면 추가", labelEn: "Extra at level 3" },
+      { item: "nightsword", chance: 1, label: "3단계면 추가", labelEn: "Extra at level 3" },
+      { item: "nightmarefuel", chance: 1, label: "3단계면 추가", labelEn: "Extra at level 3" },
     ],
   },
   {
@@ -541,8 +570,11 @@ export const bosses: Boss[] = [
     categories: ["ocean", "raid"],
     image: "sharkboi.png",
     loot: [
-      { item: "bootleg", chance: 1 },
-      { item: "chesspiece_sharkboi_sketch", chance: 1 },
+      // sharkboi.lua — 죽을 때 떨어뜨리는 표가 없다(lootdropper 주석 처리). 이기면 물고기를 받는 상인이 된다: OnGivenItem·GiveReward
+      { item: "bootleg", chance: 1, label: "이긴 뒤 무게 150 이상 바닷물고기를 줄 때마다 (5번까지)", labelEn: "Per ocean fish of weight 150+ given after you win (up to 5)" },
+      { item: "bootleg", chance: 1, count: 2, label: "그 물고기가 무거운 개체(상위 20%)면", labelEn: "If that fish is a heavy one (top 20% of its weight range)" },
+      { item: "chesspiece_sharkboi_sketch", chance: 1, label: "그 물고기가 무거운 개체(상위 20%)면", labelEn: "If that fish is a heavy one (top 20% of its weight range)" },
+      { item: "iceskaterhat", chance: 1, label: "5번을 다 받은 뒤 무거운 물고기를 하나 더 주면", labelEn: "For one more heavy fish after all 5 trades" },
     ],
   },
   {
@@ -585,6 +617,8 @@ export const bosses: Boss[] = [
       { item: "moonglass", chance: 0.25 },
       { item: "spoiled_food", chance: 1, count: 2 },
       { item: "spoiled_food", chance: 0.5 },
+      // LootSetupFn_mutated — IsWagbossDefeated() 일 때 COOLANT_LOOT
+      { item: "coolant", chance: 1, label: "천상의 귀공자를 처치한 월드면 추가", labelEn: "Extra once the Celestial Scion has been defeated in the world" },
     ],
   },
   {
@@ -595,7 +629,8 @@ export const bosses: Boss[] = [
     image: "lordfruitfly.png",
     loot: [
       { item: "plantmeat", chance: 1 },
-      { item: "fruitflyfruit", chance: 1 },
+      // LordLootSetupFunction — 친절한 초파리가 이미 있으면 대신 무작위 작물 씨앗(확정 4 + 25% 4)
+      { item: "fruitflyfruit", chance: 1, label: "친절한 초파리가 없을 때 (있으면 작물 씨앗 4개 이상)", labelEn: "If no Friendly Fruit Fly exists (otherwise 4 or more crop seeds)" },
     ],
   },
   {
@@ -612,6 +647,8 @@ export const bosses: Boss[] = [
       { item: "ice", chance: 1 },
       { item: "ice", chance: 0.75 },
       { item: "chesspiece_deerclops_mutated_sketch", chance: 1 },
+      // LootSetupFn_mutated — IsWagbossDefeated() 일 때 COOLANT_LOOT
+      { item: "coolant", chance: 1, label: "천상의 귀공자를 처치한 월드면 추가", labelEn: "Extra once the Celestial Scion has been defeated in the world" },
     ],
   },
   {
@@ -626,6 +663,8 @@ export const bosses: Boss[] = [
       { item: "purebrilliance", chance: 1 },
       { item: "purebrilliance", chance: 0.75 },
       { item: "chesspiece_bearger_mutated_sketch", chance: 1 },
+      // LootSetupFn_mutated — IsWagbossDefeated() 일 때 COOLANT_LOOT
+      { item: "coolant", chance: 1, label: "천상의 귀공자를 처치한 월드면 추가", labelEn: "Extra once the Celestial Scion has been defeated in the world" },
     ],
   },
   {
@@ -662,6 +701,9 @@ export const bosses: Boss[] = [
       { item: "gears", chance: 1 },
       { item: "gears", chance: 0.5 },
       { item: "chesspiece_wagboss_lunar_sketch", chance: 1 },
+      // WAGSTAFF_LOOT — SGalterguardian_phase4_lunarrift 의 death: IsWagbossDefeated() 가 아니고 투기장 안일 때
+      { item: "wagstaff_item_1", chance: 1, label: "투기장에서 월드 첫 처치면 추가", labelEn: "Extra for the world's first defeat, in the arena" },
+      { item: "wagstaff_item_2", chance: 1, label: "투기장에서 월드 첫 처치면 추가", labelEn: "Extra for the world's first defeat, in the arena" },
     ],
   },
   {
