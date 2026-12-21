@@ -23,6 +23,14 @@ export const L = {
     ko: "텃밭 타일 하나 안에서 양분이 서로 상쇄되는 작물 조합을 게임 데이터에서 계절별로 계산했습니다.",
   },
   openFarming: { en: "Open the farming tab", ko: "농사 탭 열기" },
+  // WX-78 circuits (/wx78-circuits, #230)
+  wx78Circuits: { en: "WX-78 Circuits", ko: "WX-78 회로 전체" },
+  wx78CircuitsIntro: {
+    en: "All of WX-78's circuits by board, with slots, effects, what to scan and what they cost to craft.",
+    ko: "굶지마 투게더 WX-78의 회로를 회로판별로 모았습니다. 소켓 수와 효과, 스캔할 대상, 제작 재료를 볼 수 있습니다.",
+  },
+  openCircuitBoard: { en: "Open the skill tree and circuit board", ko: "스킬트리·회로판 열기" },
+  wx78CircuitsAll: { en: "All WX-78 circuits →", ko: "WX-78 회로 전체 보기 →" },
   // Console commands (/console, #229)
   consoleGuide: { en: "Console Commands & Spawn Codes", ko: "콘솔 명령어·소환 코드" },
   consolePageHeading: {
