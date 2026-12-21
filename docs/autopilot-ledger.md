@@ -32,6 +32,12 @@
 
 ## 기록
 
+### 2026-12-22 · #230 · v0.61.0 · feature
+WX-78 회로 전체 페이지 `/wx78-circuits`·`/ko/wx78-circuits` 추가(사이트맵·홈 링크·둘러보기·llms.txt, 회로 아이템·WX-78 캐릭터·스킬트리 페이지에서 링크). 같이 바로잡은 것(bugfix 성격 — 되돌릴 때 유지 권장): 회로판·현황 탭이 게임 문구 변경을 못 따라가 영어에서 배우지 않은 스킬 효과가 켜진 것으로 나오고 방어력·둔화 저항이 합산되지 않던 것, 스캔 대상 영문 이름 오류와 누락(장수돌가재·Bell Hum Bug), 발열 회로 한국어 오역, WX-78·위커바텀·웨스·우끼끼 기본 스탯. 회로 정의는 `scripts/extract-wx78-circuits.py`가 생성, 캐릭터 스탯은 `scripts/check-character-stats.py`가 대조(둘 다 sync 파이프라인). 무기·방어구 비교는 #242, 캐릭터 특성 문구 대조는 #243으로 분리.
+- 피드백: 없음
+- git 밖 변경: 없음
+- DB 변경: 없음
+
 ### 2026-12-21 · #229 · v0.60.0 · feature
 콘솔 명령어·소환 코드 페이지 `/console`·`/ko/console` 추가(사이트맵·홈 링크·둘러보기·llms.txt 연결), 아이템·요리·보스·생물 상세에 소환 코드 한 줄. 같이 바로잡은 것(bugfix 성격 — 되돌릴 때 유지 권장): 콘솔 탭의 게임에 없는 명령 `c_revive()`·`c_settime()` 교체, `c_reset`·`c_maintainall`·`c_supergodmode` 등 실제 동작과 다르던 설명, 대조 검사 `scripts/check-console-commands.py`(sync 파이프라인).
 - 피드백: 없음

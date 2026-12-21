@@ -15,6 +15,30 @@ interface Release {
 
 const releases: Release[] = [
   {
+    version: "0.61.0",
+    date: "2026-12-22",
+    dev: [
+      "feature (#230): /wx78-circuits·/ko/wx78-circuits 정적 페이지(Wx78CircuitsContent). sitemap·llms.txt·SeoFooterLinks·BrowseContent·회로 아이템·WX-78 캐릭터/스킬트리 페이지에서 링크",
+      "scripts/extract-wx78-circuits.py → src/data/wx78-circuit-defs.ts 생성(회로판·소켓·이름·스캔 대상·tuning). wx78-circuits.ts의 손 데이터(스캔 이름, 안 쓰던 caps/buffs) 제거",
+      "bugfix: 스크랩북 스킬 문단 정규식이 현재 게임 문구와 안 맞던 것 — lib/wx78-circuit-text.ts로 공통화(Wx78CircuitBoard·Wx78StatusPanel)",
+      "bugfix: characters.ts 기본 스탯(WX-78·위커바텀·웨스·우끼끼), 재발 방지 scripts/check-character-stats.py. 발열 회로 ko 오역 보정(convert-scrapbook KO_TRANSLATION_FIXES)",
+    ],
+    changes: {
+      ko: [
+        "WX-78 회로 전체 페이지를 만들었어요(dstcraft.com/ko/wx78-circuits). 회로 23종의 소켓 수, 효과, 스킬 강화, 스캔 대상, 재료를 한 번에 볼 수 있어요.",
+        "WX-78 현황 탭에서 방어력·둔화 저항 같은 스킬 효과가 합산되지 않던 문제를 고쳤어요.",
+        "회로 스캔 대상에 장수돌가재와 겨울 축제의 새 생물을 추가했어요.",
+        "WX-78, 위커바텀, 웨스, 우끼끼의 기본 체력·허기·정신력을 현재 게임 수치로 바로잡았어요.",
+      ],
+      en: [
+        "New WX-78 circuits page (dstcraft.com/wx78-circuits): slots, effects, skill boosts, scan targets and recipes for all 23 circuits.",
+        "The WX-78 circuit board and Status tab no longer show Circuits Tinkering effects as active before you learn the skill, and now add up armor and slow resistance.",
+        "Corrected the English names of circuit scan targets (Skittersquid, Nurse Spider, Terrorclaw and others) and added Rock Master and Bell Hum Bug.",
+        "Corrected base Health, Hunger and Sanity for WX-78, Wickerbottom, Wes and Wonkey.",
+      ],
+    },
+  },
+  {
     version: "0.60.0",
     date: "2026-12-21",
     dev: [

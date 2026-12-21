@@ -27,7 +27,8 @@ export function extractVitalKo(text: string): { kind: VitalKind; perModule: numb
   if (m) return { kind: VITAL_FROM_KO_LABEL[m[1]], perModule: parseInt(m[2], 10), rest: m[3].trim() };
   m = text.match(/^(.+),\s*최대 (체력|정신력|허기)(?:이|가) (\d+) 증가한다\.?\s*$/);
   if (m) {
-    const rest = m[1].trim();
+    // 뒤 절을 떼어 냈으니 "…회복하며"를 끝맺는 말로
+    const rest = m[1].trim().replace(/하며$/, "한다");
     return { kind: VITAL_FROM_KO_LABEL[m[2]], perModule: parseInt(m[3], 10), rest: rest.endsWith(".") ? rest : `${rest}.` };
   }
   return null;

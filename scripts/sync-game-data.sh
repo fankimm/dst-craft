@@ -165,6 +165,12 @@ python3 scripts/extract-books.py
 echo "═══ extract-item-names ═══"
 python3 scripts/extract-item-names.py
 
+echo "═══ extract-wx78-circuits ═══"
+python3 scripts/extract-wx78-circuits.py
+
+echo "═══ check-character-stats ═══"
+python3 scripts/check-character-stats.py
+
 echo "═══ check-craft-item-names ═══"
 python3 scripts/check-craft-item-names.py
 
