@@ -131,6 +131,15 @@ export function SeoFooterLinks({ lang = "en" }: { lang?: "en" | "ko" }) {
           <p>{FARM_CROPS.map((c) => c.name[lang]).join(", ")}</p>
         </section>
 
+        {/* Console */}
+        <section>
+          <h3 className="font-medium text-foreground/60 mb-1">
+            <Link href={`${P}/console`} className="hover:underline">
+              {T("Console Commands & Spawn Codes", "콘솔 명령어·소환 코드")}
+            </Link>
+          </h3>
+        </section>
+
         {/* Bosses */}
         <section>
           <h3 className="font-medium text-foreground/60 mb-1">

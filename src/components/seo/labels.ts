@@ -23,6 +23,21 @@ export const L = {
     ko: "텃밭 타일 하나 안에서 양분이 서로 상쇄되는 작물 조합을 게임 데이터에서 계절별로 계산했습니다.",
   },
   openFarming: { en: "Open the farming tab", ko: "농사 탭 열기" },
+  // Console commands (/console, #229)
+  consoleGuide: { en: "Console Commands & Spawn Codes", ko: "콘솔 명령어·소환 코드" },
+  consolePageHeading: {
+    en: "DST Console Commands\nand Spawn Codes",
+    ko: "굶지마 투게더 콘솔 명령어\n아이템·보스 소환 코드",
+  },
+  consoleIntro: {
+    en: "Don't Starve Together console commands checked against the game's own scripts, plus the prefab ID of every item, food, creature and boss.",
+    ko: "게임 스크립트와 대조한 굶지마 투게더 콘솔 명령어와 아이템·음식·생물·보스의 소환 코드(프리팹 ID) 모음입니다.",
+  },
+  openConsole: { en: "Open the command builder", ko: "명령어 만들기 열기" },
+  spawnCode: { en: "Spawn Code", ko: "소환 코드" },
+  spawnCodeGive: { en: "Enter this in the console to put one in your inventory.", ko: "콘솔에 입력하면 인벤토리에 하나 들어옵니다." },
+  spawnCodeSpawn: { en: "Enter this in the console to spawn one at the cursor.", ko: "콘솔에 입력하면 커서 위치에 하나 나타납니다." },
+  spawnCodeAll: { en: "All console commands →", ko: "콘솔 명령어 전체 보기 →" },
   // Creature catalog (/creatures, #149)
   creatureCatalog: { en: "Creature Catalog", ko: "생물 도감" },
   creatureCatalogHeading: { en: "DST Creature Catalog", ko: "굶지마 투게더 생물 도감" },

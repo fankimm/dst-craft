@@ -9,6 +9,7 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import { L, type SeoLang } from "./labels";
 import { JsonLd } from "./JsonLd";
+import { SpawnCodeSection } from "./SpawnCodeSection";
 import { AdSlot } from "@/components/ads/AdSlot";
 import { AdBleed } from "@/components/ads/AdBleed";
 
@@ -313,6 +314,8 @@ export function FoodPageContent({ slug, lang }: { slug: string; lang: SeoLang })
             <span className="text-sm font-medium">{stationLabel}</span>
           </div>
         </section>
+
+        <SpawnCodeSection ids={[recipe.id]} lang={lang} />
 
         <section>
           <h2 className="text-base font-semibold text-foreground mb-3">{L.faq[lang]}</h2>

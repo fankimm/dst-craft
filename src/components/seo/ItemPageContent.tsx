@@ -20,6 +20,8 @@ import { L, type SeoLang } from "./labels";
 import { JsonLd } from "./JsonLd";
 import { AdSlot } from "@/components/ads/AdSlot";
 import { AdBleed } from "@/components/ads/AdBleed";
+import { SpawnCodeSection } from "./SpawnCodeSection";
+import { spawnIdOf } from "@/lib/spawn-code";
 import { DroppedBySection, dropSourcesOf } from "./DroppedBy";
 import { celestialOrbItems, celestialOrbName, stationEvents, stationNames } from "@/data/station-names";
 import { tradeStationOf } from "@/data/trade-stations";
@@ -412,6 +414,8 @@ export function ItemPageContent({ slug, lang }: { slug: string; lang: SeoLang })
             </div>
           </section>
         )}
+
+        <SpawnCodeSection ids={[spawnIdOf(item.id)]} lang={lang} />
 
         <DroppedBySection sources={dropSourcesOf(materialIdsOf(item.id), lang, routePrefix)} lang={lang} />
 
