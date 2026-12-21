@@ -8,15 +8,14 @@ import {
   WX78_CIRCUITS_BY_ID,
   getMaxSlots,
   getUsedSlotsByType,
-  SCAN_PREFAB_KO,
-  SCAN_PREFAB_EN,
   TYPE_COLORS,
   TYPE_LABEL,
   typeLabel,
   type CircuitModule,
   type CircuitType,
 } from "@/data/wx78-circuits";
-import { scrapbookStats } from "@/data/scrapbook-stats";
+import { scanTargetNames } from "@/data/wx78-circuit-defs";
+import { circuitParagraphs } from "@/lib/wx78-circuit-text";
 import type { Locale } from "@/lib/i18n";
 import type { CircuitCounts } from "@/hooks/use-wx78-circuits";
 import { useTabSync } from "@/hooks/use-tab-sync";
@@ -436,9 +435,7 @@ function CircuitDetail({
           </div>
           <div className="flex flex-wrap gap-1">
             {m.scanFrom.map((p) => {
-              const label = locale === "ko"
-                ? SCAN_PREFAB_KO[p] ?? p
-                : SCAN_PREFAB_EN[p] ?? p;
+              const label = scanTargetNames[p][locale === "ko" ? 1 : 0];
               return (
                 <span key={p} className="text-[11px] px-1.5 py-0.5 rounded bg-surface/70 text-muted-foreground">
                   {label}
@@ -502,32 +499,7 @@ function CircuitDetail({
 }
 
 // ── Scrapbook effects ──────────────────────────────────────────
-// Parses in-game scrapbook text and renders as structured rows:
-// - Skips first paragraph (board compatibility + scan info — already shown)
-// - Strips "소켓 N개 필요. " / "Requires N socket(s) and " prefix
-// - Detects skill-conditional paragraphs and dims them when skill is unlearned
-const KO_SKILL_RE = /^(알파|베타|감마) 회로 제조 (I{1,2})/;
-const EN_SKILL_RE = /^(Alpha|Beta|Gamma) Circuit Tinkering (I{1,2})/;
-// heat 모듈처럼 "소켓 3개 필요. 소켓 3개 필요." 중복 박힌 인게임 텍스트 → +로 1번 이상 strip
-const KO_SOCKET_RE = /^(?:소켓 \d+개 필요\.\s*)+/;
-// Klei scrapbook은 "Requires N sockets and ", "Requires N sockets, ", "Requires N sockets." 세 형태를 섞어 씀.
-const EN_SOCKET_RE = /^(?:Requires \d+ sockets?(?:\s+and\s+|,\s*|\.\s*))+/i;
-
-function detectSkillId(para: string, locale: Locale): { skillId: string; label: string } | null {
-  const re = locale === "ko" ? KO_SKILL_RE : EN_SKILL_RE;
-  const m = para.match(re);
-  if (!m) return null;
-  const groupKo = m[1];
-  const level = m[2] === "II" ? 2 : 1;
-  const groupKey =
-    groupKo === "알파" || groupKo === "Alpha" ? "alpha" :
-    groupKo === "베타" || groupKo === "Beta" ? "beta" : "gamma";
-  return {
-    skillId: `wx78_circuitry_${groupKey}buffs_${level}`,
-    label: m[0],
-  };
-}
-
+// 인게임 스크랩북 문구를 문단별 카드로 — 스킬이 필요한 문단은 배우기 전엔 흐리게
 export function ScrapbookEffects({
   moduleId,
   locale,
@@ -537,47 +509,33 @@ export function ScrapbookEffects({
   locale: Locale;
   activatedSkills: Set<string>;
 }) {
-  const sb = scrapbookStats[moduleId];
-  const text = sb && (locale === "ko" ? sb.specialinfo_ko : sb.specialinfo_en);
-  if (!text) return null;
-
-  const paragraphs = text.split(/\n\n+/).slice(1); // skip first (compatibility + scan)
+  const paragraphs = circuitParagraphs(moduleId, locale);
   if (paragraphs.length === 0) return null;
-
-  const stripSocket = (s: string) =>
-    s.replace(locale === "ko" ? KO_SOCKET_RE : EN_SOCKET_RE, "");
 
   return (
     <div className="mt-3 space-y-1.5">
       <div className="text-[10px] font-bold text-muted-foreground uppercase tracking-wider mb-1">
         {locale === "ko" ? "효과" : "Effects"}
       </div>
-      {paragraphs.map((para, i) => {
-        const skill = detectSkillId(para, locale);
+      {paragraphs.map(({ index, body, skill }) => {
         if (skill) {
-          const learned = activatedSkills.has(skill.skillId);
-          const bodyKo = para.replace(/^.+?의 효과로\s*/, "");
-          const bodyEn = para.replace(EN_SKILL_RE, "").replace(/^\s+/, "");
-          const body = locale === "ko" ? bodyKo : bodyEn;
           return (
             <EffectCard
-              key={i}
+              key={index}
               text={body}
               skillLabel={skill.label}
-              learned={learned}
+              learned={activatedSkills.has(skill.id)}
               locale={locale}
             />
           );
         }
-        const cleaned = stripSocket(para).trim();
-        if (!cleaned) return null;
         // vital(최대 체/허/정) 부분 추출 — Status 패널과 동일 로직 (ko/en 양쪽).
         // compound(rest 있음)인 경우만 vital 부분 제거 → ko/en detail 패널 컨텐츠 대칭.
         // standalone(vital이 유일한 효과, 예: maxhealth, maxsanity)은 원본 유지 — detail 패널은
         // 단일 모듈 spec 조회용이라 vital 정보가 사라지면 안 됨.
-        const ex = extractVital(cleaned, locale);
-        const text = ex && ex.rest ? ex.rest : cleaned;
-        return <EffectCard key={i} text={text} locale={locale} />;
+        const ex = extractVital(body, locale);
+        const text = ex && ex.rest ? ex.rest : body;
+        return <EffectCard key={index} text={text} locale={locale} />;
       })}
     </div>
   );

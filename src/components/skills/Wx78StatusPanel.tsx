@@ -11,7 +11,7 @@ import {
   type CircuitType,
   type CircuitModule,
 } from "@/data/wx78-circuits";
-import { scrapbookStats } from "@/data/scrapbook-stats";
+import { circuitParagraphs } from "@/lib/wx78-circuit-text";
 import { skillTranslations } from "@/data/skill-trees/translations";
 import type { Locale } from "@/lib/i18n";
 import { extractVital } from "./wx78-vital-extract";
@@ -31,14 +31,6 @@ interface Props {
   activatedSkills: Set<string>;
   counts: CircuitCounts;
 }
-
-// ── Paragraph parsing (mirrors Wx78CircuitBoard.ScrapbookEffects) ──
-const KO_SKILL_RE = /^(알파|베타|감마) 회로 제조 (I{1,2})/;
-const EN_SKILL_RE = /^(Alpha|Beta|Gamma) Circuit Tinkering (I{1,2})/;
-// heat 모듈처럼 인게임 텍스트에 "소켓 N개 필요. 소켓 N개 필요." 중복 박혀있는 케이스 → +로 1번 이상 strip
-const KO_SOCKET_RE = /^(?:소켓 \d+개 필요\.\s*)+/;
-// Klei scrapbook은 "Requires N sockets and ", "Requires N sockets, ", "Requires N sockets." 세 형태를 섞어 씀.
-const EN_SOCKET_RE = /^(?:Requires \d+ sockets?(?:\s+and\s+|,\s*|\.\s*))+/i;
 
 // 모듈 본문 중 인게임 텍스트가 count로 분기되는 케이스를 현재 장착수 기준 단일 표현으로.
 // (인게임 표기 그대로 유지 + 현재 상태에 맞는 한 문장만 노출 — 사용자 피드백 #940)
@@ -75,7 +67,7 @@ function fireResistPct(counts: CircuitCounts, hasBetaT1: boolean): number {
 function isFireResistRow(row: EffectRow): boolean {
   if (!row.skillId) return false;
   if (/^화염 피해 저항 \d+%/.test(row.text)) return true;
-  if (/^Fire damage resistance \+\d+%/i.test(row.text)) return true;
+  if (/^boosts this circuit to provide \d+% fire damage resistance/i.test(row.text)) return true;
   return false;
 }
 
@@ -116,26 +108,10 @@ function dedupeRowsByText(rows: EffectRow[]): EffectRow[] {
   return Array.from(seen.values());
 }
 
-function detectSkillId(para: string, locale: Locale): { skillId: string; label: string } | null {
-  const re = locale === "ko" ? KO_SKILL_RE : EN_SKILL_RE;
-  const m = para.match(re);
-  if (!m) return null;
-  const groupKo = m[1];
-  const level = m[2] === "II" ? 2 : 1;
-  const groupKey =
-    groupKo === "알파" || groupKo === "Alpha" ? "alpha" :
-    groupKo === "베타" || groupKo === "Beta" ? "beta" : "gamma";
-  return {
-    skillId: `wx78_circuitry_${groupKey}buffs_${level}`,
-    label: m[0],
-  };
-}
-
 interface EffectRow {
   // unique key (moduleId + paragraph index)
   key: string;
   text: string;          // paragraph text (cleaned)
-  rawText: string;       // full original paragraph (for DetailPanel)
   module: CircuitModule;
   count: number;         // module count
   skillId?: string;      // skill that activates this paragraph (only for buff)
@@ -153,43 +129,14 @@ function buildEffectRows(
       if (!count) continue;
       const m = WX78_CIRCUITS_BY_ID[id];
       if (!m || m.type !== type) continue;
-      const sb = scrapbookStats[id];
-      const text = sb && (locale === "ko" ? sb.specialinfo_ko : sb.specialinfo_en);
-      if (!text) continue;
-      const paras = text.split(/\n\n+/).slice(1); // skip first (compatibility)
-      paras.forEach((para, i) => {
-        const skill = detectSkillId(para, locale);
-        if (skill) {
-          if (!activatedSkills.has(skill.skillId)) return; // not learned → skip
-          // Body without skill prefix
-          let body = locale === "ko"
-            ? para.replace(/^.+?의 효과로\s*/, "")
-            : para.replace(EN_SKILL_RE, "").replace(/^\s+/, "");
-          body = simplifyConditionalBody(body, id, count, locale);
-          rows.push({
-            key: `${id}:${i}`,
-            text: body,
-            rawText: para,
-            module: m,
-            count,
-            skillId: skill.skillId,
-            skillLabel: skill.label,
-          });
-        } else {
-          // Default paragraph — strip socket prefix
-          let cleaned = (locale === "ko" ? para.replace(KO_SOCKET_RE, "") : para.replace(EN_SOCKET_RE, "")).trim();
-          if (!cleaned) return;
-          cleaned = stripCountedStatsFromBody(cleaned, id, locale);
-          if (!cleaned) return;
-          rows.push({
-            key: `${id}:${i}`,
-            text: cleaned,
-            rawText: para,
-            module: m,
-            count,
-          });
-        }
-      });
+      for (const { index, body, skill } of circuitParagraphs(id, locale)) {
+        if (skill && !activatedSkills.has(skill.id)) continue; // not learned → skip
+        const text = skill
+          ? simplifyConditionalBody(body, id, count, locale)
+          : stripCountedStatsFromBody(body, id, locale);
+        if (!text) continue;
+        rows.push({ key: `${id}:${index}`, text, module: m, count, skillId: skill?.id, skillLabel: skill?.label });
+      }
     }
   }
   return rows;
@@ -222,7 +169,7 @@ function aggregateVitalRows(
 // movespeed + movespeed2 chip 수를 합쳐서 인덱스 lookup. 각 모듈 본문은 lookup table을
 // 그대로 박아둔 텍스트("1개 장착 시 25%, 2개 40%, ...")라 사용자에겐 혼란 → 현재 장착 수에
 // 해당하는 단일 값으로 압축 표시.
-const MOVESPEED_CHIPBOOSTS = [0, 0.25, 0.4, 0.5];
+const { MOVESPEED_CHIPBOOSTS } = WX78_TUNING;
 
 function totalMoveSpeedChips(counts: CircuitCounts): number {
   let chips = 0;
@@ -262,7 +209,7 @@ function isMoveSpeedRow(row: EffectRow): boolean {
 function extractArmorBuffPct(text: string): number | null {
   const ko = text.match(/^방어력이 (\d+(?:\.\d+)?)% 증가한다\.?\s*$/);
   if (ko) return parseFloat(ko[1]);
-  const en = text.match(/^Increases armor by (\d+(?:\.\d+)?)%\.?\s*$/);
+  const en = text.match(/^boosts this circuit to provide (\d+(?:\.\d+)?)% armor\.?\s*$/i);
   if (en) return parseFloat(en[1]);
   return null;
 }
@@ -304,7 +251,7 @@ function slowReductionPct(chips: number, hasTinkeringII: boolean): number {
 function isSlowBuffRow(row: EffectRow): boolean {
   if (!row.skillId) return false;
   if (/^둔화 효과를 \d+% 적게 받는다/.test(row.text)) return true;
-  if (/^Reduces slowness effects by \d+%/i.test(row.text)) return true;
+  if (/^boosts this circuit to reduce slowness effects by \d+%/i.test(row.text)) return true;
   return false;
 }
 
@@ -1029,14 +976,7 @@ function Detail({
       if (!count) continue;
       const m = WX78_CIRCUITS_BY_ID[id];
       if (!m) continue;
-      for (const buff of m.buffs ?? []) {
-        if (buff.skill !== selected.skillId) continue;
-        for (const s of buff.stats ?? []) {
-          if (s.kind === "armorPct") {
-            contributors.push({ module: m, count, pct: s.value * 100 * count });
-          }
-        }
-      }
+      if (m.armorPct) contributors.push({ module: m, count, pct: m.armorPct * 100 * count });
     }
     const formatPct = (n: number) => Number.isInteger(n) ? n.toString() : n.toFixed(1).replace(/\.0$/, "");
     return (

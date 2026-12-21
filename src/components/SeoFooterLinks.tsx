@@ -140,6 +140,15 @@ export function SeoFooterLinks({ lang = "en" }: { lang?: "en" | "ko" }) {
           </h3>
         </section>
 
+        {/* WX-78 circuits */}
+        <section>
+          <h3 className="font-medium text-foreground/60 mb-1">
+            <Link href={`${P}/wx78-circuits`} className="hover:underline">
+              {T("WX-78 Circuits — Effects & What to Scan", "WX-78 회로 전체 — 효과와 스캔 대상")}
+            </Link>
+          </h3>
+        </section>
+
         {/* Bosses */}
         <section>
           <h3 className="font-medium text-foreground/60 mb-1">

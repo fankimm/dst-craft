@@ -147,6 +147,8 @@ def parse_specialinfo_en(path: Path) -> dict:
 # key: SPECIALINFO key, value: list of (find_pattern, replacement) 튜플
 KO_TRANSLATION_FIXES: dict[str, list[tuple[str, str]]] = {
     # 연산 회로(WX78MODULE_MAXSANITY1) "+100" 오역 보정은 한글모드가 2026-11 갱신에서 고쳐 제거 (#168)
+    # 원문 "increases drying rate by 10%" — heat_activate 가 올리는 건 moisture 의 건조 속도다 (#230)
+    "WX78MODULE_HEAT": [("생물이 죽는 속도가 10% 증가한다", "몸이 마르는 속도가 10% 증가한다")],
 }
 
 

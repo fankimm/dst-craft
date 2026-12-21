@@ -248,6 +248,14 @@ export function SkillTreePageContent({ slug, lang }: { slug: string; lang: SeoLa
           </section>
         ))}
 
+        {char.id === "wx-78" && (
+          <p className="text-sm">
+            <Link href={`${routePrefix}/wx78-circuits`} className="underline underline-offset-2 hover:text-foreground">
+              {L.wx78CircuitsAll[lang]}
+            </Link>
+          </p>
+        )}
+
         <FaqSection title={L.faq[lang]} faq={seo.faq} />
 
         <section>

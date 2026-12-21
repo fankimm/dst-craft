@@ -415,6 +415,14 @@ export function ItemPageContent({ slug, lang }: { slug: string; lang: SeoLang })
           </section>
         )}
 
+        {item.id.startsWith("wx78module_") && (
+          <p className="text-sm">
+            <Link href={`${routePrefix}/wx78-circuits`} className="underline underline-offset-2 hover:text-foreground">
+              {L.wx78CircuitsAll[lang]}
+            </Link>
+          </p>
+        )}
+
         <SpawnCodeSection ids={[spawnIdOf(item.id)]} lang={lang} />
 
         <DroppedBySection sources={dropSourcesOf(materialIdsOf(item.id), lang, routePrefix)} lang={lang} />

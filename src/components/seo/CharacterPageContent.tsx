@@ -270,6 +270,14 @@ export function CharacterPageContent({ slug, lang }: { slug: string; lang: SeoLa
           </div>
         </section>
 
+        {char.id === "wx-78" && (
+          <p className="text-sm">
+            <Link href={`${routePrefix}/wx78-circuits`} className="underline underline-offset-2 hover:text-foreground">
+              {L.wx78CircuitsAll[lang]}
+            </Link>
+          </p>
+        )}
+
         {hasSkillTree && (
           <section className="rounded-xl border border-primary/20 bg-primary/5 p-5 text-center space-y-2">
             <p className="text-sm font-medium text-foreground">
