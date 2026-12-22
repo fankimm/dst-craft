@@ -42,6 +42,8 @@ export function BrowseContent({ lang }: { lang: SeoLang }) {
       { name: L.cookpotSimulator[lang], path: `${routePrefix}/cookpot` },
       { name: L.farmingGuide[lang], path: `${routePrefix}/farming` },
       { name: L.consoleGuide[lang], path: `${routePrefix}/console` },
+      { name: L.weaponsCompare[lang], path: `${routePrefix}/weapons` },
+      { name: L.armorCompare[lang], path: `${routePrefix}/armor` },
       { name: L.wx78Circuits[lang], path: `${routePrefix}/wx78-circuits` },
       { name: L.charactersTitle[lang], path: `${routePrefix}/characters` },
       { name: L.skillTreesTitle[lang], path: `${routePrefix}/skill-trees` },
@@ -262,6 +264,24 @@ export function BrowseContent({ lang }: { lang: SeoLang }) {
             </Link>
           </h2>
           <p className="text-sm text-muted-foreground mt-2">{L.consoleIntro[lang]}</p>
+        </section>
+
+        <section>
+          <h2 className="text-lg font-semibold">
+            <Link href={`${routePrefix}/weapons`} className="hover:underline">
+              {L.weaponsCompare[lang]}
+            </Link>
+          </h2>
+          <p className="text-sm text-muted-foreground mt-2">{L.weaponsCompareIntro[lang]}</p>
+        </section>
+
+        <section>
+          <h2 className="text-lg font-semibold">
+            <Link href={`${routePrefix}/armor`} className="hover:underline">
+              {L.armorCompare[lang]}
+            </Link>
+          </h2>
+          <p className="text-sm text-muted-foreground mt-2">{L.armorCompareIntro[lang]}</p>
         </section>
 
         <section>

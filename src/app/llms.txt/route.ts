@@ -33,6 +33,8 @@ export function GET() {
     `- [Crock Pot simulator & recipes](${SITE_URL}/cookpot): ingredient rules and stats for every crock pot dish, plus a trainer minigame (random ingredients, time limit, score vs optimal plan)`,
     `- [Farming guide](${SITE_URL}/farming): no-fertilizer crop combinations for each season, nutrients and water for ${FARM_CROPS.length} crops`,
     `- [Console commands & spawn codes](${SITE_URL}/console): console commands checked against the game's scripts, plus the prefab ID (spawn code) of every item, food, creature and boss`,
+    `- [Weapon damage comparison](${SITE_URL}/weapons): damage, planar damage and durability of every weapon, slingshot ammo and damaging tool, highest first`,
+    `- [Armor comparison](${SITE_URL}/armor): absorption, durability and planar defense of every body armor, helmet and shield`,
     `- [WX-78 circuits](${SITE_URL}/wx78-circuits): every WX-78 circuit by board with slots, effects, skill boosts, scan targets and recipe`,
     `- [Characters](${SITE_URL}/characters): stats, perks and exclusive items for every survivor`,
     `- [Skill trees](${SITE_URL}/skill-trees): skills and branches for ${CHARACTERS_WITH_SKILLS.length} characters`,

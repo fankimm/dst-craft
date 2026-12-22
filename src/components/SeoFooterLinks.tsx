@@ -140,6 +140,19 @@ export function SeoFooterLinks({ lang = "en" }: { lang?: "en" | "ko" }) {
           </h3>
         </section>
 
+        {/* Gear comparison */}
+        <section>
+          <h3 className="font-medium text-foreground/60 mb-1">
+            <Link href={`${P}/weapons`} className="hover:underline">
+              {T("Weapon Damage Comparison", "무기 공격력 비교")}
+            </Link>
+            {" · "}
+            <Link href={`${P}/armor`} className="hover:underline">
+              {T("Armor Comparison", "방어구 비교")}
+            </Link>
+          </h3>
+        </section>
+
         {/* WX-78 circuits */}
         <section>
           <h3 className="font-medium text-foreground/60 mb-1">

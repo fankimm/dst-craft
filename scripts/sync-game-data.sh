@@ -168,6 +168,9 @@ python3 scripts/extract-item-names.py
 echo "═══ extract-wx78-circuits ═══"
 python3 scripts/extract-wx78-circuits.py
 
+echo "═══ check-gear-rules ═══"
+python3 scripts/check-gear-rules.py
+
 echo "═══ check-character-stats ═══"
 python3 scripts/check-character-stats.py
 
