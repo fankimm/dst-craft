@@ -31,6 +31,19 @@ export const L = {
   },
   openCircuitBoard: { en: "Open the skill tree and circuit board", ko: "스킬트리·회로판 열기" },
   wx78CircuitsAll: { en: "All WX-78 circuits →", ko: "WX-78 회로 전체 보기 →" },
+  // Gear comparison (/weapons, /armor, #242)
+  weaponsCompare: { en: "Weapon Damage Comparison", ko: "무기 공격력 비교" },
+  weaponsCompareIntro: {
+    en: "Damage, planar damage and durability of every Don't Starve Together weapon side by side, from the in-game Scrapbook.",
+    ko: "굶지마 투게더 무기의 공격력, 차원 공격력, 내구도를 한 표에서 비교합니다. 수치는 인게임 스크랩북 기준입니다.",
+  },
+  weaponsCompareAll: { en: "Compare all weapons →", ko: "무기 공격력 비교 →" },
+  armorCompare: { en: "Armor Comparison", ko: "방어구 비교" },
+  armorCompareIntro: {
+    en: "Damage absorption, durability and planar defense of every Don't Starve Together armor and helmet, from the in-game Scrapbook.",
+    ko: "굶지마 투게더 갑옷과 투구의 방어율, 내구도, 차원 방어를 한 표에서 비교합니다. 수치는 인게임 스크랩북 기준입니다.",
+  },
+  armorCompareAll: { en: "Compare all armor →", ko: "방어구 비교 →" },
   // Console commands (/console, #229)
   consoleGuide: { en: "Console Commands & Spawn Codes", ko: "콘솔 명령어·소환 코드" },
   consolePageHeading: {

@@ -70,7 +70,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
   ];
 
-  const staticPaths = ["/browse", "/items", "/creatures", "/cookpot", "/farming", "/console", "/wx78-circuits", "/characters", "/quests", "/skill-trees"];
+  const staticPaths = ["/browse", "/items", "/creatures", "/cookpot", "/farming", "/console", "/weapons", "/armor", "/wx78-circuits", "/characters", "/quests", "/skill-trees"];
   const staticRoutes: MetadataRoute.Sitemap = staticPaths.flatMap((p) => [
     {
       url: `${SITE_URL}${p}`,

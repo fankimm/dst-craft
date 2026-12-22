@@ -15,6 +15,28 @@ interface Release {
 
 const releases: Release[] = [
   {
+    version: "0.63.0",
+    date: "2026-12-23",
+    dev: [
+      "feature (#242): /weapons·/armor(+/ko) 비교표 — lib/gear-compare.ts(대상·정렬), seo/GearCompareContent. sitemap·llms.txt·SeoFooterLinks·BrowseContent·제작 아이템 상세에서 링크",
+      "bugfix: convert-scrapbook이 범위로 적힌 planardamage(\"10-22\", \"5-27\")를 버리던 것 — planardamage_max 추가, 모르는 형식이면 멈춤. ItemStatsPanel에 표시",
+      "scripts/check-gear-rules.py — 비교표에 손으로 적은 규칙(전기 배수, 방어율 비중첩, 차원 피해, 부위, 제작 불가)을 게임 소스와 대조. sync 파이프라인 포함",
+      "lib/weapon-conditions.ts로 조건부 최대 피해 문구 공통화. 게임 아이콘 3종 추가(여왕의 횃불, 호박 폭탄, Chiming Armor)",
+    ],
+    changes: {
+      ko: [
+        "무기 공격력 비교표(dstcraft.com/ko/weapons)와 방어구 비교표(dstcraft.com/ko/armor)를 만들었어요. 공격력·차원 공격력·내구도, 방어율·차원 방어를 높은 순서로 볼 수 있어요.",
+        "무기·방어구 아이템 페이지에서 비교표로 바로 이동할 수 있어요.",
+        "그림자 분쇄도끼와 까매랑에 빠져 있던 차원 공격력을 표시해요.",
+      ],
+      en: [
+        "New weapon damage chart (dstcraft.com/weapons) and armor chart (dstcraft.com/armor): damage, planar damage, absorption, durability and planar defense, highest first.",
+        "Weapon and armor item pages now link to the charts.",
+        "The Shadow Maul and Gloomerang now show their planar damage, which was missing.",
+      ],
+    },
+  },
+  {
     version: "0.62.0",
     date: "2026-12-22",
     dev: [
