@@ -97,8 +97,8 @@ const SECTIONS: Record<GearKind, Section[]> = {
 };
 
 const nameOf = (id: string, lang: SeoLang) => itemNames[id][lang === "ko" ? 1 : 0];
-/** 소수 첫째 자리까지. 42.5·81.6 은 그대로, 68.0 은 68 */
-const num = (n: number) => String(Math.round(n * 10) / 10);
+/** 소수 둘째 자리까지, 끝의 0은 뗀다. toFixed 가 28.9 × 1.5 = 43.349…를 43.35로 맞춘다 */
+const num = (n: number) => String(Number((n + 1e-9).toFixed(2)));
 const pct = (n: number) => `${Math.round(n * 100)}%`;
 const listNames = (gear: Gear[], lang: SeoLang) => {
   const names = gear.map((g) => nameOf(g.id, lang));
@@ -144,7 +144,7 @@ function DamageCell({ gear, lang }: { gear: Gear; lang: SeoLang }) {
   const base = s.weapondamage ?? 0;
   const electric = ELECTRIC_MULT[id];
   const planar = (n: number, max?: number) => `+${num(n)}${max ? `~${num(max)}` : ""} ${T.planar[lang]}`;
-  const sub = "block text-[11px] font-normal leading-snug text-muted-foreground";
+  const sub = "block whitespace-nowrap text-[11px] font-normal leading-snug text-muted-foreground";
   const cond = WEAPON_CONDITION_LABELS[id]?.[lang];
   return (
     <>
@@ -209,7 +209,7 @@ function GearTable({ section, kind, lang, routePrefix }: { section: Section; kin
                     <>
                       {pct(g.stats.absorb_percent!)}
                       {g.stats.armor_planardefense != null && (
-                        <span className="block text-[11px] font-normal leading-snug text-muted-foreground">
+                        <span className="block whitespace-nowrap text-[11px] font-normal leading-snug text-muted-foreground">
                           {T.planarDef[lang]} {g.stats.armor_planardefense}
                         </span>
                       )}
@@ -256,20 +256,20 @@ function weaponFaq(lang: SeoLang): FaqEntry[] {
     {
       question: ko ? "차원 공격력은 일반 공격력과 무엇이 다른가요?" : "How is planar damage different from regular damage?",
       answer: ko
-        ? `차원 존재는 일반 피해를 크게 줄여 받지만 차원 피해는 그대로 받습니다. 예를 들어 공격력 ${num(sword)}짜리 공격은 차원 존재에게 약 ${num(resisted)}만 들어갑니다. 차원 피해는 대상의 차원 방어로만 줄어듭니다.`
-        : `Planar entities resist regular damage but not planar damage. A ${num(sword)}-damage hit, for example, only deals about ${num(resisted)} to a planar entity. Planar damage is reduced only by the target's planar defense.`,
+        ? `차원 존재는 일반 피해를 크게 줄여 받지만 차원 피해는 그대로 받습니다. 예를 들어 공격력 ${num(sword)}짜리 공격은 차원 존재에게 약 ${Math.round(resisted)}만 들어갑니다. 차원 피해는 대상의 차원 방어로만 줄어듭니다.`
+        : `Planar entities resist regular damage but not planar damage. A ${num(sword)}-damage hit, for example, only deals about ${Math.round(resisted)} to a planar entity. Planar damage is reduced only by the target's planar defense.`,
     },
     {
       question: ko ? "전기 무기는 피해를 얼마나 더 주나요?" : "How much extra damage do electric weapons deal?",
       answer: ko
-        ? `${star}의 기본 공격력은 ${num(starDmg)}이지만 전기 공격이라 ${dry}배인 ${num(starDmg * dry)}가 들어가고, 완전히 젖은 적에게는 ${wet}배인 ${num(starDmg * wet)}가 들어갑니다. 전기에 면역인 적에게는 배수가 붙지 않습니다.`
+        ? `${star}의 기본 공격력은 ${num(starDmg)}이지만 전기 공격이라 ${dry}배인 ${num(starDmg * dry)}의 피해를 주고, 완전히 젖은 적에게는 ${wet}배인 ${num(starDmg * wet)}의 피해를 줍니다. 전기에 면역인 적에게는 배수가 붙지 않습니다.`
         : `The ${star} has ${num(starDmg)} base damage, but electric hits are multiplied by ${dry} for ${num(starDmg * dry)}, or by ${wet} for ${num(starDmg * wet)} against a fully wet target. Targets immune to electricity take the base damage.`,
     },
     {
       question: ko ? `${pp(nameOf("hambat", lang), "은", "는")} 상하면 약해지나요?` : `Does the ${nameOf("hambat", lang)} get weaker as it spoils?`,
       answer: ko
         ? `네. 신선할 때 ${num(hamDmg)}에서 시작해 상할수록 절반인 ${num(hamDmg / 2)}까지 줄어듭니다. ${num(ham.stats.perishable! / DAY)}일이 지나면 완전히 상합니다.`
-        : `Yes. It starts at ${num(hamDmg)} when fresh and drops to half, about ${num(hamDmg / 2)}, as it spoils over ${num(ham.stats.perishable! / DAY)} days.`,
+        : `Yes. It starts at ${num(hamDmg)} when fresh and drops to half, ${num(hamDmg / 2)}, as it spoils over ${num(ham.stats.perishable! / DAY)} days.`,
     },
   ];
 }
@@ -406,12 +406,12 @@ export function buildGearCompareMetadata(kind: GearKind, lang: SeoLang) {
   const text = {
     weapons: {
       en: [
-        `DST Weapon Damage Chart — All ${n} Weapons Compared`,
-        `Compare the damage, planar damage and durability of ${n} weapons in Don't Starve Together: melee, ranged, slingshot ammo and tools, sorted by damage per hit.`,
+        `DST Weapon Damage Chart — ${n} Weapons & Tools Compared`,
+        `Compare the damage, planar damage and durability of ${n} weapons and tools in Don't Starve Together: melee, ranged, slingshot ammo and tools, sorted by damage per hit.`,
       ],
       ko: [
-        `굶지마 투게더 무기 공격력 비교표 — ${n}종 순위`,
-        `굶지마 투게더 무기 ${n}종의 공격력, 차원 공격력, 내구도를 높은 순서로 비교합니다. 근접 무기, 원거리 무기, 새총 탄약, 도구를 모두 담았습니다.`,
+        `굶지마 투게더 무기 공격력 비교표 — 무기·도구 ${n}종 순위`,
+        `굶지마 투게더 무기와 도구 ${n}종의 공격력, 차원 공격력, 내구도를 높은 순서로 비교합니다. 근접 무기, 원거리 무기, 새총 탄약, 도구를 모두 담았습니다.`,
       ],
     },
     armor: {
