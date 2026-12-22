@@ -79,7 +79,7 @@ export function CharactersListContent({ lang }: { lang: SeoLang }) {
                   {L[diffKey[char.difficulty]][lang]}
                 </span>
                 <div className="flex gap-2 text-[10px] text-muted-foreground">
-                  <span>❤️ {char.health}</span>
+                  <span>{char.healthIsAge ? `⏳ 20~${20 + char.health}` : `❤️ ${char.health}`}</span>
                   <span>🍖 {char.hunger}</span>
                   <span>🧠 {char.sanity}</span>
                 </div>

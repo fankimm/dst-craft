@@ -15,6 +15,27 @@ interface Release {
 
 const releases: Release[] = [
   {
+    version: "0.61.1",
+    date: "2026-12-22",
+    dev: [
+      "bugfix (#243): characters.ts의 perks·perksKo를 프리팹·tuning.lua와 대조해 정정, motto·mottoKo를 strings.lua·ko.po의 CHARACTER_QUOTES로 교체",
+      "완다 healthIsAge(나이 20~80), characterStatsText로 스탯 문장 공통화. 전용 아이템 수가 표시 상한 12로 나가던 것 정정",
+      "scripts/check-character-stats.py가 별명·좌우명·특성 근거 수치·시작 아이템까지 대조",
+    ],
+    changes: {
+      ko: [
+        "캐릭터 페이지의 특성 설명을 게임과 대조해 바로잡았어요. 맥스웰의 시작 아이템, 웨스·워톡스·위노나·웜우드·우끼끼의 특성 등이 실제와 달랐어요.",
+        "캐릭터 대사를 게임 캐릭터 선택 화면의 문구로 바꿨어요.",
+        "완다는 체력 대신 나이(20~80세)로 표시하고, 캐릭터별 전용 아이템 개수를 바르게 보여줘요.",
+      ],
+      en: [
+        "Corrected character perks against the game, including Maxwell's starting items and traits for Wes, Wortox, Winona, Wormwood and Wonkey.",
+        "Character quotes now match the in-game character select screen.",
+        "Wanda now shows Age (20 to 80) instead of Health, and exclusive item counts are correct.",
+      ],
+    },
+  },
+  {
     version: "0.61.0",
     date: "2026-12-22",
     dev: [
