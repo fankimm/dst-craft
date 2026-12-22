@@ -5,10 +5,12 @@ import { ko } from "@/data/locales/ko";
 import { generateFoodSeoText, generateFoodSeoTextKo } from "@/lib/seo-text";
 import { canonicalForFood, resolveFoodSlug } from "@/lib/slug";
 import { ingredientHref } from "@/lib/ingredient-slug";
+import { nextOf } from "@/lib/next-of";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { L, type SeoLang } from "./labels";
 import { JsonLd } from "./JsonLd";
+import { Breadcrumb } from "./Breadcrumb";
 import { SpawnCodeSection } from "./SpawnCodeSection";
 import { AdSlot } from "@/components/ads/AdSlot";
 import { AdBleed } from "@/components/ads/AdBleed";
@@ -57,9 +59,19 @@ export function FoodPageContent({ slug, lang }: { slug: string; lang: SeoLang })
     ? generateFoodSeoTextKo(recipe, nameKo, ingredientKoNames)
     : generateFoodSeoText(recipe, ingredientNames);
 
-  const relatedRecipes = cookingRecipes
-    .filter((r) => r.foodType === recipe.foodType && r.id !== recipe.id)
+  // 게임의 요리 카드(cardIngredients)에 같은 재료가 있는 요리 — 겹치는 재료가 많은 순 (#228)
+  const cardIds = new Set(recipe.cardIngredients?.map(([cardId]) => cardId));
+  const sharedCount = (r: (typeof cookingRecipes)[number]) =>
+    r.cardIngredients?.filter(([cardId]) => cardIds.has(cardId)).length ?? 0;
+  const sameIngredientRecipes = nextOf(cookingRecipes, recipe, cookingRecipes.length)
+    .filter((r) => sharedCount(r) > 0)
+    .sort((a, b) => sharedCount(b) - sharedCount(a))
     .slice(0, 4);
+  const relatedRecipes = nextOf(
+    cookingRecipes.filter((r) => r.foodType === recipe.foodType && !sameIngredientRecipes.includes(r)),
+    recipe,
+    4,
+  );
 
   const ingredientList = recipe.cardIngredients
     ? recipe.cardIngredients.map(([id, qty]) => {
@@ -144,6 +156,11 @@ export function FoodPageContent({ slug, lang }: { slug: string; lang: SeoLang })
           </Link>
           <span className="text-xs text-muted-foreground">{L.cookingGuide[lang]}</span>
         </div>
+        <Breadcrumb lang={lang} trail={[
+            { name: L.browseAll[lang], path: `${routePrefix}/browse` },
+            { name: L.crockPotRecipes[lang], path: `${routePrefix}/browse#recipes` },
+            { name: displayName },
+          ]} />
       </header>
 
       <main className="max-w-2xl mx-auto px-4 py-8 space-y-8">
@@ -331,40 +348,12 @@ export function FoodPageContent({ slug, lang }: { slug: string; lang: SeoLang })
           </div>
         </section>
 
-        {relatedRecipes.length > 0 && (
-          <section>
-            <h2 className="text-xs font-semibold text-muted-foreground uppercase tracking-wide mb-3">
-              {L.relatedRecipes[lang]} {L[foodTypeKey[recipe.foodType]]?.[lang] ?? ""} {L.recipesSuffix[lang]}
-            </h2>
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-              {relatedRecipes.map((r) => {
-                const rNameKo = ko.foods?.[r.id]?.name;
-                const rDisplayName = lang === "ko" ? (rNameKo ?? r.name) : r.name;
-                const rSubtitle = lang === "ko" ? r.name : null;
-                return (
-                  <Link
-                    key={r.id}
-                    href={`${routePrefix}/food/${canonicalForFood(r.id)}`}
-                    className="flex flex-col items-center gap-2 rounded-lg border border-border bg-surface px-3 py-3 hover:border-ring transition-colors text-center"
-                  >
-                    <img
-                      src={`/images/game-items/${r.id}.png`}
-                      alt={rDisplayName}
-                      className="size-10 object-contain"
-                      loading="lazy"
-                    />
-                    <div className="min-w-0">
-                      <p className="text-xs font-medium text-foreground truncate">{rDisplayName}</p>
-                      {rSubtitle && (
-                        <p className="text-[10px] text-muted-foreground truncate">{rSubtitle}</p>
-                      )}
-                    </div>
-                  </Link>
-                );
-              })}
-            </div>
-          </section>
-        )}
+        <RecipeGrid title={L.sameIngredientRecipes[lang]} recipes={sameIngredientRecipes} lang={lang} />
+        <RecipeGrid
+          title={`${L.relatedRecipes[lang]} ${L[foodTypeKey[recipe.foodType]]?.[lang] ?? ""} ${L.recipesSuffix[lang]}`}
+          recipes={relatedRecipes}
+          lang={lang}
+        />
 
         <section className="rounded-xl border border-border bg-surface p-5 text-center space-y-2">
           <p className="text-sm font-medium text-foreground">{L.findMoreCookpot[lang]}</p>
@@ -451,4 +440,43 @@ export function buildFoodMetadata(slug: string, lang: SeoLang) {
       images: [{ url: `${SITE_URL}/images/game-items/${recipe.id}.png` }],
     },
   };
+}
+
+function RecipeGrid({ title, recipes, lang }: { title: string; recipes: typeof cookingRecipes; lang: SeoLang }) {
+  if (recipes.length === 0) return null;
+  const routePrefix = lang === "ko" ? "/ko" : "";
+  return (
+    <section>
+      <h2 className="text-xs font-semibold text-muted-foreground uppercase tracking-wide mb-3">
+        {title}
+      </h2>
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+        {recipes.map((r) => {
+          const rNameKo = ko.foods?.[r.id]?.name;
+          const rDisplayName = lang === "ko" ? (rNameKo ?? r.name) : r.name;
+          const rSubtitle = lang === "ko" ? r.name : null;
+          return (
+            <Link
+              key={r.id}
+              href={`${routePrefix}/food/${canonicalForFood(r.id)}`}
+              className="flex flex-col items-center gap-2 rounded-lg border border-border bg-surface px-3 py-3 hover:border-ring transition-colors text-center"
+            >
+              <img
+                src={`/images/game-items/${r.id}.png`}
+                alt={rDisplayName}
+                className="size-10 object-contain"
+                loading="lazy"
+              />
+              <div className="min-w-0">
+                <p className="text-xs font-medium text-foreground truncate">{rDisplayName}</p>
+                {rSubtitle && (
+                  <p className="text-[10px] text-muted-foreground truncate">{rSubtitle}</p>
+                )}
+              </div>
+            </Link>
+          );
+        })}
+      </div>
+    </section>
+  );
 }

@@ -204,6 +204,7 @@ export const L = {
   ftSeeds: { en: "Seeds", ko: "씨앗류" },
 
   warlyExclusive: { en: "Warly Exclusive", ko: "월리 전용" },
+  itemSameCategory: { en: "More in “{cat}”", ko: "'{cat}' 분류의 다른 아이템" },
   characterExclusive: { en: "Character Exclusive", ko: "캐릭터 전용" },
   onlyXCanCraft: { en: "Only {x} can craft this item.", ko: "{x} 전용 제작 아이템입니다." },
 
@@ -356,6 +357,7 @@ export const L = {
   ingMisc: { en: "Misc", ko: "기타" },
 
   // Used by skill tree, food page, etc.
+  sameIngredientRecipes: { en: "Recipes sharing an ingredient", ko: "같은 재료가 들어가는 요리" },
   relatedRecipes: { en: "Related", ko: "관련" },
   recipesSuffix: { en: "Recipes", ko: "레시피" },
 

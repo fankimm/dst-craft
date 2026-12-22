@@ -6,10 +6,16 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import { L, type SeoLang } from "./labels";
 import { JsonLd } from "./JsonLd";
+import { Breadcrumb } from "./Breadcrumb";
+import { gamePageLd } from "./list-schema";
+import { buildRelated, RelatedChip } from "./CreaturesCatalogContent";
 import { LootCard, chancePercent } from "./LootCard";
 import { AdSlot } from "@/components/ads/AdSlot";
 import { AdBleed } from "@/components/ads/AdBleed";
 import { bossImageSrc } from "@/lib/asset-path";
+import { scrapbookStats } from "@/data/scrapbook-stats";
+import { creatureSlugs, creatureHref } from "@/lib/creature-slug";
+import { nextOf } from "@/lib/next-of";
 import { bossPrefabs, bossStatLines, bossStatShort } from "@/lib/boss-stats";
 import { SpawnCodeSection } from "./SpawnCodeSection";
 
@@ -71,28 +77,33 @@ export function BossPageContent({ slug, lang }: { slug: string; lang: SeoLang })
 
   const statLines = bossStatLines(boss.id, lang);
 
-  const relatedBosses = bosses
-    .filter(
-      (b) =>
-        b.id !== boss.id &&
-        b.categories.some((c) => boss.categories.includes(c)),
-    )
-    .slice(0, 4);
+  const relatedBosses = nextOf(
+    bosses.filter((b) => b.categories.some((c) => boss.categories.includes(c))),
+    boss,
+    4,
+  );
 
   const routePrefix = lang === "ko" ? "/ko" : "";
 
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "GamePlayMode",
-    name: lang === "ko"
-      ? `${displayName} — Don't Starve Together`
-      : `${displayName} — Don't Starve Together`,
+  // 스크랩북이 이 보스와 이어 둔 생물·다른 보스 (#228). 전리품은 위 구역에 이미 있어 뺀다
+  const prefabs = bossPrefabs(boss.id).map((p) => p.id);
+  const relatedIds = new Set(prefabs.flatMap((p) => [p, ...(scrapbookStats[p]?.deps ?? [])]));
+  const relatedCreatures = buildRelated(
+    // 자기 자신은 생물 상세 페이지가 따로 있을 때만 (바그 등) — 아니면 이 페이지로 되돌아온다
+    [...relatedIds].filter((dep) => (prefabs.includes(dep) ? creatureSlugs.idToSlug.has(dep) : creatureHref(dep, ""))),
+    lang,
+    routePrefix,
+  );
+
+  const jsonLd = gamePageLd({
+    name: `${displayName} — Don't Starve Together`,
     description: lang === "ko"
       ? `Don't Starve Together의 ${categoryLabel}. 드롭: ${uniqueLoot.map((l) => lootDisplayName(l.item, "ko")).join(", ")}`
       : `${categoryLabel} in Don't Starve Together. Drops: ${uniqueLoot.map((l) => lootDisplayName(l.item, "en")).join(", ")}`,
-    image: `${SITE_URL}/images/bosses/${images[0]}`,
-    inLanguage: lang === "ko" ? "ko-KR" : "en-US",
-  };
+    path: `${routePrefix}/boss/${canonicalForBoss(boss.id)}`,
+    image: `/images/bosses/${images[0]}`,
+    lang,
+  });
 
   const faqLd = {
     "@context": "https://schema.org",
@@ -120,6 +131,11 @@ export function BossPageContent({ slug, lang }: { slug: string; lang: SeoLang })
           </Link>
           <span className="text-xs text-muted-foreground">{L.bossGuide[lang]}</span>
         </div>
+        <Breadcrumb lang={lang} trail={[
+            { name: L.browseAll[lang], path: `${routePrefix}/browse` },
+            { name: L.bossesLabel[lang], path: `${routePrefix}/browse#bosses` },
+            { name: displayName },
+          ]} />
       </header>
 
       <main className="max-w-2xl mx-auto px-4 py-8 space-y-8">
@@ -274,6 +290,19 @@ export function BossPageContent({ slug, lang }: { slug: string; lang: SeoLang })
             ))}
           </div>
         </section>
+
+        {relatedCreatures.length > 0 && (
+          <section>
+            <h2 className="text-xs font-semibold text-muted-foreground uppercase tracking-wide mb-3">
+              {L.creatureCatalogRelated[lang]}
+            </h2>
+            <div className="flex flex-wrap gap-1.5">
+              {relatedCreatures.map((r) => (
+                <RelatedChip key={r.id} entry={r} />
+              ))}
+            </div>
+          </section>
+        )}
 
         {relatedBosses.length > 0 && (
           <section>

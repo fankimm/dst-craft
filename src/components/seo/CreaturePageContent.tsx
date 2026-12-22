@@ -2,14 +2,14 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { scrapbookStats } from "@/data/scrapbook-stats";
 import { creatureSubcatNames } from "@/data/creature-names";
-import { creatureDisplayNames, creatureSlugs, creatureVariantNote, resolveCreatureSlug } from "@/lib/creature-slug";
+import { bossPageHref, creatureDisplayNames, creatureSlugs, creatureVariantNote, resolveCreatureSlug } from "@/lib/creature-slug";
 import { pp } from "@/lib/seo-text";
 import { assetPath } from "@/lib/asset-path";
 import { ItemStatsPanel } from "@/components/crafting/ItemStatsPanel";
 import { AdSlot } from "@/components/ads/AdSlot";
 import { AdBleed } from "@/components/ads/AdBleed";
 import { L, type SeoLang, creatureLootWhen, creatureLootWhenNote } from "./labels";
-import { JsonLd } from "./JsonLd";
+import { Breadcrumb } from "./Breadcrumb";
 import { DataSourceNote, fillTemplate as fill } from "./list-schema";
 import { hasGameItemImage } from "./ItemsCatalogContent";
 import { buildRelated, lootRows, RelatedChip } from "./CreaturesCatalogContent";
@@ -147,7 +147,12 @@ export function CreaturePageContent({ slug, lang }: { slug: string; lang: SeoLan
   // 변종 라벨이 붙은 이름("코알라판트 (겨울)")은 닫는 괄호 앞 글자의 받침으로 조사를 고른다
   const bare = c.name.replace(/\)$/, "");
   const introName = lang === "ko" ? c.name + pp(bare, "은", "는").slice(bare.length) : c.name;
-  const related = buildRelated(c.stats.deps, lang, routePrefix);
+  // 보스 페이지가 따로 있는 생물(바그 등)은 자기 보스 페이지도 관련 항목에 넣는다 (#228)
+  const ownBoss = bossPageHref(c.id, routePrefix);
+  const related = [
+    ...(ownBoss ? [{ id: `boss-${c.id}`, name: L.bossGuide[lang], href: ownBoss, image: c.image }] : []),
+    ...buildRelated(c.stats.deps, lang, routePrefix),
+  ];
   const siblings = sameCategory(c.id, c.subcat, lang);
   const loot = lootRows(c.id, lang);
   // 무작위 뽑기 묶음(#176) — AddRandomLoot 줄들 가운데 pick 개만 나온다
@@ -157,19 +162,8 @@ export function CreaturePageContent({ slug, lang }: { slug: string; lang: SeoLan
   const fish = fishFacts(c.id, lang, routePrefix, loot.some((r) => r.when === "heavyfish"));
   const lures = fishLureRows(c.id, lang, routePrefix);
 
-  const breadcrumbLd = {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      { "@type": "ListItem", position: 1, name: "dstcraft.com", item: `${SITE_URL}${routePrefix}/` },
-      { "@type": "ListItem", position: 2, name: L.creatureCatalog[lang], item: `${SITE_URL}${catalogPath}` },
-      { "@type": "ListItem", position: 3, name: c.name },
-    ],
-  };
-
   return (
     <div className="min-h-screen bg-background text-foreground">
-      <JsonLd data={breadcrumbLd} />
 
       <header className="border-b border-border px-4 py-3">
         <div className="max-w-2xl mx-auto flex items-center justify-between">
@@ -180,6 +174,7 @@ export function CreaturePageContent({ slug, lang }: { slug: string; lang: SeoLan
             {L.creatureCatalog[lang]}
           </Link>
         </div>
+        <Breadcrumb lang={lang} trail={[{ name: L.creatureCatalog[lang], path: catalogPath }, { name: c.name }]} />
       </header>
 
       <main className="max-w-2xl mx-auto px-4 py-8 space-y-8">

@@ -12,7 +12,7 @@ import { ItemStatsPanel } from "@/components/crafting/ItemStatsPanel";
 import { AdSlot } from "@/components/ads/AdSlot";
 import { AdBleed } from "@/components/ads/AdBleed";
 import { L, type SeoLang } from "./labels";
-import { JsonLd } from "./JsonLd";
+import { Breadcrumb } from "./Breadcrumb";
 import { DataSourceNote, fillTemplate as fill } from "./list-schema";
 import { hasGameItemImage } from "./ItemsCatalogContent";
 import { buildRelated, RelatedChip } from "./CreaturesCatalogContent";
@@ -63,19 +63,8 @@ export function CatalogItemPageContent({ slug, lang }: { slug: string; lang: Seo
   const related = buildRelated(item.stats.deps, lang, routePrefix);
   const dropSources = dropSourcesOf(item.id, lang, routePrefix);
 
-  const breadcrumbLd = {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      { "@type": "ListItem", position: 1, name: "dstcraft.com", item: `${SITE_URL}${routePrefix}/` },
-      { "@type": "ListItem", position: 2, name: L.itemCatalog[lang], item: `${SITE_URL}${catalogPath}` },
-      { "@type": "ListItem", position: 3, name: item.name },
-    ],
-  };
-
   return (
     <div className="min-h-screen bg-background text-foreground">
-      <JsonLd data={breadcrumbLd} />
 
       <header className="border-b border-border px-4 py-3">
         <div className="max-w-2xl mx-auto flex items-center justify-between">
@@ -86,6 +75,7 @@ export function CatalogItemPageContent({ slug, lang }: { slug: string; lang: Seo
             {L.itemCatalog[lang]}
           </Link>
         </div>
+        <Breadcrumb lang={lang} trail={[{ name: L.itemCatalog[lang], path: catalogPath }, { name: item.name }]} />
       </header>
 
       <main className="max-w-2xl mx-auto px-4 py-8 space-y-8">

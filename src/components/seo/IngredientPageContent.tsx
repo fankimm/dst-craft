@@ -15,6 +15,7 @@ import { DroppedBySection, dropSourcesOf } from "./DroppedBy";
 import { AdBleed } from "@/components/ads/AdBleed";
 import { L, type SeoLang } from "./labels";
 import { JsonLd } from "./JsonLd";
+import { Breadcrumb } from "./Breadcrumb";
 import { DataSourceNote, FaqSection, faqLd, type FaqEntry } from "./list-schema";
 
 /**
@@ -245,19 +246,8 @@ export function IngredientPageContent({ slug, lang }: { slug: string; lang: SeoL
       ? `${pp(d.name, "은", "는")} Don't Starve Together의 요리솥 재료입니다.${tagText ? ` 요리솥 값은 ${tagText}입니다.` : ""}${d.cookpot.length ? ` 이 재료를 넣어 만들 수 있는 요리는 ${d.cookpot.length}가지입니다.` : ""}`
       : `${d.name} is a Crock Pot ingredient in Don't Starve Together.${tagText ? ` It counts as ${tagText} in the pot.` : ""}${d.cookpot.length ? ` ${d.cookpot.length} dishes can be cooked with it.` : ""}`;
 
-  const breadcrumbLd = {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      { "@type": "ListItem", position: 1, name: "dstcraft.com", item: `${SITE_URL}${routePrefix}/` },
-      { "@type": "ListItem", position: 2, name: L.cookpotSimulator[lang], item: `${SITE_URL}${cookpotPath}` },
-      { "@type": "ListItem", position: 3, name: d.name },
-    ],
-  };
-
   return (
     <div className="min-h-screen bg-background text-foreground">
-      <JsonLd data={breadcrumbLd} />
       {faq.length > 0 && <JsonLd data={faqLd(faq, lang)} />}
 
       <header className="border-b border-border px-4 py-3">
@@ -269,6 +259,7 @@ export function IngredientPageContent({ slug, lang }: { slug: string; lang: SeoL
             {L.cookpotSimulator[lang]}
           </Link>
         </div>
+        <Breadcrumb lang={lang} trail={[{ name: L.cookpotSimulator[lang], path: cookpotPath }, { name: d.name }]} />
       </header>
 
       <main className="max-w-2xl mx-auto px-4 py-8 space-y-8">

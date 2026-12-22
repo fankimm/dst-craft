@@ -1,7 +1,9 @@
 import { scrapbookStats } from "@/data/scrapbook-stats";
 import { creatureNames } from "@/data/creature-names";
 import { oceanFish } from "@/data/ocean-fish";
-import { nameToSlug } from "@/lib/slug";
+import { bosses } from "@/data/bosses";
+import { bossPrefabs } from "@/lib/boss-stats";
+import { canonicalForBoss, nameToSlug } from "@/lib/slug";
 import { pp } from "@/lib/seo-text";
 
 /**
@@ -112,9 +114,17 @@ export function resolveCreatureSlug(slug: string): string | undefined {
   return slugToId.get(slug);
 }
 
-/** 생물 id → 사이트 안 주소. 상세 페이지 → 생물 도감 앵커 순. 스크랩북 생물이 아니면 undefined */
+const prefabToBoss = new Map(bosses.flatMap((b) => bossPrefabs(b.id).map((p) => [p.id, b.id] as const)));
+
+/** 보스 페이지가 다루는 prefab이면 그 보스 페이지 주소 (#228). 아니면 undefined */
+export function bossPageHref(id: string, routePrefix: string): string | undefined {
+  const boss = prefabToBoss.get(id);
+  return boss ? `${routePrefix}/boss/${canonicalForBoss(boss)}` : undefined;
+}
+
+/** 생물·보스 id → 사이트 안 주소. 생물 상세 페이지 → 보스 페이지 → 생물 도감 앵커 순. 셋 다 아니면 undefined */
 export function creatureHref(id: string, routePrefix: string): string | undefined {
-  if (!creatureNames[id]) return undefined;
   const slug = idToSlug.get(id);
-  return slug ? `${routePrefix}/creature/${slug}` : `${routePrefix}/creatures#${id}`;
+  if (slug) return `${routePrefix}/creature/${slug}`;
+  return bossPageHref(id, routePrefix) ?? (creatureNames[id] ? `${routePrefix}/creatures#${id}` : undefined);
 }
