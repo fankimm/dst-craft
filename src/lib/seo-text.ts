@@ -483,10 +483,24 @@ export interface CharacterSeoContent {
   faq: { question: string; answer: string }[];
 }
 
+/** 기본 스탯 한 줄. 완다는 체력 대신 나이를 쓴다 */
+export function characterStatsText(
+  char: { health: number; healthIsAge?: boolean; hunger: number; sanity: number },
+  lang: "en" | "ko",
+): string {
+  if (lang === "ko") {
+    const health = char.healthIsAge ? `나이 20~${20 + char.health}세(체력 대신)` : `체력 ${char.health}`;
+    return `${health}, 허기 ${char.hunger}, 정신력 ${char.sanity}`;
+  }
+  const health = char.healthIsAge ? `an Age from 20 to ${20 + char.health} instead of Health` : `${char.health} Health`;
+  return `${health}, ${char.hunger} Hunger, and ${char.sanity} Sanity`;
+}
+
 export function generateCharacterSeoText(
   char: {
     name: string;
     health: number;
+    healthIsAge?: boolean;
     hunger: number;
     sanity: number;
     perks: string[];
@@ -502,7 +516,7 @@ export function generateCharacterSeoText(
   if (char.motto) {
     overview += `Their motto is: "${char.motto}" `;
   }
-  overview += `${char.name} has ${char.health} Health, ${char.hunger} Hunger, and ${char.sanity} Sanity. `;
+  overview += `${char.name} has ${characterStatsText(char, "en")}. `;
   if (exclusiveItemCount > 0) {
     overview += `${char.name} has ${exclusiveItemCount} exclusive craftable items that other characters cannot make.`;
   }
@@ -520,8 +534,8 @@ export function generateCharacterSeoText(
 
   // Playstyle
   let playstyle = "";
-  const hasHighHealth = char.health >= 200;
-  const hasLowHealth = char.health < 100;
+  const hasHighHealth = !char.healthIsAge && char.health >= 200;
+  const hasLowHealth = !char.healthIsAge && char.health < 100;
   const hasHighSanity = char.sanity >= 200;
   const hasHighHunger = char.hunger >= 200;
 
@@ -546,7 +560,7 @@ export function generateCharacterSeoText(
     },
     {
       question: `What are ${char.name}'s stats?`,
-      answer: `${char.name} has ${char.health} Health, ${char.hunger} Hunger, and ${char.sanity} Sanity.`,
+      answer: `${char.name} has ${characterStatsText(char, "en")}.`,
     },
     {
       question: `Is ${char.name} good for beginners?`,
@@ -1056,6 +1070,7 @@ export function generateCharacterSeoTextKo(
     titleKo?: string;
     mottoKo?: string;
     health: number;
+    healthIsAge?: boolean;
     hunger: number;
     sanity: number;
     perksKo: string[];
@@ -1069,39 +1084,39 @@ export function generateCharacterSeoTextKo(
   if (char.mottoKo) {
     overview += `이 캐릭터의 좌우명: "${char.mottoKo}" `;
   }
-  overview += `${char.nameKo}의 기본 스탯은 체력 ${char.health}, 허기 ${char.hunger}, 정신력 ${char.sanity}입니다. `;
+  overview += `${char.nameKo}의 기본 스탯은 ${characterStatsText(char, "ko")}입니다. `;
   if (exclusiveItemCount > 0) {
-    overview += `${char.nameKo}은(는) 다른 캐릭터가 만들 수 없는 ${exclusiveItemCount}개의 전용 제작 아이템을 보유하고 있습니다.`;
+    overview += `${pp(char.nameKo, "은", "는")} 다른 캐릭터가 만들 수 없는 ${exclusiveItemCount}개의 전용 제작 아이템을 보유하고 있습니다.`;
   }
 
-  let perksDescription = `${char.nameKo}은(는) 고유한 능력을 가지고 있습니다. `;
+  let perksDescription = `${pp(char.nameKo, "은", "는")} 고유한 능력을 가지고 있습니다. `;
   perksDescription += char.perksKo.join(". ") + ". ";
   if (char.difficulty === "easy") {
-    perksDescription += `이런 특성 덕분에 ${char.nameKo}은(는) Don't Starve Together를 처음 시작하는 플레이어에게 좋은 선택입니다.`;
+    perksDescription += `이런 특성 덕분에 ${pp(char.nameKo, "은", "는")} Don't Starve Together를 처음 시작하는 플레이어에게 좋은 선택입니다.`;
   } else if (char.difficulty === "hard") {
-    perksDescription += `이런 메커니즘은 복잡도를 더해, ${char.nameKo}을(를) 베테랑 플레이어에게 보람 있는 도전 캐릭터로 만듭니다.`;
+    perksDescription += `이런 메커니즘은 복잡도를 더해, ${pp(char.nameKo, "을", "를")} 베테랑 플레이어에게 보람 있는 도전 캐릭터로 만듭니다.`;
   } else {
-    perksDescription += `균형 잡힌 능력 덕분에 ${char.nameKo}은(는) 다양한 플레이 스타일에 대응할 수 있는 다재다능한 캐릭터입니다.`;
+    perksDescription += `균형 잡힌 능력 덕분에 ${pp(char.nameKo, "은", "는")} 다양한 플레이 스타일에 대응할 수 있는 다재다능한 캐릭터입니다.`;
   }
 
   let playstyle = "";
-  const hasHighHealth = char.health >= 200;
-  const hasLowHealth = char.health < 100;
+  const hasHighHealth = !char.healthIsAge && char.health >= 200;
+  const hasLowHealth = !char.healthIsAge && char.health < 100;
   const hasHighSanity = char.sanity >= 200;
   const hasHighHunger = char.hunger >= 200;
 
   if (hasHighHealth) {
-    playstyle += `체력 ${char.health}으로, ${char.nameKo}은(는) 전투 중심 플레이에 잘 맞습니다. `;
+    playstyle += `체력 ${char.health}으로, ${pp(char.nameKo, "은", "는")} 전투 중심 플레이에 잘 맞습니다. `;
   } else if (hasLowHealth) {
-    playstyle += `체력이 ${char.health}밖에 안 되므로 ${char.nameKo}은(는) 피해를 피하기 위해 신중한 플레이가 필요합니다. `;
+    playstyle += `체력이 ${char.health}밖에 안 되므로 ${pp(char.nameKo, "은", "는")} 피해를 피하기 위해 신중한 플레이가 필요합니다. `;
   }
   if (hasHighSanity) {
-    playstyle += `정신력 ${char.sanity}을(를) 확보하고 있어 ${char.nameKo}은(는) 위험한 지역을 탐험할 여유가 있습니다. `;
+    playstyle += `정신력이 ${char.sanity}이라 ${pp(char.nameKo, "은", "는")} 위험한 지역을 탐험할 여유가 있습니다. `;
   }
   if (hasHighHunger) {
-    playstyle += `허기 용량이 ${char.hunger}로 커서 ${char.nameKo}은(는) 안정적인 식량 공급이 필요합니다. `;
+    playstyle += `허기 용량이 ${char.hunger}로 커서 ${pp(char.nameKo, "은", "는")} 안정적인 식량 공급이 필요합니다. `;
   }
-  playstyle += `종합하자면 ${char.nameKo}은(는) ${char.difficulty === "easy" ? "직관적인 생존을 즐기는 플레이어" : char.difficulty === "hard" ? "복잡한 메커니즘을 익혀 강력한 보상을 얻고자 하는 플레이어" : "생존과 탐험의 균형을 즐기는 플레이어"}에게 가장 잘 맞습니다.`;
+  playstyle += `종합하자면 ${pp(char.nameKo, "은", "는")} ${char.difficulty === "easy" ? "직관적인 생존을 즐기는 플레이어" : char.difficulty === "hard" ? "복잡한 메커니즘을 익혀 강력한 보상을 얻고자 하는 플레이어" : "생존과 탐험의 균형을 즐기는 플레이어"}에게 가장 잘 맞습니다.`;
 
   const faq: { question: string; answer: string }[] = [
     {
@@ -1110,22 +1125,22 @@ export function generateCharacterSeoTextKo(
     },
     {
       question: `${char.nameKo}의 스탯은 어떻게 되나요?`,
-      answer: `${char.nameKo}의 기본 스탯은 체력 ${char.health}, 허기 ${char.hunger}, 정신력 ${char.sanity}입니다.`,
+      answer: `${char.nameKo}의 기본 스탯은 ${characterStatsText(char, "ko")}입니다.`,
     },
     {
-      question: `${char.nameKo}은(는) 초보자에게 좋은가요?`,
+      question: `${pp(char.nameKo, "은", "는")} 초보자에게 좋은가요?`,
       answer: char.difficulty === "easy"
-        ? `네! ${char.nameKo}은(는) Don't Starve Together 초보자에게 추천하는 캐릭터 중 하나입니다.`
+        ? `네! ${pp(char.nameKo, "은", "는")} Don't Starve Together 초보자에게 추천하는 캐릭터 중 하나입니다.`
         : char.difficulty === "hard"
-          ? `${char.nameKo}은(는) 도전적인 캐릭터로, 숙련된 플레이어에게 추천합니다.`
-          : `${char.nameKo}은(는) 보통 난이도라 게임의 기본기를 익힌 후에 도전하면 좋습니다.`,
+          ? `${pp(char.nameKo, "은", "는")} 도전적인 캐릭터로, 숙련된 플레이어에게 추천합니다.`
+          : `${pp(char.nameKo, "은", "는")} 보통 난이도라 게임의 기본기를 익힌 후에 도전하면 좋습니다.`,
     },
   ];
 
   if (exclusiveItemCount > 0) {
     faq.push({
-      question: `${char.nameKo}은(는) 전용 아이템을 몇 개 가지고 있나요?`,
-      answer: `${char.nameKo}은(는) 본인만 제작할 수 있는 전용 아이템 ${exclusiveItemCount}개를 보유하고 있습니다.`,
+      question: `${pp(char.nameKo, "은", "는")} 전용 아이템을 몇 개 가지고 있나요?`,
+      answer: `${pp(char.nameKo, "은", "는")} 본인만 제작할 수 있는 전용 아이템 ${exclusiveItemCount}개를 보유하고 있습니다.`,
     });
   }
 
