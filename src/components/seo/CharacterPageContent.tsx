@@ -2,7 +2,7 @@ import { characters } from "@/data/characters";
 import { allItems } from "@/data/items";
 import { ko } from "@/data/locales/ko";
 import { CHARACTERS_WITH_SKILLS } from "@/data/skill-trees/registry";
-import { generateCharacterSeoText, generateCharacterSeoTextKo } from "@/lib/seo-text";
+import { characterStatsText, generateCharacterSeoText, generateCharacterSeoTextKo } from "@/lib/seo-text";
 import { canonicalForItem } from "@/lib/slug";
 import { notFound } from "next/navigation";
 import Link from "next/link";
@@ -34,7 +34,11 @@ export function CharacterPageContent({ slug, lang }: { slug: string; lang: SeoLa
   const titleSub = lang === "ko" ? char.titleKo : char.title;
   const motto = lang === "ko" ? char.mottoKo : char.motto;
 
-  const exclusiveItems = allItems.filter((i) => i.characterOnly === char.id).slice(0, 12);
+  const allExclusiveItems = allItems.filter((i) => i.characterOnly === char.id);
+  const exclusiveItems = allExclusiveItems.slice(0, 12);
+  const healthLabel = char.healthIsAge
+    ? (lang === "ko" ? "나이" : "Age")
+    : (lang === "ko" ? "체력" : "Health");
 
   const seo = lang === "ko"
     ? generateCharacterSeoTextKo(
@@ -43,20 +47,22 @@ export function CharacterPageContent({ slug, lang }: { slug: string; lang: SeoLa
           titleKo: char.titleKo,
           mottoKo: char.mottoKo,
           health: char.health,
+          healthIsAge: char.healthIsAge,
           hunger: char.hunger,
           sanity: char.sanity,
           perksKo: char.perksKo ?? char.perks,
           difficulty: char.difficulty,
         },
-        exclusiveItems.length,
+        allExclusiveItems.length,
       )
-    : generateCharacterSeoText(char, exclusiveItems.length);
+    : generateCharacterSeoText(char, allExclusiveItems.length);
 
   const hasSkillTree = CHARACTERS_WITH_SKILLS.includes(char.id);
 
-  const otherChars = characters
-    .filter((c) => c.id !== char.id && c.id !== "wonkey")
-    .sort(() => 0.5 - Math.random())
+  // 목록에서 이 캐릭터 다음 4명 — 빌드마다 페이지가 바뀌지 않게 순서를 고정한다
+  const charIndex = characters.indexOf(char);
+  const otherChars = [...characters.slice(charIndex + 1), ...characters.slice(0, charIndex)]
+    .filter((c) => c.id !== "wonkey")
     .slice(0, 4);
 
   const routePrefix = lang === "ko" ? "/ko" : "";
@@ -140,9 +146,11 @@ export function CharacterPageContent({ slug, lang }: { slug: string; lang: SeoLa
           </h2>
           <div className="grid grid-cols-3 gap-3">
             <div className="rounded-lg border border-border bg-surface px-3 py-3 text-center">
-              <img src="/images/ui/health.webp" alt={lang === "ko" ? "체력" : "Health"} className="size-5 object-contain mx-auto mb-1" loading="lazy" />
-              <p className="text-xs text-muted-foreground">{lang === "ko" ? "체력" : "Health"}</p>
-              <p className="text-base font-bold text-red-600 dark:text-red-400 mt-0.5">{char.health}</p>
+              <img src="/images/ui/health.webp" alt={healthLabel} className="size-5 object-contain mx-auto mb-1" loading="lazy" />
+              <p className="text-xs text-muted-foreground">{healthLabel}</p>
+              <p className="text-base font-bold text-red-600 dark:text-red-400 mt-0.5">
+                {char.healthIsAge ? `20~${20 + char.health}` : char.health}
+              </p>
             </div>
             <div className="rounded-lg border border-border bg-surface px-3 py-3 text-center">
               <img src="/images/ui/hunger.webp" alt={lang === "ko" ? "허기" : "Hunger"} className="size-5 object-contain mx-auto mb-1" loading="lazy" />
@@ -197,7 +205,7 @@ export function CharacterPageContent({ slug, lang }: { slug: string; lang: SeoLa
         {exclusiveItems.length > 0 && (
           <section>
             <h2 className="text-xs font-semibold text-muted-foreground uppercase tracking-wide mb-3">
-              {L.exclusiveItems[lang]} ({exclusiveItems.length})
+              {L.exclusiveItems[lang]} ({allExclusiveItems.length})
             </h2>
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
               {exclusiveItems.map((item) => {
@@ -326,8 +334,8 @@ export function buildCharacterMetadata(slug: string, lang: SeoLang) {
     ? `${displayName} — Don't Starve Together 캐릭터 가이드`
     : `${displayName} — Don't Starve Together Character Guide`;
   const description = lang === "ko"
-    ? `Don't Starve Together ${displayName} 캐릭터 가이드. 스탯: 체력 ${char.health}, 허기 ${char.hunger}, 정신력 ${char.sanity}. ${perksShort}. 특성, 팁, 전용 아이템을 확인하세요.`
-    : `${displayName} guide for Don't Starve Together. Stats: ${char.health} HP, ${char.hunger} Hunger, ${char.sanity} Sanity. ${perksShort}. See perks, tips, and exclusive items.`;
+    ? `Don't Starve Together ${displayName} 캐릭터 가이드. 스탯: ${characterStatsText(char, "ko")}. ${perksShort}. 특성, 팁, 전용 아이템을 확인하세요.`
+    : `${displayName} guide for Don't Starve Together. Stats: ${characterStatsText(char, "en")}. ${perksShort}. See perks, tips, and exclusive items.`;
 
   const enUrl = `${SITE_URL}/character/${slug}`;
   const koUrl = `${SITE_URL}/ko/character/${slug}`;

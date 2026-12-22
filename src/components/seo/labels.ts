@@ -269,7 +269,7 @@ export const L = {
   },
   choosingCharacterText: {
     en: "Each character in Don't Starve Together has unique strengths and weaknesses. Beginners should start with easy characters like Wilson, Wendy, or Wigfrid. More experienced players can try challenging characters like Wolfgang, Maxwell, or Wanda. Warly is perfect for cooking-focused play, while Webber and Wurt offer unique ally-management playstyles.",
-    ko: "Don't Starve Together의 각 캐릭터는 고유한 장단점을 가지고 있습니다. 초보자는 윌슨, 웬디, 위그프리드 같은 쉬운 캐릭터로 시작하는 것을 추천합니다. 숙련자는 울프강, 맥스웰, 완다 같은 도전적인 캐릭터를 시도해보세요. 월리는 요리 중심 플레이에, 웨버와 우르트는 동료 관리 플레이에 적합합니다.",
+    ko: "Don't Starve Together의 각 캐릭터는 고유한 장단점을 가지고 있습니다. 초보자는 윌슨, 웬디, 위그프리드 같은 쉬운 캐릭터로 시작하는 것을 추천합니다. 숙련자는 볼프강, 맥스웰, 완다 같은 도전적인 캐릭터를 시도해보세요. 왈리는 요리 중심 플레이에, 웨버와 워트는 동료 관리 플레이에 적합합니다.",
   },
 
   exploreCraftingCooking: {

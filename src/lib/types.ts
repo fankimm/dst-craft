@@ -116,6 +116,8 @@ export interface Character {
   motto?: string;
   mottoKo?: string;
   health: number;
+  /** health가 체력이 아니라 나이(20세부터 버틸 수 있는 햇수)인 캐릭터 — 완다 */
+  healthIsAge?: boolean;
   hunger: number;
   sanity: number;
   perks: string[];
