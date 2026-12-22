@@ -6,6 +6,7 @@ import {
   bossImageSourceViolation,
   bossImageHtmlViolations,
   koLangViolation,
+  bossLootImageMissing,
   bossLootNameMissing,
 } from "./check-rules.mjs";
 
@@ -56,4 +57,11 @@ test("보스 전리품 이름표 — 이름표에 없는 id만 잡는다 (도면
   const names = `export const bossLootNames = {\n  meat: ["Meat", "고기"],\n  townportal: ["The Lazy Deserter", "게으른 도망자"],\n};\n`;
   assert.deepEqual(bossLootNameMissing(bosses, names), ["newthing"]);
   assert.deepEqual(bossLootNameMissing(bosses, names + `  newthing: ["New", "새것"],\n`), []);
+});
+
+test("보스 전리품 그림 — 파일이 없는 id만 잡는다 (도면은 본 아이템, 스케치는 제외)", () => {
+  const bosses = `{ item: "meat", chance: 1 }, { item: "townportal_blueprint", chance: 1 }, { item: "chesspiece_x_sketch", chance: 1 }, { item: "shell", chance: 1 }`;
+  const files = new Set(["meat", "townportal"]);
+  assert.deepEqual(bossLootImageMissing(bosses, (id) => files.has(id)), ["shell"]);
+  assert.deepEqual(bossLootImageMissing(bosses, () => true), []);
 });
