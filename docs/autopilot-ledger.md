@@ -32,6 +32,12 @@
 
 ## 기록
 
+### 2026-12-22 · #244 · v— · meta
+쓰지 않는 계획 문서와 `todo.md` 항목 정리, 인계 문서에 이 레포의 git 작성자 설정 추가. 화면 변화 없음.
+- 피드백: 없음
+- git 밖 변경: 운영 기기 clone의 `git config --local user.name/user.email` 지정 — 되돌리기: `git config --local --unset user.email; git config --local --unset user.name`
+- DB 변경: 없음
+
 ### 2026-12-22 · #243 · v0.61.1 · bugfix
 캐릭터 19명의 특성 문장을 게임 코드와 대조해 정정(맥스웰 시작 아이템, 웨스 "받는 피해 25% 증가", 워톡스 "착지 시 치유", 위노나 기계 연료, 웜우드 봄 효과, 우끼끼 전부 등), 지어낸 좌우명을 캐릭터 선택 화면 문구로 교체, 완다 체력 150 → 나이 20~80세, 전용 아이템 수가 12로 잘려 나가던 것과 한국어 이름 오기(울프강·월리·우르트) 수정. 재발 방지는 `scripts/check-character-stats.py`(sync 파이프라인).
 - 피드백: 없음
