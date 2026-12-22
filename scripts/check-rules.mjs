@@ -81,6 +81,20 @@ export function bossLootNameMissing(bossesSrc, namesSrc) {
   return [...ids].filter((id) => !named.has(id)).sort();
 }
 
+// ── 규칙 5: 보스 전리품은 전부 그림 파일이 있다 ───────────────────────────
+// lootImage()는 `<id>.png`를 그대로 가리킨다. 게임이 변형 이름(_1~_3)으로만 갖고 있는 그림은
+// 추출해도 `<id>.png`가 생기지 않아 화면에 깨진 그림이 나간다 (#228, 조개 종 2종).
+
+/** bosses.ts에 있는데 그림이 없는 전리품 id (도면은 본 아이템 그림, 스케치 아이콘은 sketches.ts가 고른다) */
+export function bossLootImageMissing(bossesSrc, hasImage) {
+  const ids = new Set(
+    [...bossesSrc.matchAll(/\bitem: "([a-z0-9_]+)"/g)]
+      .map((m) => m[1].replace(/_blueprint$/, ""))
+      .filter((id) => !id.endsWith("_sketch")),
+  );
+  return [...ids].filter((id) => !hasImage(id)).sort();
+}
+
 // ── 실행 ──────────────────────────────────────────────────────────────────
 function walk(dir, exts, acc = []) {
   for (const e of readdirSync(dir, { withFileTypes: true })) {
@@ -113,6 +127,8 @@ function checkSource() {
   if (missing.length) {
     problems.push(`보스 전리품 ${missing.length}개가 이름표에 없다 (${missing.slice(0, 5).join(", ")}) — python3 scripts/extract-item-names.py 를 다시 돌릴 것`);
   }
+  const noImage = bossLootImageMissing(bossesSrc, (id) => existsSync(join(ROOT, `public/images/game-items/${id}.png`)));
+  if (noImage.length) problems.push(`보스 전리품 ${noImage.length}개의 그림이 없다 (${noImage.slice(0, 5).join(", ")}) — public/images/game-items/<id>.png 를 게임에서 추출해 넣을 것`);
   return { problems, scanned: `CLAUDE.md + src/**/*.tsx ${files.length}개 + 보스 전리품 ${lootIds.size}종` };
 }
 

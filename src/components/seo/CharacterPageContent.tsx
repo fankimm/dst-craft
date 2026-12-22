@@ -1,13 +1,15 @@
 import { characters } from "@/data/characters";
 import { allItems } from "@/data/items";
-import { ko } from "@/data/locales/ko";
 import { CHARACTERS_WITH_SKILLS } from "@/data/skill-trees/registry";
 import { characterStatsText, generateCharacterSeoText, generateCharacterSeoTextKo } from "@/lib/seo-text";
-import { canonicalForItem } from "@/lib/slug";
+import { nextOf } from "@/lib/next-of";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { L, type SeoLang } from "./labels";
 import { JsonLd } from "./JsonLd";
+import { Breadcrumb } from "./Breadcrumb";
+import { ItemLinkCard } from "./ItemLinkCard";
+import { gamePageLd } from "./list-schema";
 import { AdSlot } from "@/components/ads/AdSlot";
 import { AdBleed } from "@/components/ads/AdBleed";
 
@@ -60,22 +62,17 @@ export function CharacterPageContent({ slug, lang }: { slug: string; lang: SeoLa
   const hasSkillTree = CHARACTERS_WITH_SKILLS.includes(char.id);
 
   // 목록에서 이 캐릭터 다음 4명 — 빌드마다 페이지가 바뀌지 않게 순서를 고정한다
-  const charIndex = characters.indexOf(char);
-  const otherChars = [...characters.slice(charIndex + 1), ...characters.slice(0, charIndex)]
-    .filter((c) => c.id !== "wonkey")
-    .slice(0, 4);
+  const otherChars = nextOf(characters.filter((c) => c.id !== "wonkey" || c === char), char, 4);
 
   const routePrefix = lang === "ko" ? "/ko" : "";
 
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "VideoGameCharacter",
-    name: displayName,
+  const jsonLd = gamePageLd({
+    name: `${displayName} — Don't Starve Together`,
     description: seo.overview,
-    image: `${SITE_URL}/images/characters/${char.portrait}.png`,
-    inLanguage: lang === "ko" ? "ko-KR" : "en-US",
-    gameTipDescription: (lang === "ko" ? char.perksKo : char.perks).join(". "),
-  };
+    path: `${routePrefix}/character/${char.id}`,
+    image: `/images/characters/${char.portrait}.png`,
+    lang,
+  });
 
   const faqLd = {
     "@context": "https://schema.org",
@@ -103,6 +100,10 @@ export function CharacterPageContent({ slug, lang }: { slug: string; lang: SeoLa
           </Link>
           <span className="text-xs text-muted-foreground">{L.characterGuide[lang]}</span>
         </div>
+        <Breadcrumb lang={lang} trail={[
+            { name: L.charactersLabel[lang], path: `${routePrefix}/characters` },
+            { name: displayName },
+          ]} />
       </header>
 
       <main className="max-w-2xl mx-auto px-4 py-8 space-y-8">
@@ -208,26 +209,9 @@ export function CharacterPageContent({ slug, lang }: { slug: string; lang: SeoLa
               {L.exclusiveItems[lang]} ({allExclusiveItems.length})
             </h2>
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
-              {exclusiveItems.map((item) => {
-                const itemKo = ko.items[item.id]?.name;
-                const primary = lang === "ko" ? (itemKo ?? item.name) : item.name;
-                const secondary = lang === "ko" ? item.name : null;
-                return (
-                  <Link
-                    key={item.id}
-                    href={`${routePrefix}/item/${canonicalForItem(item.id)}`}
-                    className="flex items-center gap-3 rounded-lg border border-border bg-surface px-3 py-2 hover:border-ring transition-colors"
-                  >
-                    <img src={`/images/game-items/${item.image}`} alt={primary} className="size-10 object-contain shrink-0" loading="lazy" />
-                    <div className="min-w-0">
-                      <p className="text-xs font-medium text-foreground leading-tight truncate">{primary}</p>
-                      {secondary && secondary !== primary && (
-                        <p className="text-[10px] text-muted-foreground truncate">{secondary}</p>
-                      )}
-                    </div>
-                  </Link>
-                );
-              })}
+              {exclusiveItems.map((item) => (
+                <ItemLinkCard key={item.id} item={item} lang={lang} />
+              ))}
             </div>
           </section>
         )}
@@ -311,7 +295,7 @@ export function CharacterPageContent({ slug, lang }: { slug: string; lang: SeoLa
           </p>
           <p className="text-xs text-muted-foreground">{L.charCraftingHelper[lang]}</p>
           <Link
-            href={`/?cat=character&char=${char.id}`}
+            href={`${routePrefix}/?cat=character&char=${char.id}`}
             className="inline-block mt-1 rounded-lg bg-foreground text-background text-sm font-semibold px-5 py-2 hover:opacity-80 transition-opacity"
           >
             {L.openCraftingGuide[lang]}

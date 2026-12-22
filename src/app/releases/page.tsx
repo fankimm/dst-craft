@@ -15,6 +15,32 @@ interface Release {
 
 const releases: Release[] = [
   {
+    version: "0.62.0",
+    date: "2026-12-22",
+    dev: [
+      "seo/Breadcrumb — 상세 페이지 9종 공통 경로 표시 + BreadcrumbList JSON-LD. 생물·도감 아이템·재료 페이지에 따로 있던 breadcrumbLd 통합 (#228)",
+      "lib/next-of.ts — 관련 요리·보스·캐릭터를 목록의 다음 n개로. slice(0, 4)라 모든 페이지가 같은 네 곳만 가리키던 것 수정",
+      "아이템: 같은 분류 아이템 6개(seo/ItemLinkCard), 캐릭터 전용 아이템 → 캐릭터·스킬트리 링크. 요리: cardIngredients가 겹치는 요리",
+      "creatureHref가 보스 페이지도 찾는다. 보스 ↔ 생물 스크랩북 관련 항목 링크. /browse에 분류·요리·보스 앵커, ko 페이지의 홈 링크 경로 정정",
+      "보스·캐릭터 JSON-LD를 잘못된 타입(GamePlayMode·VideoGameCharacter)에서 WebPage로 (list-schema gamePageLd)",
+      "대게왕 전리품 singingshell_octave4·5 이미지 404 수정, check-rules에 보스 전리품 그림 존재 검사 추가",
+    ],
+    changes: {
+      ko: [
+        "아이템·요리·보스·캐릭터 등 상세 페이지 위쪽에 현재 위치가 표시돼, 상위 목록으로 바로 이동할 수 있어요.",
+        "아이템 페이지에서 같은 분류의 다른 아이템을, 요리 페이지에서 같은 재료가 들어가는 요리를 볼 수 있어요.",
+        "캐릭터 전용 아이템에서 그 캐릭터와 스킬트리로, 보스와 관련 생물 페이지 사이로 바로 이동할 수 있어요.",
+        "대게왕 전리품에서 깨져 있던 조개 종 그림 2종을 고쳤어요.",
+      ],
+      en: [
+        "Item, food, boss, character and other detail pages now show where you are, with links back to the lists above.",
+        "Item pages list more items from the same category, and food pages list recipes that share an ingredient.",
+        "Character-exclusive items link to the character and their skill tree, and bosses and related creatures link to each other.",
+        "Fixed two broken shell bell images in the Crab King's drops.",
+      ],
+    },
+  },
+  {
     version: "0.61.1",
     date: "2026-12-22",
     dev: [

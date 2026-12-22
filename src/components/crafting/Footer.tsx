@@ -12,6 +12,8 @@ export function Footer() {
       <nav className="sr-only" aria-hidden="true">
         <a href="/browse">Browse All Items</a>
         <a href="/cookpot">Cookpot Simulator</a>
+        <a href="/ko/browse">전체 둘러보기</a>
+        <a href="/ko/cookpot">요리솥 시뮬레이터</a>
       </nav>
     </footer>
   );

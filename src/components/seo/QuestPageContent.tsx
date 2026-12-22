@@ -10,6 +10,7 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import { L, type SeoLang } from "./labels";
 import { JsonLd } from "./JsonLd";
+import { Breadcrumb } from "./Breadcrumb";
 import { AdSlot } from "@/components/ads/AdSlot";
 import { AdBleed } from "@/components/ads/AdBleed";
 import { resolveIconPath } from "@/lib/icon-path";
@@ -101,6 +102,10 @@ export function QuestPageContent({ slug, lang }: { slug: string; lang: SeoLang }
           </Link>
           <span className="text-xs text-muted-foreground">{L.questGuide[lang]}</span>
         </div>
+        <Breadcrumb lang={lang} trail={[
+            { name: L.questsLink[lang], path: `${routePrefix}/quests` },
+            { name: displayName },
+          ]} />
       </header>
 
       <main className="max-w-2xl mx-auto px-4 py-8 space-y-8">
