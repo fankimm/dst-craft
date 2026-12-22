@@ -144,7 +144,7 @@ function DamageCell({ gear, lang }: { gear: Gear; lang: SeoLang }) {
   const base = s.weapondamage ?? 0;
   const electric = ELECTRIC_MULT[id];
   const planar = (n: number, max?: number) => `+${num(n)}${max ? `~${num(max)}` : ""} ${T.planar[lang]}`;
-  const sub = "block whitespace-nowrap text-[11px] font-normal leading-snug text-muted-foreground";
+  const sub = "block text-[11px] sm:whitespace-nowrap font-normal leading-snug text-muted-foreground";
   const cond = WEAPON_CONDITION_LABELS[id]?.[lang];
   return (
     <>
@@ -166,8 +166,8 @@ function DamageCell({ gear, lang }: { gear: Gear; lang: SeoLang }) {
 }
 
 function GearTable({ section, kind, lang, routePrefix }: { section: Section; kind: GearKind; lang: SeoLang; routePrefix: string }) {
-  const th = "px-3 py-2 text-right font-medium";
-  const td = "px-3 py-2.5 text-right font-semibold tabular-nums";
+  const th = "px-2 py-2 text-right sm:px-3 font-medium";
+  const td = "px-2 py-2.5 text-right sm:px-3 font-semibold tabular-nums";
   return (
     <div className="rounded-lg border border-border bg-surface">
       <table className="w-full text-sm">
@@ -209,14 +209,14 @@ function GearTable({ section, kind, lang, routePrefix }: { section: Section; kin
                     <>
                       {pct(g.stats.absorb_percent!)}
                       {g.stats.armor_planardefense != null && (
-                        <span className="block whitespace-nowrap text-[11px] font-normal leading-snug text-muted-foreground">
+                        <span className="block text-[11px] sm:whitespace-nowrap font-normal leading-snug text-muted-foreground">
                           {T.planarDef[lang]} {g.stats.armor_planardefense}
                         </span>
                       )}
                     </>
                   )}
                 </td>
-                {!section.hideDurability && <td className={`${td} whitespace-nowrap font-normal`}>{durability(g, lang)}</td>}
+                {!section.hideDurability && <td className={`${td} font-normal sm:whitespace-nowrap`}>{durability(g, lang)}</td>}
               </tr>
             );
           })}
