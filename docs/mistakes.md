@@ -2,6 +2,10 @@
 
 ## 게임 데이터
 
+### 스크랩북 변환기가 모르는 형식을 조용히 버렸다 (2026-12-23, #242)
+- **문제**: `convert-scrapbook.py`가 `weapondamage="59-89"`만 범위로 풀고 `planardamage="10-22"`는 숫자가 아니라서 버렸다. 그림자 분쇄도끼·까매랑 페이지에 차원 공격력이 없었다
+- **막은 방법**: 두 필드를 같이 풀고, 모르는 형식이면 assert로 멈춘다. 필드 하나에 특수 처리를 넣을 때는 같은 형식이 다른 필드에도 있는지 원본에서 `grep`으로 센다
+
 ### 한글모드 개명이 수작업 파일엔 반영되지 않아 옛 이름이 남음 (2026-10-31, #139)
 - **문제**: #138 sync에서 `spawnable-prefabs.ts`(ko.po 자동 생성)는 새 이름(워.보.트., 염합기, 우유빛 흰자위 등)으로 바뀌었는데, 같은 아이템의 한글명이 손으로 관리하는 파일 7곳에는 옛 이름 그대로 남았다 (38건)
 - **흩어진 위치**: `bosses.ts`(`nameKo`·`lootNameKo`), `locales/ko.ts`(items/materials/foods), `cookpot-ingredients.ts`(`nameKo`), `game-items-db.ts`(`ko`·`desc_ko`) + 원본 `docs/item-list.md`, `wx78-circuits.ts`(`nameI18n.ko`), 스킬 번역 본문, 그리고 개발용 보스 페이지의 `lootNameKo` 사본(이번에 `lootDisplayName`으로 공통화해 제거)

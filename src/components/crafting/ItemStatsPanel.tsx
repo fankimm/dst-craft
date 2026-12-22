@@ -7,6 +7,7 @@ import { cn } from "@/lib/utils";
 import { assetPath } from "@/lib/asset-path";
 import { characters } from "@/data/characters";
 import { bookSanity, MAXWELL_READING_SANITY_MULT } from "@/data/book-sanity";
+import { WEAPON_CONDITION_LABELS } from "@/lib/weapon-conditions";
 import { SANITYAURA_HUGE, SANITYAURA_MED, sanityAuraDesc } from "@/data/creature-names";
 
 /** 정신력 오라 → 인게임 스크랩북 문구 (scrapbookscreen.lua 의 6단계 분기 그대로). 0이면 표시 없음 */
@@ -109,18 +110,6 @@ function StatRow({ label, value, sub }: { label: string; value: string; sub?: st
   );
 }
 
-// 무기 weapondamage_max(조건부 최대 피해)의 조건 설명.
-// scrapbookdata.lua의 "X-Y" 표기 출처는 각 prefab의 scrapbook_weapondamage = {min, max} 테이블이며,
-// 무기마다 조건이 다르다 (젖음/대상 종류/탄약/비행거리). game-data가 조건 자체를 안 들고 있어 코드 측에서 매핑.
-const WEAPON_CONDITION_LABELS: Record<string, { ko: string; en: string }> = {
-  spear_wathgrithr_lightning: { ko: "젖은 적에게", en: "vs wet target" },
-  spear_wathgrithr_lightning_charged: { ko: "젖은 적에게", en: "vs wet target" },
-  trident: { ko: "바다 생물에게", en: "vs ocean creature" },
-  rabbitkingspear: { ko: "토끼인간에게", en: "vs Bunnyman" },
-  slingshot: { ko: "최강 탄약", en: "strongest ammo" },
-  voidcloth_boomerang: { ko: "최대 거리", en: "at max throw" },
-};
-
 export function ItemStatsPanel({ itemId, stats, locale }: ItemStatsPanelProps) {
   const l = locale === "ko" ? "ko" : "en";
 
@@ -136,13 +125,16 @@ export function ItemStatsPanel({ itemId, stats, locale }: ItemStatsPanelProps) {
   const dmg = stats.damage ?? stats.weapondamage;
   if (dmg != null) {
     const dmgStr = typeof dmg === "string" ? dmg : String(Math.floor(dmg));
-    const planarSub = stats.planardamage ? `+${Math.floor(stats.planardamage)} ${l === "ko" ? "차원" : "planar"}` : undefined;
+    const planarLabel = l === "ko" ? "차원" : "planar";
+    // 차원 피해 범위는 공격력 최대와 같은 조건이면 아래 최대 행에, 아니면(그림자 분쇄도끼의 성장) 여기에 붙인다
+    const planarRange = stats.planardamage_max != null && stats.weapondamage_max == null ? `~${stats.planardamage_max}` : "";
+    const planarSub = stats.planardamage ? `+${Math.floor(stats.planardamage)}${planarRange} ${planarLabel}` : undefined;
     rows.push(<StatRow key="dmg" label={l === "ko" ? "공격력" : "Damage"} value={dmgStr} sub={planarSub} />);
     // 조건부 최대 피해 (젖은 적/바다 생물/탄약 종류/비행 거리 등) — 별도 행으로 분리
     if (stats.weapondamage_max != null) {
       const cond = WEAPON_CONDITION_LABELS[itemId];
       const condText = cond ? cond[l] : (l === "ko" ? "최대" : "max");
-      rows.push(<StatRow key="dmg-max" label={condText} value={String(Math.floor(stats.weapondamage_max))} />);
+      rows.push(<StatRow key="dmg-max" label={condText} value={String(Math.floor(stats.weapondamage_max))} sub={stats.planardamage_max != null ? `+${stats.planardamage_max} ${planarLabel}` : undefined} />);
     }
   }
   // --- Sanity aura (근처에 있을 때) ---

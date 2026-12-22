@@ -235,13 +235,14 @@ def extract_stats(entry: dict) -> dict:
         stats["damage"] = entry["damage"]
     if "health" in entry and isinstance(entry["health"], str):
         stats["health"] = entry["health"]
-    # weapondamage can be a string range like "59-89" → split into min/max numbers.
+    # weapondamage·planardamage can be a string range like "59-89" → split into min/max numbers.
     # Klei auto-dumps {min, max} tables as "min-max" strings; we restore the structure.
-    if "weapondamage" in entry and isinstance(entry["weapondamage"], str):
-        m = re.match(r"^(\d+(?:\.\d+)?)-(\d+(?:\.\d+)?)$", entry["weapondamage"])
-        if m:
-            stats["weapondamage"] = float(m.group(1)) if "." in m.group(1) else int(m.group(1))
-            stats["weapondamage_max"] = float(m.group(2)) if "." in m.group(2) else int(m.group(2))
+    for f in ("weapondamage", "planardamage"):
+        if isinstance(entry.get(f), str):
+            m = re.match(r"^(\d+(?:\.\d+)?)-(\d+(?:\.\d+)?)$", entry[f])
+            assert m, f"{entry.get('prefab')}.{f}: 모르는 형식 {entry[f]!r}"
+            lo, hi = (float(x) if "." in x else int(x) for x in m.groups())
+            stats[f], stats[f + "_max"] = lo, hi
 
     for f in STRING_FIELDS:
         if f in entry and isinstance(entry[f], str):
@@ -308,6 +309,7 @@ def generate_ts(entries: dict, specialinfo_en: dict, specialinfo_ko: dict) -> st
     lines.append("  // Combat")
     lines.append("  damage?: number | string;")
     lines.append("  planardamage?: number;")
+    lines.append("  planardamage_max?: number;")
     lines.append("  health?: number | string;")
     lines.append("  weapondamage?: number;")
     lines.append("  weapondamage_max?: number;")
@@ -383,7 +385,7 @@ def generate_ts(entries: dict, specialinfo_en: dict, specialinfo_ko: dict) -> st
                 props.append(f"{field}: {to_ts_value(stats[field])}")
         # Then numeric/string/bool fields in order
         field_order = [
-            "damage", "planardamage", "health", "weapondamage", "weapondamage_max", "weaponrange", "finiteuses",
+            "damage", "planardamage", "planardamage_max", "health", "weapondamage", "weapondamage_max", "weaponrange", "finiteuses",
             "armor", "absorb_percent", "armor_planardefense",
             "dapperness", "waterproofer", "insulator", "insulator_type",
             "stacksize", "perishable", "sanityaura",
