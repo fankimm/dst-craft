@@ -35,7 +35,7 @@ interface RelatedEntry {
   image?: string;
 }
 
-/** 스크랩북 deps → 이름·링크. 생물은 상세 페이지(없으면 생물 도감 앵커), 아이템은 `itemHref` */
+/** 스크랩북 deps → 이름·링크. 생물은 상세 페이지, 보스는 보스 페이지(#228), 아이템은 `itemHref` */
 export function buildRelated(deps: string[] | undefined, lang: SeoLang, routePrefix: string): RelatedEntry[] {
   const idx = lang === "ko" ? 1 : 0;
   const out: RelatedEntry[] = [];

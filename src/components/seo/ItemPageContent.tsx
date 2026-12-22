@@ -11,6 +11,7 @@ import { materialHref, materialIdsOf, scrapbookIdOf } from "@/lib/catalog-slug";
 import { scrapbookStats } from "@/data/scrapbook-stats";
 import { ItemStatsPanel } from "@/components/crafting/ItemStatsPanel";
 import { bosses } from "@/data/bosses";
+import { CHARACTERS_WITH_SKILLS } from "@/data/skill-trees/registry";
 import { figureSketchSources, figureSketchId, sketchIcon, sketchName, sculptResultImages, sketchSourceLabel } from "@/data/sketches";
 import { isWx78PriorityItem } from "@/lib/seo-priority";
 import type { CraftingStation } from "@/lib/types";
@@ -18,6 +19,8 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import { L, type SeoLang } from "./labels";
 import { JsonLd } from "./JsonLd";
+import { Breadcrumb } from "./Breadcrumb";
+import { ItemLinkCard } from "./ItemLinkCard";
 import { AdSlot } from "@/components/ads/AdSlot";
 import { AdBleed } from "@/components/ads/AdBleed";
 import { SpawnCodeSection } from "./SpawnCodeSection";
@@ -25,6 +28,7 @@ import { spawnIdOf } from "@/lib/spawn-code";
 import { DroppedBySection, dropSourcesOf } from "./DroppedBy";
 import { celestialOrbItems, celestialOrbName, stationEvents, stationNames } from "@/data/station-names";
 import { tradeStationOf } from "@/data/trade-stations";
+import { nextOf } from "@/lib/next-of";
 
 const SITE_URL = "https://www.dstcraft.com";
 
@@ -133,6 +137,13 @@ export function ItemPageContent({ slug, lang }: { slug: string; lang: SeoLang })
 
   const routePrefix = lang === "ko" ? "/ko" : "";
 
+  // /browse 가 아이템을 묶는 기준(첫 분류)과 같다 — 앵커가 그 묶음을 가리킨다 (#228)
+  const mainCategory = categories.find((c) => c.id === item.category[0]);
+  const mainCategoryName = mainCategory
+    ? (lang === "ko" ? (ko.categories[mainCategory.id]?.name ?? mainCategory.name) : mainCategory.name)
+    : undefined;
+  const sameCategory = nextOf(allItems.filter((other) => other.category[0] === item.category[0]), item, 6);
+
   // 도예가의 돌림판 조각상: 조각 재료별 결과물 + 필요 도면 입수처 (ItemDetail과 같은 데이터)
   const sketchSources = figureSketchSources[item.id];
   const sketchId = figureSketchId(item.id);
@@ -236,6 +247,13 @@ export function ItemPageContent({ slug, lang }: { slug: string; lang: SeoLang })
           </Link>
           <span className="text-xs text-muted-foreground">{L.craftingGuide[lang]}</span>
         </div>
+        <Breadcrumb lang={lang} trail={[
+            { name: L.browseAll[lang], path: `${routePrefix}/browse` },
+            ...(mainCategory && mainCategoryName
+              ? [{ name: mainCategoryName, path: `${routePrefix}/browse#cat-${mainCategory.id}` }]
+              : []),
+            { name: displayName },
+          ]} />
       </header>
 
       <main className="max-w-2xl mx-auto px-4 py-8 space-y-8">
@@ -288,6 +306,16 @@ export function ItemPageContent({ slug, lang }: { slug: string; lang: SeoLang })
               </p>
               <p className="text-sm text-foreground">
                 {L.onlyXCanCraft[lang].replace("{x}", characterName ?? character.name)}
+              </p>
+              <p className="mt-1 flex flex-wrap gap-x-3 text-xs">
+                <Link href={`${routePrefix}/character/${character.id}`} className="underline underline-offset-2 hover:text-foreground">
+                  {L.characterGuide[lang]}
+                </Link>
+                {CHARACTERS_WITH_SKILLS.includes(character.id) && (
+                  <Link href={`${routePrefix}/skill-tree/${character.id}`} className="underline underline-offset-2 hover:text-foreground">
+                    {L.skillTreeGuide[lang]}
+                  </Link>
+                )}
               </p>
             </div>
           </section>
@@ -462,31 +490,22 @@ export function ItemPageContent({ slug, lang }: { slug: string; lang: SeoLang })
               {L.usedIn[lang]}
             </h2>
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
-              {usedIn.map((other) => {
-                const otherKo = ko.items[other.id]?.name;
-                const otherPrimary = lang === "ko" ? (otherKo ?? other.name) : other.name;
-                const otherSecondary = lang === "ko" ? other.name : otherKo;
-                return (
-                  <Link
-                    key={other.id}
-                    href={`${routePrefix}/item/${canonicalForItem(other.id)}`}
-                    className="flex items-center gap-3 rounded-lg border border-border bg-surface px-3 py-2 hover:border-ring transition-colors"
-                  >
-                    <img
-                      src={`/images/game-items/${other.image}`}
-                      alt={otherPrimary}
-                      className="size-10 object-contain shrink-0"
-                      loading="lazy"
-                    />
-                    <div className="min-w-0">
-                      <p className="text-xs font-medium text-foreground leading-tight truncate">{otherPrimary}</p>
-                      {otherSecondary && otherSecondary !== otherPrimary && (
-                        <p className="text-[10px] text-muted-foreground truncate">{otherSecondary}</p>
-                      )}
-                    </div>
-                  </Link>
-                );
-              })}
+              {usedIn.map((other) => (
+                <ItemLinkCard key={other.id} item={other} lang={lang} />
+              ))}
+            </div>
+          </section>
+        )}
+
+        {mainCategoryName && sameCategory.length > 0 && (
+          <section>
+            <h2 className="text-xs font-semibold text-muted-foreground uppercase tracking-wide mb-3">
+              {L.itemSameCategory[lang].replace("{cat}", mainCategoryName)}
+            </h2>
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+              {sameCategory.map((other) => (
+                <ItemLinkCard key={other.id} item={other} lang={lang} />
+              ))}
             </div>
           </section>
         )}

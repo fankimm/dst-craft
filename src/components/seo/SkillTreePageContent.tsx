@@ -7,11 +7,13 @@ import { skillBranches, skillTitle, type SkillEntry } from "@/lib/skill-tree-tex
 import { assetPath } from "@/lib/asset-path";
 import { generateSkillTreeSeoText, generateSkillTreeSeoTextKo } from "@/lib/seo-text";
 import { canonicalForItem } from "@/lib/slug";
+import { nextOf } from "@/lib/next-of";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { Fragment } from "react";
 import { L, type SeoLang } from "./labels";
 import { JsonLd } from "./JsonLd";
+import { Breadcrumb } from "./Breadcrumb";
 import { DataSourceNote, FaqSection, faqLd } from "./list-schema";
 import { AdSlot } from "@/components/ads/AdSlot";
 import { AdBleed } from "@/components/ads/AdBleed";
@@ -105,9 +107,7 @@ export function SkillTreePageContent({ slug, lang }: { slug: string; lang: SeoLa
     : generateSkillTreeSeoText(displayName, tree);
 
   // 목록에서 다음 순서의 캐릭터 넷 — 페이지마다 다르고 빌드마다 같다
-  const at = CHARACTERS_WITH_SKILLS.indexOf(slug);
-  const otherChars = [1, 2, 3, 4]
-    .map((step) => CHARACTERS_WITH_SKILLS[(at + step) % CHARACTERS_WITH_SKILLS.length])
+  const otherChars = nextOf(CHARACTERS_WITH_SKILLS, slug, 4)
     .map((id) => characters.find((c) => c.id === id)!)
     .filter(Boolean);
 
@@ -174,6 +174,10 @@ export function SkillTreePageContent({ slug, lang }: { slug: string; lang: SeoLa
           </Link>
           <span className="text-xs text-muted-foreground">{L.skillTreeGuide[lang]}</span>
         </div>
+        <Breadcrumb lang={lang} trail={[
+            { name: L.skillTreesLink[lang], path: `${routePrefix}/skill-trees` },
+            { name: displayName },
+          ]} />
       </header>
 
       <main className="max-w-2xl mx-auto px-4 py-8 space-y-8">

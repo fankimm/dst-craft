@@ -244,6 +244,12 @@ DevMenu에서 접근하는 단일 화면 dev 페이지. `BackToHome` 헤더 + �
 ### DroppedBySection (`src/components/seo/DroppedBy.tsx`)
 아이템 쪽에서 보는 "떨어뜨리는 생물" 구역 (#177). `dropSourcesOf(id | id[], lang, routePrefix)`가 생물 전리품(`creature-loot.ts`)과 보스 전리품(`bosses.ts`)을 아이템 기준으로 뒤집고, `LootCard`로 그린다(확률 줄은 "100% ×4 + 33%", 상태별 전리품은 "100% / 100% (악몽 상태)" — #187). 도감 아이템 상세·제작 아이템 상세·요리 재료 상세가 같이 쓴다. 보스 전리품의 설계도·묶음 뽑기(pool)·소제목(label) 줄은 뺀다. 서버 컴포넌트 전용.
 
+### Breadcrumb (`src/components/seo/Breadcrumb.tsx`)
+SEO 상세 페이지의 경로 표시 + BreadcrumbList JSON-LD (#228). `<header>` 안 윗줄 아래에 두고 `trail`에 홈 다음 칸부터 넘긴다(마지막 칸은 `path` 없이). `#` 앵커 칸은 화면에만 보인다. 새 상세 페이지를 만들면 `breadcrumbLd`를 직접 쓰지 말고 이걸 쓴다.
+
+### ItemLinkCard (`src/components/seo/ItemLinkCard.tsx`) · `nextOf()` (`src/lib/next-of.ts`)
+제작 아이템 페이지로 가는 카드(아이템 상세의 사용처·같은 분류, 캐릭터 전용 아이템). "다른 ○○" 목록은 `slice(0, n)` 대신 `nextOf(목록, 현재, n)`으로 고른다 — 앞에서 자르면 모든 페이지가 같은 곳만 가리킨다 (#228).
+
 ### LootCard (`src/components/seo/LootCard.tsx`)
 - **용도**: SEO 페이지의 전리품 한 칸 — 아이콘 + 개수 배지, 이름(+ 다른 언어 이름), 확률 줄(`chancePercent`), 선택 배지(설계도)·메모. `href`가 있으면 링크(`materialHref`)
 - **사용처**: `BossPageContent`(전리품·보관함), `CreaturePageContent`(#175)

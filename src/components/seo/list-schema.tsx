@@ -35,6 +35,27 @@ export function itemListLd(name: string, path: string, entries: ListEntry[], lan
   };
 }
 
+/**
+ * 캐릭터·보스 상세 페이지의 WebPage JSON-LD (#228). schema.org에는 게임 속 캐릭터·보스 타입이 없다 —
+ * 예전에 쓰던 `VideoGameCharacter`는 없는 타입이고 `GamePlayMode`는 멀티·싱글 같은 플레이 방식 열거형이다.
+ */
+export function gamePageLd(page: { name: string; description: string; path: string; image: string; lang: SeoLang }) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    name: page.name,
+    description: page.description,
+    url: `${SITE_URL}${page.path}`,
+    image: `${SITE_URL}${page.image}`,
+    inLanguage: page.lang === "ko" ? "ko-KR" : "en-US",
+    about: {
+      "@type": "VideoGame",
+      name: "Don't Starve Together",
+      url: "https://www.klei.com/games/dont-starve-together",
+    },
+  };
+}
+
 export interface FaqEntry {
   question: string;
   answer: string;

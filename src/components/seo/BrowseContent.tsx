@@ -55,7 +55,7 @@ export function BrowseContent({ lang }: { lang: SeoLang }) {
       <JsonLd data={listLd} />
       <header className="border-b border-border px-4 py-3">
         <div className="max-w-4xl mx-auto flex items-center justify-between">
-          <Link href="/" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
+          <Link href={`${routePrefix}/`} className="text-sm text-muted-foreground hover:text-foreground transition-colors">
             ← dstcraft.com
           </Link>
           <span className="text-xs text-muted-foreground">{L.browseAll[lang]}</span>
@@ -74,7 +74,7 @@ export function BrowseContent({ lang }: { lang: SeoLang }) {
           {Object.entries(grouped)
             .sort(([a], [b]) => a.localeCompare(b))
             .map(([catId, items]) => (
-              <div key={catId} className="mb-6">
+              <div key={catId} id={`cat-${catId}`} className="mb-6 scroll-mt-4">
                 <h3 className="text-sm font-medium text-muted-foreground mb-2">{catNames[catId] ?? catId}</h3>
                 <ul className="columns-2 sm:columns-3 md:columns-4 gap-x-4 text-sm">
                   {items.map((item) => {
@@ -100,7 +100,7 @@ export function BrowseContent({ lang }: { lang: SeoLang }) {
             ))}
         </section>
 
-        <section>
+        <section id="recipes" className="scroll-mt-4">
           <h2 className="text-lg font-semibold mb-4">
             {L.crockPotRecipes[lang]} ({cookingRecipes.length})
           </h2>
@@ -126,7 +126,7 @@ export function BrowseContent({ lang }: { lang: SeoLang }) {
           </ul>
         </section>
 
-        <section>
+        <section id="bosses" className="scroll-mt-4">
           <h2 className="text-lg font-semibold mb-4">
             {L.bossesLabel[lang]} ({bosses.length})
           </h2>
@@ -276,7 +276,7 @@ export function BrowseContent({ lang }: { lang: SeoLang }) {
         <section className="rounded-xl border border-border bg-surface p-5 text-center space-y-2">
           <p className="text-sm font-medium text-foreground">{L.interactiveGuide[lang]}</p>
           <Link
-            href="/"
+            href={`${routePrefix}/`}
             className="inline-block mt-1 rounded-lg bg-foreground text-background text-sm font-semibold px-5 py-2 hover:opacity-80 transition-opacity"
           >
             {L.openGuide[lang]}

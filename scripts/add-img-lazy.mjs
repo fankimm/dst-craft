@@ -21,17 +21,17 @@ import path from "node:path";
  * 파일을 쓰기 전에 실패하므로, 그때 여기 줄번호를 현재 위치로 고칠 것.
  */
 const EAGER_KEEP = new Set([
-  "src/components/seo/ItemPageContent.tsx:266",
-  "src/components/seo/BossPageContent.tsx:129",
-  "src/components/seo/CharacterPageContent.tsx:105",
-  "src/components/seo/FoodPageContent.tsx:147",
-  "src/components/seo/SkillTreePageContent.tsx:140",
+  "src/components/seo/ItemPageContent.tsx:262",
+  "src/components/seo/BossPageContent.tsx:149",
+  "src/components/seo/CharacterPageContent.tsx:112",
+  "src/components/seo/FoodPageContent.tsx:169",
+  "src/components/seo/SkillTreePageContent.tsx:186",
   "src/components/seo/CookpotContent.tsx:107",
   "src/components/seo/CookpotContent.tsx:108",
-  "src/components/seo/IngredientPageContent.tsx:277",
-  "src/components/seo/QuestPageContent.tsx:110",
-  "src/components/seo/CatalogItemPageContent.tsx:94",
-  "src/components/seo/CreaturePageContent.tsx:108",
+  "src/components/seo/IngredientPageContent.tsx:268",
+  "src/components/seo/QuestPageContent.tsx:115",
+  "src/components/seo/CatalogItemPageContent.tsx:85",
+  "src/components/seo/CreaturePageContent.tsx:184",
   "src/components/seo/FarmingContent.tsx:115",
   "src/components/seo/FarmingContent.tsx:116",
 ]);
