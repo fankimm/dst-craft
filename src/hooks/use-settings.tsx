@@ -8,6 +8,7 @@ import {
   useMemo,
   useState,
 } from "react";
+import { usePathname } from "next/navigation";
 import type { Locale, LocaleSetting } from "@/lib/i18n";
 import { detectLocale } from "@/lib/i18n";
 
@@ -32,7 +33,13 @@ const DEFAULT_THEME: ThemeSetting = "light";
 const DEFAULT_LOCALE: LocaleSetting = "system";
 const DEFAULT_DEV_MENU_ENABLED = true;
 const SSR_RESOLVED_THEME: ResolvedTheme = "light";
+/**
+ * 앱 화면(`/`)의 서버 HTML은 한국어 라벨이다 — 실제 방문의 대부분이 한국이라, 영어로 바꾸면
+ * 그 방문자들에게 하이드레이션 전까지 영어가 번쩍인다 (#232에서 재 보고 유지).
+ */
 const SSR_RESOLVED_LOCALE: Locale = "ko";
+/** 주소가 하나뿐이고 메타데이터가 영어인 정보 페이지는 본문도 영어로 내보낸다 (#232) */
+const ENGLISH_SSR_PATHS = new Set(["/about", "/privacy", "/terms"]);
 
 function getSystemTheme(): ResolvedTheme {
   if (typeof window === "undefined") return "light";
@@ -77,14 +84,17 @@ export function SettingsProvider({ children }: { children: React.ReactNode }) {
   const [locale, setLocaleState] = useState<LocaleSetting>(DEFAULT_LOCALE);
   const [devMenuEnabled, setDevMenuEnabledState] = useState<boolean>(getInitialDevMenuEnabled);
 
+  const pathname = usePathname();
+  const ssrLocale = ENGLISH_SSR_PATHS.has(pathname) ? "en" : SSR_RESOLVED_LOCALE;
+
   // Before mount, use SSR-safe resolved values to prevent hydration mismatch
   const resolvedTheme = useMemo(
     () => (mounted ? resolveTheme(theme) : SSR_RESOLVED_THEME),
     [theme, mounted]
   );
   const resolvedLocale = useMemo(
-    () => (mounted ? resolveLocale(locale) : SSR_RESOLVED_LOCALE),
-    [locale, mounted]
+    () => (mounted ? resolveLocale(locale) : ssrLocale),
+    [locale, mounted, ssrLocale]
   );
 
   const setTheme = useCallback((t: ThemeSetting) => {

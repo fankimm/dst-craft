@@ -112,6 +112,23 @@ export function koTextViolation(relPath, html) {
   return null;
 }
 
+// ── 규칙 7: 색인되는 페이지는 h1과 og:image가 있다 ──────────────────────
+// 홈에 h1이 없었고, 목록 페이지는 `openGraph`에 images를 빼먹어 공유 그림이 사라져 있었다 (#232).
+// 홈 h1은 seo/HomeIntro, 대표 그림이 없는 페이지는 lib/og.ts의 DEFAULT_OG_IMAGES를 쓴다.
+
+/** 사용자용이 아닌 화면(개발·통계·오류) — 검색 대상이 아니다 */
+const NOT_INDEXED = /^(?:404|_not-found|stats|debug|releases|blueprints|item-stats|bosses|skill-icons|flip-board|damage-calc|stats-card)(?:\.html|\/index\.html)$|^dev\//;
+
+/** 빌드된 HTML 한 장에 빠진 것 ("h1" | "og:image") 목록 */
+export function pageBasicsMissing(relPath, html) {
+  const p = relPath.split("\\").join("/");
+  if (NOT_INDEXED.test(p) || /<meta name="robots" content="[^"]*noindex/.test(html)) return [];
+  const out = [];
+  if (!/<h1[\s>]/.test(html)) out.push("h1");
+  if (!/<meta property="og:image" content="[^"]+"/.test(html)) out.push("og:image");
+  return out;
+}
+
 // ── 실행 ──────────────────────────────────────────────────────────────────
 function walk(dir, exts, acc = []) {
   for (const e of readdirSync(dir, { withFileTypes: true })) {
@@ -166,6 +183,8 @@ function checkOut() {
     }
     const koText = koTextViolation(relative(outDir, f), html);
     if (koText) problems.push(`${relative(ROOT, f)} ${koText} — seo-text.ts의 pp() / cook-text.ts의 requirementsKo()를 쓸 것`);
+    const basics = pageBasicsMissing(relative(outDir, f), html);
+    if (basics.length) problems.push(`${relative(ROOT, f)} ${basics.join("·")} 없음 — 규칙 7 주석 참조`);
     const hits = bossImageHtmlViolations(html);
     if (hits.length) {
       problems.push(`${relative(ROOT, f)} <img>가 보스 원본을 직접 가리킨다: ${[...new Set(hits)].slice(0, 3).join(", ")}`);

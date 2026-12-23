@@ -1,3 +1,4 @@
+import { DEFAULT_OG_IMAGES } from "@/lib/og";
 import { characters } from "@/data/characters";
 import { CHARACTERS_WITH_SKILLS, skillTrees } from "@/data/skill-trees/registry";
 import { skillBranches } from "@/lib/skill-tree-text";
@@ -146,6 +147,7 @@ export function buildSkillTreesListMetadata(lang: SeoLang) {
       description,
       url: canonical,
       locale: lang === "ko" ? "ko_KR" : "en_US",
+      images: DEFAULT_OG_IMAGES,
     },
   };
 }

@@ -1,3 +1,4 @@
+import { DEFAULT_OG_IMAGES } from "@/lib/og";
 import { quests, type Quest, type QuestStep, type QuestSubstep } from "@/data/quests";
 import { generateQuestSeoText, generateQuestSeoTextKo } from "@/lib/seo-text";
 import {
@@ -388,7 +389,7 @@ export function buildQuestMetadata(slug: string, lang: SeoLang) {
       description,
       url: canonical,
       locale: lang === "ko" ? "ko_KR" : "en_US",
-      ...(heroIcon ? { images: [{ url: `${SITE_URL}${heroIcon}` }] } : {}),
+      images: heroIcon ? [{ url: `${SITE_URL}${heroIcon}` }] : DEFAULT_OG_IMAGES,
     },
   };
 }

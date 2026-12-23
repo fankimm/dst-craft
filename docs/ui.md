@@ -245,6 +245,9 @@ DevMenu에서 접근하는 단일 화면 dev 페이지. `BackToHome` 헤더 + �
 ### DroppedBySection (`src/components/seo/DroppedBy.tsx`)
 아이템 쪽에서 보는 "떨어뜨리는 생물" 구역 (#177). `dropSourcesOf(id | id[], lang, routePrefix)`가 생물 전리품(`creature-loot.ts`)과 보스 전리품(`bosses.ts`)을 아이템 기준으로 뒤집고, `LootCard`로 그린다(확률 줄은 "100% ×4 + 33%", 상태별 전리품은 "100% / 100% (악몽 상태)" — #187). 도감 아이템 상세·제작 아이템 상세·요리 재료 상세가 같이 쓴다. 보스 전리품의 설계도·묶음 뽑기(pool)·소제목(label) 줄은 뺀다. 서버 컴포넌트 전용.
 
+### HomeIntro (`src/components/seo/HomeIntro.tsx`)
+홈(`/`·`/ko`)의 h1·소개 문단(sr-only)과 WebApplication JSON-LD (#232). 새 정보 페이지의 메타데이터는 `infoPageMetadata()`(`lib/info-metadata.ts`), 대표 그림이 없는 페이지의 og:image는 `DEFAULT_OG_IMAGES`(`lib/og.ts`)를 쓴다 — 빠지면 `check-rules.mjs` 규칙 7이 빌드를 멈춘다.
+
 ### Breadcrumb (`src/components/seo/Breadcrumb.tsx`)
 SEO 상세 페이지의 경로 표시 + BreadcrumbList JSON-LD (#228). `<header>` 안 윗줄 아래에 두고 `trail`에 홈 다음 칸부터 넘긴다(마지막 칸은 `path` 없이). `#` 앵커 칸은 화면에만 보인다. 새 상세 페이지를 만들면 `breadcrumbLd`를 직접 쓰지 말고 이걸 쓴다.
 
