@@ -1,6 +1,7 @@
 "use client";
 
 import { cookSeconds } from "@/lib/cook-time";
+import { effectLabel, ingredientByName, parseReqEntry, translateReq } from "@/lib/cook-text";
 import { useState, useMemo, useCallback, useRef, useEffect } from "react";
 import Image from "next/image";
 import { ChevronRight } from "lucide-react";
@@ -76,13 +77,6 @@ const cookingCategories: CookingCategory[] = [
   { id: "recommend_sanity", labelKey: "cooking_recommend_sanity", image: "ui/sanity.webp", count: sanityRecommendCount },
   { id: "recommend_hunger", labelKey: "cooking_recommend_hunger", image: "ui/hunger.webp", count: hungerRecommendCount },
 ];
-
-// Effect badge labels
-function effectLabel(effect: string, locale: Locale): string {
-  const key = `effect_${effect}` as TranslationKey;
-  const label = t(locale, key);
-  return label !== key ? label : effect;
-}
 
 // ---------------------------------------------------------------------------
 // Helpers
@@ -1250,18 +1244,6 @@ function groupIngredients(ids: string[]): { id: string; count: number }[] {
 // Requirements renderer — replace item names with inline icons
 // ---------------------------------------------------------------------------
 
-/** Ingredient lookup by display name (from cookpot-ingredients — single source of truth) */
-const ingredientByName = new Map(cookpotIngredients.map(ing => [ing.name, ing]));
-// Aliases for requirement names that differ from canonical ingredient names.
-// Each alias points the requirement string used in recipes.ts to the matching
-// cookpot ingredient, so ItemSlot resolves an icon + Korean label instead of "?".
-ingredientByName.set("Kelp", ingredientByName.get("Kelp Fronds")!);
-ingredientByName.set("Lichen", ingredientByName.get("Cut Lichen")!);
-ingredientByName.set("Moleworm", ingredientByName.get("Naked Mole Bat")!);
-ingredientByName.set("Acorn", ingredientByName.get("Birchnut")!);
-ingredientByName.set("Small Fish", ingredientByName.get("Small Fish Morsel")!);   // fishmeat_small
-ingredientByName.set("Small Meat", ingredientByName.get("Morsel")!);              // smallmeat
-
 /** Tag-based requirement icons (not tied to a specific ingredient) */
 const tagIcons: Record<string, string> = {
   "Meat": "meat.png",
@@ -1285,45 +1267,6 @@ function findReqIcon(text: string): string | undefined {
   const ing = ingredientByName.get(text);
   if (ing) return ingredientImage(ing);
   return tagIcons[text];
-}
-
-/** Tag-only translations (ingredient translations come from cookpot-ingredients) */
-const reqTagTranslations: Record<string, Record<string, string>> = {
-  ko: {
-    "Meat": "고기", "Veggie": "채소", "Fruit": "과일", "Fish": "생선",
-    "Egg": "알", "Sweetener": "감미료", "Monster": "괴물", "Inedible": "못먹는것",
-    "Frozen": "얼음", "Dairy": "유제품", "Fat": "지방", "Seed": "씨앗", "Seeds": "씨앗",
-    "Magic": "마법",
-  },
-};
-
-function translateReq(text: string, locale: Locale): string {
-  if (locale === "en") return text;
-  // 1. cookpot-ingredients에서 재료 이름 찾기
-  const ing = ingredientByName.get(text);
-  if (ing?.nameKo && locale === "ko") return ing.nameKo;
-  // 2. 태그 번역 폴백
-  return reqTagTranslations[locale]?.[text] ?? text;
-}
-
-/** Parse a single requirement entry like "Meat ≥ 3" or "Asparagus ×2" into name + badge */
-function parseReqEntry(text: string): { name: string; badge?: string } {
-  // Strip parenthetical notes like "(or Lesser ×2)"
-  const clean = text.replace(/\s*\(.*?\)\s*/, " ").trim();
-  // Handle "Name ≥ 0.5 or AltName" → split into "Name / AltName" with badge
-  const orMatch = clean.match(/^(.+?)\s*(×|≥|>|<|≤)\s*(\d+(?:\.\d+)?)\s+or\s+(.+)$/i);
-  if (orMatch) {
-    const op = orMatch[2];
-    const badge = op === "×" ? orMatch[3] : `${op}${orMatch[3]}`;
-    return { name: `${orMatch[1].trim()} / ${orMatch[4].trim()}`, badge };
-  }
-  // Match patterns: "Name ×2", "Name ≥ 3", "Name > 2", "Name < 1", "Name ≤ 1"
-  const m = clean.match(/^(.+?)\s*(×|≥|>|<|≤)\s*(\d+(?:\.\d+)?)$/);
-  if (m) {
-    const op = m[2];
-    return { name: m[1].trim(), badge: op === "×" ? m[3] : `${op}${m[3]}` };
-  }
-  return { name: clean };
 }
 
 function findCraftableItemId(reqName: string): string | null {

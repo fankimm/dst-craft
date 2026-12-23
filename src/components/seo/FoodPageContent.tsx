@@ -3,6 +3,7 @@ import { cookingRecipes } from "@/data/recipes";
 import { cookpotIngredients } from "@/data/cookpot-ingredients";
 import { ko } from "@/data/locales/ko";
 import { generateFoodSeoText, generateFoodSeoTextKo } from "@/lib/seo-text";
+import { COOK_STATION, effectLabel, requirementsKo } from "@/lib/cook-text";
 import { canonicalForFood, resolveFoodSlug } from "@/lib/slug";
 import { ingredientHref } from "@/lib/ingredient-slug";
 import { nextOf } from "@/lib/next-of";
@@ -46,10 +47,13 @@ export function FoodPageContent({ slug, lang }: { slug: string; lang: SeoLang })
   const subtitleName = lang === "ko" ? recipe.name : null;
 
   const isWarlyOnly = recipe.station === "portablecookpot";
-  const stationLabel = lang === "ko"
-    ? (isWarlyOnly ? "휴대용 요리솥" : "요리솥")
-    : (isWarlyOnly ? "Portable Crock Pot" : "Crock Pot");
-  const stationImg = isWarlyOnly ? "portablecookpot_item.png" : "cookpot.png";
+  const station = COOK_STATION[recipe.station];
+  const stationLabel = station[lang].label;
+  const usesPot = recipe.station === "cookpot" || isWarlyOnly;
+  const reqKo = requirementsKo(recipe.requirements);
+  const requirementsText = lang === "ko"
+    ? reqKo.needed + (reqKo.excluded ? ` (제외: ${reqKo.excluded})` : "")
+    : recipe.requirements;
   const cookSecs = cookSeconds(recipe);
 
   // Generate SEO text
@@ -79,7 +83,7 @@ export function FoodPageContent({ slug, lang }: { slug: string; lang: SeoLang })
         const ingName = lang === "ko" ? (ing?.nameKo ?? ing?.name ?? id) : (ing?.name ?? id);
         return `${ingName} ×${qty}`;
       })
-    : [recipe.requirements];
+    : [requirementsText];
 
   const routePrefix = lang === "ko" ? "/ko" : "";
   const canonicalSlug = canonicalForFood(recipe.id) ?? slug;
@@ -90,8 +94,8 @@ export function FoodPageContent({ slug, lang }: { slug: string; lang: SeoLang })
     "@type": "Recipe",
     name: displayName,
     description: lang === "ko"
-      ? `Don't Starve Together의 요리솥 레시피. 필요 재료: ${recipe.requirements}`
-      : `Crock pot recipe in Don't Starve Together. Requirements: ${recipe.requirements}`,
+      ? `굶지마 투게더(Don't Starve Together) ${station.ko.title}. 필요 재료: ${requirementsText}`
+      : `${station.en.title} in Don't Starve Together. Requirements: ${requirementsText}`,
     image: `${SITE_URL}/images/game-items/${recipe.id}.png`,
     inLanguage: lang === "ko" ? "ko-KR" : "en-US",
     author: {
@@ -108,7 +112,9 @@ export function FoodPageContent({ slug, lang }: { slug: string; lang: SeoLang })
     recipeCategory: L[foodTypeKey[recipe.foodType]]?.[lang] ?? recipe.foodType,
     recipeCuisine: "Don't Starve Together",
     recipeIngredient: ingredientList,
-    recipeInstructions: lang === "ko"
+    recipeInstructions: !usesPot
+      ? [{ "@type": "HowToStep", text: `${requirementsText} — ${station[lang].action}` }]
+      : lang === "ko"
       ? [
           { "@type": "HowToStep", text: `${stationLabel}에 다음 재료를 넣습니다: ${ingredientList.join(", ")}` },
           { "@type": "HowToStep", text: cookSecs !== null ? `${stationLabel}을 작동시키고 ${cookSecs}초간 조리합니다.` : `${stationLabel}을 작동시켜 조리합니다.` },
@@ -125,7 +131,7 @@ export function FoodPageContent({ slug, lang }: { slug: string; lang: SeoLang })
       displayName,
       stationLabel,
       L[foodTypeKey[recipe.foodType]]?.[lang] ?? recipe.foodType,
-      lang === "ko" ? "요리솥 레시피" : "crock pot recipe",
+      station[lang].title,
       ...(subtitleName ? [subtitleName] : []),
     ].join(", "),
   };
@@ -175,7 +181,7 @@ export function FoodPageContent({ slug, lang }: { slug: string; lang: SeoLang })
           <div className="flex-1 min-w-0 pt-1">
             <h1 className="text-2xl font-bold text-foreground leading-tight">
               {lang === "ko"
-                ? `${displayName} 레시피 | Don't Starve Together`
+                ? `${displayName} 레시피 | 굶지마 투게더`
                 : `${displayName} Recipe | Don't Starve Together`}
             </h1>
             {subtitleName && (
@@ -204,7 +210,7 @@ export function FoodPageContent({ slug, lang }: { slug: string; lang: SeoLang })
 
         <section>
           <h2 className="text-base font-semibold text-foreground mb-2">
-            {L.howToCook[lang]} {displayName}
+            {lang === "ko" ? `${displayName} ${L.howToCook.ko}` : `${L.howToCook.en} ${displayName}`}
           </h2>
           <p className="text-sm text-foreground/80 leading-relaxed">{seo.howToCook}</p>
         </section>
@@ -252,7 +258,7 @@ export function FoodPageContent({ slug, lang }: { slug: string; lang: SeoLang })
           {recipe.specialEffect && (
             <div className="rounded-lg border border-border bg-surface px-4 py-3">
               <p className="text-xs text-muted-foreground">{L.specialEffect[lang]}</p>
-              <p className="text-sm font-semibold mt-0.5">{recipe.specialEffect}</p>
+              <p className="text-sm font-semibold mt-0.5">{effectLabel(recipe.specialEffect, lang)}</p>
             </div>
           )}
         </section>
@@ -262,7 +268,7 @@ export function FoodPageContent({ slug, lang }: { slug: string; lang: SeoLang })
             {L.requirements[lang]}
           </h2>
           <div className="rounded-lg border border-border bg-surface px-4 py-3">
-            <p className="text-sm text-foreground leading-relaxed">{recipe.requirements}</p>
+            <p className="text-sm text-foreground leading-relaxed">{requirementsText}</p>
           </div>
         </section>
 
@@ -311,7 +317,7 @@ export function FoodPageContent({ slug, lang }: { slug: string; lang: SeoLang })
         {seo.bestIngredients && (
           <section>
             <h2 className="text-base font-semibold text-foreground mb-2">
-              {L.bestIngredientsFor[lang]} {displayName}
+              {lang === "ko" ? `${displayName} 추천 조합` : `${L.bestIngredientsFor.en} ${displayName}`}
             </h2>
             <p className="text-sm text-foreground/80 leading-relaxed">{seo.bestIngredients}</p>
           </section>
@@ -323,7 +329,7 @@ export function FoodPageContent({ slug, lang }: { slug: string; lang: SeoLang })
           </h2>
           <div className="flex items-center gap-3 rounded-lg border border-border bg-surface px-4 py-3">
             <img
-              src={`/images/game-items/${stationImg}`}
+              src={`/images/game-items/${station.image}`}
               alt={stationLabel}
               className="size-8 object-contain"
               loading="lazy"
@@ -405,17 +411,18 @@ export function buildFoodMetadata(slug: string, lang: SeoLang) {
   const canonicalSlug = canonicalForFood(recipe.id) ?? slug;
   const nameKo = ko.foods?.[recipe.id]?.name;
   const displayName = lang === "ko" ? (nameKo ?? recipe.name) : recipe.name;
-  const stationLabel = recipe.station === "portablecookpot"
-    ? (lang === "ko" ? "휴대용 요리솥" : "Portable Crock Pot")
-    : (lang === "ko" ? "요리솥" : "Crock Pot");
+  const station = COOK_STATION[recipe.station];
+  const signed = (v: number) => `${v > 0 ? "+" : ""}${v}`;
+  const reqKo = requirementsKo(recipe.requirements);
 
+  // 한국어 검색어는 '굶지마'다 — 제목에 넣는다 (#227)
   const title = lang === "ko"
-    ? `${displayName} — Don't Starve Together 요리솥 레시피`
-    : `${displayName} — Don't Starve Together Crock Pot Recipe`;
+    ? `${displayName} 만드는 법 — 굶지마 투게더 ${station.ko.title}`
+    : `${displayName} — Don't Starve Together ${station.en.title}`;
 
   const description = lang === "ko"
-    ? `Don't Starve Together에서 ${displayName} 만드는 법. ${stationLabel} 레시피 — 체력: ${recipe.health > 0 ? "+" : ""}${recipe.health}, 허기: +${recipe.hunger}, 정신력: ${recipe.sanity > 0 ? "+" : ""}${recipe.sanity}. 재료, 스탯, 팁을 확인하세요.`
-    : `Learn how to cook ${displayName} in Don't Starve Together. ${stationLabel} recipe — Health: ${recipe.health > 0 ? "+" : ""}${recipe.health}, Hunger: +${recipe.hunger}, Sanity: ${recipe.sanity > 0 ? "+" : ""}${recipe.sanity}. See ingredients, stats, and tips.`;
+    ? `굶지마 투게더(Don't Starve Together) ${station.ko.title}: ${displayName}. 재료: ${reqKo.needed}${reqKo.excluded ? ` (제외: ${reqKo.excluded})` : ""}. 허기 ${signed(recipe.hunger)}, 체력 ${signed(recipe.health)}, 정신력 ${signed(recipe.sanity)}.`
+    : `Learn how to make ${displayName} in Don't Starve Together. ${station.en.label} recipe — Health: ${signed(recipe.health)}, Hunger: ${signed(recipe.hunger)}, Sanity: ${signed(recipe.sanity)}. See ingredients, stats, and tips.`;
 
   const enUrl = `${SITE_URL}/food/${canonicalSlug}`;
   const koUrl = `${SITE_URL}/ko/food/${canonicalSlug}`;

@@ -15,6 +15,27 @@ interface Release {
 
 const releases: Release[] = [
   {
+    version: "0.63.1",
+    date: "2026-12-23",
+    dev: [
+      "seo (#227 1단계): ko 요리·보스 페이지 title·description·h1에 '굶지마 투게더'. 아이템 페이지 제목은 유입을 2~3주 본 뒤",
+      "bugfix: 모닥불·건조대·찻집 요리 46종이 '요리솥 레시피'로 나가던 것 — lib/cook-text.ts COOK_STATION으로 조리 도구별 제목·문장·JSON-LD",
+      "bugfix: ko 요리 페이지의 요리 조건이 영어 원문(Meat, No Inedible), 특수 효과가 내부 id(electric_attack)로 나가던 것. CookingApp의 조건 번역을 lib/cook-text.ts로 공통화",
+      "seo-text.ts 조사 병기(을(를) 등) 전부 pp()로. check-rules 규칙 6(koTextViolation)이 빌드에서 막는다",
+    ],
+    changes: {
+      ko: [
+        "한국어 요리 페이지에서 영어로 나오던 필요 재료와 특수 효과를 한국어로 보여 줘요. 넣으면 안 되는 재료도 따로 적었어요.",
+        "육포·구운 당근·꽃차처럼 요리솥으로 만들지 않는 음식 46종이 요리솥 요리로 잘못 나오던 것을 고쳤어요.",
+        "한국어 페이지의 '을(를)', '은(는)' 같은 어색한 표기를 정리했어요.",
+      ],
+      en: [
+        "46 foods that aren't made in a Crock Pot (jerky, roasted veggies, Pearl's teas) were labeled as Crock Pot recipes on their pages. They now show the right cooking station.",
+        "Food pages now show readable names for special effects.",
+      ],
+    },
+  },
+  {
     version: "0.63.0",
     date: "2026-12-23",
     dev: [

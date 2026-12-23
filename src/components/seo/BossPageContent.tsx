@@ -153,7 +153,7 @@ export function BossPageContent({ slug, lang }: { slug: string; lang: SeoLang })
           <div className="flex-1 min-w-[60%] pt-1">
             <h1 className="text-2xl font-bold text-foreground leading-tight">
               {lang === "ko"
-                ? `${displayName} | Don't Starve Together 보스 가이드`
+                ? `${displayName} | 굶지마 투게더 보스 가이드`
                 : `${displayName} | Don't Starve Together Boss Guide`}
             </h1>
             <p className="text-base text-muted-foreground mt-0.5">{subtitle}</p>
@@ -171,7 +171,7 @@ export function BossPageContent({ slug, lang }: { slug: string; lang: SeoLang })
 
         <section>
           <h2 className="text-base font-semibold text-foreground mb-2">
-            {L.about[lang]} {displayName}
+            {lang === "ko" ? `${displayName} ${L.about.ko}` : `${L.about.en} ${displayName}`}
           </h2>
           <p className="text-sm text-foreground/80 leading-relaxed">{seo.overview}</p>
         </section>
@@ -361,12 +361,13 @@ export function buildBossMetadata(slug: string, lang: SeoLang) {
   const categoryLabel =
     L[categoryKey[primaryCategory as keyof typeof categoryKey]]?.[lang] ?? primaryCategory;
 
-  const title = lang === "ko"
-    ? `${displayName} — Don't Starve Together 보스 가이드`
-    : `${displayName} — Don't Starve Together Boss Guide`;
   const statShort = bossStatShort(boss.id, lang);
+  // 한국어 검색어는 '굶지마'다 — 제목에 넣는다 (#227)
+  const title = lang === "ko"
+    ? `${displayName} — 굶지마 투게더 보스 ${statShort ? "체력·전리품" : "전리품"}`
+    : `${displayName} — Don't Starve Together Boss Guide`;
   const description = lang === "ko"
-    ? `Don't Starve Together ${categoryLabel} ${displayName}${statShort ? ` — ${statShort}` : ""}. 드롭: ${lootList}.`
+    ? `굶지마 투게더(Don't Starve Together) ${categoryLabel} ${displayName}${statShort ? ` — ${statShort}` : ""}. 드롭: ${lootList}.`
     : `${displayName}, ${categoryLabel} in Don't Starve Together${statShort ? ` — ${statShort}` : ""}. Drops: ${lootList}.`;
 
   const image = Array.isArray(boss.image) ? boss.image[0] : boss.image;
