@@ -61,12 +61,10 @@ for pid in re.findall(r'^  (\w+): \{type: "item", subcat: "armor".*?armor: ', ST
 
 # '제작 불가' 표시: 사이트 제작 데이터에 없는데 게임에는 제작법이 있는 장비
 ITEMS = (ROOT / "src/data/items.ts").read_text()
-GEAR = (ROOT / "src/lib/gear-compare.ts").read_text()
 recipes = set(re.findall(r'^\s*(?:Recipe2|Recipe|CharacterRecipe)\("(\w+)"', read("recipes.lua"), re.M))
 assert "spear" in recipes and len(recipes) > 500, f"recipes.lua 파싱 실패 ({len(recipes)})"
-known = set(re.findall(r'"(\w+)"', re.search(r"RECIPE_NOT_IN_ITEMS = new Set\(\[(.*?)\]", GEAR).group(1)))
 for pid in re.findall(r'^  (\w+): \{type: "item", .*?(?:weapondamage|absorb_percent): ', STATS, re.M):
-    if pid in recipes and f'id: "{pid}"' not in ITEMS and pid not in known:
+    if pid in recipes and f'id: "{pid}"' not in ITEMS:
         errors.append(f"{pid}: 게임에 제작법이 있는데 비교표에는 '제작 불가'로 나온다")
 
 if errors:

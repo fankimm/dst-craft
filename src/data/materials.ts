@@ -239,6 +239,7 @@ export const materials: Material[] = [
   { id: "wetgoop", name: "Wet Goop", image: "wetgoop.png" },
   { id: "winona_machineparts_1", name: "Doohickey", image: "winona_machineparts_1.png" },
   { id: "winona_machineparts_2", name: "Gizmo", image: "winona_machineparts_2.png" },
+  { id: "wintersfeastbug_shell", name: "Chimetin", image: "wintersfeastbug_shell.png" },
   { id: "wintersfeastfuel", name: "Holiday Cheer", image: "wintersfeastfuel.png" },
   { id: "wormlight", name: "Glow Berry", image: "wormlight.png" },
   { id: "wortox_soul", name: "Soul", image: "wortox_soul.png" },

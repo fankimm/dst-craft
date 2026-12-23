@@ -174,6 +174,9 @@ python3 scripts/check-gear-rules.py
 echo "═══ check-character-stats ═══"
 python3 scripts/check-character-stats.py
 
+echo "═══ check-recipes ═══"
+python3 scripts/check-recipes.py
+
 echo "═══ check-craft-item-names ═══"
 python3 scripts/check-craft-item-names.py
 

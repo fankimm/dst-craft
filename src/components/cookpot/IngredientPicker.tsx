@@ -130,7 +130,8 @@ export function IngredientPicker({ locale, onSelect, disabled }: IngredientPicke
       return recentIds.map((id) => ingMap.get(id)).filter((i): i is CookpotIngredient => !!i);
     }
 
-    let list = cookpotIngredients;
+    // 태그가 없는 것(빈 병·명절의 기운)은 찻집 재료 이름용 — 요리솥에는 안 들어간다
+    let list = cookpotIngredients.filter((i) => Object.keys(i.tags).length > 0);
 
     if (category !== "all") {
       list = list.filter((i) => i.category === category);

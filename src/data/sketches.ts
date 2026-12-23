@@ -27,7 +27,9 @@ export type SketchSource =
   | { kind: "sculpture"; piece: "rook" | "knight" | "bishop" }
   /** 체스 장신구(하양/검정 한 쌍)를 돼지왕에게 교환 */
   | { kind: "pigking_trinket"; trinket: string; piece: "rook" | "knight" | "bishop" }
-  | { kind: "vault_guard" };
+  | { kind: "vault_guard" }
+  /** 겨울 축제 양초를 여섯 번째로 지켜 낸 밤의 선물 — `prefabs/wintersfeastcandle.lua` SpawnGift BIGGIFT */
+  | { kind: "winters_feast_candle" };
 
 const boss = (bossId: string): SketchSource => ({ kind: "boss", bossId });
 const craft = (figure: string): SketchSource => ({ kind: "craft", itemId: `chesspiece_${figure}_sketch` });
@@ -75,6 +77,8 @@ export const figureSketchSources: Record<string, SketchSource[]> = {
   chesspiece_wormboss_shadow_builder: [boss("worm_boss_shadow")],
   // 성소(볼트)
   chesspiece_vault_pillar_guard_builder: [{ kind: "vault_guard" }],
+  // 겨울 축제 양초 마지막 밤 (#245)
+  chesspiece_wintersfeastbug_builder: [{ kind: "winters_feast_candle" }],
   // 제작 가능한 도면
   chesspiece_anchor_builder: [craft("anchor")],
   chesspiece_butterfly_builder: [craft("butterfly")],
@@ -102,6 +106,7 @@ export const SKETCH_ICON_IDS = new Set([
   "chesspiece_yotd_sketch", "chesspiece_yoth_sketch", "chesspiece_yots_sketch",
   "chesspiece_charlie_boss_sketch", "chesspiece_shrouden_sketch", "chesspiece_batboss_shadow_sketch",
   "chesspiece_rockyboss_shadow_sketch", "chesspiece_wormboss_shadow_sketch",
+  "chesspiece_wintersfeastbug_sketch",
 ]);
 
 /**
@@ -179,6 +184,10 @@ export function sketchSourceLabel(src: SketchSource, locale: string): string {
         : `Trade a White or Black ${piece[src.piece]} trinket to the Pig King`;
     case "vault_guard":
       return isKo ? "성소 열쇠 방의 마지막 고대의 수호탑 파괴 시 드롭" : "Dropped by the last Ancient Guard Tower in the Sanctum key room";
+    case "winters_feast_candle":
+      return isKo
+        ? "겨울 축제의 Winter's Feast Candle을 여섯 번째로 지켜 낸 밤의 선물"
+        : "Gift from the sixth night you defend a Winter's Feast Candle";
     default:
       return "";
   }

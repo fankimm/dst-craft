@@ -6,7 +6,7 @@
   STRINGS.NAMES[recipe.nameoverride or recipe.name] or STRINGS.NAMES[recipe.product]
 - 레시피: recipes.lua 의 Recipe2("<이름>", …) 한 줄에서 product= / nameoverride= 를 읽는다
   재료는 제작 메뉴(craftingmenu_ingredients.lua)와 같이 STRINGS.NAMES[재료 id] 하나다
-- 영문 이름: ko.po 의 msgctxt "STRINGS.NAMES.*" msgid (원문 영어)
+- 영문 이름: ko.po 의 msgctxt "STRINGS.NAMES.*" msgid (원문 영어), 없으면 strings.lua
 
 다르면 exit 1. `--fix` 로 돌리면 두 파일의 이름을 게임 이름으로 바꿔 쓴다.
 이름이 바뀌면 /item/<slug> 주소도 바뀐다 — 바꾼 뒤 옛 주소가 살아 있는지 확인하고,
@@ -15,6 +15,7 @@ id 로 만들 수 없는 옛 주소는 src/lib/slug.ts 의 RENAMED_ITEM_SLUGS �
 Usage: python3 scripts/check-craft-item-names.py [--fix]  (bash scripts/sync-game-data.sh 가 호출)
 """
 
+import importlib.util
 import os
 import re
 import sys
@@ -35,7 +36,11 @@ def po_names() -> dict[str, str]:
     for m in re.finditer(r'msgctxt "STRINGS\.NAMES\.([A-Z0-9_]+)"\s*\nmsgid ((?:"(?:[^"\\]|\\.)*"\s*\n)+)', text):
         out[m[1]] = "".join(re.findall(r'"((?:[^"\\]|\\.)*)"', m[2])).replace('\\"', '"')
     assert len(out) > 2000, f"ko.po 파싱 결과가 너무 적다 ({len(out)})"
-    return out
+    # 한글모드는 패치보다 늦게 갱신된다 — 아직 없는 이름은 strings.lua 원문으로 (#245)
+    spec = importlib.util.spec_from_file_location("item_names", Path(__file__).with_name("extract-item-names.py"))
+    item_names = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(item_names)
+    return {**{k: v.replace('\\"', '"') for k, v in item_names.parse_strings_names().items()}, **out}
 
 
 def recipes() -> dict[str, tuple[str | None, str | None]]:

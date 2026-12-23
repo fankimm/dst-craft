@@ -52,9 +52,10 @@ export function ItemPageContent({ slug, lang }: { slug: string; lang: SeoLang })
   const nameKo = ko.items[item.id]?.name;
   const descKo = ko.items[item.id]?.desc;
   const displayName = lang === "ko" ? (nameKo ?? item.name) : item.name;
-  const subtitle = lang === "ko" ? item.name : null;
+  // 한글모드에 아직 이름이 없는 새 아이템은 한·영이 같다 — 같은 글을 두 번 쓰지 않는다 (#245)
+  const subtitle = lang === "ko" && nameKo ? item.name : null;
   const description = lang === "ko" ? (descKo ?? item.description) : item.description;
-  const altDescription = lang === "ko" ? item.description : descKo;
+  const altDescription = lang === "ko" ? (descKo ? item.description : undefined) : descKo;
 
   const character = item.characterOnly
     ? characters.find((c) => c.id === item.characterOnly)
