@@ -1355,6 +1355,24 @@ export const cookingRecipes: CookingRecipe[] = [
     teashopLevels: [6, 4, 2],
     cardIngredients: [["messagebottleempty", 1], ["forgetmelots_dried", 6]],
   },
+  {
+    // 겨울 축제 기간에만 메뉴에 오른다 (hermitcrab_teashop.lua UpdateRecipes). 재료 수는 찻집 단계와 무관
+    id: "hermitcrabtea_wintersfeast",
+    name: "Holiday Cheer Tea",
+    requirements: "Empty Bottle ×1, Holiday Cheer ×1",
+    foodType: "goodies",
+    health: 20,
+    hunger: 0,
+    sanity: 20,
+    perishDays: null,
+    cookTime: 0,
+    priority: 0,
+    station: "teashop",
+    temperature: -15,
+    temperatureDuration: 60,
+    specialEffect: "tea_wintersfeast_buff",
+    cardIngredients: [["messagebottleempty", 1], ["wintersfeastfuel", 1]],
+  },
 
   // ============================================================
   // Campfire / Roasted (구이·조리)

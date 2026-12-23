@@ -32,6 +32,12 @@
 
 ## 기록
 
+### 2026-12-24 · #245 · v0.64.0 · data-sync
+12월 패치(buildid 27462381)에서 생긴 제작법 반영 — 겨울 축제 7종, 떠돌이 상인 새 품목 3종과 교환 수량 9건, 진주 찻집 겨울 축제 차. 같이 바로잡은 것: 웨스 풍선 5종의 정신력 비용, 까악제 키트 7종 한국어 이름. 재발 방지는 `scripts/check-recipes.py`(sync 파이프라인), 아이콘 추출은 `scripts/extract-item-icons.py`.
+- 피드백: 없음
+- git 밖 변경: 없음
+- DB 변경: 없음
+
 ### 2026-12-23 · #232 · v0.63.2 · bugfix
 홈(`/`·`/ko`)에 h1과 소개 문단(화면에는 안 보임, `seo/HomeIntro`), about·privacy·terms에 자기 제목·설명·canonical(본문 서버 HTML도 영어로), 목록·생물·아이템·퀘스트 페이지의 빠진 og:image 채움, 언어 수를 `supportedLocales`에서 세도록 통일, WebApplication JSON-LD는 홈에만, noindex인 `/releases`를 sitemap에서 뺌. 빌드 검사 규칙 7(h1·og:image) 추가.
 - 피드백: 없음

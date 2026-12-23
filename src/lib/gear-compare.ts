@@ -20,8 +20,6 @@ export const ELECTRIC_MULT: Record<string, { dry: number; wet: number }> = {
 const SHIELD_IDS = new Set(["wathgrithr_shield", "shieldofterror"]);
 /** 스크랩북 분류가 무기지만 싸우는 데 쓰지 않는 것 (물고기 밥) */
 const NOT_WEAPONS = new Set(["chum"]);
-/** 제작법은 있지만 사이트 제작 데이터에 없는 것 — '제작 불가'로 적지 않는다 (겨울 축제 청사진) */
-const RECIPE_NOT_IN_ITEMS = new Set(["armor_wintersfeastbug"]);
 /** 이 피해 이하의 도구는 표에서 뺀다 — 대부분의 도구가 여기 몰려 있다 */
 export const TOOL_DAMAGE_FLOOR = 17;
 
@@ -48,7 +46,7 @@ const gear: Gear[] = Object.entries(scrapbookStats)
       stats,
       image: item?.image ?? `${id}.png`,
       crafter: maker && (CHARACTER_ID[maker] ?? maker),
-      craftable: !!item || RECIPE_NOT_IN_ITEMS.has(id),
+      craftable: !!item,
     };
   });
 

@@ -44,7 +44,7 @@ export function FoodPageContent({ slug, lang }: { slug: string; lang: SeoLang })
 
   const nameKo = ko.foods?.[recipe.id]?.name;
   const displayName = lang === "ko" ? (nameKo ?? recipe.name) : recipe.name;
-  const subtitleName = lang === "ko" ? recipe.name : null;
+  const subtitleName = lang === "ko" && nameKo ? recipe.name : null;
 
   const isWarlyOnly = recipe.station === "portablecookpot";
   const station = COOK_STATION[recipe.station];
@@ -59,8 +59,8 @@ export function FoodPageContent({ slug, lang }: { slug: string; lang: SeoLang })
   // Generate SEO text
   const ingredientNames = cookpotIngredients.map((i) => ({ id: i.id, name: i.name }));
   const ingredientKoNames = cookpotIngredients.map((i) => ({ id: i.id, nameKo: i.nameKo ?? i.name }));
-  const seo = lang === "ko" && nameKo
-    ? generateFoodSeoTextKo(recipe, nameKo, ingredientKoNames)
+  const seo = lang === "ko"
+    ? generateFoodSeoTextKo(recipe, displayName, ingredientKoNames)
     : generateFoodSeoText(recipe, ingredientNames);
 
   // 게임의 요리 카드(cardIngredients)에 같은 재료가 있는 요리 — 겹치는 재료가 많은 순 (#228)
