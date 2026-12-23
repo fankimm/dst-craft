@@ -1,3 +1,4 @@
+import { DEFAULT_OG_IMAGES } from "@/lib/og";
 import Link from "next/link";
 import { scrapbookStats } from "@/data/scrapbook-stats";
 import {
@@ -271,6 +272,6 @@ export function buildCreaturesCatalogMetadata(lang: SeoLang) {
     title,
     description,
     alternates: { canonical, languages: { en: enUrl, "x-default": enUrl, ko: koUrl } },
-    openGraph: { title, description, url: canonical, locale: lang === "ko" ? "ko_KR" : "en_US" },
+    openGraph: { title, description, url: canonical, locale: lang === "ko" ? "ko_KR" : "en_US", images: DEFAULT_OG_IMAGES },
   };
 }

@@ -1,3 +1,4 @@
+import { DEFAULT_OG_IMAGES } from "@/lib/og";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { scrapbookStats } from "@/data/scrapbook-stats";
@@ -418,7 +419,7 @@ export function buildCreatureMetadata(slug: string, lang: SeoLang) {
       description,
       url: canonical,
       locale: lang === "ko" ? "ko_KR" : "en_US",
-      ...(c.image ? { images: [{ url: `${SITE_URL}${c.image}` }] } : {}),
+      images: c.image ? [{ url: `${SITE_URL}${c.image}` }] : DEFAULT_OG_IMAGES,
     },
   };
 }

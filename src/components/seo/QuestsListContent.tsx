@@ -1,3 +1,4 @@
+import { DEFAULT_OG_IMAGES } from "@/lib/og";
 import { quests, type Quest } from "@/data/quests";
 import { canonicalForQuest } from "@/lib/slug";
 import Link from "next/link";
@@ -140,6 +141,7 @@ export function buildQuestsListMetadata(lang: SeoLang) {
       description,
       url: canonical,
       locale: lang === "ko" ? "ko_KR" : "en_US",
+      images: DEFAULT_OG_IMAGES,
     },
   };
 }

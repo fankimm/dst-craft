@@ -7,6 +7,7 @@ import {
   bossImageHtmlViolations,
   koLangViolation,
   koTextViolation,
+  pageBasicsMissing,
   bossLootImageMissing,
   bossLootNameMissing,
 } from "./check-rules.mjs";
@@ -73,4 +74,13 @@ test("한국어 문장 — 조사 병기와 영어 요리 조건을 잡는다", 
   assert.match(koTextViolation("ko/food/jerky.html", "다음 재료가 필요합니다: Meat ×1."), /요리 조건/);
   assert.equal(koTextViolation("ko/food/meatballs.html", "<p>고기 (제외: 못먹는것)</p>"), null);
   assert.equal(koTextViolation("food/meatballs.html", "<p>Meat, No Inedible</p>"), null);
+});
+
+test("h1·og:image — 빠진 것만 잡고 색인 안 하는 화면은 보지 않는다", () => {
+  const og = '<meta property="og:image" content="https://www.dstcraft.com/og-image.png"/>';
+  assert.deepEqual(pageBasicsMissing("index.html", og), ["h1"]);
+  assert.deepEqual(pageBasicsMissing("creatures.html", "<h1>x</h1>"), ["og:image"]);
+  assert.deepEqual(pageBasicsMissing("creatures.html", `${og}<h1 class="a">x</h1>`), []);
+  assert.deepEqual(pageBasicsMissing("stats.html", ""), []);
+  assert.deepEqual(pageBasicsMissing("x.html", '<meta name="robots" content="noindex, nofollow"/>'), []);
 });

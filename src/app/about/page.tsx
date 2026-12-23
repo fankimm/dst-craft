@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { BackToHome } from "@/components/ui/BackToHome";
 import { useSettings } from "@/hooks/use-settings";
+import { supportedLocales } from "@/lib/i18n";
 import { assetPath } from "@/lib/asset-path";
 
 const CONTACT = "balocoding@gmail.com";
@@ -34,7 +35,7 @@ const CONTENT: { ko: AboutDoc; en: AboutDoc } = {
       {
         h: "이 사이트가 하는 일",
         paras: [
-          "네 가지 재료를 조합해 요리솥 결과를 찾고, 아이템 제작법과 스탯, 보스 공략, 캐릭터 스킬트리, 콘솔 명령어까지 — 게임을 하다 궁금한 걸 빠르게 확인하도록 만들었습니다. 현재 7개 언어를 지원하며 하루 수백 명이 사용합니다.",
+          `네 가지 재료를 조합해 요리솥 결과를 찾고, 아이템 제작법과 스탯, 보스 공략, 캐릭터 스킬트리, 콘솔 명령어까지 — 게임을 하다 궁금한 걸 빠르게 확인하도록 만들었습니다. 현재 ${supportedLocales.length}개 언어를 지원하며 하루 수백 명이 사용합니다.`,
         ],
       },
       {
@@ -78,7 +79,7 @@ const CONTENT: { ko: AboutDoc; en: AboutDoc } = {
       {
         h: "What this site does",
         paras: [
-          "Combine four ingredients to find the Crock Pot result, look up crafting recipes and item stats, boss strategies, character skill trees, and console commands — whatever you need to check quickly while playing. It currently supports seven languages and is used by hundreds of players a day.",
+          `Combine four ingredients to find the Crock Pot result, look up crafting recipes and item stats, boss strategies, character skill trees, and console commands — whatever you need to check quickly while playing. It currently supports ${supportedLocales.length} languages and is used by hundreds of players a day.`,
         ],
       },
       {
