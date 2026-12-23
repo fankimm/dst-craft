@@ -1,3 +1,4 @@
+import { DEFAULT_OG_IMAGES } from "@/lib/og";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { allItems } from "@/data/items";
@@ -224,7 +225,7 @@ export function buildCatalogItemMetadata(slug: string, lang: SeoLang) {
       description,
       url: canonical,
       locale: lang === "ko" ? "ko_KR" : "en_US",
-      ...(item.image ? { images: [{ url: `${SITE_URL}${item.image}` }] } : {}),
+      images: item.image ? [{ url: `${SITE_URL}${item.image}` }] : DEFAULT_OG_IMAGES,
     },
   };
 }

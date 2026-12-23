@@ -62,12 +62,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.9,
       alternates: alt(""),
     },
-    {
-      url: `${SITE_URL}/releases`,
-      lastModified: now,
-      changeFrequency: "weekly",
-      priority: 0.5,
-    },
   ];
 
   const staticPaths = ["/browse", "/items", "/creatures", "/cookpot", "/farming", "/console", "/weapons", "/armor", "/wx78-circuits", "/characters", "/quests", "/skill-trees"];

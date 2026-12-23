@@ -1,3 +1,4 @@
+import { DEFAULT_OG_IMAGES } from "@/lib/og";
 import { characters } from "@/data/characters";
 import Link from "next/link";
 import { L, type SeoLang } from "./labels";
@@ -133,6 +134,7 @@ export function buildCharactersListMetadata(lang: SeoLang) {
       description,
       url: canonical,
       locale: lang === "ko" ? "ko_KR" : "en_US",
+      images: DEFAULT_OG_IMAGES,
     },
   };
 }

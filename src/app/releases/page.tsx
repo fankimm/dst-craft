@@ -15,6 +15,25 @@ interface Release {
 
 const releases: Release[] = [
   {
+    version: "0.63.2",
+    date: "2026-12-23",
+    dev: [
+      "seo (#232): 홈(/·/ko)에 sr-only h1·소개 문단(seo/HomeIntro), WebApplication JSON-LD는 홈에만. /about·/privacy·/terms에 자기 title·description·canonical(lib/info-metadata.ts)과 영어 서버 HTML",
+      "bugfix: openGraph에 images를 빼 og:image가 사라졌던 목록·생물·아이템 페이지에 DEFAULT_OG_IMAGES(lib/og.ts). check-rules 규칙 7이 h1·og:image 누락을 빌드에서 막는다",
+      "지원 언어 수를 supportedLocales에서 센다 (홈 FAQ·JSON-LD·about이 서로 달랐다). noindex인 /releases를 sitemap에서 제외",
+    ],
+    changes: {
+      ko: [
+        "목록 페이지와 일부 생물·아이템 페이지 링크를 공유할 때 미리보기 그림이 안 나오던 것을 고쳤어요.",
+        "소개 페이지의 지원 언어 수를 실제와 같은 13개로 바로잡았어요.",
+      ],
+      en: [
+        "Links to list pages and some creature and item pages now show a preview image when shared.",
+        "The About page now gives the correct number of supported languages: 13.",
+      ],
+    },
+  },
+  {
     version: "0.63.1",
     date: "2026-12-23",
     dev: [

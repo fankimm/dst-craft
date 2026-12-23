@@ -1,5 +1,6 @@
 import { AppShell } from "@/components/AppShell";
 import { SeoFooterLinks } from "@/components/SeoFooterLinks";
+import { HomeIntro } from "@/components/seo/HomeIntro";
 import { JsonLd } from "@/components/seo/JsonLd";
 import type { Metadata } from "next";
 
@@ -96,6 +97,7 @@ export default function HomeKo() {
   return (
     <>
       <JsonLd data={faqJsonLd} />
+      <HomeIntro lang="ko" />
       <AppShell />
       <SeoFooterLinks lang="ko" />
     </>

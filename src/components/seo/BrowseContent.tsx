@@ -1,3 +1,4 @@
+import { DEFAULT_OG_IMAGES } from "@/lib/og";
 import { allItems } from "@/data/items";
 import { cookingRecipes } from "@/data/recipes";
 import { bosses } from "@/data/bosses";
@@ -332,6 +333,7 @@ export function buildBrowseMetadata(lang: SeoLang) {
       description,
       url: canonical,
       locale: lang === "ko" ? "ko_KR" : "en_US",
+      images: DEFAULT_OG_IMAGES,
     },
   };
 }
