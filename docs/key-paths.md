@@ -54,6 +54,7 @@
 - `worker/wrangler.toml` — Worker 설정 (레거시)
 - `docs/autopilot.md` — 자동 운영 규칙 (권한 범위, 매일 사이클, 피드백 답변 원칙, 되돌리기). `docs/autopilot-ledger.md` — 자동 운영이 프로덕션에 내보낸 것의 장부. `docs/autopilot-handover.md` — 기기 이전·중단·재개 인계 문서. `docs/autopilot-daily-prompt.md` — 예약 작업 프롬프트 원본
 - `src/lib/cook-time.ts` — 요리솥 조리 시간 변환 **한 곳** (#225). `cookSeconds(recipe)` = 게임 `BASE_COOK_TIME`(약 20초) × `recipes.ts`의 `cookTime`(배수) × 솥 배수(휴대용 0.8). 요리솥·휴대용 요리솥 요리만 값이 있고 모닥불·건조대·찻집은 null(화면에 조리 시간을 적지 않는다). **`recipe.cookTime`을 직접 초로 쓰거나 다른 배수를 곱하지 말 것** — 예전에 화면마다 40·60·배수 그대로였다. `scripts/check-cook-time.py`(sync에 연결)가 두 상수와 요리 81개의 배수를 게임 `tuning.lua`·`preparedfoods*.lua`와 대조한다
+- `src/lib/cook-text.ts` — 요리 조건(`requirements`)·조리 도구(`COOK_STATION`)·특수 효과를 화면 글자로 바꾸는 **한 곳** (#227). 요리 탭과 요리 SEO 페이지가 같이 쓴다. 한국어 조건은 `requirementsKo()`
 - `scripts/fix-ko-lang.mjs` — 빌드 뒤 `out/ko.html`·`out/ko/**`의 `<html lang="en">`을 `ko`로 (#225). 루트 레이아웃이 하나라 정적 HTML이 전부 `en`으로 나오기 때문. `npm run build`가 `next build` 뒤에 돌리고 `check-rules --out`의 `koLangViolation`이 지킨다
 - `scripts/check-rules.mjs` — 프로젝트 규칙을 문장 대신 코드로 막는 검사 (#203). `npm run build`가 빌드 전(소스: CLAUDE.md 상한·보스 이미지 원본 경로)과 빌드 후(`--out`: 산출물 HTML의 `<img>`)에 돌리고, 어기면 exit 1로 빌드·배포가 멈춘다. 규칙을 더할 땐 판정 함수를 export 하고 `scripts/check-rules.test.mjs`(`node --test`)에 "어긴 예가 잡힌다"를 같이 넣는다
 - `scripts/autopilot-heartbeat.sh` + `.github/workflows/autopilot-watch.yml`(`scripts/autopilot-watch.mjs`) — 자동 운영의 조용한 실패(수익 읽기·게임 확인·답변·배포·회차 멈춤)를 텔레그램으로 알림 (#202). 기준은 `docs/autopilot.md` 2.5절

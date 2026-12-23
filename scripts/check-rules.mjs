@@ -95,6 +95,23 @@ export function bossLootImageMissing(bossesSrc, hasImage) {
   return [...ids].filter((id) => !hasImage(id)).sort();
 }
 
+// ── 규칙 6: 한국어 페이지 문장에 기계 냄새가 남지 않는다 ─────────────────
+// 조사 병기("미트볼을(를)")와 번역 안 된 요리 조건("Meat, No Inedible")이 오래 나가 있었다 (#227).
+// 조사는 seo-text.ts의 pp(), 요리 조건은 cook-text.ts의 requirementsKo()를 거친다.
+
+/** 한국어 페이지의 화면 글자·JSON-LD에서 조사 병기나 영어 요리 조건을 찾는다 */
+export function koTextViolation(relPath, html) {
+  const p = relPath.split("\\").join("/");
+  if (!p.startsWith("ko/")) return null;
+  const particle = /[^\s<>"]*(?:을\(를\)|은\(는\)|이\(가\)|와\(과\))/.exec(html);
+  if (particle) return `조사 병기 "${particle[0]}"`;
+  if (p.startsWith("ko/food/")) {
+    const raw = /\bNo (?:Meat|Veggie|Fruit|Fish|Egg|Sweetener|Monster|Inedible|Frozen|Dairy|Fat|Magic)\b|재료(?:가 필요합니다)?: [A-Z][a-z]+/.exec(html);
+    if (raw) return `번역 안 된 요리 조건 "${raw[0]}"`;
+  }
+  return null;
+}
+
 // ── 실행 ──────────────────────────────────────────────────────────────────
 function walk(dir, exts, acc = []) {
   for (const e of readdirSync(dir, { withFileTypes: true })) {
@@ -147,6 +164,8 @@ function checkOut() {
     if (koLangViolation(relative(outDir, f), html)) {
       problems.push(`${relative(ROOT, f)} 한국어 페이지인데 <html lang>이 ko가 아니다 — scripts/fix-ko-lang.mjs가 빌드에서 돌았는지 확인할 것`);
     }
+    const koText = koTextViolation(relative(outDir, f), html);
+    if (koText) problems.push(`${relative(ROOT, f)} ${koText} — seo-text.ts의 pp() / cook-text.ts의 requirementsKo()를 쓸 것`);
     const hits = bossImageHtmlViolations(html);
     if (hits.length) {
       problems.push(`${relative(ROOT, f)} <img>가 보스 원본을 직접 가리킨다: ${[...new Set(hits)].slice(0, 3).join(", ")}`);
