@@ -6,6 +6,7 @@ import {
   bossImageSourceViolation,
   bossImageHtmlViolations,
   koLangViolation,
+  koTextViolation,
   bossLootImageMissing,
   bossLootNameMissing,
 } from "./check-rules.mjs";
@@ -64,4 +65,12 @@ test("보스 전리품 그림 — 파일이 없는 id만 잡는다 (도면은 �
   const files = new Set(["meat", "townportal"]);
   assert.deepEqual(bossLootImageMissing(bosses, (id) => files.has(id)), ["shell"]);
   assert.deepEqual(bossLootImageMissing(bosses, () => true), []);
+});
+
+test("한국어 문장 — 조사 병기와 영어 요리 조건을 잡는다", () => {
+  assert.match(koTextViolation("ko/item/axe.html", "<p>도끼은(는) 도구</p>"), /조사 병기/);
+  assert.match(koTextViolation("ko/food/meatballs.html", "<p>고기, No Inedible</p>"), /요리 조건/);
+  assert.match(koTextViolation("ko/food/jerky.html", "다음 재료가 필요합니다: Meat ×1."), /요리 조건/);
+  assert.equal(koTextViolation("ko/food/meatballs.html", "<p>고기 (제외: 못먹는것)</p>"), null);
+  assert.equal(koTextViolation("food/meatballs.html", "<p>Meat, No Inedible</p>"), null);
 });

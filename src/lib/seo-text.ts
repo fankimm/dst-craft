@@ -4,6 +4,7 @@
 // ---------------------------------------------------------------------------
 
 import { cookSeconds } from "./cook-time";
+import { COOK_STATION, effectLabel, requirementsKo } from "./cook-text";
 import { ko } from "@/data/locales/ko";
 import type { CookingRecipe } from "@/data/recipes";
 import type { Boss } from "@/data/bosses";
@@ -94,14 +95,14 @@ export function generateFoodSeoText(
   recipe: CookingRecipe,
   ingredientNames?: { id: string; name: string }[],
 ): FoodSeoContent {
-  const stationName = recipe.station === "portablecookpot" ? "Portable Crock Pot" : "Crock Pot";
+  const station = COOK_STATION[recipe.station].en;
   const typeDesc = foodTypeDescriptions[recipe.foodType] ?? "a dish";
   const statsDesc = describeStats(recipe.health, recipe.hunger, recipe.sanity);
   const bestUse = describeBestUse(recipe.health, recipe.hunger, recipe.sanity);
   const gamePhase = describeGamePhase(recipe.hunger, recipe.health, recipe.requirements);
 
   // How to cook
-  let howToCook = `${recipe.name} is ${typeDesc} that can be cooked in the ${stationName} in Don't Starve Together. `;
+  let howToCook = `${recipe.name} is ${typeDesc} ${station.made} in Don't Starve Together. `;
   howToCook += `To make ${recipe.name}, the recipe requires: ${recipe.requirements}. `;
   const secs = cookSeconds(recipe);
   const cookParts: string[] = [];
@@ -140,8 +141,10 @@ export function generateFoodSeoText(
     statsExplanation += `. It also provides a ${tempType} effect of ${recipe.temperature > 0 ? "+" : ""}${recipe.temperature}°C for ${recipe.temperatureDuration} seconds, useful during ${recipe.temperature > 0 ? "winter" : "summer"}`;
   }
   if (recipe.specialEffect) {
-    const effectDesc = specialEffectDescriptions[recipe.specialEffect] ?? recipe.specialEffect;
-    statsExplanation += `. Additionally, it ${effectDesc}`;
+    const effectDesc = specialEffectDescriptions[recipe.specialEffect];
+    statsExplanation += effectDesc
+      ? `. Additionally, it ${effectDesc}`
+      : `. Special effect: ${effectLabel(recipe.specialEffect, "en")}`;
   }
   statsExplanation += ".";
 
@@ -149,7 +152,7 @@ export function generateFoodSeoText(
   const faq: { question: string; answer: string }[] = [
     {
       question: `What are the requirements to cook ${recipe.name}?`,
-      answer: `To cook ${recipe.name}, you need: ${recipe.requirements}. Cook it in a ${stationName}.`,
+      answer: `To cook ${recipe.name}, you need: ${recipe.requirements}. ${station.action}`,
     },
     {
       question: `How much hunger does ${recipe.name} restore?`,
@@ -662,6 +665,7 @@ export function generateSkillTreeSeoText(name: string, tree: CharacterSkillTree)
 // ===========================================================================
 // Korean particle helper — picks form based on final consonant (받침) of last syllable
 function hasJongseong(s: string): boolean {
+  s = s.replace(/\s*\([^)]*\)$/, ""); // "나무 (청사진)은" — 괄호 앞 낱말로 고른다
   if (!s) return false;
   const last = s.charCodeAt(s.length - 1);
   if (last >= 0xac00 && last <= 0xd7a3) {
@@ -696,34 +700,37 @@ const foodTypeDescriptionsKo: Record<string, string> = {
 };
 
 const specialEffectDescriptionsKo: Record<string, string> = {
-  health_regen: "시간이 지나면서 체력을 서서히 회복시킨다",
-  sleep: "섭취 시 플레이어를 잠들게 한다",
-  beefalo_food: "비팔로 길들이기에 사용할 수 있다",
-  speed: "일시적인 이동속도 증가 효과를 부여한다",
-  sanity_aura: "주변에 정신력 회복 오라를 제공한다",
-  dust_moth_food: "먼지 나방의 먹이로, 고대 기록 보관소 퀘스트에 사용된다",
-  hunger_regen: "착용 중 시간이 지나면서 허기를 천천히 회복시킨다",
+  health_regen: "시간이 지나면서 체력을 서서히 회복시킵니다",
+  sleep: "섭취 시 플레이어를 잠들게 합니다",
+  beefalo_food: "비팔로 길들이기에 사용할 수 있습니다",
+  speed: "일시적인 이동속도 증가 효과를 부여합니다",
+  sanity_aura: "주변에 정신력 회복 오라를 제공합니다",
+  dust_moth_food: "먼지 나방의 먹이로, 고대 기록 보관소 퀘스트에 사용됩니다",
+  hunger_regen: "착용 중 시간이 지나면서 허기를 천천히 회복시킵니다",
 };
 
 function describeStatsKo(health: number, hunger: number, sanity: number): string {
-  const parts: string[] = [];
-  if (hunger >= 75) parts.push("허기를 매우 크게");
-  else if (hunger >= 50) parts.push("허기를 크게");
-  else if (hunger >= 30) parts.push("허기를 적당히");
-  else if (hunger > 0) parts.push("허기를 약간");
+  const gains: string[] = [];
+  if (hunger >= 75) gains.push("허기를 매우 크게");
+  else if (hunger >= 50) gains.push("허기를 크게");
+  else if (hunger >= 30) gains.push("허기를 적당히");
+  else if (hunger > 0) gains.push("허기를 약간");
 
-  if (health >= 40) parts.push("체력을 크게");
-  else if (health >= 20) parts.push("체력을 적당히");
-  else if (health > 0) parts.push("체력을 약간");
-  else if (health < 0) parts.push(`체력을 ${Math.abs(health)} 깎고`);
+  if (health >= 40) gains.push("체력을 크게");
+  else if (health >= 20) gains.push("체력을 적당히");
+  else if (health > 0) gains.push("체력을 약간");
 
-  if (sanity >= 30) parts.push("정신력을 크게");
-  else if (sanity >= 10) parts.push("정신력을 적당히");
-  else if (sanity > 0) parts.push("정신력을 약간");
-  else if (sanity < 0) parts.push(`정신력을 ${Math.abs(sanity)} 깎고`);
+  if (sanity >= 30) gains.push("정신력을 크게");
+  else if (sanity >= 10) gains.push("정신력을 적당히");
+  else if (sanity > 0) gains.push("정신력을 약간");
 
-  if (parts.length === 0) return "스탯 회복량이 미미합니다";
-  return parts.join(", ") + " 회복합니다";
+  const losses = ([["허기", hunger], ["체력", health], ["정신력", sanity]] as const)
+    .filter(([, v]) => v < 0)
+    .map(([stat, v]) => `${pp(stat, "을", "를")} ${Math.abs(v)}`)
+    .join(", ");
+
+  if (gains.length === 0) return losses ? `${losses} 깎습니다` : "스탯 회복량이 미미합니다";
+  return losses ? `${gains.join(", ")} 회복하지만 ${losses} 깎습니다` : `${gains.join(", ")} 회복합니다`;
 }
 
 function describeBestUseKo(health: number, hunger: number, sanity: number): string {
@@ -740,19 +747,21 @@ export function generateFoodSeoTextKo(
   nameKo: string,
   ingredientKoNames?: { id: string; nameKo: string }[],
 ): FoodSeoContent {
-  const stationKo = recipe.station === "portablecookpot" ? "휴대용 요리솥" : "요리솥";
+  const station = COOK_STATION[recipe.station].ko;
+  const req = requirementsKo(recipe.requirements);
+  const excludedKo = req.excluded ? ` ${pp(req.excluded, "은", "는")} 넣으면 안 됩니다.` : "";
   const typeKo = foodTypeDescriptionsKo[recipe.foodType] ?? "요리";
   const statsKo = describeStatsKo(recipe.health, recipe.hunger, recipe.sanity);
   const bestUseKo = describeBestUseKo(recipe.health, recipe.hunger, recipe.sanity);
 
   // How to cook
-  let howToCook = `${pp(nameKo, "은", "는")} Don't Starve Together에서 ${stationKo}으로 만들 수 있는 ${typeKo}입니다. `;
-  howToCook += `${pp(nameKo, "을", "를")} 만들려면 다음 재료가 필요합니다: ${recipe.requirements}. `;
+  let howToCook = `${pp(nameKo, "은", "는")} Don't Starve Together에서 ${station.made} ${typeKo}입니다. `;
+  howToCook += `${pp(nameKo, "을", "를")} 만들려면 다음 재료가 필요합니다: ${req.needed}.${excludedKo} `;
   const secs = cookSeconds(recipe);
   const cookPartsKo: string[] = [];
   if (secs !== null) cookPartsKo.push(`조리 시간은 ${secs}초입니다.`);
   if (recipe.priority > 1) {
-    cookPartsKo.push(`우선순위는 ${recipe.priority}이라 비슷한 재료의 다른 레시피보다 우선해서 만들어집니다.`);
+    cookPartsKo.push(`우선순위는 ${pp(String(recipe.priority), "이라", "라")} 비슷한 재료의 다른 레시피보다 우선해서 만들어집니다.`);
   }
   if (cookPartsKo.length > 0) howToCook += `${cookPartsKo.join(" ")} `;
   if (recipe.perishDays !== null) {
@@ -773,46 +782,48 @@ export function generateFoodSeoTextKo(
         return `${ing?.nameKo ?? id} ×${qty}`;
       })
       .join(", ");
-    bestIngredients = `${nameKo}을(를) 만드는 추천 조합은 다음과 같습니다: ${ingList}. `;
+    bestIngredients = `${pp(nameKo, "을", "를")} 만드는 추천 조합은 다음과 같습니다: ${ingList}. `;
     bestIngredients += `흔히 구할 수 있는 재료로 만들 수 있어 효율적인 레시피 중 하나입니다.`;
   }
 
   // Stats
-  let statsExplanation = `${nameKo}은(는) ${statsKo}. `;
+  let statsExplanation = `${pp(nameKo, "은", "는")} ${statsKo}. `;
   statsExplanation += `이 때문에 ${bestUseKo}으로 분류됩니다`;
   if (recipe.temperature !== undefined) {
     const tempType = recipe.temperature > 0 ? "온열" : "냉각";
     statsExplanation += `. 또한 ${recipe.temperature > 0 ? "+" : ""}${recipe.temperature}°C의 ${tempType} 효과를 ${recipe.temperatureDuration}초 동안 제공하여 ${recipe.temperature > 0 ? "겨울" : "여름"}에 유용합니다`;
   }
   if (recipe.specialEffect) {
-    const effectKo = specialEffectDescriptionsKo[recipe.specialEffect] ?? recipe.specialEffect;
-    statsExplanation += `. 추가로 ${effectKo}`;
+    const effectKo = specialEffectDescriptionsKo[recipe.specialEffect];
+    statsExplanation += effectKo
+      ? `. 추가로 ${effectKo}`
+      : `. 특수 효과: ${effectLabel(recipe.specialEffect, "ko")}`;
   }
   statsExplanation += ".";
 
   // FAQ
   const faq: { question: string; answer: string }[] = [
     {
-      question: `${nameKo}을(를) 만들려면 무엇이 필요한가요?`,
-      answer: `${nameKo}을(를) 만들려면 다음이 필요합니다: ${recipe.requirements}. ${stationKo}에서 조리하세요.`,
+      question: `${pp(nameKo, "을", "를")} 만들려면 무엇이 필요한가요?`,
+      answer: `${pp(nameKo, "을", "를")} 만들려면 다음이 필요합니다: ${req.needed}.${excludedKo} ${station.action}`,
     },
     {
-      question: `${nameKo}은(는) 허기를 얼마나 회복시키나요?`,
-      answer: `${nameKo}은(는) 허기 ${recipe.hunger}, 체력 ${recipe.health > 0 ? "+" : ""}${recipe.health}, 정신력 ${recipe.sanity > 0 ? "+" : ""}${recipe.sanity}을(를) 회복시킵니다.`,
+      question: `${pp(nameKo, "은", "는")} 허기를 얼마나 회복시키나요?`,
+      answer: `${pp(nameKo, "을", "를")} 먹으면 허기 ${recipe.hunger > 0 ? "+" : ""}${recipe.hunger}, 체력 ${recipe.health > 0 ? "+" : ""}${recipe.health}, 정신력 ${recipe.sanity > 0 ? "+" : ""}${recipe.sanity}입니다.`,
     },
   ];
 
   if (recipe.perishDays !== null) {
     faq.push({
-      question: `${nameKo}은(는) 며칠이면 상하나요?`,
-      answer: `${nameKo}은(는) ${recipe.perishDays}일 후 상합니다. 아이스박스에 보관하면 신선도를 더 오래 유지할 수 있습니다.`,
+      question: `${pp(nameKo, "은", "는")} 며칠이면 상하나요?`,
+      answer: `${pp(nameKo, "은", "는")} ${recipe.perishDays}일 후 상합니다. 아이스박스에 보관하면 신선도를 더 오래 유지할 수 있습니다.`,
     });
   }
 
   if (recipe.station === "portablecookpot") {
     faq.push({
-      question: `${nameKo}을(를) 일반 요리솥에서도 만들 수 있나요?`,
-      answer: `아니요. ${nameKo}은(는) 월리의 휴대용 요리솥 전용 레시피라 일반 요리솥에서는 만들 수 없습니다.`,
+      question: `${pp(nameKo, "을", "를")} 일반 요리솥에서도 만들 수 있나요?`,
+      answer: `아니요. ${pp(nameKo, "은", "는")} 월리의 휴대용 요리솥 전용 레시피라 일반 요리솥에서는 만들 수 없습니다.`,
     });
   }
 
@@ -824,8 +835,8 @@ export function generateFoodSeoTextKo(
       })
       .join(", ");
     faq.push({
-      question: `${nameKo}을(를) 만드는 가장 좋은 레시피는?`,
-      answer: `추천 조합: ${ingList}. 흔히 구할 수 있는 재료로 ${nameKo}을(를) 효율적으로 만들 수 있는 방법입니다.`,
+      question: `${pp(nameKo, "을", "를")} 만드는 가장 좋은 레시피는?`,
+      answer: `추천 조합: ${ingList}. 흔히 구할 수 있는 재료로 ${pp(nameKo, "을", "를")} 효율적으로 만들 수 있는 방법입니다.`,
     });
   }
 
@@ -1008,10 +1019,10 @@ export function generateItemSeoTextKo(
   howToCraft += `${pp(item.nameKo, "을", "를")} 제작하려면 다음 재료가 필요합니다: ${matList}. `;
   howToCraft += stationNote;
   if (item.healthCost) {
-    howToCraft += ` 제작 시 체력 ${item.healthCost}을(를) 소모합니다.`;
+    howToCraft += ` 제작 시 체력 ${pp(String(item.healthCost), "을", "를")} 소모합니다.`;
   }
   if (item.sanityCost) {
-    howToCraft += ` 제작 시 정신력 ${item.sanityCost}을(를) 소모합니다.`;
+    howToCraft += ` 제작 시 정신력 ${pp(String(item.sanityCost), "을", "를")} 소모합니다.`;
   }
 
   // Uses and tips
@@ -1022,14 +1033,14 @@ export function generateItemSeoTextKo(
     usesAndTips += `${pp(item.nameKo, "은", "는")} ${catLabels.join(", ")} 카테고리에 속합니다. `;
   }
   if (usedInKoNames && usedInKoNames.length > 0) {
-    usesAndTips += `${item.nameKo}은(는) 다음 아이템의 제작 재료로도 사용됩니다: ${usedInKoNames.join(", ")}.`;
+    usesAndTips += `${pp(item.nameKo, "은", "는")} 다음 아이템의 제작 재료로도 사용됩니다: ${usedInKoNames.join(", ")}.`;
   }
 
   // FAQ
   const faq: { question: string; answer: string }[] = [
     {
-      question: `DST에서 ${item.nameKo}은(는) 어떻게 만드나요?`,
-      answer: `${item.nameKo}을(를) 만들려면 ${matList}이(가) 필요합니다. ${stationNote}`,
+      question: `DST에서 ${pp(item.nameKo, "은", "는")} 어떻게 만드나요?`,
+      answer: `${pp(item.nameKo, "을", "를")} 만들려면 ${pp(matList, "이", "가")} 필요합니다. ${stationNote}`,
     },
     {
       question: `${item.nameKo} 제작에는 어떤 재료가 필요한가요?`,
@@ -1039,15 +1050,15 @@ export function generateItemSeoTextKo(
 
   if (item.characterOnly && characterNameKo) {
     faq.push({
-      question: `모든 캐릭터가 ${item.nameKo}을(를) 만들 수 있나요?`,
-      answer: `아니요. ${item.nameKo}은(는) ${characterNameKo} 전용이며, 다른 캐릭터는 제작할 수 없습니다.`,
+      question: `모든 캐릭터가 ${pp(item.nameKo, "을", "를")} 만들 수 있나요?`,
+      answer: `아니요. ${pp(item.nameKo, "은", "는")} ${characterNameKo} 전용이며, 다른 캐릭터는 제작할 수 없습니다.`,
     });
   }
 
   if (usedInKoNames && usedInKoNames.length > 0) {
     faq.push({
-      question: `${item.nameKo}은(는) 어디에 사용되나요?`,
-      answer: `${item.nameKo}은(는) 다음 아이템의 제작 재료로 사용됩니다: ${usedInKoNames.join(", ")}.`,
+      question: `${pp(item.nameKo, "은", "는")} 어디에 사용되나요?`,
+      answer: `${pp(item.nameKo, "은", "는")} 다음 아이템의 제작 재료로 사용됩니다: ${usedInKoNames.join(", ")}.`,
     });
   }
 
@@ -1314,8 +1325,8 @@ export function generateQuestSeoTextKo(quest: Quest): QuestSeoContent {
 
   const faq: { question: string; answer: string }[] = [
     {
-      question: `DST에서 ${nameKo}은(는) 몇 단계로 구성되어 있나요?`,
-      answer: `${nameKo}은(는) 메인 ${totalSteps}단계${subCount > 0 ? `와 하위 ${subCount}단계` : ""}로 구성됩니다${goal && goal < totalSteps ? `. 단, 메인 보상에는 ${goal}단계만 필요합니다` : ""}.`,
+      question: `DST에서 ${pp(nameKo, "은", "는")} 몇 단계로 구성되어 있나요?`,
+      answer: `${pp(nameKo, "은", "는")} 메인 ${totalSteps}단계${subCount > 0 ? `와 하위 ${subCount}단계` : ""}로 구성됩니다${goal && goal < totalSteps ? `. 단, 메인 보상에는 ${goal}단계만 필요합니다` : ""}.`,
     },
     {
       question: `${nameKo} 데이터의 출처는 어디인가요?`,
