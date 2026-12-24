@@ -186,8 +186,8 @@ export function sketchSourceLabel(src: SketchSource, locale: string): string {
       return isKo ? "성소 열쇠 방의 마지막 고대의 수호탑 파괴 시 드롭" : "Dropped by the last Ancient Guard Tower in the Sanctum key room";
     case "winters_feast_candle":
       return isKo
-        ? "겨울 축제의 Winter's Feast Candle을 여섯 번째로 지켜 낸 밤의 선물"
-        : "Gift from the sixth night you defend a Winter's Feast Candle";
+        ? "Winter's Feast Candle 여섯 번째 밤 선물"
+        : "Winter's Feast Candle, sixth night gift";
     default:
       return "";
   }
