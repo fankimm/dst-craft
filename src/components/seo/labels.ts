@@ -31,6 +31,13 @@ export const L = {
   },
   openCircuitBoard: { en: "Open the skill tree and circuit board", ko: "스킬트리·회로판 열기" },
   wx78CircuitsAll: { en: "All WX-78 circuits →", ko: "WX-78 회로 전체 보기 →" },
+  // Seasonal events (/events, /event/<slug>, #234)
+  events: { en: "Seasonal Events", ko: "이벤트 모음" },
+  eventsIntro: {
+    en: "What you can craft in each Don't Starve Together event: Winter's Feast, Hallowed Nights, Midsummer Cawnival and the Lunar New Year events.",
+    ko: "굶지마 투게더의 겨울 축제, 신비의 밤, 한여름 까악제, 설날 이벤트에서 만들 수 있는 아이템과 재료를 이벤트별로 모았습니다.",
+  },
+  eventItemsAll: { en: "All {x} recipes →", ko: "{x} 제작법 모두 보기 →" },
   // Gear comparison (/weapons, /armor, #242)
   weaponsCompare: { en: "Weapon Damage Comparison", ko: "무기 공격력 비교" },
   weaponsCompareIntro: {

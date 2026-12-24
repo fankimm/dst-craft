@@ -82,6 +82,7 @@
 - `scripts/check-boss-loot.py` — `src/data/bosses.ts`의 전리품을 게임 prefab과 대조 (#241), 다르면 exit 1. 함수가 상황에 따라 넣는 전리품은 `EXTRAS`에 적고 그 함수 본문을 sha1 지문(`BLOCKS`·`LOOT_LINES`)으로 고정한다 — 지문이 달라졌으면 그 코드를 다시 읽고 bosses.ts·EXTRAS·지문을 같이 고친다. 보스를 새로 넣으면 `SOURCES`에도 더한다. sync 파이프라인 포함
 - `scripts/check-character-stats.py` — `src/data/characters.ts`의 체력·허기·정신력, 별명·좌우명, 특성 문장이 기대는 수치·시작 아이템을 게임 파일과 대조, 다르면 exit 1 (#230, #243). sync 파이프라인 포함
 - `scripts/check-gear-rules.py` — `/weapons`·`/armor` 비교표에 손으로 적은 규칙(전기 배수, 가장 높은 방어율만 적용, 차원 피해 식, 몸·머리 구분, 제작 불가 표시)을 게임 소스와 대조 (#242). 어긋나면 `src/lib/gear-compare.ts`와 `seo/GearCompareContent.tsx`를 고친다. sync 파이프라인 포함
+- `scripts/check-event-facts.py` — `/event/<slug>` 이벤트 페이지(#234)에 빠진 이벤트 제작법이 없는지, 손으로 적은 사당 공물·월드 설정·축제 식탁 효과가 게임과 같은지 대조. 어긋나면 `src/lib/game-events.ts`와 `seo/EventContent.tsx`를 고친다. sync 파이프라인 포함
 - `scripts/extract-wx78-circuits.py` — WX-78 회로의 회로판·소켓·이름·스캔 대상·수치를 게임 소스에서 뽑아 `src/data/wx78-circuit-defs.ts` 생성 (#230). 스크랩북 문구 형식이 `src/lib/wx78-circuit-text.ts`의 정규식과 어긋나면 exit 1. 표시 순서와 합산 수치는 `src/data/wx78-circuits.ts`의 `ENTRIES` — 게임에 회로가 추가되면 빌드가 멈춘다. sync 파이프라인 포함
 - `scripts/check-console-commands.py` — `src/data/console-commands.ts`의 함수·이벤트·선택값이 게임에 있는지와 함수 본문 지문(`scripts/console-command-fingerprints.json`)을 본다 (#229). 다르면 exit 1 — 게임 코드를 다시 읽고 설명을 확인한 뒤 `--update`. sync 파이프라인 포함
 - `src/lib/spawn-code.ts` — 콘솔 소환 코드. 스크랩북 prefab으로 확인된 id만 준다(제작 레시피 id는 prefab이 아닐 수 있다). `/console` 목록과 상세 페이지의 `SpawnCodeSection`이 쓴다 (#229)
