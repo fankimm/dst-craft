@@ -208,6 +208,7 @@ AppShell 의 탭 래퍼에는 `data-tab-root="<tabId>"` 가 붙어 있어 탭 �
 - `/cookpot` — 요리솥 랜딩페이지
 - `/farming` — 농사 가이드 (`seo/FarmingContent` — 계절별 조합을 빌드 시 계산해 표로 담는다. 참고표는 탭의 `FarmingGuide`를 그대로 재사용 + 계절별 FAQ + 농사 관련 아이템 링크)
 - `/weapons`·`/armor` — 무기·방어구 수치 비교표 (`seo/GearCompareContent`, #242). 대상·정렬은 `lib/gear-compare.ts`, 수치·설명은 스크랩북. 무기·방어구 제작 아이템 페이지에서 그 줄(`#<id>`)로 링크
+- `/events`·`/event/<slug>` — 이벤트 모음과 이벤트별 제작 아이템 (`seo/EventContent`, #234). 묶음은 `lib/game-events.ts`가 아이템의 제작대로 가른다. 기간이 게임 데이터에 없으니 '진행 중' 표시·날짜는 넣지 않는다. 이벤트 아이템 페이지에서 그 줄(`#<id>`)로 링크. 재료 한 줄은 `seo/MaterialInline`(회로 표와 공유)
 - `/wx78-circuits` — WX-78 회로 전체 표 (`seo/Wx78CircuitsContent`, #230). 회로판·소켓·스캔 대상은 `data/wx78-circuit-defs.ts`(생성), 효과 문구는 `lib/wx78-circuit-text.ts`(회로판 탭·현황 탭과 공유). 회로 아이템·WX-78 캐릭터·스킬트리 페이지에서 링크
 - `/console` — 콘솔 명령어·소환 코드 (`seo/ConsoleContent`, #229). 명령은 콘솔 탭과 같은 `console-commands.ts`, 소환 코드 목록은 `lib/spawn-code.ts`의 `spawnGroups()`. 아이템·요리·보스·생물 상세에는 `seo/SpawnCodeSection`이 한 줄로 들어간다
 - `/items` — 아이템 도감 (`seo/ItemsCatalogContent` — 스크랩북 `type: "item"` 전부를 스크랩북 분류(subcat)별로. 제작 아이템은 제작법 페이지 링크 카드, 제작 불가 아이템 중 상세 페이지가 있는 것(#159, 아래)은 상세 링크 카드, 나머지는 그 자리에서 `ItemStatsPanel`. 이름·분류명은 `src/data/item-names.ts`(자동 생성). 아이콘은 `ItemSlot`과 같은 40px 상자에 이름을 오른쪽에 둔 파일 내부 `IconBox` — ItemSlot 라벨은 60px에서 잘려 도감 목록엔 안 맞는다. #148, 후속은 #144)

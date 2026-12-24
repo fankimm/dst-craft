@@ -189,6 +189,9 @@ python3 scripts/check-craft-stations.py
 echo "═══ extract-creature-loot ═══"
 python3 scripts/extract-creature-loot.py
 
+echo "═══ check-event-facts ═══"
+python3 scripts/check-event-facts.py
+
 echo "═══ extract-ocean-fish ═══"
 python3 scripts/extract-ocean-fish.py
 

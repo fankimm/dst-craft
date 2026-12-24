@@ -8,6 +8,7 @@ import { stationName } from "@/lib/i18n";
 import { generateItemSeoText, gatherStep, generateItemSeoTextKo, stationSentence } from "@/lib/seo-text";
 import { canonicalForBoss, canonicalForItem, resolveItemSlug } from "@/lib/slug";
 import { materialHref, materialIdsOf, scrapbookIdOf } from "@/lib/catalog-slug";
+import { eventOfItem } from "@/lib/game-events";
 import { gearPagesOf } from "@/lib/gear-compare";
 import { scrapbookStats } from "@/data/scrapbook-stats";
 import { ItemStatsPanel } from "@/components/crafting/ItemStatsPanel";
@@ -150,6 +151,7 @@ export function ItemPageContent({ slug, lang }: { slug: string; lang: SeoLang })
 
   const routePrefix = lang === "ko" ? "/ko" : "";
   const gearPages = gearPagesOf(item.id);
+  const gameEvent = eventOfItem(item.id);
 
   // /browse 가 아이템을 묶는 기준(첫 분류)과 같다 — 앵커가 그 묶음을 가리킨다 (#228)
   const mainCategory = categories.find((c) => c.id === item.category[0]);
@@ -487,6 +489,14 @@ export function ItemPageContent({ slug, lang }: { slug: string; lang: SeoLang })
                 {L[`${kind}CompareAll`][lang]}
               </Link>
             ))}
+          </p>
+        )}
+
+        {gameEvent && (
+          <p className="text-sm">
+            <Link href={`${routePrefix}/event/${gameEvent.slug}#${item.id}`} className="underline underline-offset-2 hover:text-foreground">
+              {L.eventItemsAll[lang].replace("{x}", gameEvent.name[lang])}
+            </Link>
           </p>
         )}
 

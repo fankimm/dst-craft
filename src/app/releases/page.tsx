@@ -15,6 +15,25 @@ interface Release {
 
 const releases: Release[] = [
   {
+    version: "0.65.0",
+    date: "2026-12-24",
+    dev: [
+      "seo (#234): /events, /event/<slug> 4종(한·영 10페이지) — seo/EventContent, lib/game-events.ts가 제작대로 이벤트를 가름",
+      "scripts/check-event-facts.py — 이벤트 제작법 누락, 사당 공물, 월드 설정·축제 식탁 효과 문구를 게임과 대조. sync 파이프라인 포함",
+      "seo/MaterialInline — WX-78 회로 표의 재료 한 줄을 공통화. ItemPageContent·BrowseContent·SeoFooterLinks·sitemap·llms.txt 연결",
+    ],
+    changes: {
+      ko: [
+        "이벤트별 제작법을 모은 페이지를 열었어요. 겨울 축제, 신비의 밤, 한여름 까악제, 설날 이벤트의 아이템과 재료를 한 번에 볼 수 있어요.",
+        "이벤트를 기간이 아닐 때 켜는 방법, 설날 사당마다 바치는 공물, 겨울 축제 요리의 효과도 적어 두었어요.",
+      ],
+      en: [
+        "New event pages list every recipe and its materials for Winter's Feast, Hallowed Nights, Midsummer Cawnival and the Lunar New Year events.",
+        "They also cover how to turn an event on out of season, what each Lunar New Year shrine wants as an offering, and what Winter's Feast food does.",
+      ],
+    },
+  },
+  {
     version: "0.64.1",
     date: "2026-12-24",
     dev: [
