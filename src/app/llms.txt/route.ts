@@ -6,6 +6,7 @@ import { quests } from "@/data/quests";
 import { FARM_CROPS } from "@/data/farming";
 import { CHARACTERS_WITH_SKILLS } from "@/data/skill-trees/registry";
 import { DST_GAME_VERSION } from "@/data/game-version";
+import { gameEvents } from "@/lib/game-events";
 import { canonicalForBoss, canonicalForFood, canonicalForQuest } from "@/lib/slug";
 
 // /llms.txt — AI 검색·에이전트용 사이트 안내 (llmstxt.org 형식, #126)
@@ -35,6 +36,7 @@ export function GET() {
     `- [Console commands & spawn codes](${SITE_URL}/console): console commands checked against the game's scripts, plus the prefab ID (spawn code) of every item, food, creature and boss`,
     `- [Weapon damage comparison](${SITE_URL}/weapons): damage, planar damage and durability of every weapon, slingshot ammo and damaging tool, highest first`,
     `- [Armor comparison](${SITE_URL}/armor): absorption, durability and planar defense of every body armor, helmet and shield`,
+    `- [Seasonal events](${SITE_URL}/events): what can be crafted in each event — ${gameEvents.map((e) => `[${e.name.en}](${SITE_URL}/event/${e.slug})`).join(", ")}`,
     `- [WX-78 circuits](${SITE_URL}/wx78-circuits): every WX-78 circuit by board with slots, effects, skill boosts, scan targets and recipe`,
     `- [Characters](${SITE_URL}/characters): stats, perks and exclusive items for every survivor`,
     `- [Skill trees](${SITE_URL}/skill-trees): skills and branches for ${CHARACTERS_WITH_SKILLS.length} characters`,

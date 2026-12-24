@@ -9,6 +9,7 @@ import { quests } from "@/data/quests";
 import { canonicalForBoss, canonicalForFood, canonicalForItem, canonicalForQuest } from "@/lib/slug";
 import { CHARACTERS_WITH_SKILLS } from "@/data/skill-trees/registry";
 import { FARM_CROPS } from "@/data/farming";
+import { gameEvents } from "@/lib/game-events";
 
 /** Pick representative items from each category for a balanced link set */
 function pickRepresentativeItems(count: number) {
@@ -151,6 +152,22 @@ export function SeoFooterLinks({ lang = "en" }: { lang?: "en" | "ko" }) {
               {T("Armor Comparison", "방어구 비교")}
             </Link>
           </h3>
+        </section>
+
+        {/* Seasonal events */}
+        <section>
+          <h3 className="font-medium text-foreground/60 mb-1">
+            <Link href={`${P}/events`} className="hover:underline">
+              {T("Seasonal Events", "이벤트 모음")}
+            </Link>
+          </h3>
+          <div className="flex flex-wrap gap-x-3 gap-y-0.5">
+            {gameEvents.map((e) => (
+              <Link key={e.slug} href={`${P}/event/${e.slug}`} className="hover:text-foreground hover:underline">
+                {e.name[lang]}
+              </Link>
+            ))}
+          </div>
         </section>
 
         {/* WX-78 circuits */}

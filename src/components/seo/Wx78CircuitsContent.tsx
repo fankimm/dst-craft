@@ -3,17 +3,16 @@ import { allItems } from "@/data/items";
 import { circuitDefs, circuitTuning as T, scanTargetNames } from "@/data/wx78-circuit-defs";
 import { circuitsByType, TYPE_COLORS, typeLabel, WX78_CIRCUITS, type CircuitModule, type CircuitType } from "@/data/wx78-circuits";
 import { itemNames } from "@/data/item-names";
-import { materials } from "@/data/materials";
 import { AdSlot } from "@/components/ads/AdSlot";
-import { itemHref, materialHref } from "@/lib/catalog-slug";
+import { itemHref } from "@/lib/catalog-slug";
 import { creatureHref } from "@/lib/creature-slug";
-import { materialName } from "@/lib/i18n";
 import { canonicalForBoss } from "@/lib/slug";
 import { skillTitle } from "@/lib/skill-tree-text";
 import { circuitParagraphs } from "@/lib/wx78-circuit-text";
 import { pp } from "@/lib/seo-text";
 import { L, type SeoLang } from "./labels";
 import { JsonLd } from "./JsonLd";
+import { MaterialInline } from "./MaterialInline";
 import { DataSourceNote, FaqSection, faqLd, itemListLd, type FaqEntry } from "./list-schema";
 
 /**
@@ -166,18 +165,7 @@ function CircuitRow({ circuit, lang, routePrefix }: { circuit: CircuitModule; la
           <div className="flex gap-2">
             <dt className="shrink-0 font-medium">{T_.recipe[lang]}</dt>
             <dd className="flex flex-wrap gap-x-3 gap-y-1">
-              {recipe.materials.map((m) => {
-                const mat = materials.find((x) => x.id === m.materialId)!;
-                const label = materialName(mat, lang);
-                const to = materialHref(m.materialId, routePrefix);
-                return (
-                  <span key={m.materialId} className="inline-flex items-center gap-1">
-                    <img src={`/images/game-items/${mat.image}`} alt="" className="size-5 object-contain" loading="lazy" />
-                    {to ? <Link href={to} className={linkCls}>{label}</Link> : label}
-                    <span className="tabular-nums">×{m.quantity}</span>
-                  </span>
-                );
-              })}
+              <MaterialInline list={recipe.materials} lang={lang} routePrefix={routePrefix} />
             </dd>
           </div>
         </dl>

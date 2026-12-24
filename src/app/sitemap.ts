@@ -10,6 +10,7 @@ import {
 import { catalogItemSlugs } from "@/lib/catalog-slug";
 import { creatureSlugs } from "@/lib/creature-slug";
 import { ingredientSlugs } from "@/lib/ingredient-slug";
+import { gameEvents } from "@/lib/game-events";
 import { characters } from "@/data/characters";
 import { CHARACTERS_WITH_SKILLS } from "@/data/skill-trees/registry";
 import {
@@ -64,7 +65,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
   ];
 
-  const staticPaths = ["/browse", "/items", "/creatures", "/cookpot", "/farming", "/console", "/weapons", "/armor", "/wx78-circuits", "/characters", "/quests", "/skill-trees"];
+  const staticPaths = ["/browse", "/items", "/creatures", "/cookpot", "/farming", "/console", "/weapons", "/armor", "/events", "/wx78-circuits", "/characters", "/quests", "/skill-trees"];
   const staticRoutes: MetadataRoute.Sitemap = staticPaths.flatMap((p) => [
     {
       url: `${SITE_URL}${p}`,
@@ -90,6 +91,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/boss", slugs: Array.from(bossSlugs.idToSlug.values()) },
     { path: "/character", slugs: characters.map((c) => c.id) },
     { path: "/skill-tree", slugs: [...CHARACTERS_WITH_SKILLS] },
+    { path: "/event", slugs: gameEvents.map((e) => e.slug) },
     { path: "/quest", slugs: Array.from(questSlugs.idToSlug.values()) },
   ];
 
