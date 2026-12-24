@@ -80,6 +80,8 @@ export interface CraftingItem {
   category: CategoryId[];
   station: CraftingStation;
   materials: { materialId: string; quantity: number }[];
+  /** 재료 없이 터부터 놓고 나중에 채워 넣는 재료 (recipes.lua CONSTRUCTION_PLANS). materials 가 빈 것에만 적는다 */
+  constructionMaterials?: { materialId: string; quantity: number }[];
   characterOnly?: string;
   healthCost?: number;
   /** Sanity spent per craft (CHARACTER_INGREDIENT.SANITY). */

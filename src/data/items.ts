@@ -103,6 +103,7 @@ export const allItems: CraftingItem[] = [
     ],
     characterOnly: "warly",
     nounlock: true,
+    numtogive: 2,
     sortOrder: 999,
   },
   {
@@ -117,6 +118,7 @@ export const allItems: CraftingItem[] = [
     ],
     characterOnly: "warly",
     nounlock: true,
+    numtogive: 2,
     sortOrder: 999,
   },
   {
@@ -131,6 +133,7 @@ export const allItems: CraftingItem[] = [
     ],
     characterOnly: "warly",
     nounlock: true,
+    numtogive: 2,
     sortOrder: 999,
   },
   {
@@ -145,6 +148,7 @@ export const allItems: CraftingItem[] = [
     ],
     characterOnly: "warly",
     nounlock: true,
+    numtogive: 2,
     sortOrder: 999,
   },
   {
@@ -203,6 +207,7 @@ export const allItems: CraftingItem[] = [
       { materialId: "spoiled_food", quantity: 2 },
     ],
     characterOnly: "wurt",
+    numtogive: 4,
     sortOrder: 37,
   },
   {
@@ -1090,6 +1095,7 @@ export const allItems: CraftingItem[] = [
       { materialId: "rocks", quantity: 1 },
     ],
     characterOnly: "walter",
+    numtogive: 20,
     sortOrder: 97,
   },
   {
@@ -1103,6 +1109,7 @@ export const allItems: CraftingItem[] = [
       { materialId: "goldnugget", quantity: 1 },
     ],
     characterOnly: "walter",
+    numtogive: 20,
     sortOrder: 98,
   },
   {
@@ -1116,6 +1123,7 @@ export const allItems: CraftingItem[] = [
       { materialId: "marble", quantity: 1 },
     ],
     characterOnly: "walter",
+    numtogive: 20,
     sortOrder: 99,
   },
   {
@@ -1129,6 +1137,7 @@ export const allItems: CraftingItem[] = [
       { materialId: "poop", quantity: 1 },
     ],
     characterOnly: "walter",
+    numtogive: 20,
     sortOrder: 100,
   },
   {
@@ -1144,6 +1153,7 @@ export const allItems: CraftingItem[] = [
     characterOnly: "walter",
     builderSkill: "walter_ammo_utility",
     nounlock: true,
+    numtogive: 20,
     sortOrder: 106,
   },
   {
@@ -1158,6 +1168,7 @@ export const allItems: CraftingItem[] = [
       { materialId: "bluegem", quantity: 1 },
     ],
     characterOnly: "walter",
+    numtogive: 20,
     sortOrder: 101,
   },
   {
@@ -1172,6 +1183,7 @@ export const allItems: CraftingItem[] = [
       { materialId: "purplegem", quantity: 1 },
     ],
     characterOnly: "walter",
+    numtogive: 20,
     sortOrder: 102,
   },
   {
@@ -1187,6 +1199,7 @@ export const allItems: CraftingItem[] = [
     characterOnly: "walter",
     builderSkill: "walter_ammo_shattershots",
     nounlock: true,
+    numtogive: 20,
     sortOrder: 104,
   },
   {
@@ -1202,6 +1215,7 @@ export const allItems: CraftingItem[] = [
     characterOnly: "walter",
     builderSkill: "walter_ammo_lucky",
     nounlock: true,
+    numtogive: 20,
     sortOrder: 109,
   },
   {
@@ -1218,6 +1232,7 @@ export const allItems: CraftingItem[] = [
     characterOnly: "walter",
     builderSkill: "walter_ammo_utility",
     nounlock: true,
+    numtogive: 20,
     sortOrder: 107,
   },
   {
@@ -1235,6 +1250,7 @@ export const allItems: CraftingItem[] = [
     characterOnly: "walter",
     builderSkill: "walter_ammo_lucky",
     nounlock: true,
+    numtogive: 20,
     sortOrder: 108,
   },
   {
@@ -1249,6 +1265,7 @@ export const allItems: CraftingItem[] = [
       { materialId: "nightmarefuel", quantity: 1 },
     ],
     characterOnly: "walter",
+    numtogive: 20,
     sortOrder: 103,
   },
   {
@@ -1264,6 +1281,7 @@ export const allItems: CraftingItem[] = [
     characterOnly: "walter",
     builderSkill: "walter_ammo_shattershots",
     nounlock: true,
+    numtogive: 20,
     sortOrder: 105,
   },
   {
@@ -1279,6 +1297,7 @@ export const allItems: CraftingItem[] = [
     characterOnly: "walter",
     builderSkill: "walter_ammo_lunar",
     nounlock: true,
+    numtogive: 20,
     sortOrder: 112,
   },
   {
@@ -1294,6 +1313,7 @@ export const allItems: CraftingItem[] = [
     characterOnly: "walter",
     builderSkill: "walter_ammo_lunar",
     nounlock: true,
+    numtogive: 20,
     sortOrder: 113,
   },
   {
@@ -1309,6 +1329,7 @@ export const allItems: CraftingItem[] = [
     characterOnly: "walter",
     builderSkill: "walter_ammo_shadow",
     nounlock: true,
+    numtogive: 10,
     sortOrder: 111,
   },
   {
@@ -1325,6 +1346,7 @@ export const allItems: CraftingItem[] = [
     characterOnly: "walter",
     builderSkill: "walter_ammo_shadow",
     nounlock: true,
+    numtogive: 20,
     sortOrder: 110,
   },
   {
@@ -1513,6 +1535,7 @@ export const allItems: CraftingItem[] = [
     ],
     characterOnly: "walter",
     builderSkill: "walter_camp_wobytreat",
+    numtogive: 2,
     sortOrder: 95,
   },
   {
@@ -3883,6 +3906,7 @@ export const allItems: CraftingItem[] = [
     materials: [
       { materialId: "furtuft", quantity: 90 },
     ],
+    numtogive: 3,
     sortOrder: 12,
   },
   {
@@ -4050,6 +4074,7 @@ export const allItems: CraftingItem[] = [
     ],
     nounlock: true,
     blueprint: true,
+    numtogive: 4,
     sortOrder: 16,
   },
   {
@@ -4368,6 +4393,7 @@ export const allItems: CraftingItem[] = [
       { materialId: "mosquitosack", quantity: 2 },
       { materialId: "ice", quantity: 1 },
     ],
+    numtogive: 4,
     sortOrder: 30,
   },
   {
@@ -5376,6 +5402,7 @@ export const allItems: CraftingItem[] = [
       { materialId: "cutgrass", quantity: 4 },
       { materialId: "twigs", quantity: 2 },
     ],
+    numtogive: 4,
     sortOrder: 79,
   },
   {
@@ -5389,6 +5416,7 @@ export const allItems: CraftingItem[] = [
       { materialId: "twigs", quantity: 3 },
       { materialId: "rope", quantity: 1 },
     ],
+    numtogive: 6,
     sortOrder: 77,
   },
   {
@@ -5402,6 +5430,7 @@ export const allItems: CraftingItem[] = [
       { materialId: "boards", quantity: 2 },
       { materialId: "rope", quantity: 1 },
     ],
+    numtogive: 8,
     sortOrder: 80,
   },
   {
@@ -5414,6 +5443,7 @@ export const allItems: CraftingItem[] = [
     materials: [
       { materialId: "cutstone", quantity: 2 },
     ],
+    numtogive: 6,
     sortOrder: 81,
   },
   {
@@ -5426,6 +5456,7 @@ export const allItems: CraftingItem[] = [
     materials: [
       { materialId: "moonrocknugget", quantity: 4 },
     ],
+    numtogive: 4,
     sortOrder: 83,
   },
   {
@@ -5440,6 +5471,7 @@ export const allItems: CraftingItem[] = [
     ],
     nounlock: true,
     blueprint: true,
+    numtogive: 4,
     sortOrder: 84,
   },
   {
@@ -5452,6 +5484,7 @@ export const allItems: CraftingItem[] = [
     materials: [
       { materialId: "wagpunk_bits", quantity: 4 },
     ],
+    numtogive: 4,
     sortOrder: 82,
   },
   {
@@ -5467,6 +5500,7 @@ export const allItems: CraftingItem[] = [
     ],
     nounlock: true,
     blueprint: true,
+    numtogive: 4,
     sortOrder: 78,
   },
   {
@@ -5761,6 +5795,7 @@ export const allItems: CraftingItem[] = [
     ],
     nounlock: true,
     blueprint: true,
+    numtogive: 4,
     sortOrder: 32,
   },
   {
@@ -5834,6 +5869,7 @@ export const allItems: CraftingItem[] = [
     ],
     nounlock: true,
     blueprint: true,
+    numtogive: 4,
     sortOrder: 26,
   },
   {
@@ -6192,6 +6228,7 @@ export const allItems: CraftingItem[] = [
     materials: [
       { materialId: "boards", quantity: 1 },
     ],
+    numtogive: 4,
     sortOrder: 87,
   },
   {
@@ -6422,6 +6459,7 @@ export const allItems: CraftingItem[] = [
       { materialId: "cutstone", quantity: 1 },
       { materialId: "flint", quantity: 2 },
     ],
+    numtogive: 4,
     sortOrder: 28,
   },
   {
@@ -6434,6 +6472,7 @@ export const allItems: CraftingItem[] = [
     materials: [
       { materialId: "boards", quantity: 1 },
     ],
+    numtogive: 4,
     sortOrder: 30,
   },
   {
@@ -6446,6 +6485,7 @@ export const allItems: CraftingItem[] = [
     materials: [
       { materialId: "marble", quantity: 1 },
     ],
+    numtogive: 4,
     sortOrder: 32,
   },
   {
@@ -6459,6 +6499,7 @@ export const allItems: CraftingItem[] = [
       { materialId: "boards", quantity: 1 },
       { materialId: "beefalowool", quantity: 1 },
     ],
+    numtogive: 4,
     sortOrder: 33,
   },
   {
@@ -6472,6 +6513,7 @@ export const allItems: CraftingItem[] = [
       { materialId: "dragon_scales", quantity: 1 },
       { materialId: "cutstone", quantity: 1 },
     ],
+    numtogive: 4,
     sortOrder: 22,
   },
   {
@@ -6485,6 +6527,7 @@ export const allItems: CraftingItem[] = [
       { materialId: "beardhair", quantity: 2 },
       { materialId: "cutgrass", quantity: 2 },
     ],
+    numtogive: 4,
     sortOrder: 35,
   },
   {
@@ -6498,6 +6541,7 @@ export const allItems: CraftingItem[] = [
       { materialId: "boards", quantity: 1 },
       { materialId: "beefalowool", quantity: 1 },
     ],
+    numtogive: 4,
     sortOrder: 34,
   },
   {
@@ -6510,6 +6554,7 @@ export const allItems: CraftingItem[] = [
     materials: [
       { materialId: "marble", quantity: 1 },
     ],
+    numtogive: 4,
     sortOrder: 38,
   },
   {
@@ -6522,6 +6567,7 @@ export const allItems: CraftingItem[] = [
     materials: [
       { materialId: "marble", quantity: 1 },
     ],
+    numtogive: 4,
     sortOrder: 36,
   },
   {
@@ -6534,6 +6580,7 @@ export const allItems: CraftingItem[] = [
     materials: [
       { materialId: "marble", quantity: 1 },
     ],
+    numtogive: 4,
     sortOrder: 37,
   },
   {
@@ -6549,6 +6596,7 @@ export const allItems: CraftingItem[] = [
     ],
     nounlock: true,
     blueprint: true,
+    numtogive: 4,
     sortOrder: 49,
   },
   {
@@ -6564,6 +6612,7 @@ export const allItems: CraftingItem[] = [
     ],
     nounlock: true,
     blueprint: true,
+    numtogive: 4,
     sortOrder: 50,
   },
   {
@@ -6577,6 +6626,7 @@ export const allItems: CraftingItem[] = [
       { materialId: "twigs", quantity: 1 },
       { materialId: "pinecone", quantity: 1 },
     ],
+    numtogive: 4,
     sortOrder: 51,
   },
   {
@@ -6590,6 +6640,7 @@ export const allItems: CraftingItem[] = [
       { materialId: "cutgrass", quantity: 1 },
       { materialId: "petals", quantity: 1 },
     ],
+    numtogive: 4,
     sortOrder: 52,
   },
   {
@@ -6603,6 +6654,7 @@ export const allItems: CraftingItem[] = [
       { materialId: "cutgrass", quantity: 1 },
       { materialId: "poop", quantity: 1 },
     ],
+    numtogive: 4,
     sortOrder: 53,
   },
   {
@@ -6616,6 +6668,7 @@ export const allItems: CraftingItem[] = [
       { materialId: "twigs", quantity: 1 },
       { materialId: "acorn", quantity: 1 },
     ],
+    numtogive: 4,
     sortOrder: 54,
   },
   {
@@ -6629,6 +6682,7 @@ export const allItems: CraftingItem[] = [
       { materialId: "rocks", quantity: 1 },
       { materialId: "boneshard", quantity: 1 },
     ],
+    numtogive: 4,
     sortOrder: 55,
   },
   {
@@ -6642,6 +6696,7 @@ export const allItems: CraftingItem[] = [
       { materialId: "rocks", quantity: 1 },
       { materialId: "driftwood_log", quantity: 1 },
     ],
+    numtogive: 4,
     sortOrder: 48,
   },
   {
@@ -6655,6 +6710,7 @@ export const allItems: CraftingItem[] = [
       { materialId: "rocks", quantity: 1 },
       { materialId: "flint", quantity: 1 },
     ],
+    numtogive: 4,
     sortOrder: 56,
   },
   {
@@ -6667,6 +6723,7 @@ export const allItems: CraftingItem[] = [
     materials: [
       { materialId: "guano", quantity: 2 },
     ],
+    numtogive: 4,
     sortOrder: 57,
   },
   {
@@ -6679,6 +6736,7 @@ export const allItems: CraftingItem[] = [
     materials: [
       { materialId: "rocks", quantity: 3 },
     ],
+    numtogive: 4,
     sortOrder: 58,
   },
   {
@@ -6692,6 +6750,7 @@ export const allItems: CraftingItem[] = [
       { materialId: "cutgrass", quantity: 1 },
       { materialId: "foliage", quantity: 1 },
     ],
+    numtogive: 4,
     sortOrder: 60,
   },
   {
@@ -6705,6 +6764,7 @@ export const allItems: CraftingItem[] = [
       { materialId: "rocks", quantity: 1 },
       { materialId: "ice", quantity: 1 },
     ],
+    numtogive: 4,
     sortOrder: 62,
   },
   {
@@ -6718,6 +6778,7 @@ export const allItems: CraftingItem[] = [
       { materialId: "cutlichen", quantity: 1 },
       { materialId: "spore_tall", quantity: 1 },
     ],
+    numtogive: 4,
     sortOrder: 63,
   },
   {
@@ -6731,6 +6792,7 @@ export const allItems: CraftingItem[] = [
       { materialId: "cutlichen", quantity: 1 },
       { materialId: "spore_medium", quantity: 1 },
     ],
+    numtogive: 4,
     sortOrder: 64,
   },
   {
@@ -6744,6 +6806,7 @@ export const allItems: CraftingItem[] = [
       { materialId: "cutlichen", quantity: 1 },
       { materialId: "spore_small", quantity: 1 },
     ],
+    numtogive: 4,
     sortOrder: 65,
   },
   {
@@ -6757,6 +6820,7 @@ export const allItems: CraftingItem[] = [
       { materialId: "cutreeds", quantity: 1 },
       { materialId: "spoiled_food", quantity: 2 },
     ],
+    numtogive: 4,
     sortOrder: 61,
   },
   {
@@ -6772,6 +6836,7 @@ export const allItems: CraftingItem[] = [
     ],
     nounlock: true,
     blueprint: true,
+    numtogive: 4,
     sortOrder: 46,
   },
   {
@@ -6787,6 +6852,7 @@ export const allItems: CraftingItem[] = [
     ],
     nounlock: true,
     blueprint: true,
+    numtogive: 4,
     sortOrder: 47,
   },
   {
@@ -6802,6 +6868,7 @@ export const allItems: CraftingItem[] = [
     ],
     nounlock: true,
     blueprint: true,
+    numtogive: 4,
     sortOrder: 40,
   },
   {
@@ -6816,6 +6883,7 @@ export const allItems: CraftingItem[] = [
     ],
     nounlock: true,
     blueprint: true,
+    numtogive: 4,
     sortOrder: 41,
   },
   {
@@ -6831,6 +6899,7 @@ export const allItems: CraftingItem[] = [
     ],
     nounlock: true,
     blueprint: true,
+    numtogive: 4,
     sortOrder: 42,
   },
   {
@@ -6845,6 +6914,7 @@ export const allItems: CraftingItem[] = [
     ],
     nounlock: true,
     blueprint: true,
+    numtogive: 4,
     sortOrder: 43,
   },
   {
@@ -6860,6 +6930,7 @@ export const allItems: CraftingItem[] = [
     ],
     nounlock: true,
     blueprint: true,
+    numtogive: 4,
     sortOrder: 44,
   },
   {
@@ -6874,6 +6945,7 @@ export const allItems: CraftingItem[] = [
     ],
     nounlock: true,
     blueprint: true,
+    numtogive: 4,
     sortOrder: 45,
   },
   {
@@ -6886,6 +6958,7 @@ export const allItems: CraftingItem[] = [
     materials: [
       { materialId: "rocks", quantity: 3 },
     ],
+    numtogive: 4,
     sortOrder: 59,
   },
   {
@@ -7499,6 +7572,7 @@ export const allItems: CraftingItem[] = [
       { materialId: "thulecite", quantity: 1 },
     ],
     nounlock: true,
+    numtogive: 6,
     sortOrder: 999,
   },
   {
@@ -7983,6 +8057,7 @@ export const allItems: CraftingItem[] = [
       { materialId: "moonglass", quantity: 2 },
     ],
     nounlock: true,
+    numtogive: 4,
     sortOrder: 999,
   },
   {
@@ -7997,6 +8072,7 @@ export const allItems: CraftingItem[] = [
       { materialId: "moon_cap", quantity: 2 },
     ],
     nounlock: true,
+    numtogive: 4,
     sortOrder: 999,
   },
   {
@@ -8066,6 +8142,7 @@ export const allItems: CraftingItem[] = [
       { materialId: "moonglass_charged", quantity: 1 },
     ],
     nounlock: true,
+    numtogive: 6,
     sortOrder: 999,
   },
   {
@@ -9348,6 +9425,7 @@ export const allItems: CraftingItem[] = [
       { materialId: "messagebottleempty", quantity: 1 },
     ],
     nounlock: true,
+    numtogive: 3,
     sortOrder: 999,
   },
   {
@@ -9476,6 +9554,12 @@ export const allItems: CraftingItem[] = [
     category: ["structures"],
     station: "none",
     materials: [
+    ],
+    constructionMaterials: [
+      { materialId: "rocks", quantity: 20 },
+      { materialId: "cookiecuttershell", quantity: 10 },
+      { materialId: "barnacle", quantity: 10 },
+      { materialId: "shovel", quantity: 1 },
     ],
     nounlock: true,
     blueprint: true,
@@ -9976,6 +10060,7 @@ export const allItems: CraftingItem[] = [
     ],
     nounlock: true,
     blueprint: true,
+    numtogive: 4,
     sortOrder: 31,
   },
   {
@@ -9991,6 +10076,7 @@ export const allItems: CraftingItem[] = [
     ],
     nounlock: true,
     blueprint: true,
+    numtogive: 4,
     sortOrder: 29,
   },
   {
@@ -10203,6 +10289,7 @@ export const allItems: CraftingItem[] = [
       { materialId: "log", quantity: 20 },
     ],
     nounlock: true,
+    numtogive: 5,
     sortOrder: 999,
   },
   {
@@ -10216,6 +10303,7 @@ export const allItems: CraftingItem[] = [
       { materialId: "rocks", quantity: 15 },
     ],
     nounlock: true,
+    numtogive: 5,
     sortOrder: 999,
   },
   {
@@ -10478,6 +10566,7 @@ export const allItems: CraftingItem[] = [
       { materialId: "lucky_goldnugget", quantity: 3 },
     ],
     nounlock: true,
+    numtogive: 2,
     sortOrder: 999,
   },
   {
@@ -10491,6 +10580,7 @@ export const allItems: CraftingItem[] = [
       { materialId: "lucky_goldnugget", quantity: 1 },
     ],
     nounlock: true,
+    numtogive: 3,
     sortOrder: 999,
   },
   {
@@ -11212,6 +11302,7 @@ export const allItems: CraftingItem[] = [
       { materialId: "lucky_goldnugget", quantity: 1 },
     ],
     nounlock: true,
+    numtogive: 3,
     sortOrder: 999,
   },
   {
@@ -11290,6 +11381,7 @@ export const allItems: CraftingItem[] = [
       { materialId: "carnival_prizeticket", quantity: 12 },
     ],
     nounlock: true,
+    numtogive: 3,
     sortOrder: 999,
   },
   {
@@ -11565,6 +11657,7 @@ export const allItems: CraftingItem[] = [
       { materialId: "goldnugget", quantity: 1 },
     ],
     nounlock: true,
+    numtogive: 3,
     sortOrder: 999,
   },
   {
@@ -11831,6 +11924,7 @@ export const allItems: CraftingItem[] = [
       { materialId: "papyrus", quantity: 1 },
       { materialId: "petals", quantity: 1 },
     ],
+    numtogive: 4,
     sortOrder: 1,
   },
   {
@@ -12327,6 +12421,7 @@ export const allItems: CraftingItem[] = [
     ],
     characterOnly: "wilson",
     builderSkill: "wilson_alchemy_1",
+    numtogive: 2,
     sortOrder: 1,
   },
   {
@@ -12557,6 +12652,7 @@ export const allItems: CraftingItem[] = [
     ],
     characterOnly: "wilson",
     builderSkill: "wilson_alchemy_4",
+    numtogive: 2,
     sortOrder: 12,
   },
   {
@@ -12641,6 +12737,7 @@ export const allItems: CraftingItem[] = [
     ],
     characterOnly: "wilson",
     builderSkill: "wilson_allegiance_shadow",
+    numtogive: 2,
     sortOrder: 23,
   },
   {
@@ -12669,6 +12766,7 @@ export const allItems: CraftingItem[] = [
     ],
     characterOnly: "wilson",
     builderSkill: "wilson_allegiance_shadow",
+    numtogive: 2,
     sortOrder: 25,
   },
   {
@@ -12697,6 +12795,7 @@ export const allItems: CraftingItem[] = [
     ],
     characterOnly: "wilson",
     builderSkill: "wilson_allegiance_lunar",
+    numtogive: 2,
     sortOrder: 27,
   },
   // === Maxwell Shadow Minions ===

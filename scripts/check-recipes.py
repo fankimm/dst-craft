@@ -3,7 +3,8 @@
 손으로 관리하는 src/data/items.ts 의 제작법을 게임 recipes.lua 와 전부 대조한다 (#245).
 
 - 게임에 있는데 사이트에 없는 제작법 / 게임에서 사라진 제작법
-- 재료 종류와 개수, 체력·정신력 비용 (한 번에 나오는 개수 numtogive 는 아직 화면에 안 써서 보지 않는다)
+- 재료 종류와 개수, 체력·정신력 비용, 한 번에 나오는 개수(numtogive)
+- 재료 없이 터부터 놓는 제작법의 완성 재료(CONSTRUCTION_PLANS)
 - 떠돌이 상인 재고 묶음(src/data/wandering-trader.ts ↔ prefabs/wanderingtrader.lua WARES)
 - 겨울 축제 양초 설계도 순서(src/data/winters-feast.ts ↔ prefabs/wintersfeastcandle.lua)
 - 한글모드(ko.po)에 이름이 생겼는데 locales/ko.ts 에 없는 제작법
@@ -61,7 +62,16 @@ def game_recipes() -> dict[str, dict]:
         ingredients = re.findall(r'Ingredient\(\s*"?([\w.]+)"?\s*,\s*([\w.]+)', m[1])
         if len(ingredients) != m[1].count("Ingredient("):
             errors.append(f"{head[1]}: 재료를 일부 읽지 못했다")
-        out[head[1]] = {"ingredients": ingredients}
+        count = re.search(r"\bnumtogive\s*=\s*([\w.]+)", line)
+        if count and not count[1].isdigit():
+            errors.append(f"{head[1]}: numtogive 가 숫자가 아니다 ({count[1]})")
+        out[head[1]] = {"ingredients": ingredients, "yield": float(count[1]) if count and count[1].isdigit() else 1.0}
+    plans = re.search(r"^CONSTRUCTION_PLANS =\n\{(.*?)^\}", text, re.M | re.S)
+    assert plans, "recipes.lua CONSTRUCTION_PLANS 를 못 찾음"
+    for name, body in re.findall(r'^\s*\["(\w+)"\]\s*=\s*\{(.*?)\},?\s*$', plans[1], re.M):
+        if name in out and not out[name]["ingredients"]:
+            out[name]["construction"] = [(a, float(n)) for a, n in re.findall(r'Ingredient\("(\w+)", (\d+)\)', body)]
+    assert sum(r["yield"] > 1 for r in out.values()) > 50, "numtogive 를 거의 못 읽었다"
     assert len(out) > 900, f"recipes.lua 파싱 결과가 너무 적다 ({len(out)})"
     return out
 
@@ -74,8 +84,15 @@ def site_items() -> dict[str, dict]:
         if not m:
             continue
         num = lambda key: float((re.search(rf"^    {key}: ([\d.]+)", block, re.M) or [0, 0])[1])
+        mats = lambda key: sorted(
+            (a, float(n))
+            for part in re.findall(rf"^    {key}: \[(.*?)\]", block, re.M | re.S)
+            for a, n in re.findall(r'materialId: "(\w+)", quantity: ([\d.]+)', part)
+        )
         out[m[1]] = {
-            "mats": sorted((a, float(n)) for a, n in re.findall(r'materialId: "(\w+)", quantity: ([\d.]+)', block)),
+            "mats": mats("materials"),
+            "construction": mats("constructionMaterials"),
+            "yield": num("numtogive") or 1.0,
             "health": num("healthCost"),
             "sanity": num("sanityCost"),
         }
@@ -104,6 +121,12 @@ def check_recipes(game: dict[str, dict], site: dict[str, dict]) -> None:
         got = site[name]
         if sorted(want, key=str) != sorted(got["mats"], key=str):
             errors.append(f"{name}: 재료 {got['mats']} → 게임 {want}")
+        if got["yield"] != game[name]["yield"]:
+            errors.append(f"{name}: 한 번에 {got['yield']:g}개 → 게임 {game[name]['yield']:g}개")
+        if got["construction"] != sorted(game[name].get("construction", [])):
+            errors.append(f"{name}: 완성 재료 {got['construction']} → 게임 {game[name].get('construction', [])}")
+        if not want and not any(cost.values()) and not got["construction"]:
+            errors.append(f"{name}: 재료도 비용도 없는 제작법 — 게임에서 어떻게 만드는지 읽고 constructionMaterials 등으로 적는다")
         for key, field in (("HEALTH", "health"), ("SANITY", "sanity")):
             if cost.get(key) is not None and cost[key] != got[field]:
                 errors.append(f"{name}: {field} 비용 {got[field]} → 게임 {cost[key]}")
