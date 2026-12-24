@@ -129,6 +129,19 @@ export function pageBasicsMissing(relPath, html) {
   return out;
 }
 
+// ── 규칙 8: 요리솥 "가능한 요리" 표가 레시피·재료 목록과 맞는다 ───────────
+// 어긋나면 엔진이 표를 버리고 전수 계산으로 돌아간다 — 틀리진 않지만 화면이 0.3초씩 멈추고
+// 재료 페이지 빌드가 몇 분씩 걸린다. 운영 빌드는 조용히 통과해서 배포가 늘어진 뒤에야 알았다 (#245).
+export function reachableTableStale(recipesSrc, ingredientsSrc, tableSrc) {
+  const ids = (src) => [...src.matchAll(/\bid: "([^"]+)"/g)].map((m) => m[1]);
+  const listed = JSON.parse(`[${/recipeIds: \[(.*?)\]/s.exec(tableSrc)?.[1] ?? ""}]`);
+  const recipes = ids(recipesSrc);
+  if (recipes.length !== listed.length || recipes.some((id, i) => id !== listed[i])) return "레시피 목록이 다르다";
+  // 재료마다 요리솥·휴대용 요리솥 두 줄
+  const missing = ids(ingredientsSrc).filter((id) => tableSrc.split(`"${id}": "`).length !== 3);
+  return missing.length ? `표에 없는 재료: ${missing.slice(0, 5).join(", ")}` : null;
+}
+
 // ── 실행 ──────────────────────────────────────────────────────────────────
 function walk(dir, exts, acc = []) {
   for (const e of readdirSync(dir, { withFileTypes: true })) {
@@ -163,6 +176,9 @@ function checkSource() {
   }
   const noImage = bossLootImageMissing(bossesSrc, (id) => existsSync(join(ROOT, `public/images/game-items/${id}.png`)));
   if (noImage.length) problems.push(`보스 전리품 ${noImage.length}개의 그림이 없다 (${noImage.slice(0, 5).join(", ")}) — public/images/game-items/<id>.png 를 게임에서 추출해 넣을 것`);
+  const src = (f) => readFileSync(join(ROOT, "src/data", f), "utf8");
+  const stale = reachableTableStale(src("recipes.ts"), src("cookpot-ingredients.ts"), src("cookpot-reachable.ts"));
+  if (stale) problems.push(`src/data/cookpot-reachable.ts — ${stale}. NODE_ENV=production node --import ./scripts/ts-import-hooks.mjs ./scripts/generate-cookpot-reachable.mts 로 다시 만들 것 (1~4분)`);
   return { problems, scanned: `CLAUDE.md + src/**/*.tsx ${files.length}개 + 보스 전리품 ${lootIds.size}종` };
 }
 

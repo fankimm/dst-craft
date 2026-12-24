@@ -10,6 +10,7 @@ import {
   pageBasicsMissing,
   bossLootImageMissing,
   bossLootNameMissing,
+  reachableTableStale,
 } from "./check-rules.mjs";
 
 test("CLAUDE.md 상한 — 넘으면 잡고, 안 넘으면 통과", () => {
@@ -83,4 +84,13 @@ test("h1·og:image — 빠진 것만 잡고 색인 안 하는 화면은 보지 �
   assert.deepEqual(pageBasicsMissing("creatures.html", `${og}<h1 class="a">x</h1>`), []);
   assert.deepEqual(pageBasicsMissing("stats.html", ""), []);
   assert.deepEqual(pageBasicsMissing("x.html", '<meta name="robots" content="noindex, nofollow"/>'), []);
+});
+
+test("규칙 8 — 가능한 요리 표가 레시피·재료와 어긋나면 잡는다", () => {
+  const table = 'recipeIds: ["a","b"],\n cookpot: { "twigs": "00", },\n portablecookpot: { "twigs": "00", }';
+  const ing = '{ id: "twigs" }';
+  assert.equal(reachableTableStale('id: "a" id: "b"', ing, table), null);
+  assert.match(reachableTableStale('id: "a" id: "b" id: "c"', ing, table), /레시피/);
+  assert.match(reachableTableStale('id: "b" id: "a"', ing, table), /레시피/);
+  assert.match(reachableTableStale('id: "a" id: "b"', ing + '{ id: "honey" }', table), /honey/);
 });
