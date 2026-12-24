@@ -8,7 +8,7 @@ import { getCategoryById, getCharacterById, getMaterialById, stationImages } fro
 import { useState } from "react";
 import { useSettings } from "@/hooks/use-settings";
 import { useFavorites } from "@/hooks/use-favorites";
-import { t, itemName, itemAltName, itemDesc, categoryName, characterName, stationName, skillName, materialName } from "@/lib/i18n";
+import { t, itemName, itemNameWithYield, itemAltName, itemDesc, categoryName, characterName, stationName, skillName, materialName } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 import { assetPath, bossThumbPath } from "@/lib/asset-path";
 import { usePopularity } from "@/hooks/use-popularity";
@@ -86,7 +86,7 @@ export function ItemDetail({ item, onMaterialClick, onCategoryClick, onCharacter
         <div>
           <div className="flex items-center gap-1.5">
             <h3 className="text-sm font-semibold text-foreground">
-              {itemName(item, resolvedLocale)}
+              {itemNameWithYield(item, resolvedLocale)}
             </h3>
             <button
               onClick={() => toggleFavorite(item.id)}
@@ -206,7 +206,7 @@ export function ItemDetail({ item, onMaterialClick, onCategoryClick, onCharacter
 
         {/* Materials */}
         <div className="flex flex-wrap gap-4 pt-1">
-          {item.materials.map((mat) => (
+          {[...item.materials, ...(item.constructionMaterials ?? [])].map((mat) => (
             <MaterialSlot
               key={mat.materialId}
               materialId={mat.materialId}

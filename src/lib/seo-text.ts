@@ -340,6 +340,59 @@ export function stationSentence(station: string, label: string, lang: "en" | "ko
   return `You need ${/^[AEIOU]/i.test(label) ? "an" : "a"} ${label} to craft this item.${extra}`;
 }
 
+interface CraftExtras {
+  healthCost?: number;
+  sanityCost?: number;
+  numtogive?: number;
+}
+
+/** 재료 말고 드는 것(체력·정신력)과 한 번에 나오는 개수 — 본문·FAQ가 같이 쓴다. 앞에 빈칸이 붙는다 (#246) */
+function craftNotes({ healthCost, sanityCost, numtogive }: CraftExtras, lang: "en" | "ko"): string {
+  let notes = "";
+  if (healthCost) {
+    notes += lang === "ko"
+      ? ` 제작 시 체력 ${pp(String(healthCost), "을", "를")} 소모합니다.`
+      : ` Crafting costs ${healthCost} health.`;
+  }
+  if (sanityCost) {
+    notes += lang === "ko"
+      ? ` 제작 시 정신력 ${pp(String(sanityCost), "을", "를")} 소모합니다.`
+      : ` Crafting costs ${sanityCost} sanity.`;
+  }
+  if (numtogive && numtogive > 1) {
+    notes += lang === "ko" ? ` 한 번 만들면 ${numtogive}개가 나옵니다.` : ` One craft makes ${numtogive}.`;
+  }
+  return notes;
+}
+
+/** 거래 한 번에 여러 개를 받는 품목 — 앞에 빈칸이 붙는다 */
+function tradeYieldNote(numtogive: number | undefined, lang: "en" | "ko"): string {
+  if (!numtogive || numtogive <= 1) return "";
+  return lang === "ko" ? ` 한 번 거래하면 ${numtogive}개를 받습니다.` : ` One trade gives ${numtogive}.`;
+}
+
+/** 재료가 없는 제작법(풍선·살아있는 통나무·온천)의 재료 문장 (#246) */
+function noMaterialSentence(name: string, constructionList: string, lang: "en" | "ko"): string {
+  if (constructionList) {
+    return lang === "ko"
+      ? `${pp(name, "을", "를")} 놓을 때는 재료가 들지 않습니다. 놓은 자리에 다음 재료를 넣으면 완성됩니다: ${constructionList}.`
+      : `Placing the ${name} takes no materials. To finish it, add these to the site: ${constructionList}.`;
+  }
+  return lang === "ko" ? `${pp(name, "은", "는")} 재료 없이 만듭니다.` : `${name} needs no materials.`;
+}
+
+/** HowTo 첫 단계 — 재료가 없으면 비용만 말한다 */
+export function gatherStep(
+  name: string,
+  matList: string,
+  constructionList: string,
+  extras: CraftExtras,
+  lang: "en" | "ko",
+): string {
+  if (matList) return lang === "ko" ? `재료 모으기: ${matList}.` : `Gather materials: ${matList}.`;
+  return noMaterialSentence(name, constructionList, lang) + craftNotes({ ...extras, numtogive: undefined }, lang);
+}
+
 export function generateItemSeoText(
   item: {
     id: string;
@@ -351,6 +404,8 @@ export function generateItemSeoText(
     category: string[];
     healthCost?: number;
     sanityCost?: number;
+    numtogive?: number;
+    constructionMaterials?: { name: string; quantity: number }[];
   },
   stationLabel: string,
   characterName?: string | null,
@@ -393,7 +448,7 @@ export function generateItemSeoText(
     const avail = tradeAvailability ? ` ${tradeAvailability}` : "";
     const howToCraft =
       `${item.name} is obtained by trading ${trade.trading.en} in Don't Starve Together — this is a trade, not a crafting recipe. ` +
-      `The price is ${matList}.${avail}`;
+      `The price is ${matList}.${tradeYieldNote(item.numtogive, "en")}${avail}`;
     let usesAndTips = item.description ? `${item.description} ` : "";
     if (usedInNames && usedInNames.length > 0) {
       usesAndTips += `${item.name} is used as a crafting material for: ${usedInNames.join(", ")}.`;
@@ -405,7 +460,7 @@ export function generateItemSeoText(
       },
       {
         question: `When can you get ${item.name} from ${trade.from.en}?`,
-        answer: `${tradeAvailability ?? trade.step.en} The price is ${matList}.`,
+        answer: `${tradeAvailability ?? trade.step.en} The price is ${matList}.${tradeYieldNote(item.numtogive, "en")}`,
       },
     ];
     if (usedInNames && usedInNames.length > 0) {
@@ -417,20 +472,17 @@ export function generateItemSeoText(
     return { howToCraft, usesAndTips, faq };
   }
   const stationNote = stationSentence(item.station, stationLabel, "en", item.id);
+  const notes = craftNotes(item, "en");
+  const noMaterials = matList
+    ? null
+    : noMaterialSentence(item.name, (item.constructionMaterials ?? []).map((m) => `${m.name} ×${m.quantity}`).join(", "), "en");
 
   // How to craft
   let howToCraft = `${item.name} is a craftable item in Don't Starve Together. `;
   if (item.characterOnly && characterName) {
     howToCraft += `This item is exclusive to ${characterName} and cannot be crafted by other characters. `;
   }
-  howToCraft += `To craft ${item.name}, you need: ${matList}. `;
-  howToCraft += stationNote;
-  if (item.healthCost) {
-    howToCraft += ` Crafting costs ${item.healthCost} health.`;
-  }
-  if (item.sanityCost) {
-    howToCraft += ` Crafting costs ${item.sanityCost} sanity.`;
-  }
+  howToCraft += `${noMaterials ?? `To craft ${item.name}, you need: ${matList}.`} ${stationNote}${notes}`;
 
   // Uses and tips
   let usesAndTips = `${item.description} `;
@@ -447,11 +499,11 @@ export function generateItemSeoText(
   const faq: { question: string; answer: string }[] = [
     {
       question: `How do you craft ${item.name} in DST?`,
-      answer: `To craft ${item.name}, you need ${matList}. ${stationNote}`,
+      answer: `${noMaterials ?? `To craft ${item.name}, you need ${matList}.`} ${stationNote}${notes}`,
     },
     {
       question: `What materials are needed for ${item.name}?`,
-      answer: `${item.name} requires: ${matList}.`,
+      answer: `${noMaterials ?? `${item.name} requires: ${matList}.`}${notes}`,
     },
   ];
 
@@ -948,6 +1000,8 @@ export function generateItemSeoTextKo(
     category: string[];
     healthCost?: number;
     sanityCost?: number;
+    numtogive?: number;
+    constructionMaterials?: { nameKo: string; quantity: number }[];
   },
   stationLabelKo: string,
   characterNameKo?: string | null,
@@ -989,7 +1043,7 @@ export function generateItemSeoTextKo(
     const avail = tradeAvailability ? ` ${tradeAvailability}` : "";
     const howToCraft =
       `${pp(item.nameKo, "은", "는")} Don't Starve Together에서 ${trade.trading.ko} 거래해 얻습니다. 제작법이 아니라 거래입니다. ` +
-      `값은 ${matList}입니다.${avail}`;
+      `값은 ${matList}입니다.${tradeYieldNote(item.numtogive, "ko")}${avail}`;
     let usesAndTips = item.descriptionKo ? `${item.descriptionKo} ` : "";
     if (usedInKoNames && usedInKoNames.length > 0) {
       usesAndTips += `${pp(item.nameKo, "은", "는")} 다음 아이템의 제작 재료로 사용됩니다: ${usedInKoNames.join(", ")}.`;
@@ -1001,7 +1055,7 @@ export function generateItemSeoTextKo(
       },
       {
         question: `${pp(item.nameKo, "은", "는")} 언제 거래할 수 있나요?`,
-        answer: `${tradeAvailability ?? trade.step.ko} 값은 ${matList}입니다.`,
+        answer: `${tradeAvailability ?? trade.step.ko} 값은 ${matList}입니다.${tradeYieldNote(item.numtogive, "ko")}`,
       },
     ];
     if (usedInKoNames && usedInKoNames.length > 0) {
@@ -1013,20 +1067,17 @@ export function generateItemSeoTextKo(
     return { howToCraft, usesAndTips, faq };
   }
   const stationNote = stationSentence(item.station, stationLabelKo, "ko", item.id);
+  const notes = craftNotes(item, "ko");
+  const noMaterials = matList
+    ? null
+    : noMaterialSentence(item.nameKo, (item.constructionMaterials ?? []).map((m) => `${m.nameKo} ×${m.quantity}`).join(", "), "ko");
 
   // How to craft
   let howToCraft = `${pp(item.nameKo, "은", "는")} Don't Starve Together에서 제작 가능한 아이템입니다. `;
   if (item.characterOnly && characterNameKo) {
     howToCraft += `이 아이템은 ${characterNameKo} 전용이며, 다른 캐릭터는 제작할 수 없습니다. `;
   }
-  howToCraft += `${pp(item.nameKo, "을", "를")} 제작하려면 다음 재료가 필요합니다: ${matList}. `;
-  howToCraft += stationNote;
-  if (item.healthCost) {
-    howToCraft += ` 제작 시 체력 ${pp(String(item.healthCost), "을", "를")} 소모합니다.`;
-  }
-  if (item.sanityCost) {
-    howToCraft += ` 제작 시 정신력 ${pp(String(item.sanityCost), "을", "를")} 소모합니다.`;
-  }
+  howToCraft += `${noMaterials ?? `${pp(item.nameKo, "을", "를")} 제작하려면 다음 재료가 필요합니다: ${matList}.`} ${stationNote}${notes}`;
 
   // Uses and tips
   let usesAndTips = `${item.descriptionKo} `;
@@ -1043,11 +1094,11 @@ export function generateItemSeoTextKo(
   const faq: { question: string; answer: string }[] = [
     {
       question: `DST에서 ${pp(item.nameKo, "은", "는")} 어떻게 만드나요?`,
-      answer: `${pp(item.nameKo, "을", "를")} 만들려면 ${pp(matList, "이", "가")} 필요합니다. ${stationNote}`,
+      answer: `${noMaterials ?? `${pp(item.nameKo, "을", "를")} 만들려면 ${pp(matList, "이", "가")} 필요합니다.`} ${stationNote}${notes}`,
     },
     {
       question: `${item.nameKo} 제작에는 어떤 재료가 필요한가요?`,
-      answer: `${item.nameKo}에는 다음 재료가 필요합니다: ${matList}.`,
+      answer: `${noMaterials ?? `${item.nameKo}에는 다음 재료가 필요합니다: ${matList}.`}${notes}`,
     },
   ];
 

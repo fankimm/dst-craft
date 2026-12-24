@@ -5,7 +5,7 @@ import { categories } from "@/data/categories";
 import { ko } from "@/data/locales/ko";
 import { stationImages } from "@/lib/crafting-data";
 import { stationName } from "@/lib/i18n";
-import { generateItemSeoText, generateItemSeoTextKo, stationSentence } from "@/lib/seo-text";
+import { generateItemSeoText, gatherStep, generateItemSeoTextKo, stationSentence } from "@/lib/seo-text";
 import { canonicalForBoss, canonicalForItem, resolveItemSlug } from "@/lib/slug";
 import { materialHref, materialIdsOf, scrapbookIdOf } from "@/lib/catalog-slug";
 import { gearPagesOf } from "@/lib/gear-compare";
@@ -80,24 +80,31 @@ export function ItemPageContent({ slug, lang }: { slug: string; lang: SeoLang })
     .filter((other) => other.id !== item.id && other.materials.some((m) => selfMaterialIds.has(m.materialId)))
     .slice(0, selfMaterialIds.size > 1 ? undefined : 8);
 
-  const materialItems = item.materials.map((m) => ({
-    ...m,
-    item: allItems.find((x) => x.id === m.materialId),
-  }));
+  // 재료 없이 터부터 놓는 건물(온천)은 나중에 채워 넣는 재료를 보여 준다 (#246)
+  const materialItems = [...item.materials, ...(item.constructionMaterials ?? [])];
+  const costs = [
+    { icon: "health", amount: item.healthCost, label: L.healthCost[lang] },
+    { icon: "sanity", amount: item.sanityCost, label: L.sanityCost[lang] },
+  ].filter((c) => c.amount);
 
-  const seoMaterials = item.materials.map((m) => {
+  const seoMaterialOf = (m: { materialId: string; quantity: number }) => {
     const mat = materials.find((x) => x.id === m.materialId);
     return {
       name: mat?.name ?? m.materialId,
       quantity: m.quantity,
       slug: allItems.find((x) => x.id === m.materialId) ? canonicalForItem(m.materialId) : undefined,
     };
-  });
-  const seoMaterialsKo = item.materials.map((m) => {
+  };
+  const seoMaterialKoOf = (m: { materialId: string; quantity: number }) => {
     const mat = materials.find((x) => x.id === m.materialId);
     const matNameKo = ko.materials[m.materialId]?.name ?? ko.items[m.materialId]?.name ?? mat?.name ?? m.materialId;
     return { nameKo: matNameKo, quantity: m.quantity };
-  });
+  };
+  const seoMaterials = item.materials.map(seoMaterialOf);
+  const seoMaterialsKo = item.materials.map(seoMaterialKoOf);
+  const constructionEn = item.constructionMaterials?.map(seoMaterialOf);
+  const constructionKo = item.constructionMaterials?.map(seoMaterialKoOf);
+  const yieldCount = item.numtogive ?? 1;
   const usedInNamesEn = usedIn.slice(0, 8).map((u) => u.name);
   const usedInNamesKo = usedIn.slice(0, 8).map((u) => ko.items[u.id]?.name ?? u.name);
 
@@ -109,9 +116,11 @@ export function ItemPageContent({ slug, lang }: { slug: string; lang: SeoLang })
           descriptionKo: descKo ?? item.description,
           station: item.station,
           materials: seoMaterialsKo,
+          constructionMaterials: constructionKo,
+          numtogive: item.numtogive,
           characterOnly: item.characterOnly,
           category: item.category,
-          healthCost: (item as { healthCost?: number }).healthCost,
+          healthCost: item.healthCost,
           sanityCost: item.sanityCost,
         },
         stationLabel,
@@ -126,9 +135,11 @@ export function ItemPageContent({ slug, lang }: { slug: string; lang: SeoLang })
           description: item.description,
           station: item.station,
           materials: seoMaterials,
+          constructionMaterials: constructionEn,
+          numtogive: item.numtogive,
           characterOnly: item.characterOnly,
           category: item.category,
-          healthCost: (item as { healthCost?: number }).healthCost,
+          healthCost: item.healthCost,
           sanityCost: item.sanityCost,
         },
         stationLabel,
@@ -164,6 +175,8 @@ export function ItemPageContent({ slug, lang }: { slug: string; lang: SeoLang })
     : `cat=${appLinkCategory}&item=${item.id}`;
   const appLink = `${routePrefix}/?${appLinkParams}`;
 
+  const listKo = (ms: { nameKo: string; quantity: number }[] = []) => ms.map((m) => `${m.nameKo} ×${m.quantity}`).join(", ");
+  const listEn = (ms: { name: string; quantity: number }[] = []) => ms.map((m) => `${m.name} ×${m.quantity}`).join(", ");
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "HowTo",
@@ -182,7 +195,7 @@ export function ItemPageContent({ slug, lang }: { slug: string; lang: SeoLang })
       name: "Don't Starve Together",
       url: "https://www.klei.com/games/dont-starve-together",
     },
-    supply: item.materials.map((m) => {
+    supply: materialItems.map((m) => {
       const mat = materials.find((x) => x.id === m.materialId);
       const matName = lang === "ko"
         ? (ko.materials[m.materialId]?.name ?? ko.items[m.materialId]?.name ?? mat?.name ?? m.materialId)
@@ -193,13 +206,14 @@ export function ItemPageContent({ slug, lang }: { slug: string; lang: SeoLang })
         requiredQuantity: m.quantity,
       };
     }),
+    ...(yieldCount > 1 ? { yield: String(yieldCount) } : {}),
     // 손 제작·캐릭터 전용·이벤트 아이템은 제작대가 없다
     ...(trade || stationNames[item.station] ? { tool: [{ "@type": "HowToTool", name: stationLabel }] } : {}),
     step: lang === "ko"
       ? [
           {
             "@type": "HowToStep",
-            text: `재료 모으기: ${seoMaterialsKo.map((m) => `${m.nameKo} ×${m.quantity}`).join(", ")}.`,
+            text: gatherStep(displayName, listKo(seoMaterialsKo), listKo(constructionKo), item, "ko"),
           },
           {
             "@type": "HowToStep",
@@ -212,7 +226,7 @@ export function ItemPageContent({ slug, lang }: { slug: string; lang: SeoLang })
       : [
           {
             "@type": "HowToStep",
-            text: `Gather materials: ${seoMaterials.map((m) => `${m.name} ×${m.quantity}`).join(", ")}.`,
+            text: gatherStep(displayName, listEn(seoMaterials), listEn(constructionEn), item, "en"),
           },
           {
             "@type": "HowToStep",
@@ -341,6 +355,11 @@ export function ItemPageContent({ slug, lang }: { slug: string; lang: SeoLang })
         <section>
           <h2 className="text-xs font-semibold text-muted-foreground uppercase tracking-wide mb-3">
             {L.materialsRequired[lang]}
+            {yieldCount > 1 && (
+              <span className="ml-2 normal-case tracking-normal font-medium text-foreground">
+                {(isTrade ? L.tradeYield : L.craftYield)[lang].replace("{n}", String(yieldCount))}
+              </span>
+            )}
           </h2>
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
             {materialItems.map((m) => {
@@ -384,6 +403,17 @@ export function ItemPageContent({ slug, lang }: { slug: string; lang: SeoLang })
                 <div key={m.materialId} className={cls}>{inner}</div>
               );
             })}
+            {costs.map((c) => (
+              <div key={c.icon} className="flex items-center gap-3 rounded-lg border border-border bg-surface px-3 py-2">
+                <div className="relative shrink-0">
+                  <img src={`/images/ui/${c.icon}.webp`} alt="" className="size-10 object-contain" loading="lazy" />
+                  <span className="absolute -bottom-1 -right-1 bg-foreground text-background text-[10px] font-bold rounded-full min-w-5 h-5 px-1 flex items-center justify-center leading-none">
+                    -{c.amount}
+                  </span>
+                </div>
+                <p className="text-xs font-medium text-foreground leading-tight truncate">{c.label}</p>
+              </div>
+            ))}
           </div>
         </section>
 

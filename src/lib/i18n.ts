@@ -586,6 +586,13 @@ export function itemName(item: Pick<CraftingItem, "id" | "name">, locale: string
   return locales[locale]?.items[item.id]?.name ?? item.name;
 }
 
+/** 한 번에 여러 개 나오는 제작법은 게임 제작 메뉴처럼 이름 뒤에 (x4)를 붙인다 (STRINGS.UI.CRAFTING.NUMTOGIVEFMT, #246) */
+export function itemNameWithYield(item: Pick<CraftingItem, "id" | "name" | "numtogive">, locale: string): string {
+  const name = itemName(item, locale);
+  if (!item.numtogive || item.numtogive <= 1) return name;
+  return locale === "ko" ? `${name}(x${item.numtogive})` : `${name} (x${item.numtogive})`;
+}
+
 export function itemDesc(item: Pick<CraftingItem, "id" | "description">, locale: string): string {
   return locales[locale]?.items[item.id]?.desc ?? item.description;
 }
