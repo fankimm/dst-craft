@@ -39,6 +39,7 @@ export const HERMIT_TEXT = {
   teaLevelHeader: { ko: "점수", en: "Score" },
   teaCommon: { ko: "일반 재료", en: "Common" },
   teaRare: { ko: "희귀 재료", en: "Rare" },
+  teaWinterOnly: { ko: "겨울 축제 기간에만", en: "Winter's Feast only" },
   teaOnDrink: { ko: "마실 때", en: "On drink" },
   teaBuff: { ko: "효과", en: "Effect" },
   sanity: { ko: "정신력", en: "Sanity" },
@@ -138,6 +139,10 @@ export function formatTeaBuff(buff: HermitTeaBuff, lang: "ko" | "en"): string {
         ? `${sec(buff.durationSec)} 동안 체온 ${sign}${buff.delta}`
         : `Body temperature ${sign}${buff.delta} for ${sec(buff.durationSec)}`;
     }
+    case "freeze_attack":
+      return lang === "ko"
+        ? `${sec(buff.durationSec)} 동안 체온 ${buff.tempDelta}, 공격이 적을 얼림 (때릴 때마다 내 체온 ${buff.selfTempPerHit})`
+        : `For ${sec(buff.durationSec)}: body temperature ${buff.tempDelta}, and your attacks freeze enemies (${buff.selfTempPerHit} to your own temperature per hit)`;
     case "shadow_panic":
       return lang === "ko"
         ? `${sec(buff.durationSec)} 동안 나를 때린 그림자 생물이 ${sec(buff.panicSec)} 달아남`

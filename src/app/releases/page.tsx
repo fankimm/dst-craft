@@ -15,6 +15,29 @@ interface Release {
 
 const releases: Release[] = [
   {
+    version: "0.64.0",
+    date: "2026-12-24",
+    dev: [
+      "data (#245): buildid 27462381에서 새로 생긴 제작법 — 겨울 축제 7종(양초·양말·Bell Hum Bug 장비·조각상), 떠돌이 상인 3종 + 교환 수량 9건, 진주 찻집 겨울 축제 차. 설계도 입수처는 data/winters-feast.ts",
+      "scripts/check-recipes.py 신설(sync 파이프라인) — recipes.lua 전체를 items.ts와 대조. 이 검사로 웨스 풍선 5종의 정신력 비용 누락과 까악제 키트 7종의 한국어 이름 누락도 찾아 고침",
+      "scripts/extract-item-icons.py 신설 — 인벤토리 아틀라스에서 아이템 아이콘을 이름으로 추출. 요리솥 재료 목록에서 태그 없는 항목(빈 병·명절의 기운) 제외",
+    ],
+    changes: {
+      ko: [
+        "2026 겨울 축제 제작법을 추가했어요: Winter's Feast Candle, Stocking, Jingle Shells, Chiming Armor, Wingding, Humdinger, Bell Hum Bug Figure. 양초를 몇 번째 밤까지 지켜야 설계도가 나오는지도 적었어요. (한글모드에 아직 이름이 없어 영어로 표시돼요)",
+        "떠돌이 상인의 교환 값을 최근 게임 업데이트에 맞춰 고치고, 새 품목 금·키다리새 알·맨드레이크를 추가했어요.",
+        "진주네 찻집에 겨울 축제 기간 한정 차를 추가했어요.",
+        "웨스의 풍선 5종에 빠져 있던 정신력 소모(5)를 표시하고, 까악제 키트 7종의 이름을 한국어로 보여 줘요.",
+      ],
+      en: [
+        "Added the Winter's Feast 2026 recipes: Winter's Feast Candle, Stocking, Jingle Shells, Chiming Armor, Wingding, Humdinger and Bell Hum Bug Figure — including which candle night gives each blueprint.",
+        "Updated the Wandering Trader's prices to the latest game update and added his new wares: Gold Nugget, Tallbird Egg and Mandrake.",
+        "Added the Winter's Feast-only Holiday Cheer Tea to Pearl's Tea Shop.",
+        "Wes's five balloon recipes now show their 5 sanity cost.",
+      ],
+    },
+  },
+  {
     version: "0.63.2",
     date: "2026-12-23",
     dev: [

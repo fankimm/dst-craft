@@ -45,6 +45,7 @@ GAME_ONLY: dict[str, str] = {
 }
 # 사이트에만 있는 것 — 이유와 함께
 SITE_ONLY: dict[str, str] = {
+    "wintersfeastfuel": "요리솥 재료가 아님 — 진주 찻집 겨울 축제 차 재료 이름용 (태그 없음)",
     "messagebottleempty": "요리솥 재료가 아님 — 진주 찻집 요구 재료 아이콘용 (태그 없음)",
 }
 

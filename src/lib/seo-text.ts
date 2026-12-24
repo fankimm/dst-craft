@@ -16,6 +16,7 @@ import { itemName } from "@/lib/i18n";
 import { HERMIT_TEAS, HERMIT_TRADES } from "@/data/hermit-trades";
 import { WANDERING_TRADER_RESTOCK_DAYS } from "@/data/wandering-trader";
 import { tradeStationOf } from "@/data/trade-stations";
+import { candleBlueprintSource } from "@/data/winters-feast";
 import { COMBRINER_TIER2_SCORE, combrinerTier2Items, stationEvents } from "@/data/station-names";
 import type { CraftingStation } from "@/lib/types";
 
@@ -297,9 +298,11 @@ export interface ItemSeoContent {
 /** 제작에 무엇이 필요한지 한 문장 — 본문·FAQ·HowTo 단계가 같이 쓴다 (#219) */
 export function stationSentence(station: string, label: string, lang: "en" | "ko", itemId?: string): string {
   if (station === "none") {
-    return lang === "ko"
+    const byHand = lang === "ko"
       ? "제작대 없이 손으로 만들 수 있습니다."
       : "It can be crafted by hand without any crafting station.";
+    const blueprint = itemId && candleBlueprintSource(itemId, lang);
+    return blueprint ? `${byHand} ${blueprint}` : byHand;
   }
   // 이벤트 기간에만 열리는 손 제작 (#169 #222) — label 은 이벤트 이름
   if (station === "hallowed_nights" || station === "winters_feast" || station === "yot_event") {
@@ -1285,7 +1288,7 @@ export function generateQuestSeoText(quest: Quest): QuestSeoContent {
       },
       {
         question: "How does Pearl's home decoration score work?",
-        answer: `Everything on Pearl's island is scored every 10 seconds, from 0 to 100. Turf, flowers, bee boxes, light posts, chairs, tables, potted plants, trophy fish and Pearl's own facilities add points (each with a cap), while mob spawners, items left on the ground and blocked fishing spots subtract. At 90+ Pearl is happy. With friendship Lv10 the score unlocks the Light Post (10), Tea Shop (25), Hot Spring (60) and Large Drying Rack (90); the Tea Shop's ${HERMIT_TEAS.length} teas get cheaper at 50 and 75.`,
+        answer: `Everything on Pearl's island is scored every 10 seconds, from 0 to 100. Turf, flowers, bee boxes, light posts, chairs, tables, potted plants, trophy fish and Pearl's own facilities add points (each with a cap), while mob spawners, items left on the ground and blocked fishing spots subtract. At 90+ Pearl is happy. With friendship Lv10 the score unlocks the Light Post (10), Tea Shop (25), Hot Spring (60) and Large Drying Rack (90); the Tea Shop's ${HERMIT_TEAS.filter((t) => t.cost !== "fixed").length} teas get cheaper at 50 and 75.`,
       },
     );
   }
@@ -1353,7 +1356,7 @@ export function generateQuestSeoTextKo(quest: Quest): QuestSeoContent {
       },
       {
         question: "진주의 집 꾸미기 점수는 어떻게 계산되나요?",
-        answer: `진주의 섬 안에 있는 것들을 10초마다 다시 세어 0~100점으로 매깁니다. 바닥·꽃·벌통·가로등·의자·탁자·화분·전시한 물고기·진주의 시설은 항목별 상한까지 점수를 더하고, 몬스터 둥지·바닥에 떨어진 아이템·막힌 낚시터는 점수를 깎습니다. 90점 이상이면 진주가 만족합니다. 친구 Lv10이면 점수에 따라 가로등(10)·찻집(25)·온천(60)·대형 건조대(90)가 열리고, 찻집의 차 ${HERMIT_TEAS.length}종은 50점·75점에서 재료가 줄어듭니다.`,
+        answer: `진주의 섬 안에 있는 것들을 10초마다 다시 세어 0~100점으로 매깁니다. 바닥·꽃·벌통·가로등·의자·탁자·화분·전시한 물고기·진주의 시설은 항목별 상한까지 점수를 더하고, 몬스터 둥지·바닥에 떨어진 아이템·막힌 낚시터는 점수를 깎습니다. 90점 이상이면 진주가 만족합니다. 친구 Lv10이면 점수에 따라 가로등(10)·찻집(25)·온천(60)·대형 건조대(90)가 열리고, 찻집의 차 ${HERMIT_TEAS.filter((t) => t.cost !== "fixed").length}종은 50점·75점에서 재료가 줄어듭니다.`,
       },
     );
   }

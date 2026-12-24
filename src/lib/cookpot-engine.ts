@@ -536,7 +536,7 @@ const TABLE_VALID =
   cookpotReachableSingle.recipeIds.length === cookingRecipes.length &&
   cookpotReachableSingle.recipeIds.every((id, i) => id === cookingRecipes[i].id);
 
-const REGEN_HINT = "node --import ./scripts/ts-import-hooks.mjs ./scripts/generate-cookpot-reachable.mts";
+const REGEN_HINT = "NODE_ENV=production node --import ./scripts/ts-import-hooks.mjs ./scripts/generate-cookpot-reachable.mts";
 
 if (process.env.NODE_ENV !== "production") {
   if (!TABLE_VALID) throw new Error(`cookpot-reachable.ts가 레시피 목록과 어긋남 — 재생성: ${REGEN_HINT}`);

@@ -164,6 +164,7 @@ export function HermitTeas({ lang }: { lang: Lang }) {
       <ul className="divide-y divide-border/60 rounded-md border border-border/60">
         {HERMIT_TEAS.map((tea) => {
           const counts = levels.map((l) => (tea.cost === "common" ? l.common : l.rare)).join(" / ");
+          const count = tea.cost === "fixed" ? "×1" : counts;
           return (
             <li key={tea.id} className="flex items-start gap-3 px-2 py-2">
               <IconBox icon={tea.icon} />
@@ -171,10 +172,10 @@ export function HermitTeas({ lang }: { lang: Lang }) {
                 <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
                   <span className="text-sm font-medium">{lang === "ko" ? tea.nameKo : tea.nameEn}</span>
                   <CostChip icon="messagebottleempty.png" label="×1" title={ht("bottles", lang)} />
-                  <CostChip icon={`${tea.ingredient}.png`} label={counts} title={lang === "ko" ? tea.ingredientKo : tea.ingredientEn} />
+                  <CostChip icon={`${tea.ingredient}.png`} label={count} title={lang === "ko" ? tea.ingredientKo : tea.ingredientEn} />
                 </div>
                 <p className="mt-0.5 text-[11px] text-foreground/80 tabular-nums">
-                  {ht("teaOnDrink", lang)}: {ht("sanity", lang)} {fmtPoints(tea.sanity)} · {ht("health", lang)} {fmtPoints(tea.health)}
+                  {tea.winterOnly && `${ht("teaWinterOnly", lang)} · `}{ht("teaOnDrink", lang)}: {ht("sanity", lang)} {fmtPoints(tea.sanity)} · {ht("health", lang)} {fmtPoints(tea.health)}
                 </p>
                 {tea.buff && (
                   <p className="text-[11px] leading-snug text-muted-foreground">{formatTeaBuff(tea.buff, lang)}</p>

@@ -104,7 +104,8 @@ export type HermitTeaBuff =
   | { kind: "health_tick"; perTick: number; tickSec: number; durationSec: number }
   | { kind: "neg_aura"; multiplier: number; durationSec: number }
   | { kind: "temperature"; delta: number; durationSec: number }
-  | { kind: "shadow_panic"; durationSec: number; panicSec: number };
+  | { kind: "shadow_panic"; durationSec: number; panicSec: number }
+  | { kind: "freeze_attack"; durationSec: number; tempDelta: number; selfTempPerHit: number };
 
 export interface HermitTea {
   id: string;
@@ -115,8 +116,10 @@ export interface HermitTea {
   ingredient: string;
   ingredientKo: string;
   ingredientEn: string;
-  /** 재료 수 표 — common 또는 rare */
-  cost: "common" | "rare";
+  /** 재료 수 표 — common 또는 rare. fixed 는 찻집 단계와 무관하게 1개 */
+  cost: "common" | "rare" | "fixed";
+  /** 겨울 축제 기간에만 메뉴에 오른다 */
+  winterOnly?: boolean;
   /** 마실 때 즉시 (edible) */
   sanity: number;
   health: number;
@@ -142,6 +145,9 @@ export const HERMIT_TEAS: HermitTea[] = [
     buff: { kind: "shadow_panic", durationSec: SEG * 6, panicSec: SEG } },
   { id: "hermitcrabtea_forgetmelots", nameKo: "건망초차", nameEn: "Forget-Me-Lots Tea", icon: "hermitcrabtea_forgetmelots.png", ingredient: "forgetmelots_dried", ingredientKo: "말린 건망초", ingredientEn: "Dried Forget-Me-Lots", cost: "rare", sanity: 20, health: 1,
     buff: { kind: "sanity_tick", perTick: 2, tickSec: 1, durationSec: SEG * 1.5 } },
+  // hermitcrab_teashop.lua UpdateRecipes — IsSpecialEventActive(WINTERS_FEAST). 이름은 ko.po에 아직 없다 (#245)
+  { id: "hermitcrabtea_wintersfeast", nameKo: "Holiday Cheer Tea", nameEn: "Holiday Cheer Tea", icon: "hermitcrabtea_wintersfeast.png", ingredient: "wintersfeastfuel", ingredientKo: "명절의 기운", ingredientEn: "Holiday Cheer", cost: "fixed", winterOnly: true, sanity: 20, health: 20,
+    buff: { kind: "freeze_attack", durationSec: SEG * 2, tempDelta: -15, selfTempPerHit: -0.75 } },
 ];
 
 // ---------------------------------------------------------------------------

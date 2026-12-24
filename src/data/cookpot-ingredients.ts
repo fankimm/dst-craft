@@ -144,6 +144,7 @@ const baseIngredients: CookpotIngredient[] = [
   { id: "forgetmelots_dried", name: "Dried Forget-Me-Lots", nameKo: "말린 건망초", tags: { decoration: 1, dried: 1 }, category: "misc" },
   // Pearl's Tea Shop bottle — not a cookpot ingredient, but listed so requirements icons resolve.
   { id: "messagebottleempty", name: "Empty Bottle", nameKo: "빈 병", tags: {}, category: "misc" },
+  { id: "wintersfeastfuel", name: "Holiday Cheer", nameKo: "명절의 기운", tags: {}, category: "misc" },
 ];
 
 // ---------------------------------------------------------------------------
