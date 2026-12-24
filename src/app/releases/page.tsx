@@ -15,6 +15,27 @@ interface Release {
 
 const releases: Release[] = [
   {
+    version: "0.64.1",
+    date: "2026-12-24",
+    dev: [
+      "data (#246): items.ts numtogive를 recipes.lua 기준으로 채움(4종 → 97종). 재료 없이 터부터 놓는 온천은 constructionMaterials(CONSTRUCTION_PLANS)로 적음",
+      "scripts/check-recipes.py — numtogive·완성 재료 대조, 재료도 비용도 없는 제작법 거부",
+      "ItemDetail 이름 뒤 (xN)(인게임 NUMTOGIVEFMT), 아이템 페이지 재료 제목 옆 개수·체력/정신력 비용 칸, HowTo yield. seo-text.ts — 재료가 없을 때의 문장, FAQ에도 비용·개수",
+    ],
+    changes: {
+      ko: [
+        "한 번 만들면 여러 개가 나오는 제작법 97종에 개수를 표시해요. 예: 새총 탄환 20개, 바닥 4개.",
+        "아이템 페이지의 재료 칸에 체력·정신력 소모도 함께 보여 줘요.",
+        "온천을 완성할 때 넣는 재료(돌 20, 과자틀소라 조가비 10, 거북순 10, 삽 1)를 추가했어요.",
+      ],
+      en: [
+        "97 recipes that make more than one item now show how many you get, such as 20 slingshot rounds or 4 pieces of turf.",
+        "Item pages now show health and sanity costs next to the materials.",
+        "Added the materials needed to finish the Hot Spring: 20 Rocks, 10 Cookie Cutter Shells, 10 Barnacles and 1 Shovel.",
+      ],
+    },
+  },
+  {
     version: "0.64.0",
     date: "2026-12-24",
     dev: [
