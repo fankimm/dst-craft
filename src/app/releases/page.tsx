@@ -15,6 +15,25 @@ interface Release {
 
 const releases: Release[] = [
   {
+    version: "0.68.0",
+    date: "2027-01-01",
+    dev: [
+      "feature (#247): 요리솥 트레이너 '오늘의 라운드' — lib/trainer-daily.ts(날짜 → seed, 첫 결과 기록, 연속 일수), CookpotTrainer의 DailyCard. 서버 없음, 기록은 localStorage `dst:cookpot-trainer:daily`. 집계는 trainer:daily / trainer:daily-finish",
+      "fix: '같은 재료로 다시'가 그 라운드의 설정이 아니라 내 설정으로 라운드를 만들어, 공유받은 라운드에서 재료가 달라지던 것 (startRound가 설정과 seed를 함께 받는다)",
+      "scripts/trainer-daily.test.mjs 추가",
+    ],
+    changes: {
+      ko: [
+        "요리솥 트레이너에 '오늘의 라운드'가 생겼어요. 하루에 하나씩, 누구나 같은 재료로 도전해요. 그날 첫 결과가 기록되고 며칠 연속으로 했는지도 보여요.",
+        "공유받은 라운드에서 '같은 재료로 다시'를 누르면 다른 재료가 나올 수 있던 문제를 고쳤어요.",
+      ],
+      en: [
+        "The Crock Pot Trainer now has a Round of the day: everyone gets the same ingredients each day. Your first result is recorded, along with how many days in a row you've played.",
+        "Fixed \"Retry same set\" sometimes giving different ingredients after a shared round.",
+      ],
+    },
+  },
+  {
     version: "0.67.0",
     date: "2026-12-31",
     dev: [

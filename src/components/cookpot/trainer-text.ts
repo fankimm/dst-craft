@@ -38,6 +38,15 @@ export const TRAINER_TEXT = {
   warlyMaxNote: { ko: "월리 모드는 재료 16개까지", en: "Warly mode: up to 16 ingredients" },
   start: { ko: "시작", en: "Start" },
 
+  // 오늘의 라운드 (#247)
+  dailyTitle: { ko: "오늘의 라운드", en: "Round of the day" },
+  dailyDesc: { ko: "오늘은 누구나 같은 재료 12개, 120초예요. 첫 결과가 기록됩니다.", en: "Everyone gets the same 12 ingredients and 120 seconds today. Your first result counts." },
+  dailyDone: { ko: "오늘 결과", en: "Today's result" },
+  dailyTomorrow: { ko: "내일 새 재료가 나와요", en: "new ingredients tomorrow" },
+  dailyFirst: { ko: "첫 결과", en: "first result" },
+  dailyStart: { ko: "도전", en: "Play" },
+  dailyAgain: { ko: "연습", en: "Practice" },
+
   // 플레이
   weights: { ko: "가중치", en: "Weights" },
   score: { ko: "점수", en: "Score" },
@@ -103,4 +112,8 @@ export type TrainerTextKey = keyof typeof TRAINER_TEXT;
 export function tt(key: TrainerTextKey, locale: Locale): string {
   const entry = TRAINER_TEXT[key];
   return locale === "ko" ? entry.ko : entry.en;
+}
+
+export function ttStreak(days: number, locale: Locale): string {
+  return locale === "ko" ? `${days}일 연속` : `${days}-day streak`;
 }
