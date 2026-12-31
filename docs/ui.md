@@ -208,6 +208,7 @@ AppShell 의 탭 래퍼에는 `data-tab-root="<tabId>"` 가 붙어 있어 탭 �
 - `/cookpot` — 요리솥 랜딩페이지
 - `/farming` — 농사 가이드 (`seo/FarmingContent` — 계절별 조합을 빌드 시 계산해 표로 담는다. 참고표는 탭의 `FarmingGuide`를 그대로 재사용 + 계절별 FAQ + 농사 관련 아이템 링크)
 - `/weapons`·`/armor` — 무기·방어구 수치 비교표 (`seo/GearCompareContent`, #242). 대상·정렬은 `lib/gear-compare.ts`, 수치·설명은 스크랩북. 무기·방어구 제작 아이템 페이지에서 그 줄(`#<id>`)로 링크
+- `/damage-calculator` — 보스 데미지 계산기 (`seo/DamageCalculatorContent` + 클라이언트 `tools/DamageCalculator`, #236). 보스·캐릭터·투구·버프를 고르면 모든 무기를 때릴 횟수 순으로 보여 준다. 고른 값은 주소 쿼리(`boss`·`who`·`helmet`·`on`)에만 둔다(`useSyncExternalStore`) — 서버 HTML은 기본값 표. 공식은 `lib/damage-calc.ts`, 목록·보스 특성은 `lib/damage-data.ts`(서버 전용). 보스 상세에서 `?boss=<키>`로 링크
 - `/events`·`/event/<slug>` — 이벤트 모음과 이벤트별 제작 아이템 (`seo/EventContent`, #234). 묶음은 `lib/game-events.ts`가 아이템의 제작대로 가른다. 기간이 게임 데이터에 없으니 '진행 중' 표시·날짜는 넣지 않는다. 이벤트 아이템 페이지에서 그 줄(`#<id>`)로 링크. 재료 한 줄은 `seo/MaterialInline`(회로 표와 공유)
 - `/updates` — 최근 게임 업데이트의 새 제작법·바뀐 재료·새 아이템 (`seo/UpdatesContent`, #234). 내용은 `data/game-updates.ts`(생성), 묶는 규칙은 `lib/game-updates.ts`. 날짜는 우리가 그 빌드를 받은 날이라 배포일로 쓰지 않는다. 목록 한 줄은 `seo/EntryRow`(`EntryRow`·`RecipeRow`, 이벤트 페이지와 공유), 한·영 메타데이터는 `seo/page-metadata`
 - `/wx78-circuits` — WX-78 회로 전체 표 (`seo/Wx78CircuitsContent`, #230). 회로판·소켓·스캔 대상은 `data/wx78-circuit-defs.ts`(생성), 효과 문구는 `lib/wx78-circuit-text.ts`(회로판 탭·현황 탭과 공유). 회로 아이템·WX-78 캐릭터·스킬트리 페이지에서 링크
@@ -231,14 +232,6 @@ AppShell 의 탭 래퍼에는 `data-tab-root="<tabId>"` 가 붙어 있어 탭 �
 - 새 허브 페이지를 만들면 `SeoFooterLinks`(홈)·`BrowseContent`·사이트맵 `staticPaths`에 링크를 같이 추가할 것 — `/farming`이 사이트맵에만 있고 내부 링크가 없던 게 #126의 발단
 
 > SSG 페이지는 클라이언트 컴포넌트(DetailPanel 등)를 사용하지 않음. 리팩토링 시 주의.
-
-### 데미지 계산기 (`/damage-calc`)
-DevMenu에서 접근하는 단일 화면 dev 페이지. `BackToHome` 헤더 + 단일 컬럼 스크롤 레이아웃:
-- 캐릭터 칩 (TagChip 활성 강조), 무기/방어구 그리드 (ItemSlot + 배지로 데미지/흡수율 표시)
-- 더미 종류 선택 + 더미 머리/몸통 장착 슬롯
-- 버프 토글(체크박스 카드) — 음식, 장비 효과, 환경 변수
-- 결과 패널: 1히트 총 피해 / 처치 타격 수 / 무기 1자루 처치, 접이식 디버그 trace
-- 계산 로직: `src/lib/damage-calc.ts` (인게임 combat.lua / inventory.lua / planarentity.lua 공식 그대로)
 
 ---
 

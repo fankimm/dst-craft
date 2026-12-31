@@ -15,6 +15,26 @@ interface Release {
 
 const releases: Release[] = [
   {
+    version: "0.67.0",
+    date: "2026-12-31",
+    dev: [
+      "feature (#236): /damage-calculator(한·영) — lib/damage-calc.ts(공식), lib/damage-data.ts(무기·보스 목록과 특성), tools/DamageCalculator(고른 값은 주소 쿼리에만), seo/DamageCalculatorContent. 보스 상세·무기 비교표·BrowseContent·SeoFooterLinks·sitemap·llms.txt 연결",
+      "scripts/check-damage-calc.py — 배율·공식·보스 특성·무기 규칙을 게임 소스와 대조(지문 포함), sync 파이프라인. scripts/damage-calc.test.mjs",
+      "dev 전용 /damage-calc와 dev/DamageCalculator 삭제 — 공허 세트의 차원 피해 누적을 빛말풀 세트로 적는 등 틀린 규칙이 여럿이었다. TagChip에 pressed 추가",
+      "fix: 시끄러운 삼지창의 높은 공격력 조건이 '바다 생물에게'로 표시되던 것 — trident.lua는 때리는 사람이 바다 위에 있는지를 본다 (lib/weapon-conditions.ts)",
+    ],
+    changes: {
+      ko: [
+        "데미지 계산기를 열었어요. 보스와 캐릭터, 투구, 버프를 고르면 무기마다 한 대에 얼마가 들어가는지, 몇 대를 때려야 하는지, 무기가 몇 개 필요한지 알려 줘요. 보스 정보 페이지에서도 바로 갈 수 있어요.",
+        "시끄러운 삼지창의 공격력 설명을 바로잡았어요. 바다 생물을 때릴 때가 아니라 바다 위에서 때릴 때 더 세요.",
+      ],
+      en: [
+        "New Damage Calculator: pick a boss, character, helmet and buffs to see each weapon's damage per hit, how many hits the kill takes and how many weapons to bring. Boss guide pages link straight to it.",
+        "Corrected the Strident Trident's damage note: it hits harder while you are at sea, not against ocean creatures.",
+      ],
+    },
+  },
+  {
     version: "0.66.0",
     date: "2026-12-31",
     dev: [

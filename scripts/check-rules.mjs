@@ -117,7 +117,7 @@ export function koTextViolation(relPath, html) {
 // 홈 h1은 seo/HomeIntro, 대표 그림이 없는 페이지는 lib/og.ts의 DEFAULT_OG_IMAGES를 쓴다.
 
 /** 사용자용이 아닌 화면(개발·통계·오류) — 검색 대상이 아니다 */
-const NOT_INDEXED = /^(?:404|_not-found|stats|debug|releases|blueprints|item-stats|bosses|skill-icons|flip-board|damage-calc|stats-card)(?:\.html|\/index\.html)$|^dev\//;
+const NOT_INDEXED = /^(?:404|_not-found|stats|debug|releases|blueprints|item-stats|bosses|skill-icons|flip-board|stats-card)(?:\.html|\/index\.html)$|^dev\//;
 
 /** 빌드된 HTML 한 장에 빠진 것 ("h1" | "og:image") 목록 */
 export function pageBasicsMissing(relPath, html) {

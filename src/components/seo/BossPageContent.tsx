@@ -17,6 +17,7 @@ import { scrapbookStats } from "@/data/scrapbook-stats";
 import { creatureSlugs, creatureHref } from "@/lib/creature-slug";
 import { nextOf } from "@/lib/next-of";
 import { bossPrefabs, bossStatLines, bossStatShort } from "@/lib/boss-stats";
+import { targetKeyOf } from "@/lib/damage-data";
 import { SpawnCodeSection } from "./SpawnCodeSection";
 
 const SITE_URL = "https://www.dstcraft.com";
@@ -213,6 +214,11 @@ export function BossPageContent({ slug, lang }: { slug: string; lang: SeoLang })
             </div>
             <p className="text-xs text-muted-foreground mt-2">
               {lang === "ko" ? "수치는 인게임 스크랩북 기준입니다." : "Figures are from the in-game Scrapbook."}
+            </p>
+            <p className="mt-2 text-sm">
+              <Link href={`${routePrefix}/damage-calculator?boss=${targetKeyOf(boss.id)}`} className="underline underline-offset-2">
+                {L.damageCalcOpen[lang]}
+              </Link>
             </p>
           </section>
         )}

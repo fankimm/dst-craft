@@ -34,6 +34,7 @@ export function GET() {
     `- [Crock Pot simulator & recipes](${SITE_URL}/cookpot): ingredient rules and stats for every crock pot dish, plus a trainer minigame (random ingredients, time limit, score vs optimal plan)`,
     `- [Farming guide](${SITE_URL}/farming): no-fertilizer crop combinations for each season, nutrients and water for ${FARM_CROPS.length} crops`,
     `- [Console commands & spawn codes](${SITE_URL}/console): console commands checked against the game's scripts, plus the prefab ID (spawn code) of every item, food, creature and boss`,
+    `- [Damage calculator](${SITE_URL}/damage-calculator): hits to kill and weapons needed for every boss, by weapon, character, helmet and buffs, using the game's damage formula`,
     `- [Weapon damage comparison](${SITE_URL}/weapons): damage, planar damage and durability of every weapon, slingshot ammo and damaging tool, highest first`,
     `- [Armor comparison](${SITE_URL}/armor): absorption, durability and planar defense of every body armor, helmet and shield`,
     `- [Seasonal events](${SITE_URL}/events): what can be crafted in each event — ${gameEvents.map((e) => `[${e.name.en}](${SITE_URL}/event/${e.slug})`).join(", ")}`,
