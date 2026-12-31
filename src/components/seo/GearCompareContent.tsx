@@ -389,6 +389,14 @@ export function GearCompareContent({ kind, lang }: { kind: GearKind; lang: SeoLa
 
         <FaqSection title={L.faq[lang]} faq={faq} />
 
+        {kind === "weapons" && (
+          <p className="text-sm">
+            <Link href={`${routePrefix}/damage-calculator`} className="underline underline-offset-2">
+              {L.damageCalc[lang]} →
+            </Link>
+          </p>
+        )}
+
         <p className="text-sm">
           <Link href={`${routePrefix}/${other}`} className="underline underline-offset-2">
             {L[`${other}CompareAll`][lang]}

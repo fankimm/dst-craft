@@ -57,6 +57,13 @@ export const L = {
     ko: "굶지마 투게더 갑옷과 투구의 방어율, 내구도, 차원 방어를 한 표에서 비교합니다. 수치는 인게임 스크랩북 기준입니다.",
   },
   armorCompareAll: { en: "Compare all armor →", ko: "방어구 비교 →" },
+  // Damage calculator (/damage-calculator, #236)
+  damageCalc: { en: "Damage Calculator", ko: "데미지 계산기" },
+  damageCalcIntro: {
+    en: "Pick a boss, character and buffs to see how much each weapon deals per hit, how many hits the kill takes and how many weapons you need to bring.",
+    ko: "보스와 캐릭터, 버프를 고르면 무기마다 한 번에 들어가는 피해와 처치까지 때릴 횟수, 필요한 무기 개수를 보여 줍니다.",
+  },
+  damageCalcOpen: { en: "Hits to kill with each weapon →", ko: "무기별로 몇 대 때려야 하는지 계산하기 →" },
   // Console commands (/console, #229)
   consoleGuide: { en: "Console Commands & Spawn Codes", ko: "콘솔 명령어·소환 코드" },
   consolePageHeading: {
