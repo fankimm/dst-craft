@@ -65,7 +65,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
   ];
 
-  const staticPaths = ["/browse", "/items", "/creatures", "/cookpot", "/farming", "/console", "/weapons", "/armor", "/events", "/updates", "/wx78-circuits", "/characters", "/quests", "/skill-trees"];
+  const staticPaths = ["/browse", "/items", "/creatures", "/cookpot", "/farming", "/console", "/damage-calculator", "/weapons", "/armor", "/events", "/updates", "/wx78-circuits", "/characters", "/quests", "/skill-trees"];
   const staticRoutes: MetadataRoute.Sitemap = staticPaths.flatMap((p) => [
     {
       url: `${SITE_URL}${p}`,

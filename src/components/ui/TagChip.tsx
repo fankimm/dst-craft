@@ -8,10 +8,12 @@ interface TagChipProps {
   icon?: string;
   onClick?: () => void;
   onRemove?: () => void;
+  /** 고르는 칩일 때 — 켜짐 여부를 색과 aria-pressed로 알린다 */
+  pressed?: boolean;
   className?: string;
 }
 
-export function TagChip({ label, icon, onClick, onRemove, className }: TagChipProps) {
+export function TagChip({ label, icon, onClick, onRemove, pressed, className }: TagChipProps) {
   const inner = (
     <>
       {icon && (
@@ -41,7 +43,11 @@ export function TagChip({ label, icon, onClick, onRemove, className }: TagChipPr
 
   if (onClick) {
     return (
-      <button onClick={onClick} className={cn(base, "cursor-pointer hover:bg-surface-hover", className)}>
+      <button
+        onClick={onClick}
+        aria-pressed={pressed}
+        className={cn(base, "cursor-pointer hover:bg-surface-hover", pressed && "border-primary bg-primary/10 text-foreground", className)}
+      >
         {inner}
       </button>
     );

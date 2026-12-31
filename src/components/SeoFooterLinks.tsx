@@ -144,6 +144,10 @@ export function SeoFooterLinks({ lang = "en" }: { lang?: "en" | "ko" }) {
         {/* Gear comparison */}
         <section>
           <h3 className="font-medium text-foreground/60 mb-1">
+            <Link href={`${P}/damage-calculator`} className="hover:underline">
+              {T("Damage Calculator", "데미지 계산기")}
+            </Link>
+            {" · "}
             <Link href={`${P}/weapons`} className="hover:underline">
               {T("Weapon Damage Comparison", "무기 공격력 비교")}
             </Link>

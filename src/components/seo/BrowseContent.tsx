@@ -43,6 +43,7 @@ export function BrowseContent({ lang }: { lang: SeoLang }) {
       { name: L.cookpotSimulator[lang], path: `${routePrefix}/cookpot` },
       { name: L.farmingGuide[lang], path: `${routePrefix}/farming` },
       { name: L.consoleGuide[lang], path: `${routePrefix}/console` },
+      { name: L.damageCalc[lang], path: `${routePrefix}/damage-calculator` },
       { name: L.weaponsCompare[lang], path: `${routePrefix}/weapons` },
       { name: L.armorCompare[lang], path: `${routePrefix}/armor` },
       { name: L.events[lang], path: `${routePrefix}/events` },
@@ -267,6 +268,15 @@ export function BrowseContent({ lang }: { lang: SeoLang }) {
             </Link>
           </h2>
           <p className="text-sm text-muted-foreground mt-2">{L.consoleIntro[lang]}</p>
+        </section>
+
+        <section>
+          <h2 className="text-lg font-semibold">
+            <Link href={`${routePrefix}/damage-calculator`} className="hover:underline">
+              {L.damageCalc[lang]}
+            </Link>
+          </h2>
+          <p className="text-sm text-muted-foreground mt-2">{L.damageCalcIntro[lang]}</p>
         </section>
 
         <section>

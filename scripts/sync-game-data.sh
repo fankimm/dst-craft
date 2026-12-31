@@ -171,6 +171,9 @@ python3 scripts/extract-wx78-circuits.py
 echo "═══ check-gear-rules ═══"
 python3 scripts/check-gear-rules.py
 
+echo "═══ check-damage-calc ═══"
+python3 scripts/check-damage-calc.py
+
 echo "═══ check-character-stats ═══"
 python3 scripts/check-character-stats.py
 
