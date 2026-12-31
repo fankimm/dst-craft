@@ -68,6 +68,7 @@
 - 문구는 `cookpot/trainer-text.ts` (`tt(key, locale)`) — 홈 번들에 안 실리게 `i18n.ts`와 분리 (농사 탭과 같은 이유)
 - 설정은 localStorage `dst:cookpot-trainer:config`. 요리 결과 미리보기는 **일부러 없다** (레시피 암기가 트레이닝의 목적)
 - 결과 화면 "결과 공유"는 `&seed=<base36>&n=&t=&s=&w=` 링크를 복사한다(`ShareButton label`). 그 링크로 들어오면 설정 화면에 배너 + 설정 잠금, 시작하면 같은 재료. 시작 직후 `replaceState`로 seed를 지운다 — 안 지우면 "새 라운드"도 같은 재료가 나온다
+- **오늘의 라운드** (#247): 설정 화면 맨 위 `DailyCard`. seed = 현지 날짜(20270101), 설정은 `DAILY_CONFIG` 고정. 규칙은 `src/lib/trainer-daily.ts` — 시작한 날의 **첫 결과만** 기록(아무것도 안 하고 끝낸 판은 제외), 연속 일수는 오늘 안 했으면 어제까지로 센다. 공유 링크로 받은 판도 seed·설정이 같으면 같은 기록으로 센다. 저장은 localStorage `dst:cookpot-trainer:daily`(400일). 공유받은 라운드 배너가 떠 있을 땐 카드를 숨긴다
 - `DishCard`(재료 2×2 → 요리 아이콘·이름 + 스탯 줄)는 플레이 로그·결과 플랜 양쪽이 같이 쓴다
 - **게임 화면이지만 색은 사이트 토큰 그대로**: 패널 `bg-surface border-border`, 주요 버튼 `bg-foreground text-background`, 슬롯·×N 배지는 `ItemSlot`과 같은 `bg-surface-hover border-ring`, 강조는 사이트가 쓰는 amber 틴트(`bg-amber-500/15 text-amber-600`)만. 처음엔 검정 패널+호박색 버튼으로 만들었다가 "통일감이 없다"는 피드백으로 되돌렸다 — 게임 느낌은 큰 솥·슬롯·연출·등급 도장으로 내고 색으로 내지 않는다. 연출 키프레임(`trainer-wobble`·`pop`·`float`·`bubble`·`pulse`·`stamp`)은 `globals.css` 끝에 있다. 요리하기 → 0.9초 흔들림(`COOK_MS`) → 결과 요리 2.2초 노출(`REVEAL_MS`), 그동안 입력 잠금
 
