@@ -4,7 +4,7 @@ import { AdSlot } from "@/components/ads/AdSlot";
 import type { UpdateIngredient } from "@/data/game-updates";
 import { itemHref, materialHref } from "@/lib/catalog-slug";
 import { creatureHref } from "@/lib/creature-slug";
-import { updateViews, type UpdateView } from "@/lib/game-updates";
+import { updateViews, type ChangedCost, type UpdateView } from "@/lib/game-updates";
 import { foodName, itemName, itemNameWithYield } from "@/lib/i18n";
 import { canonicalForFood } from "@/lib/slug";
 import { Breadcrumb } from "./Breadcrumb";
@@ -22,6 +22,7 @@ import { pageMetadata } from "./page-metadata";
  */
 
 const PATH = "/updates";
+const HEADING = "text-base font-semibold";
 const prefixOf = (lang: SeoLang) => (lang === "ko" ? "/ko" : "");
 
 function monthOf(date: string, lang: SeoLang): string {
@@ -49,11 +50,35 @@ function Ingredients({ list, lang, routePrefix }: { list: UpdateIngredient[]; la
   );
 }
 
+function ChangedCosts({ title, list, lang }: { title: string; list: ChangedCost[]; lang: SeoLang }) {
+  const p = prefixOf(lang);
+  if (list.length === 0) return null;
+  return (
+    <div className="space-y-3">
+      <h3 className={HEADING}>{title}</h3>
+      <ul className={ENTRY_LIST}>
+        {list.map(({ item, before, after }) => (
+          <EntryRow
+            key={item.id}
+            image={item.image}
+            name={itemNameWithYield(item, lang)}
+            altName={lang === "ko" ? item.name : undefined}
+            href={itemHref(item.id, p)}
+          >
+            <Ingredients list={before} lang={lang} routePrefix={p} />
+            <span>→</span>
+            <Ingredients list={after} lang={lang} routePrefix={p} />
+          </EntryRow>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
 function UpdateSection({ view, lang }: { view: UpdateView; lang: SeoLang }) {
   const p = prefixOf(lang);
   const ko = lang === "ko";
-  const { update, recipes, trades, foods, changed, entries, events } = view;
-  const heading = "text-base font-semibold";
+  const { update, recipes, trades, foods, changed, changedTrades, entries, events } = view;
   return (
     <section id={`build-${update.buildId}`} className="scroll-mt-4 space-y-6">
       <div className="space-y-1">
@@ -62,14 +87,14 @@ function UpdateSection({ view, lang }: { view: UpdateView; lang: SeoLang }) {
         </h2>
         <p className="text-xs text-muted-foreground">
           {ko
-            ? `${update.date}에 받은 게임 파일 기준 (Steam 빌드 ${update.buildId})`
+            ? `${update.date}에 받은 게임 파일 기준 (Steam 빌드 ${update.buildId}). 한글모드에 아직 없는 이름은 영어로 적었습니다.`
             : `Based on game files downloaded ${update.date} (Steam build ${update.buildId})`}
         </p>
       </div>
 
       {recipes.length + foods.length > 0 && (
         <div className="space-y-3">
-          <h3 className={heading}>{ko ? "새 제작법" : "New Recipes"}</h3>
+          <h3 className={HEADING}>{ko ? "새 제작법" : "New Recipes"}</h3>
           <ul className={ENTRY_LIST}>
             {recipes.map((i) => <RecipeRow key={i.id} item={i} lang={lang} routePrefix={p} />)}
             {foods.map((f) => (
@@ -94,37 +119,23 @@ function UpdateSection({ view, lang }: { view: UpdateView; lang: SeoLang }) {
 
       {trades.length > 0 && (
         <div className="space-y-3">
-          <h3 className={heading}>{ko ? "떠돌이 상인의 새 품목" : "New Wandering Trader Stock"}</h3>
+          <h3 className={HEADING}>{ko ? "떠돌이 상인의 새 품목" : "New Wandering Trader Stock"}</h3>
           <ul className={ENTRY_LIST}>
             {trades.map((i) => <RecipeRow key={i.id} item={i} lang={lang} routePrefix={p} />)}
           </ul>
         </div>
       )}
 
-      {changed.length > 0 && (
-        <div className="space-y-3">
-          <h3 className={heading}>{ko ? "재료가 바뀐 것" : "Changed Costs"}</h3>
-          <ul className={ENTRY_LIST}>
-            {changed.map(({ item, before, after }) => (
-              <EntryRow
-                key={item.id}
-                image={item.image}
-                name={itemNameWithYield(item, lang)}
-                altName={ko ? item.name : undefined}
-                href={itemHref(item.id, p)}
-              >
-                <Ingredients list={before} lang={lang} routePrefix={p} />
-                <span aria-label={ko ? "에서 다음으로 변경" : "changed to"}>→</span>
-                <Ingredients list={after} lang={lang} routePrefix={p} />
-              </EntryRow>
-            ))}
-          </ul>
-        </div>
-      )}
+      <ChangedCosts title={ko ? "재료가 바뀐 제작법" : "Changed Recipes"} list={changed} lang={lang} />
+      <ChangedCosts
+        title={ko ? "떠돌이 상인의 바뀐 교환 재료" : "Changed Wandering Trader Prices"}
+        list={changedTrades}
+        lang={lang}
+      />
 
       {entries.length > 0 && (
         <div className="space-y-3">
-          <h3 className={heading}>{ko ? "그 밖에 새로 생긴 것" : "Other New Items & Creatures"}</h3>
+          <h3 className={HEADING}>{ko ? "그 밖에 새로 생긴 것" : "Other New Items & Creatures"}</h3>
           <ul className={ENTRY_LIST}>
             {entries.map((e) => {
               const name = ko ? e.name[1] : e.name[0];

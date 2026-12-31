@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { itemHref } from "@/lib/catalog-slug";
-import { itemDesc, itemNameWithYield } from "@/lib/i18n";
+import { itemDesc, itemName, itemNameWithYield } from "@/lib/i18n";
 import type { CraftingItem } from "@/lib/types";
 import { L, type SeoLang } from "./labels";
 import { MaterialInline } from "./MaterialInline";
@@ -61,7 +61,7 @@ export function RecipeRow({ item, lang, routePrefix }: { item: CraftingItem; lan
       id={item.id}
       image={item.image}
       name={name}
-      altName={lang === "ko" && itemNameWithYield(item, "en") !== name ? item.name : undefined}
+      altName={itemName(item, lang) !== item.name ? item.name : undefined}
       href={itemHref(item.id, routePrefix)}
       desc={itemDesc(item, lang)}
     >
