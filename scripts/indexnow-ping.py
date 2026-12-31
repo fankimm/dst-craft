@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
-"""IndexNow ping — sitemap.xml의 모든 URL을 IndexNow API에 제출해
+"""IndexNow ping — 이번 배포로 바뀐 URL을 IndexNow API에 제출해
 검색엔진(Bing, Yandex, Naver, Seznam 등)의 즉시 색인을 유도한다.
 
 prod 배포(scripts/deploy-frontend.sh main)에서만 호출한다. best-effort —
 실패해도 배포 자체는 성공 처리(호출측에서 `|| ...`로 흡수).
 
 사용:
-  indexnow-ping.py <sitemap.xml 경로 또는 URL>
+  indexnow-ping.py --urls <파일>              한 줄에 URL 하나 (sitemap-lastmod.py --changed-out의 결과)
+  indexnow-ping.py <sitemap.xml 경로 또는 URL>  sitemap 전체 (직전 배포와 비교하지 못했을 때만)
 
 HTTP 통신은 전부 `curl`로 한다 — runner의 macOS 시스템 Python에는 CA 인증서
 번들이 없어 `urllib`이 TLS 검증(CERTIFICATE_VERIFY_FAILED)에 실패하기 때문.
@@ -98,9 +99,25 @@ def submit(urls: list[str]) -> bool:
                 pass
 
 
+def submit_all(urls: list[str]) -> int:
+    ok = True
+    for i in range(0, len(urls), BATCH_SIZE):
+        if not submit(urls[i : i + BATCH_SIZE]):
+            ok = False
+    return 0 if ok else 1
+
+
 def main() -> int:
+    if len(sys.argv) == 3 and sys.argv[1] == "--urls":
+        with open(sys.argv[2], encoding="utf-8") as fh:
+            changed = [line.strip() for line in fh if line.strip()]
+        if not changed:
+            print("[indexnow] no changed URLs — nothing to submit")
+            return 0
+        print(f"[indexnow] {len(changed)} changed URLs")
+        return submit_all(changed)
     if len(sys.argv) != 2:
-        print("[indexnow] usage: indexnow-ping.py <sitemap path|url>", file=sys.stderr)
+        print("[indexnow] usage: indexnow-ping.py (--urls <file> | <sitemap path|url>)", file=sys.stderr)
         return 2
     try:
         xml = read_sitemap(sys.argv[1])
@@ -113,12 +130,7 @@ def main() -> int:
         print("[indexnow] no <loc> URLs found in sitemap", file=sys.stderr)
         return 1
     print(f"[indexnow] {len(urls)} URLs from sitemap")
-
-    ok = True
-    for i in range(0, len(urls), BATCH_SIZE):
-        if not submit(urls[i : i + BATCH_SIZE]):
-            ok = False
-    return 0 if ok else 1
+    return submit_all(urls)
 
 
 if __name__ == "__main__":
