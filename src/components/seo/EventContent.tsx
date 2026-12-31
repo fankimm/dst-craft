@@ -5,13 +5,13 @@ import { AdSlot } from "@/components/ads/AdSlot";
 import { creatureNames } from "@/data/creature-names";
 import { itemHref } from "@/lib/catalog-slug";
 import { eventBySlug, eventItems, gameEvents, type GameEvent } from "@/lib/game-events";
-import { itemDesc, itemNameWithYield } from "@/lib/i18n";
-import type { CraftingItem } from "@/lib/types";
+import { itemNameWithYield } from "@/lib/i18n";
 import { Breadcrumb } from "./Breadcrumb";
 import { JsonLd } from "./JsonLd";
+import { ENTRY_LIST, RecipeRow } from "./EntryRow";
 import { L, type SeoLang } from "./labels";
 import { DataSourceNote, FaqSection, faqLd, itemListLd, type FaqEntry } from "./list-schema";
-import { MaterialInline } from "./MaterialInline";
+import { pageMetadata } from "./page-metadata";
 
 /**
  * `/events`, `/event/<slug>` (+ `/ko`) — 이벤트별 제작 아이템 모음 (#234).
@@ -19,7 +19,6 @@ import { MaterialInline } from "./MaterialInline";
  * 손으로 적은 규칙(월드 설정, 축제 식탁 효과, 명절의 기운)은 `scripts/check-event-facts.py`가 게임과 대조한다.
  */
 
-const SITE_URL = "https://www.dstcraft.com";
 const PATH = "/events";
 const prefixOf = (lang: SeoLang) => (lang === "ko" ? "/ko" : "");
 
@@ -67,35 +66,6 @@ function eventFaq(event: GameEvent, lang: SeoLang): FaqEntry[] {
           answer: `A ${pig} drops 1 and a ${varg} drops at least 5.`,
         },
       ];
-}
-
-function EventItemRow({ item, lang, routePrefix }: { item: CraftingItem; lang: SeoLang; routePrefix: string }) {
-  const name = itemNameWithYield(item, lang);
-  const href = itemHref(item.id, routePrefix);
-  const costs = [
-    { amount: item.healthCost, label: L.healthCost[lang] },
-    { amount: item.sanityCost, label: L.sanityCost[lang] },
-  ].filter((c) => c.amount);
-  return (
-    <li id={item.id} className="flex scroll-mt-4 gap-3 px-3 py-3 target:bg-muted">
-      <img src={`/images/game-items/${item.image}`} alt="" className="size-11 shrink-0 object-contain" loading="lazy" />
-      <div className="min-w-0">
-        <h3 className="text-sm font-semibold leading-tight">
-          {href ? <Link href={href} className="hover:underline">{name}</Link> : name}
-          {lang === "ko" && itemNameWithYield(item, "en") !== name && (
-            <span className="ml-1.5 text-[11px] font-normal text-muted-foreground">{item.name}</span>
-          )}
-        </h3>
-        <p className="mt-0.5 text-xs leading-relaxed text-muted-foreground">{itemDesc(item, lang)}</p>
-        <p className="mt-1.5 flex flex-wrap gap-x-3 gap-y-1 text-xs text-foreground/80">
-          <MaterialInline list={item.materials} lang={lang} routePrefix={routePrefix} />
-          {costs.map((c) => (
-            <span key={c.label} className="tabular-nums">{c.label} {c.amount}</span>
-          ))}
-        </p>
-      </div>
-    </li>
-  );
 }
 
 function PageHeader({ event, lang }: { event?: GameEvent; lang: SeoLang }) {
@@ -233,8 +203,8 @@ export function EventPageContent({ slug, lang }: { slug: string; lang: SeoLang }
           <section key={s.id} id={`section-${s.id}`} className="scroll-mt-4 space-y-3">
             <h2 className="text-lg font-semibold">{s.title[lang]}</h2>
             {s.note && <p className="text-xs text-muted-foreground">{s.note[lang]}</p>}
-            <ul className="divide-y divide-border/50 rounded-lg border border-border bg-surface">
-              {s.items.map((i) => <EventItemRow key={i.id} item={i} lang={lang} routePrefix={p} />)}
+            <ul className={ENTRY_LIST}>
+              {s.items.map((i) => <RecipeRow key={i.id} item={i} lang={lang} routePrefix={p} />)}
             </ul>
           </section>
         ))}
@@ -255,29 +225,11 @@ export function EventPageContent({ slug, lang }: { slug: string; lang: SeoLang }
   );
 }
 
-function metadataOf(title: string, description: string, path: string, image: string, lang: SeoLang): Metadata {
-  const enUrl = `${SITE_URL}${path}`;
-  const koUrl = `${SITE_URL}/ko${path}`;
-  const canonical = lang === "ko" ? koUrl : enUrl;
-  return {
-    title,
-    description,
-    alternates: { canonical, languages: { en: enUrl, "x-default": enUrl, ko: koUrl } },
-    openGraph: {
-      title,
-      description,
-      url: canonical,
-      locale: lang === "ko" ? "ko_KR" : "en_US",
-      images: [{ url: `${SITE_URL}/images/game-items/${image}` }],
-    },
-  };
-}
-
 export function buildEventsMetadata(lang: SeoLang): Metadata {
   const title = lang === "ko"
     ? "굶지마 투게더 이벤트 — 겨울 축제·신비의 밤·까악제·설날 제작법"
     : "DST Events — Winter's Feast, Hallowed Nights, Cawnival & Lunar New Year";
-  return metadataOf(title, L.eventsIntro[lang], PATH, gameEvents[0].image, lang);
+  return pageMetadata(title, L.eventsIntro[lang], PATH, gameEvents[0].image, lang);
 }
 
 export function buildEventMetadata(slug: string, lang: SeoLang): Metadata {
@@ -290,5 +242,5 @@ export function buildEventMetadata(slug: string, lang: SeoLang): Metadata {
   const description = lang === "ko"
     ? `굶지마 투게더 ${name} 아이템 ${n}개의 재료와 만드는 곳을 한눈에 봅니다. ${samples}. 이벤트를 켜는 방법도 볼 수 있습니다.`
     : `Every ${name} recipe in Don't Starve Together with materials and where to craft it: ${samples}. Includes how to turn the event on.`;
-  return metadataOf(title, description, `/event/${slug}`, event.image, lang);
+  return pageMetadata(title, description, `/event/${slug}`, event.image, lang);
 }

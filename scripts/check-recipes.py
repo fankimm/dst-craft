@@ -47,8 +47,10 @@ def tuning(expr: str) -> float | None:
         return None  # TUNING.* 식 — 값은 비교하지 않는다
 
 
-def game_recipes() -> dict[str, dict]:
-    text = (GAME / "recipes.lua").read_text(encoding="utf-8")
+def game_recipes(text: str | None = None) -> dict[str, dict]:
+    """text 를 주면 그 recipes.lua 를 읽는다 — extract-game-updates.py 가 옛 빌드와 비교할 때 (#234)"""
+    if text is None:
+        text = (GAME / "recipes.lua").read_text(encoding="utf-8")
     text = re.sub(r"--\[\[.*?\]\]", "", text, flags=re.S)
     out: dict[str, dict] = {}
     for line in text.splitlines():

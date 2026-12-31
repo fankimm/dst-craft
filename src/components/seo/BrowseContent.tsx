@@ -46,6 +46,7 @@ export function BrowseContent({ lang }: { lang: SeoLang }) {
       { name: L.weaponsCompare[lang], path: `${routePrefix}/weapons` },
       { name: L.armorCompare[lang], path: `${routePrefix}/armor` },
       { name: L.events[lang], path: `${routePrefix}/events` },
+      { name: L.updates[lang], path: `${routePrefix}/updates` },
       { name: L.wx78Circuits[lang], path: `${routePrefix}/wx78-circuits` },
       { name: L.charactersTitle[lang], path: `${routePrefix}/characters` },
       { name: L.skillTreesTitle[lang], path: `${routePrefix}/skill-trees` },
@@ -293,6 +294,15 @@ export function BrowseContent({ lang }: { lang: SeoLang }) {
             </Link>
           </h2>
           <p className="text-sm text-muted-foreground mt-2">{L.eventsIntro[lang]}</p>
+        </section>
+
+        <section>
+          <h2 className="text-lg font-semibold">
+            <Link href={`${routePrefix}/updates`} className="hover:underline">
+              {L.updates[lang]}
+            </Link>
+          </h2>
+          <p className="text-sm text-muted-foreground mt-2">{L.updatesIntro[lang]}</p>
         </section>
 
         <section>
