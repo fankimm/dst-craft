@@ -154,6 +154,15 @@ export function SeoFooterLinks({ lang = "en" }: { lang?: "en" | "ko" }) {
           </h3>
         </section>
 
+        {/* Game updates */}
+        <section>
+          <h3 className="font-medium text-foreground/60 mb-1">
+            <Link href={`${P}/updates`} className="hover:underline">
+              {T("Game Updates: New Recipes & Items", "게임 업데이트: 새 제작법·아이템")}
+            </Link>
+          </h3>
+        </section>
+
         {/* Seasonal events */}
         <section>
           <h3 className="font-medium text-foreground/60 mb-1">

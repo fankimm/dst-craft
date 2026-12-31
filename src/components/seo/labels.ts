@@ -37,6 +37,12 @@ export const L = {
     en: "What you can craft in each Don't Starve Together event: Winter's Feast, Hallowed Nights, Midsummer Cawnival and the Lunar New Year events.",
     ko: "굶지마 투게더의 겨울 축제, 신비의 밤, 한여름 까악제, 설날 이벤트에서 만들 수 있는 아이템과 재료를 이벤트별로 모았습니다.",
   },
+  // Game updates (/updates, #234)
+  updates: { en: "Game Updates", ko: "게임 업데이트" },
+  updatesIntro: {
+    en: "New recipes, recipe changes and new items in recent Don't Starve Together updates, found by comparing the game files before and after each update.",
+    ko: "굶지마 투게더의 최근 업데이트에서 새로 생긴 제작법과 재료가 바뀐 제작법, 새 아이템을 모았습니다. 업데이트 전후의 게임 파일을 비교해 뽑은 목록입니다.",
+  },
   eventItemsAll: { en: "All {x} recipes →", ko: "{x} 제작법 모두 보기 →" },
   // Gear comparison (/weapons, /armor, #242)
   weaponsCompare: { en: "Weapon Damage Comparison", ko: "무기 공격력 비교" },

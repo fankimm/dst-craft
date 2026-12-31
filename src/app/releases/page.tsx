@@ -15,6 +15,23 @@ interface Release {
 
 const releases: Release[] = [
   {
+    version: "0.66.0",
+    date: "2026-12-31",
+    dev: [
+      "seo (#234): /updates(한·영) — seo/UpdatesContent, lib/game-updates.ts. 내용은 scripts/extract-game-updates.py가 스냅샷 레포의 이웃한 빌드를 비교해 data/game-updates.ts로 생성(sync 파이프라인 포함)",
+      "스크랩북 능력치 차이는 덤프 당시 이벤트가 섞여 페이지에 싣지 않고 sync 출력으로만 알림",
+      "seo/EntryRow(EntryRow·RecipeRow), seo/page-metadata를 이벤트 페이지에서 뽑아 공통화. BrowseContent·SeoFooterLinks·sitemap·llms.txt 연결",
+    ],
+    changes: {
+      ko: [
+        "게임 업데이트에서 바뀐 것을 모은 페이지를 열었어요. 12월 업데이트의 새 제작법과 새 아이템, 떠돌이 상인의 새 품목과 바뀐 교환 재료를 한 번에 볼 수 있어요.",
+      ],
+      en: [
+        "New Game Updates page: see the new recipes and items from the December update, plus what the Wandering Trader now stocks and which of his prices changed.",
+      ],
+    },
+  },
+  {
     version: "0.65.0",
     date: "2026-12-24",
     dev: [
