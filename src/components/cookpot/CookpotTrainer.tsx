@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useCallback, useEffect, useMemo, useRef } from "react";
-import { Flag, Flame, Play, RotateCcw, Shuffle, Timer, Utensils, X, Settings2, Check } from "lucide-react";
+import { CalendarDays, Flag, Flame, Play, RotateCcw, Shuffle, Timer, Utensils, X, Settings2, Check } from "lucide-react";
 
 /** 요리하기 → 결과가 나오기까지 솥이 흔들리는 시간 */
 const COOK_MS = 900;
@@ -17,7 +17,7 @@ import { ItemSlot } from "../ui/ItemSlot";
 import { TabScrollArea } from "../ui/TabScrollArea";
 import { ShareButton } from "../ui/ShareButton";
 import { trackItemClick } from "@/lib/analytics";
-import { tt } from "./trainer-text";
+import { tt, ttStreak } from "./trainer-text";
 import {
   DEFAULT_CONFIG,
   INGREDIENT_COUNTS,
@@ -49,6 +49,18 @@ import {
   type TrainerResult,
   type TrainerRound,
 } from "@/lib/cookpot-trainer";
+import {
+  DAILY_CONFIG,
+  addRecord,
+  dailySeed,
+  dayOf,
+  isDailyRound,
+  loadDaily,
+  saveDaily,
+  streakOf,
+  type DailyRecords,
+  type Day,
+} from "@/lib/trainer-daily";
 
 // ---------------------------------------------------------------------------
 // Types / storage
@@ -173,6 +185,22 @@ function clearChallengeFromUrl() {
   window.history.replaceState(window.history.state, "", `${window.location.pathname}?${q.toString()}`);
 }
 
+/** 오늘 날짜 — 탭을 켜 둔 채 자정을 넘겨도 다시 볼 때 새 날짜로 바뀐다 */
+function useToday(): Day {
+  const [today, setToday] = useState<Day>(() => dayOf(new Date()));
+  useEffect(() => {
+    const sync = () => setToday(dayOf(new Date()));
+    document.addEventListener("visibilitychange", sync);
+    return () => document.removeEventListener("visibilitychange", sync);
+  }, []);
+  return today;
+}
+
+function formatDay(day: Day, locale: Locale): string {
+  const [y, m, d] = day.split("-").map(Number);
+  return new Date(y, m - 1, d).toLocaleDateString(locale, { month: "long", day: "numeric" });
+}
+
 function formatTime(sec: number): string {
   const s = Math.max(0, Math.ceil(sec));
   return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
@@ -215,9 +243,14 @@ export function CookpotTrainer({ locale, onViewRecipe }: { locale: Locale; onVie
   const phaseRef = useRef<Phase>("setup");
   useEffect(() => { playRef.current = play; phaseRef.current = phase; }, [play, phase]);
 
-  const startRound = useCallback((seed?: number) => {
-    const useChallenge = seed === undefined && challenge !== null;
-    const round = useChallenge ? createRound(challenge.config, challenge.seed) : createRound(config, seed ?? randomSeed());
+  const today = useToday();
+  const [daily, setDaily] = useState<DailyRecords>(() => (typeof window === "undefined" ? {} : loadDaily()));
+
+  /** fixed = 정해진 재료·설정(같은 재료로 다시, 오늘의 라운드). 없으면 공유받은 라운드 → 새 라운드 순 */
+  const startRound = useCallback((fixed?: Challenge, event = "trainer:start") => {
+    const useChallenge = !fixed && challenge !== null;
+    const from = fixed ?? challenge ?? { config, seed: randomSeed() };
+    const round = createRound(from.config, from.seed);
     if (useChallenge) { setChallenge(null); clearChallengeFromUrl(); }
     setPlay({ round, actions: [], pot: [], roasted: [], startedAt: Date.now() });
     setResult(null);
@@ -225,7 +258,7 @@ export function CookpotTrainer({ locale, onViewRecipe }: { locale: Locale; onVie
     setCooking(false);
     setReveal(null);
     setPhase("playing");
-    trackItemClick(useChallenge ? "trainer:challenge" : "trainer:start");
+    trackItemClick(useChallenge ? "trainer:challenge" : event);
   }, [config, challenge]);
 
   const finishWith = useCallback((p: Play, byTime: boolean) => {
@@ -246,6 +279,17 @@ export function CookpotTrainer({ locale, onViewRecipe }: { locale: Locale; onVie
       const next = { ...prev, [key]: pct };
       saveBest(next);
       setBest(next);
+    }
+    // 오늘의 라운드는 시작한 날의 기록으로, 첫 결과만 (아무것도 안 하고 끝낸 판은 세지 않는다)
+    const day = dayOf(new Date(p.startedAt));
+    if (p.actions.length > 0 && isDailyRound(p.round, day)) {
+      const prevDaily = loadDaily();
+      const nextDaily = addRecord(prevDaily, day, pct);
+      if (nextDaily !== prevDaily) {
+        saveDaily(nextDaily);
+        trackItemClick("trainer:daily-finish");
+      }
+      setDaily(nextDaily);
     }
     trackItemClick(byTime ? "trainer:timeup" : "trainer:finish");
     trackItemClick(`trainer:pct:${Math.min(100, Math.floor(pct / 10) * 10)}`);
@@ -334,6 +378,9 @@ export function CookpotTrainer({ locale, onViewRecipe }: { locale: Locale; onVie
         onDismissChallenge={() => { setChallenge(null); clearChallengeFromUrl(); }}
         onChange={updateConfig}
         onStart={() => startRound()}
+        today={today}
+        daily={daily}
+        onStartDaily={() => startRound({ config: DAILY_CONFIG, seed: dailySeed(today) }, "trainer:daily")}
       />
     );
   }
@@ -345,7 +392,8 @@ export function CookpotTrainer({ locale, onViewRecipe }: { locale: Locale; onVie
         play={play}
         result={result}
         endedByTime={endedByTime}
-        onRetrySame={() => startRound(play.round.seed)}
+        onRetrySame={() => startRound(play.round)}
+        daily={daily}
         onNew={() => startRound()}
         onSetup={() => setPhase("setup")}
         onViewRecipe={onViewRecipe}
@@ -495,7 +543,7 @@ function DishCard({
 // 설정 화면
 // ---------------------------------------------------------------------------
 
-function SetupScreen({ locale, config, best, challenge, onDismissChallenge, onChange, onStart }: {
+function SetupScreen({ locale, config, best, challenge, onDismissChallenge, onChange, onStart, today, daily, onStartDaily }: {
   locale: Locale;
   config: TrainerConfig;
   /** 이 설정의 최고 기록(최적 대비 %) */
@@ -504,6 +552,9 @@ function SetupScreen({ locale, config, best, challenge, onDismissChallenge, onCh
   onDismissChallenge: () => void;
   onChange: (p: Partial<TrainerConfig>) => void;
   onStart: () => void;
+  today: Day;
+  daily: DailyRecords;
+  onStartDaily: () => void;
 }) {
   const locked = challenge !== null;
   const scoringDesc: Record<ScoringMode, string> = {
@@ -525,6 +576,8 @@ function SetupScreen({ locale, config, best, challenge, onDismissChallenge, onCh
             )}
           </div>
         </div>
+
+        {!challenge && <DailyCard locale={locale} today={today} daily={daily} onStart={onStartDaily} />}
 
         {challenge && (
           <div className="rounded-xl border border-amber-500/40 bg-amber-500/10 p-3 space-y-1">
@@ -582,6 +635,36 @@ function SetupScreen({ locale, config, best, challenge, onDismissChallenge, onCh
         </button>
       </div>
     </TabScrollArea>
+  );
+}
+
+/** 오늘의 라운드 (#247) — 누구나 같은 재료. 그날 첫 결과와 연속 일수를 보여 준다 */
+function DailyCard({ locale, today, daily, onStart }: { locale: Locale; today: Day; daily: DailyRecords; onStart: () => void }) {
+  const done = daily[today];
+  const streak = streakOf(daily, today);
+  return (
+    <div className="rounded-xl border border-amber-500/40 bg-amber-500/10 p-3 flex items-center gap-3" data-testid="trainer-daily">
+      <div className="min-w-0 flex-1 space-y-1">
+        <div className="flex items-center gap-x-2 gap-y-0.5 flex-wrap">
+          <span className="text-sm font-bold inline-flex items-center gap-1"><CalendarDays className="size-4" />{tt("dailyTitle", locale)}</span>
+          <span className="text-xs text-muted-foreground">{formatDay(today, locale)}</span>
+          {streak > 1 && <span className="text-xs font-semibold text-amber-600 dark:text-amber-400 tabular-nums">{ttStreak(streak, locale)}</span>}
+        </div>
+        <p className="text-xs text-muted-foreground tabular-nums">
+          {done === undefined ? tt("dailyDesc", locale) : `${tt("dailyDone", locale)} ${done}% · ${tt("dailyTomorrow", locale)}`}
+        </p>
+      </div>
+      <button
+        type="button"
+        onClick={onStart}
+        className={cn(
+          "shrink-0 h-10 px-4 rounded-lg text-sm font-bold transition-all active:scale-[0.98]",
+          done === undefined ? "bg-foreground text-background hover:opacity-80" : "border border-border bg-surface hover:bg-surface-hover",
+        )}
+      >
+        {tt(done === undefined ? "dailyStart" : "dailyAgain", locale)}
+      </button>
+    </div>
   );
 }
 
@@ -960,7 +1043,7 @@ function rankOf(pct: number): { letter: string; color: string; verdict: "perfect
 }
 
 function ResultScreen({
-  locale, play, result, endedByTime, onRetrySame, onNew, onSetup, onViewRecipe, isNewRecord, best,
+  locale, play, result, endedByTime, onRetrySame, onNew, onSetup, onViewRecipe, isNewRecord, best, daily,
 }: {
   locale: Locale;
   play: Play;
@@ -968,6 +1051,7 @@ function ResultScreen({
   endedByTime: boolean;
   isNewRecord: boolean;
   best: number | undefined;
+  daily: DailyRecords;
   onRetrySame: () => void;
   onNew: () => void;
   onSetup: () => void;
@@ -976,6 +1060,9 @@ function ResultScreen({
   const { round, actions } = play;
   const pct = Math.round(result.percent);
   const rank = rankOf(pct);
+  const day = dayOf(new Date(play.startedAt));
+  const dailyPct = isDailyRound(round, day) ? daily[day] : undefined;
+  const streak = streakOf(daily, day);
 
   return (
     <TabScrollArea scrollContainer noFooter>
@@ -996,6 +1083,11 @@ function ResultScreen({
                 : best !== undefined && <div className="text-xs text-muted-foreground mt-1 tabular-nums">{tt("bestRecord", locale)} {best}%</div>}
             </div>
           </div>
+          {dailyPct !== undefined && (
+            <div className="mt-3 text-xs font-semibold text-amber-600 dark:text-amber-400 tabular-nums">
+              {tt("dailyTitle", locale)} {formatDay(day, locale)} · {tt("dailyFirst", locale)} {dailyPct}%{streak > 1 && ` · ${ttStreak(streak, locale)}`}
+            </div>
+          )}
           <div className="mt-4 grid grid-cols-2 gap-2 text-left">
             <ScoreBox label={tt("yours", locale)} score={result.playerScore} stats={result.playerTotals} />
             <ScoreBox label={tt("optimal", locale)} score={result.optimal.score} stats={result.optimal.totals} highlight />
