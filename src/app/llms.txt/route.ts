@@ -37,6 +37,7 @@ export function GET() {
     `- [Weapon damage comparison](${SITE_URL}/weapons): damage, planar damage and durability of every weapon, slingshot ammo and damaging tool, highest first`,
     `- [Armor comparison](${SITE_URL}/armor): absorption, durability and planar defense of every body armor, helmet and shield`,
     `- [Seasonal events](${SITE_URL}/events): what can be crafted in each event — ${gameEvents.map((e) => `[${e.name.en}](${SITE_URL}/event/${e.slug})`).join(", ")}`,
+    `- [Game updates](${SITE_URL}/updates): new recipes, recipe changes and new items in recent game updates, from comparing game files`,
     `- [WX-78 circuits](${SITE_URL}/wx78-circuits): every WX-78 circuit by board with slots, effects, skill boosts, scan targets and recipe`,
     `- [Characters](${SITE_URL}/characters): stats, perks and exclusive items for every survivor`,
     `- [Skill trees](${SITE_URL}/skill-trees): skills and branches for ${CHARACTERS_WITH_SKILLS.length} characters`,
