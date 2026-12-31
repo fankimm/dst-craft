@@ -32,6 +32,12 @@
 
 ## 기록
 
+### 2026-12-31 · #231 · v— · infra
+sitemap의 `lastmod`를 내용이 실제로 바뀐 배포 시각으로 고침 — 배포가 직전 release와 본문을 비교한다(`scripts/sitemap-lastmod.py`). IndexNow도 바뀐 URL만 제출. 헛돌면 `autopilot-watch`가 알린다. 화면 변화는 없다.
+- 피드백: 없음
+- git 밖 변경: 없음
+- DB 변경: 없음
+
 ### 2026-12-31 · #234 · v0.66.0 · feature
 게임 업데이트 페이지 `/updates`(한·영). 스냅샷 레포의 빌드 비교로 새 제작법·바뀐 재료·새 아이템을 자동 생성(`scripts/extract-game-updates.py`, sync 파이프라인). 둘러보기·하단 링크·sitemap·llms.txt에서 연결. 이걸로 #234의 두 절반이 다 끝났다.
 - 피드백: 없음

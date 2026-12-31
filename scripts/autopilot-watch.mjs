@@ -20,6 +20,7 @@ export const LIMITS = {
   revenueDays: 3, // 첫 회차가 "어제" 줄을 적는다. 오늘-최근 줄 ≥ 3일 = 이틀 넘게 줄이 없다
   syncHours: 72, // 게임 업데이트 확인은 하루 한 번
   feedbackHours: 48, // 답변 없는 피드백
+  sitemapFullStreak: 3, // sitemap이 연달아 "거의 전부 바뀜" — 비교가 깨졌다 (#231)
 };
 
 const kstDay = (ms) => Math.floor((ms + 9 * HOUR) / DAY);
@@ -61,6 +62,15 @@ export function checkFeedback(items, now) {
   return stale.length ? [`답변 없는 피드백 ${stale.length}건이 ${LIMITS.feedbackHours}시간을 넘겼다`] : [];
 }
 
+/** sitemap lastmod 보정이 헛도는지 — 순수 함수(테스트 대상). status는 배포가 남긴 sitemap-status.json, 없으면 null. */
+export function checkSitemap(status) {
+  if (!status || !(status.total > 0))
+    return ["sitemap lastmod 보정이 마지막 배포에서 실패했다 (scripts/sitemap-lastmod.py, 배포 로그 확인)"];
+  if (status.fullStreak >= LIMITS.sitemapFullStreak)
+    return [`sitemap이 ${status.fullStreak}번 연속 거의 전부 바뀐 것으로 나왔다 — 빌드마다 달라지는 값이 본문에 섞였는지 확인`];
+  return [];
+}
+
 async function fetchJson(url, headers = {}) {
   const res = await fetch(url, { headers, signal: AbortSignal.timeout(20000) });
   if (!res.ok) throw new Error(`${url} → HTTP ${res.status}`);
@@ -87,6 +97,13 @@ async function networkChecks(now) {
       problems.push(`main의 마지막 배포가 ${last.conclusion}로 끝났다 (${last.html_url})`);
   } catch (e) {
     problems.push(`배포 상태를 읽지 못했다 (${e.message})`);
+  }
+  try {
+    const res = await fetch("https://www.dstcraft.com/sitemap-status.json", { signal: AbortSignal.timeout(20000) });
+    // 없는 파일은 404 — 보정이 실패한 배포다. 5xx·네트워크 오류는 사이트 장애라 워치독 몫
+    if (res.ok || res.status === 404) problems.push(...checkSitemap(res.ok ? await res.json() : null));
+  } catch (e) {
+    problems.push(`sitemap 상태를 읽지 못했다 (${e.message})`);
   }
   return problems;
 }

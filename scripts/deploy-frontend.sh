@@ -100,6 +100,18 @@ fi
 PREV=""
 [ -L "$LINK" ] && PREV=$(readlink "$LINK")
 
+# sitemap lastmod를 "내용이 바뀐 배포 시각"으로 — 직전 release와 본문을 비교한다 (#231). swap 전에 끝내야
+# 크롤러가 전부 새 날짜인 sitemap을 보지 않는다. 실패하면 빌드가 만든 sitemap(전부 빌드 시각) 그대로 나간다.
+CHANGED_URLS=""
+if [ -n "$PREV" ] && [ -f "$PREV/sitemap.xml" ]; then
+  CHANGED_URLS=$(mktemp)
+  if ! python3 "$SOURCE/scripts/sitemap-lastmod.py" "$NEW_RELEASE" "$PREV" --changed-out "$CHANGED_URLS"; then
+    err "sitemap lastmod 보정 실패 (deploy는 계속 — 전체 URL이 빌드 시각으로 나간다)"
+    rm -f "$CHANGED_URLS"
+    CHANGED_URLS=""
+  fi
+fi
+
 ln -sfn "$NEW_RELEASE" "$LINK"
 log "symlink: $LINK -> $NEW_RELEASE"
 [ -n "$PREV" ] && log "  (previous: $PREV)"
@@ -154,16 +166,20 @@ else
   log "CF purge skipped ($CF_ENV not found)"
 fi
 
-# IndexNow ping — prod 배포에서만. sitemap.xml의 전체 URL을 검색엔진에 즉시 제출.
+# IndexNow ping — prod 배포에서만. 이번 배포로 바뀐 URL만 제출하고, 비교를 못 했으면 sitemap 전체를 낸다.
 # best-effort: 실패해도 deploy는 성공 처리. symlink swap 이후라 키 파일(.txt)도 이미 라이브.
 if [ "$TARGET" = "main" ]; then
-  if [ -f "$NEW_RELEASE/sitemap.xml" ]; then
-    log "IndexNow ping..."
+  log "IndexNow ping..."
+  if [ -n "$CHANGED_URLS" ]; then
+    python3 "$SOURCE/scripts/indexnow-ping.py" --urls "$CHANGED_URLS" \
+      || err "IndexNow ping failed (deploy 성공 처리)"
+  elif [ -f "$NEW_RELEASE/sitemap.xml" ]; then
     python3 "$SOURCE/scripts/indexnow-ping.py" "$NEW_RELEASE/sitemap.xml" \
       || err "IndexNow ping failed (deploy 성공 처리)"
   else
     log "IndexNow skipped (sitemap.xml not found in $NEW_RELEASE)"
   fi
 fi
+[ -z "$CHANGED_URLS" ] || rm -f "$CHANGED_URLS"
 
 log "Done. Verify: curl -I https://${LINK##*/}.dstcraft.com  (beta) | https://www.dstcraft.com (main)"
