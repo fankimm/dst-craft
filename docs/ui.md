@@ -376,6 +376,12 @@ SEO 상세 페이지의 경로 표시 + BreadcrumbList JSON-LD (#228). `<header>
 - **자리 컨테이너 속성은 `data-ad-place="<variant>"`** — `data-ad-slot`은 AdSense가 `<ins>` 유닛 id에 쓰는 이름이라 겹치면 셀렉터가 꼬인다
 - **목업 모드**: `?admock=<자리>[:<규격>]` (쉼표로 복수, `all` 지원). 실제 광고 대신 규격만큼의 점선 박스를 그린다 — 예 `?admock=all`, `?admock=top:320x100,rail-left`
 
+### InstallCard (`src/components/ui/InstallCard.tsx`) · `useInstallPrompt` (`src/hooks/use-install-prompt.ts`)
+- **용도**: 다른 날 다시 온 사람에게 뜨는 한 줄 앱 설치 카드 (#248). 서로 다른 날 2일째부터 최대 3일, 닫거나 설치하면 끝 — 규칙은 `src/lib/install-card.ts`(테스트 `scripts/install-card.test.mjs`). 설치된 앱·앱 속 브라우저·설치 창이 없는 브라우저(iOS 제외)에서는 안 뜬다
+- **위치**: 후원 버튼 위, `--ad-anchor-h`만큼 앵커 광고를 비켜 선다. z-30이라 상세 시트 아래
+- **훅**: `beforeinstallprompt`는 페이지를 연 직후 한 번만 오므로 **컴포넌트 effect에서 듣지 말고 이 훅을 쓴다** — 지연 로딩되는 탭은 이벤트를 놓친다
+- **사용처**: 카드는 `AppShell`, 훅은 카드와 `SettingsPage`
+
 ### LegacyPwaNotice (`src/components/ui/LegacyPwaNotice.tsx`)
 - **용도**: iOS 26 legacy 웹클립 설치본(#60 이전 black-translucent 박제 → 하단 흰 띠)에만 뜨는 재설치 안내 배너. standalone + (screen-innerHeight>20) + safe-area-inset-top>0 시그니처로 감지, 닫기 시 localStorage 영구 dismiss. 해당 설치본이 소멸하면 자연히 안 뜨는 자기소멸형
 - **사용처**: `src/components/AppShell.tsx`
