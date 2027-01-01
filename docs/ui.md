@@ -382,6 +382,11 @@ SEO 상세 페이지의 경로 표시 + BreadcrumbList JSON-LD (#228). `<header>
 - **훅**: `beforeinstallprompt`는 페이지를 연 직후 한 번만 오므로 **컴포넌트 effect에서 듣지 말고 이 훅을 쓴다** — 지연 로딩되는 탭은 이벤트를 놓친다
 - **사용처**: 카드는 `AppShell`, 훅은 카드와 `SettingsPage`
 
+### NewsDot (`src/components/ui/NewsDot.tsx`) · `useUnseenNews`·`markNewsSeen` (`src/hooks/use-news.ts`)
+- **용도**: 지난번 뒤로 기능 추가 버전(minor)이 나왔다는 빨간 점 (#249). 규칙은 `src/lib/news.ts`(테스트 `scripts/news.test.mjs`) — `APP_VERSION`에서 바로 나오므로 릴리즈 때 따로 맞출 값은 없다
+- **사용처**: `AppShell` 설정 탭(설정을 열면 꺼짐), `SettingsPage` 릴리즈 노트 줄(릴리즈 노트를 열면 꺼짐)
+- 릴리즈에 새 화면이 있으면 `src/app/releases/page.tsx` 항목에 `link`(영문 주소)를 적는다 — "보러 가기" 버튼이 된다
+
 ### LegacyPwaNotice (`src/components/ui/LegacyPwaNotice.tsx`)
 - **용도**: iOS 26 legacy 웹클립 설치본(#60 이전 black-translucent 박제 → 하단 흰 띠)에만 뜨는 재설치 안내 배너. standalone + (screen-innerHeight>20) + safe-area-inset-top>0 시그니처로 감지, 닫기 시 localStorage 영구 dismiss. 해당 설치본이 소멸하면 자연히 안 뜨는 자기소멸형
 - **사용처**: `src/components/AppShell.tsx`
