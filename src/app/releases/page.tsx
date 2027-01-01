@@ -1,7 +1,10 @@
 "use client";
 
+import { useEffect } from "react";
+import { ChevronRight } from "lucide-react";
 import { BackToHome } from "@/components/ui/BackToHome";
 import { useSettings } from "@/hooks/use-settings";
+import { markNewsSeen } from "@/hooks/use-news";
 import { t } from "@/lib/i18n";
 
 interface Release {
@@ -11,9 +14,29 @@ interface Release {
   dev: string[];
   /** User-facing changes (displayed) */
   changes: { ko: string[]; en: string[] };
+  /** 새로 생긴 화면의 영문 주소. 한국어로 볼 땐 앞에 /ko가 붙는다 */
+  link?: string;
 }
 
 const releases: Release[] = [
+  {
+    version: "0.70.0",
+    date: "2027-01-02",
+    dev: [
+      "feature (#249): 새 소식 점 — lib/news.ts(순수 함수), hooks/use-news, ui/NewsDot. APP_VERSION의 minor가 오르면 설정 탭과 릴리즈 노트 줄에 점. 기록은 localStorage `dst:news-seen`, 처음 온 사람은 지금 버전을 본 것으로 친다",
+      "릴리즈 노트 항목에 link(새 화면 주소) 추가 — 0.63.0·0.65.0~0.68.0에 채움. scripts/news.test.mjs 추가",
+    ],
+    changes: {
+      ko: [
+        "지난번에 오신 뒤로 새 기능이 생겼으면 설정 탭에 빨간 점으로 알려 드려요. 릴리즈 노트를 열면 사라져요.",
+        "릴리즈 노트에서 새로 생긴 화면으로 바로 갈 수 있어요.",
+      ],
+      en: [
+        "If new features have arrived since your last visit, a red dot now appears on the Settings tab. It clears once you open the release notes.",
+        "Release notes now link straight to the new pages they mention.",
+      ],
+    },
+  },
   {
     version: "0.69.0",
     date: "2027-01-01",
@@ -36,6 +59,7 @@ const releases: Release[] = [
   {
     version: "0.68.0",
     date: "2027-01-01",
+    link: "/?tab=cookpot&mode=trainer",
     dev: [
       "feature (#247): 요리솥 트레이너 '오늘의 라운드' — lib/trainer-daily.ts(날짜 → seed, 첫 결과 기록, 연속 일수), CookpotTrainer의 DailyCard. 서버 없음, 기록은 localStorage `dst:cookpot-trainer:daily`. 집계는 trainer:daily / trainer:daily-finish",
       "fix: '같은 재료로 다시'가 그 라운드의 설정이 아니라 내 설정으로 라운드를 만들어, 공유받은 라운드에서 재료가 달라지던 것 (startRound가 설정과 seed를 함께 받는다)",
@@ -55,6 +79,7 @@ const releases: Release[] = [
   {
     version: "0.67.0",
     date: "2026-12-31",
+    link: "/damage-calculator",
     dev: [
       "feature (#236): /damage-calculator(한·영) — lib/damage-calc.ts(공식), lib/damage-data.ts(무기·보스 목록과 특성), tools/DamageCalculator(고른 값은 주소 쿼리에만), seo/DamageCalculatorContent. 보스 상세·무기 비교표·BrowseContent·SeoFooterLinks·sitemap·llms.txt 연결",
       "scripts/check-damage-calc.py — 배율·공식·보스 특성·무기 규칙을 게임 소스와 대조(지문 포함), sync 파이프라인. scripts/damage-calc.test.mjs",
@@ -75,6 +100,7 @@ const releases: Release[] = [
   {
     version: "0.66.0",
     date: "2026-12-31",
+    link: "/updates",
     dev: [
       "seo (#234): /updates(한·영) — seo/UpdatesContent, lib/game-updates.ts. 내용은 scripts/extract-game-updates.py가 스냅샷 레포의 이웃한 빌드를 비교해 data/game-updates.ts로 생성(sync 파이프라인 포함)",
       "스크랩북 능력치 차이는 덤프 당시 이벤트가 섞여 페이지에 싣지 않고 sync 출력으로만 알림",
@@ -92,6 +118,7 @@ const releases: Release[] = [
   {
     version: "0.65.0",
     date: "2026-12-24",
+    link: "/events",
     dev: [
       "seo (#234): /events, /event/<slug> 4종(한·영 10페이지) — seo/EventContent, lib/game-events.ts가 제작대로 이벤트를 가름",
       "scripts/check-event-facts.py — 이벤트 제작법 누락, 사당 공물, 월드 설정·축제 식탁 효과 문구를 게임과 대조. sync 파이프라인 포함",
@@ -195,6 +222,7 @@ const releases: Release[] = [
   {
     version: "0.63.0",
     date: "2026-12-23",
+    link: "/weapons",
     dev: [
       "feature (#242): /weapons·/armor(+/ko) 비교표 — lib/gear-compare.ts(대상·정렬), seo/GearCompareContent. sitemap·llms.txt·SeoFooterLinks·BrowseContent·제작 아이템 상세에서 링크",
       "bugfix: convert-scrapbook이 범위로 적힌 planardamage(\"10-22\", \"5-27\")를 버리던 것 — planardamage_max 추가, 모르는 형식이면 멈춤. ItemStatsPanel에 표시",
@@ -5155,6 +5183,12 @@ export default function ReleasesPage() {
   const changes = (release: Release) =>
     resolvedLocale === "ko" ? release.changes.ko : release.changes.en;
 
+  const href = (link: string) =>
+    resolvedLocale === "ko" ? `/ko${link.replace(/^\/(?=\?|$)/, "")}` : link;
+
+  // 여기까지 왔으면 새 소식을 본 것이다 (#249)
+  useEffect(() => { markNewsSeen("page"); }, []);
+
   return (
     <div className="min-h-dvh bg-background text-foreground">
       <BackToHome />
@@ -5176,6 +5210,15 @@ export default function ReleasesPage() {
                 </li>
               ))}
             </ul>
+            {release.link && (
+              <a
+                href={href(release.link)}
+                className="inline-flex items-center gap-0.5 rounded-md border border-border px-2.5 py-1 text-xs text-muted-foreground transition-colors hover:bg-surface-hover/50 hover:text-foreground"
+              >
+                {t(resolvedLocale, "release_open")}
+                <ChevronRight className="size-3.5" />
+              </a>
+            )}
           </section>
         ))}
       </main>

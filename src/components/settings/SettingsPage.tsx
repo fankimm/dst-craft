@@ -6,6 +6,8 @@ import { Sun, Moon, Monitor, ChevronRight, LogOut, BarChart3, Download, Share, P
 import { useSettings, type ThemeSetting } from "@/hooks/use-settings";
 import { useAuth } from "@/hooks/use-auth";
 import { useInstallPrompt } from "@/hooks/use-install-prompt";
+import { useUnseenNews } from "@/hooks/use-news";
+import { NewsDot } from "../ui/NewsDot";
 import type { LocaleSetting } from "@/lib/i18n";
 import { t, supportedLocales, localeLabels } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
@@ -156,6 +158,7 @@ export function SettingsPage() {
   }, [feedbackMsg, resolvedLocale]);
 
   const { isPwa, isIos, canPrompt, install } = useInstallPrompt();
+  const hasNews = useUnseenNews("page");
 
   // Render Google button when ready and not logged in
   useEffect(() => {
@@ -454,7 +457,10 @@ export function SettingsPage() {
             href="/releases"
             className="flex items-center justify-between rounded-lg border border-border px-3 py-2.5 text-sm text-muted-foreground hover:bg-surface-hover/50 transition-colors"
           >
-            <span>{t(resolvedLocale, "release_notes")}</span>
+            <span className="flex items-center gap-2">
+              {t(resolvedLocale, "release_notes")}
+              {hasNews && <NewsDot label={t(resolvedLocale, "news_unseen")} />}
+            </span>
             <ChevronRight className="size-4" />
           </a>
 
