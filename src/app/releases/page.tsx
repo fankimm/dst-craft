@@ -15,6 +15,25 @@ interface Release {
 
 const releases: Release[] = [
   {
+    version: "0.69.0",
+    date: "2027-01-01",
+    dev: [
+      "feature (#248): 설치 카드 ui/InstallCard — 서로 다른 날 2일째 방문부터 최대 3일, 닫거나 설치하면 끝. 규칙은 lib/install-card.ts(순수 함수), 상태는 localStorage `dst:install-card`. 집계는 pwa:card-show / card-install / card-installed / card-dismiss",
+      "fix (#248): beforeinstallprompt를 설정 탭(지연 로딩)이 열린 뒤에야 듣기 시작해 이벤트를 놓치던 것 — hooks/use-install-prompt가 모듈 평가 때부터 받아 두고 설정 탭과 카드가 같이 쓴다",
+      "iPadOS(UA가 Mac)도 iOS 안내로 분류. scripts/install-card.test.mjs 추가",
+    ],
+    changes: {
+      ko: [
+        "다른 날 다시 찾아온 분께 홈 화면에 추가하는 방법을 한 줄로 알려 드려요. 닫으면 다시 나오지 않아요.",
+        "설정의 '앱 설치'에서 설치 버튼이 나오지 않을 수 있던 문제를 고쳤어요.",
+      ],
+      en: [
+        "When you come back on another day, a small card now shows how to add dstcraft to your home screen. Close it and it won't return.",
+        "Fixed the Install button sometimes missing from Install App in Settings.",
+      ],
+    },
+  },
+  {
     version: "0.68.0",
     date: "2027-01-01",
     dev: [
