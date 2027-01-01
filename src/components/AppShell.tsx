@@ -7,6 +7,7 @@ import { CraftingApp } from "./crafting/CraftingApp";
 import { FloatingSupportPill } from "./ui/FloatingSupportPill";
 import { InstallCard } from "./ui/InstallCard";
 import { LegacyPwaNotice } from "./ui/LegacyPwaNotice";
+import { NewsDot } from "./ui/NewsDot";
 // 개발 전용 진단 오버레이 (#103) — 일반 번들에서 분리
 const EnvDiagOverlay = dynamic(
   () => import("./dev/EnvDiagOverlay").then((m) => m.EnvDiagOverlay),
@@ -18,6 +19,7 @@ import { useSettings } from "@/hooks/use-settings";
 import { useScrollLockHeal } from "@/hooks/use-scroll-lock-heal";
 import { ANCHOR_AD_SELECTOR } from "@/lib/ad-anchor";
 import { useAuth } from "@/hooks/use-auth";
+import { markNewsSeen, useUnseenNews } from "@/hooks/use-news";
 import { useUrlStateSync } from "@/hooks/use-url-state";
 import { t } from "@/lib/i18n";
 import type { TranslationKey } from "@/lib/i18n";
@@ -126,6 +128,11 @@ export function AppShell() {
   if (!openedTabs.has(activeTab)) {
     setOpenedTabs(new Set(openedTabs).add(activeTab));
   }
+  // 새 기능 소식 점 — 설정 탭을 열면 꺼진다 (#249)
+  const hasNews = useUnseenNews("tab");
+  useEffect(() => {
+    if (activeTab === "settings") markNewsSeen("tab");
+  }, [activeTab]);
   const isTabMounted = (id: TabId) => openedTabs.has(id);
   const { resolvedLocale, devMenuEnabled } = useSettings();
   const { isAdmin, token } = useAuth();
@@ -468,6 +475,9 @@ export function AppShell() {
                 />
               ) : null}
               <span className="whitespace-nowrap">{t(resolvedLocale, tab.labelKey)}</span>
+              {tab.id === "settings" && hasNews && (
+                <NewsDot label={t(resolvedLocale, "news_unseen")} className="absolute top-1.5 -right-1.5" />
+              )}
               {isActive && (
                 <span className="absolute bottom-0 inset-x-0 h-0.5 bg-foreground rounded-full" />
               )}
