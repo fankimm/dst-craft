@@ -5,6 +5,7 @@ import Image from "next/image";
 import { Sun, Moon, Monitor, ChevronRight, LogOut, BarChart3, Download, Share, Plus, ChevronDown, Heart, Star, MessageSquare, Send, Github, Mail } from "lucide-react";
 import { useSettings, type ThemeSetting } from "@/hooks/use-settings";
 import { useAuth } from "@/hooks/use-auth";
+import { useInstallPrompt } from "@/hooks/use-install-prompt";
 import type { LocaleSetting } from "@/lib/i18n";
 import { t, supportedLocales, localeLabels } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
@@ -81,11 +82,6 @@ const localeOptions: { value: LocaleSetting; label: string }[] = [
   ...supportedLocales.map((code) => ({ value: code as LocaleSetting, label: localeLabels[code] })),
 ];
 
-interface BeforeInstallPromptEvent extends Event {
-  prompt(): Promise<void>;
-  userChoice: Promise<{ outcome: "accepted" | "dismissed" }>;
-}
-
 export function SettingsPage() {
   const { theme, locale, resolvedLocale, devMenuEnabled, setTheme, setLocale, setDevMenuEnabled } = useSettings();
   const { user, loading: authLoading, gisReady, isAdmin, logout, renderGoogleButton } = useAuth();
@@ -159,40 +155,7 @@ export function SettingsPage() {
     setTimeout(() => setToast(null), 2000);
   }, [feedbackMsg, resolvedLocale]);
 
-  // PWA install state
-  const [isPwa, setIsPwa] = useState(true); // default true to avoid flash
-  const [deferredPrompt, setDeferredPrompt] = useState<BeforeInstallPromptEvent | null>(null);
-  const [isIos, setIsIos] = useState(false);
-
-  useEffect(() => {
-    // Detect if running as PWA
-    const isStandalone =
-      window.matchMedia("(display-mode: standalone)").matches ||
-      (navigator as unknown as { standalone?: boolean }).standalone === true;
-    setIsPwa(isStandalone);
-
-    // Detect iOS Safari
-    const ua = navigator.userAgent;
-    setIsIos(/iPad|iPhone|iPod/.test(ua) && !(window as unknown as { MSStream?: unknown }).MSStream);
-
-    // Listen for beforeinstallprompt (Chrome/Edge)
-    const handler = (e: Event) => {
-      e.preventDefault();
-      setDeferredPrompt(e as BeforeInstallPromptEvent);
-    };
-    window.addEventListener("beforeinstallprompt", handler);
-    return () => window.removeEventListener("beforeinstallprompt", handler);
-  }, []);
-
-  const handleInstall = useCallback(async () => {
-    if (!deferredPrompt) return;
-    await deferredPrompt.prompt();
-    const { outcome } = await deferredPrompt.userChoice;
-    if (outcome === "accepted") {
-      setDeferredPrompt(null);
-      setIsPwa(true);
-    }
-  }, [deferredPrompt]);
+  const { isPwa, isIos, canPrompt, install } = useInstallPrompt();
 
   // Render Google button when ready and not logged in
   useEffect(() => {
@@ -264,9 +227,9 @@ export function SettingsPage() {
                     {t(resolvedLocale, "pwa_install_desc")}
                   </p>
                 </div>
-                {deferredPrompt ? (
+                {canPrompt ? (
                   <button
-                    onClick={handleInstall}
+                    onClick={install}
                     className="w-full flex items-center justify-center gap-2 rounded-md bg-foreground text-background px-3 py-2 text-sm font-medium transition-colors hover:bg-foreground/90"
                   >
                     <Download className="size-4" />

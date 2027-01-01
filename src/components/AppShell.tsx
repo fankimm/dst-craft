@@ -5,6 +5,7 @@ import Image from "next/image";
 import dynamic from "next/dynamic";
 import { CraftingApp } from "./crafting/CraftingApp";
 import { FloatingSupportPill } from "./ui/FloatingSupportPill";
+import { InstallCard } from "./ui/InstallCard";
 import { LegacyPwaNotice } from "./ui/LegacyPwaNotice";
 // 개발 전용 진단 오버레이 (#103) — 일반 번들에서 분리
 const EnvDiagOverlay = dynamic(
@@ -545,6 +546,9 @@ export function AppShell() {
 
       {/* legacy PWA 설치본(하단 흰 띠) 재설치 안내 — 해당 설치본에서만 표시 (#61) */}
       <LegacyPwaNotice />
+
+      {/* 다시 온 사람에게 앱 설치 안내 (#248) */}
+      <InstallCard />
 
       {/* 환경 진단 오버레이 — DevMenu 또는 ?diag=1 (#103) */}
       {showEnvDiag && <EnvDiagOverlay onClose={() => setShowEnvDiag(false)} />}
