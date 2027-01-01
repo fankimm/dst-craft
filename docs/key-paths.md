@@ -46,6 +46,7 @@
 - `scripts/deploy-frontend.sh` — 프론트엔드 배포 스크립트 (main/beta). prod 배포 시 IndexNow ping 호출·nginx reload
 - `src/app/nginx-legacy-redirects.conf/route.ts` — 예전 슬러그(ID형·언더스코어 원본 id·이름 변경 전) → 정식 슬러그 **301 표**를 빌드 때 생성 (`out/nginx-legacy-redirects.conf`). nginx가 server 블록에서 glob include하고 배포 스크립트가 `nginx -t` 후 reload. canonical만으론 구글이 무시해서 301로 바꿨다 (#125). **아이템/보스 이름이 바뀌면 옛 슬러그를 `src/lib/slug.ts`의 `RENAMED_*_SLUGS`에 추가**할 것 — 안 하면 옛 주소가 404
 - `scripts/sitemap-lastmod.py` — 배포 때 직전 release와 본문을 비교해 안 바뀐 페이지의 sitemap `lastmod`를 물려준다(#231). `deploy-frontend.sh`가 symlink swap 직전에 부른다. 결과는 release의 `sitemap-status.json`. 바뀐 결과를 미리 보려면 맥미니에서 `--dry-run`. 테스트 `python3 scripts/sitemap-lastmod.test.py`
+- `scripts/search-landings.py` — 맥미니 nginx 접속 로그에서 검색엔진·AI 답변을 타고 들어온 첫 화면을 유형·페이지별로 집계(#221, 월요일 점검용). 로그는 맥미니에서 읽고 합계만 가져온다(IP·검색어 출력 없음). 봇 UA 기준은 `bun-api/src/lib/util.ts`의 `BOT_RE`를 읽어 쓴다. 종료 코드 1 = 0건(형식 변경 의심), 2 = 로그가 기간을 못 덮음. 테스트 `python3 scripts/search-landings.test.py`
 - `scripts/indexnow-ping.py` — 이번 배포로 바뀐 URL만 IndexNow API에 제출 (Bing 등 즉시 색인 유도). 비교를 못 했을 때만 sitemap 전체. prod 배포에서만, best-effort
 - `public/<key>.txt` — IndexNow 키 파일 (`BingSiteAuth.xml`과 함께 SEO 검증 자산, 삭제 금지). 키 변경 시 `indexnow-ping.py`의 `KEY` 상수도 함께 갱신
 - `.github/workflows/deploy-beta.yml` — GitHub Actions 배포 워크플로우 (self-hosted runner, main+beta)
