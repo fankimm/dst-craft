@@ -20,6 +20,22 @@ interface Release {
 
 const releases: Release[] = [
   {
+    version: "0.71.0",
+    date: "2027-01-02",
+    dev: [
+      "feature (#250): 스킬 빌드 이미지 — lib/skill-build-image.ts(모델 + 캔버스 그리기, 누를 때 지연 로딩), share.ts의 shareOrDownloadImage(손가락 기기는 공유 시트, 그 밖은 다운로드). 집계는 skill:image-save",
+      "scripts/skill-build-image.test.mjs 추가",
+    ],
+    changes: {
+      ko: [
+        "스킬트리에서 찍은 빌드를 그림 한 장으로 저장할 수 있어요. 스킬 목록 맨 아래 '이미지로 저장'을 누르면 돼요. WX-78은 장착한 회로도 함께 들어가요.",
+      ],
+      en: [
+        "You can now save your skill build as a single picture. Tap \"Save as image\" at the bottom of the skill list. For WX-78, your equipped circuits are included too.",
+      ],
+    },
+  },
+  {
     version: "0.70.0",
     date: "2027-01-02",
     dev: [

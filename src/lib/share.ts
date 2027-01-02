@@ -43,3 +43,30 @@ export function skillSharePath(charId: string, locale: string, query: URLSearchP
 export function skillShareChar(url: URL): string | null {
   return url.searchParams.get("char") ?? url.pathname.match(SKILL_PATH_RE)?.[1] ?? null;
 }
+
+/**
+ * 그림 파일을 내보낸다 (#250). 파일 공유가 되는 손가락 기기는 공유 시트(사진첩 저장·메신저),
+ * 그 밖에는 다운로드. 데스크톱 크롬도 `canShare`가 참이지만 거기선 파일로 받는 쪽이 자연스럽다.
+ */
+export async function shareOrDownloadImage(blob: Blob, filename: string): Promise<"shared" | "downloaded" | "cancelled"> {
+  const file = new File([blob], filename, { type: blob.type });
+  if (window.matchMedia("(pointer: coarse)").matches && navigator.canShare?.({ files: [file] })) {
+    try {
+      await navigator.share({ files: [file] });
+      return "shared";
+    } catch (e) {
+      if (e instanceof DOMException && e.name === "AbortError") return "cancelled";
+      // 그 밖의 실패(사용자 동작 만료 등)는 다운로드로
+    }
+  }
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  // 바로 해제하면 사파리에서 다운로드가 끊긴다
+  setTimeout(() => URL.revokeObjectURL(url), 60_000);
+  return "downloaded";
+}
