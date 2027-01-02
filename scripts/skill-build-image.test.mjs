@@ -25,7 +25,8 @@ test("모든 캐릭터·스킬: 빠지는 스킬이 없고 그림 파일이 실�
 test("WX-78은 장착한 회로와 개수도 들어간다. 다른 캐릭터에는 안 들어간다", () => {
   const counts = { wx78module_light: 2, wx78module_heat: 0 };
   const wx = skillTrees["wx-78"];
-  const m = buildImageModel({ ...base, tree: wx, activatedSkills: new Set([skillIds(wx)[0]]), circuitCounts: counts });
+  const m = buildImageModel({ ...base, tree: wx, activatedSkills: new Set(skillIds(wx)), circuitCounts: counts });
+  assert.equal(new Set(m.sections.map((s) => s.name)).size, m.sections.length, "회로 스킬 갈래와 제목이 같다");
   const circuits = m.sections.at(-1).entries;
   assert.equal(circuits.length, 1);
   assert.match(circuits[0].label, /×2$/);

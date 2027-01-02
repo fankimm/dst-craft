@@ -142,7 +142,8 @@ export async function renderBuildImage(model: BuildImageModel): Promise<Blob> {
 
   let y = PAD;
   const portraitSize = 104;
-  if (portrait) drawContained(ctx, portrait, PAD, y, portraitSize);
+  // 초상화 원본은 둘레가 비어 있어 그만큼 키워 그린다
+  if (portrait) drawContained(ctx, portrait, PAD - 20, y - 20, portraitSize + 40);
   const headX = portrait ? PAD + portraitSize + 28 : PAD;
   text(model.name, headX, y + 34, 52, 700, INK);
   text(model.subtitle, headX, y + 84, 30, 500, INK_SOFT);
