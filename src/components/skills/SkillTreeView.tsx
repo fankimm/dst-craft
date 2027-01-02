@@ -2,7 +2,7 @@
 
 import { useMemo, useRef, useCallback, useState } from "react";
 import Image from "next/image";
-import { ClipboardPaste, RotateCcw, Share2, Infinity as InfinityIcon } from "lucide-react";
+import { ClipboardPaste, ImageDown, RotateCcw, Share2, Infinity as InfinityIcon } from "lucide-react";
 import type { CharacterSkillTree, SkillNode, LockCondition } from "@/data/skill-trees/types";
 import { characters } from "@/data/characters";
 import { characterName, characterTitle, t, type Locale, type TranslationKey } from "@/lib/i18n";
@@ -34,6 +34,7 @@ interface Props {
   onReset: () => void;
   onViewItem?: (itemId: string) => void;
   onShare?: () => void;
+  onSaveImage?: () => void;
   onImport?: () => void;
   // WX-78 circuits (lifted up from this component to SkillSimulatorApp)
   circuitCounts?: CircuitCounts;
@@ -156,6 +157,7 @@ export function SkillTreeView({
   onReset,
   onViewItem,
   onShare,
+  onSaveImage,
   onImport,
   circuitCounts,
   onCircuitEquip,
@@ -280,6 +282,16 @@ export function SkillTreeView({
               className="size-8 flex items-center justify-center text-muted-foreground hover:text-foreground rounded-md hover:bg-surface transition-colors touch-manipulation"
             >
               <Share2 className="size-4" />
+            </button>
+          )}
+          {/* 좁은 화면에선 헤더가 꽉 차서 목록 맨 아래 버튼만 쓴다 */}
+          {totalPoints > 0 && onSaveImage && (
+            <button
+              onClick={onSaveImage}
+              title={t(locale, "skills_save_image" as TranslationKey)}
+              className="size-8 hidden sm:flex items-center justify-center text-muted-foreground hover:text-foreground rounded-md hover:bg-surface transition-colors touch-manipulation"
+            >
+              <ImageDown className="size-4" />
             </button>
           )}
           {totalPoints > 0 && (
@@ -527,6 +539,17 @@ export function SkillTreeView({
             </div>
             );
           })}
+          {totalPoints > 0 && onSaveImage && (
+            <div className="px-3 pt-4">
+              <button
+                onClick={onSaveImage}
+                className="w-full h-10 flex items-center justify-center gap-2 rounded-lg border border-border bg-surface text-sm font-medium text-foreground hover:bg-surface-hover transition-colors touch-manipulation"
+              >
+                <ImageDown className="size-4" />
+                {t(locale, "skills_save_image" as TranslationKey)}
+              </button>
+            </div>
+          )}
           <div className="pt-6">
             <Footer />
           </div>

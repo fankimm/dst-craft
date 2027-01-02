@@ -447,6 +447,11 @@ SEO 상세 페이지의 경로 표시 + BreadcrumbList JSON-LD (#228). `<header>
 - 새 공유 종류를 더하면 `ShareKind`와 `bun-api/src/routes/analytics.ts`의 `SHARE_KINDS`에 같이 넣는다
 - 스킬 빌드 공유 주소는 `skillSharePath()` — `/ko/skill-tree/<캐릭터>?b=…`(영문은 `/skill-tree/…`). 캐릭터 페이지의 `SharedBuildRedirect`(`src/components/seo/`)가 `/?tab=skills&char=…`로 넘긴다. 옛 형식(`/?tab=skills&char=…&b=…`)도 그대로 열리고, "가져오기"는 `skillShareChar()`로 두 형식을 다 읽는다
 
+### shareOrDownloadImage (`src/lib/share.ts`) · `src/lib/skill-build-image.ts` (#250)
+- 그림 파일 내보내기는 `shareOrDownloadImage(blob, filename)` — 손가락 기기는 공유 시트, 그 밖은 다운로드. 취소하면 `"cancelled"`
+- 스킬 빌드 이미지는 `buildImageModel()`(내용) → `renderBuildImage()`(캔버스). 스킬트리 탭에서 누를 때만 `import()`한다. 아이콘이 검은 선화라 밝은 종이색 바탕에 그린다
+- 버튼은 스킬 목록 맨 아래(항상)와 헤더(sm 이상 — 좁은 화면은 헤더가 꽉 찬다)
+
 ### statColor / formatStat (`src/lib/stat-utils.ts`)
 - **용도**: 체력/허기/정신력 등 스탯 값의 색상 클래스 및 +/- 포맷
 - **사용처**: CookingApp, CookpotApp
