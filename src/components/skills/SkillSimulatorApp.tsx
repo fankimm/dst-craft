@@ -21,7 +21,8 @@ import { useUrlStateSync } from "@/hooks/use-url-state";
 import { SkillCharacterGrid } from "./SkillCharacterGrid";
 import { AdSlot } from "@/components/ads/AdSlot";
 import { SkillTreeView } from "./SkillTreeView";
-import { copyShareLink, skillShareChar, skillSharePath } from "@/lib/share";
+import { copyShareLink, shareOrDownloadImage, skillShareChar, skillSharePath } from "@/lib/share";
+import { trackItemClick } from "@/lib/analytics";
 
 interface Props {
   onViewCraftingItem?: (itemId: string) => void;
@@ -296,6 +297,23 @@ export function SkillSimulatorApp({ onViewCraftingItem }: Props) {
     );
   }, [tree, activatedSkills, circuitCounts, resolvedLocale, unlimited]);
 
+  const handleSaveImage = useCallback(async () => {
+    if (!tree) return;
+    const toast = (key: string) =>
+      window.dispatchEvent(new CustomEvent("dst-toast", { detail: t(resolvedLocale, key as TranslationKey) }));
+    try {
+      // 누를 때만 필요한 코드라 따로 불러온다
+      const { buildImageModel, renderBuildImage } = await import("@/lib/skill-build-image");
+      const model = buildImageModel({ tree, activatedSkills, circuitCounts, unlimited, locale: resolvedLocale });
+      const result = await shareOrDownloadImage(await renderBuildImage(model), `dstcraft-${tree.characterId}-build.png`);
+      if (result === "cancelled") return;
+      trackItemClick("skill:image-save");
+      if (result === "downloaded") toast("skills_image_saved");
+    } catch {
+      toast("skills_image_failed");
+    }
+  }, [tree, activatedSkills, circuitCounts, resolvedLocale, unlimited]);
+
   const handleImport = useCallback(async () => {
     const toast = (key: string) =>
       window.dispatchEvent(new CustomEvent("dst-toast", { detail: t(resolvedLocale, key as TranslationKey) }));
@@ -405,6 +423,7 @@ export function SkillSimulatorApp({ onViewCraftingItem }: Props) {
             onReset={() => { resetAll(); setManualLocks(new Set()); }}
             onViewItem={onViewCraftingItem}
             onShare={handleShare}
+            onSaveImage={handleSaveImage}
             onImport={handleImport}
             circuitCounts={circuitCounts}
             onCircuitEquip={circuitEquip}
