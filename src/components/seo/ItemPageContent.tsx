@@ -5,6 +5,7 @@ import { categories } from "@/data/categories";
 import { ko } from "@/data/locales/ko";
 import { stationImages } from "@/lib/crafting-data";
 import { stationName } from "@/lib/i18n";
+import { itemStatText } from "@/lib/item-stat-text";
 import { generateItemSeoText, gatherStep, generateItemSeoTextKo, stationSentence } from "@/lib/seo-text";
 import { canonicalForBoss, canonicalForItem, resolveItemSlug } from "@/lib/slug";
 import { materialHref, materialIdsOf, scrapbookIdOf } from "@/lib/catalog-slug";
@@ -56,7 +57,7 @@ export function ItemPageContent({ slug, lang }: { slug: string; lang: SeoLang })
   // 한글모드에 아직 이름이 없는 새 아이템은 한·영이 같다 — 같은 글을 두 번 쓰지 않는다 (#245)
   const subtitle = lang === "ko" && nameKo ? item.name : null;
   const description = lang === "ko" ? (descKo ?? item.description) : item.description;
-  const altDescription = lang === "ko" ? (descKo ? item.description : undefined) : descKo;
+  const altDescription = lang === "ko" && descKo ? item.description : undefined;
 
   const character = item.characterOnly
     ? characters.find((c) => c.id === item.characterOnly)
@@ -70,6 +71,7 @@ export function ItemPageContent({ slug, lang }: { slug: string; lang: SeoLang })
   const trade = tradeStationOf(item.station);
   const isTrade = !!trade;
   const scrapbookId = scrapbookIdOf(item.id);
+  const statText = itemStatText(scrapbookId, displayName, lang);
   const tradeAvailability = trade?.availability(item.id, lang);
   const itemCategories = categories.filter((c) =>
     item.category.includes(c.id as never),
@@ -148,6 +150,9 @@ export function ItemPageContent({ slug, lang }: { slug: string; lang: SeoLang })
         usedInNamesEn,
         tradeAvailability,
       );
+
+  // 수치 질문은 첫 질문(만드는 법·얻는 법) 바로 뒤에 둔다 (#251)
+  const faq = [...seo.faq.slice(0, 1), ...(statText?.faq ?? []), ...seo.faq.slice(1)];
 
   const routePrefix = lang === "ko" ? "/ko" : "";
   const gearPages = gearPagesOf(item.id);
@@ -244,7 +249,7 @@ export function ItemPageContent({ slug, lang }: { slug: string; lang: SeoLang })
     "@context": "https://schema.org",
     "@type": "FAQPage",
     inLanguage: lang === "ko" ? "ko-KR" : "en-US",
-    mainEntity: seo.faq.map((q) => ({
+    mainEntity: faq.map((q) => ({
       "@type": "Question",
       name: q.question,
       acceptedAnswer: { "@type": "Answer", text: q.answer },
@@ -472,6 +477,7 @@ export function ItemPageContent({ slug, lang }: { slug: string; lang: SeoLang })
             <h2 className="text-base font-semibold text-foreground mb-3">
               {displayName} {L.catalogItemScrapbook[lang]}
             </h2>
+            {statText && <p className="text-sm text-foreground/80 leading-relaxed mb-3">{statText.sentence}</p>}
             <div className="rounded-lg border border-border bg-surface p-4">
               <ItemStatsPanel itemId={scrapbookId} stats={scrapbookStats[scrapbookId]} locale={lang} />
             </div>
@@ -570,7 +576,7 @@ export function ItemPageContent({ slug, lang }: { slug: string; lang: SeoLang })
         <section>
           <h2 className="text-base font-semibold text-foreground mb-3">{L.faq[lang]}</h2>
           <div className="space-y-3">
-            {seo.faq.map((q, i) => (
+            {faq.map((q, i) => (
               <details key={i} className="rounded-lg border border-border bg-surface group">
                 <summary className="px-4 py-3 text-sm font-medium text-foreground cursor-pointer select-none">
                   {q.question}
@@ -605,6 +611,8 @@ export function buildItemMetadata(slug: string, lang: SeoLang) {
   const descKo = ko.items[item.id]?.desc;
   const displayName = lang === "ko" ? (nameKo ?? item.name) : item.name;
   const description = lang === "ko" ? (descKo ?? item.description) : item.description;
+  // 검색 결과에는 캐릭터 대사보다 수치가 쓸모 있다 (#251)
+  const blurb = itemStatText(scrapbookIdOf(item.id), displayName, lang)?.short ?? description;
 
   const matList = item.materials
     .map((m) => {
@@ -634,12 +642,12 @@ export function buildItemMetadata(slug: string, lang: SeoLang) {
       ? `Don't Starve Together에서 ${trade.from.ko} ${displayName} ${trade.getVerbKo}. 값: ${matList}. ${trade.descTail.ko}`
       : wx78Priority
       ? `Don't Starve Together WX-78 회로 ${displayName}. ${description} 재료: ${matList}. WX-78 스킬트리 해금 조건, 효과, 추천 빌드를 확인하세요.`
-      : `Don't Starve Together에서 ${displayName} 만드는 법. ${description} 재료: ${matList}. 제작대, 용도, 팁을 확인하세요.`
+      : `Don't Starve Together에서 ${displayName} 만드는 법. ${blurb} 재료: ${matList}. 제작대, 용도, 팁을 확인하세요.`
     : trade
       ? `How to get ${displayName} from ${trade.from.en} in Don't Starve Together. Price: ${matList}. ${trade.descTail.en}`
       : wx78Priority
       ? `WX-78 circuit ${displayName} in Don't Starve Together. ${description} Materials: ${matList}. See unlock requirements in the WX-78 skill tree, effects, and build tips.`
-      : `How to craft ${displayName} in Don't Starve Together. ${description} Materials: ${matList}. See crafting station, uses, and tips.`;
+      : `How to craft ${displayName} in Don't Starve Together. ${blurb} Materials: ${matList}. See crafting station, uses, and tips.`;
 
   const enUrl = `${SITE_URL}/item/${canonicalSlug}`;
   const koUrl = `${SITE_URL}/ko/item/${canonicalSlug}`;
