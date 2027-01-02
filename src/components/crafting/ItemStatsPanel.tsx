@@ -3,7 +3,7 @@
 import type { ScrapbookStats } from "@/data/scrapbook-stats";
 import { itemName, materialName, lookupName } from "@/lib/i18n";
 import { getItemById, getMaterialById } from "@/lib/crafting-data";
-import { cn } from "@/lib/utils";
+import { fuelAmount } from "@/lib/fuel-amount";
 import { assetPath } from "@/lib/asset-path";
 import { characters } from "@/data/characters";
 import { bookSanity, MAXWELL_READING_SANITY_MULT } from "@/data/book-sanity";
@@ -218,9 +218,8 @@ export function ItemStatsPanel({ itemId, stats, locale }: ItemStatsPanelProps) {
   }
 
   // --- Fuel duration ---
-  if (stats.fueledmax != null && stats.fueledrate != null) {
-    const rate = stats.fueledrate === 0 ? 1 : stats.fueledrate;
-    const time = stats.fueledmax / rate;
+  const time = fuelAmount(stats);
+  if (time != null) {
     const timeStr = stats.fueleduses ? `${Math.floor(time)}${l === "ko" ? "회" : " uses"}` : formatDuration(time, l);
     rows.push(<StatRow key="fuel" label={l === "ko" ? "지속" : "Duration"} value={timeStr} />);
   }

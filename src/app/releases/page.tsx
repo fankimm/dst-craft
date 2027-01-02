@@ -20,6 +20,24 @@ interface Release {
 
 const releases: Release[] = [
   {
+    version: "0.71.1",
+    date: "2027-01-02",
+    dev: [
+      "feature (#251): 제작 아이템 페이지(/item, /ko/item)에 스크랩북 수치 문장·FAQ — lib/item-stat-text.ts. 메타 설명의 캐릭터 대사 자리를 수치로(WX-78 회로 제외), 영어 페이지의 한국어 대사 제거. 제목은 그대로",
+      "fix (#251): 본영의 서 내구도가 -20회로 보이던 것 — 소모량이 음수인 연료를 lib/fuel-amount.ts에서 절댓값으로 계산",
+    ],
+    changes: {
+      ko: [
+        "아이템 페이지에서 공격력, 방어율, 지속 시간을 문장과 자주 묻는 질문으로도 볼 수 있어요.",
+        "본영의 서 내구도가 -20회로 나오던 것을 20회로 바로잡았어요.",
+      ],
+      en: [
+        "Item pages now answer how much damage an item does, how much it absorbs, and how long it lasts.",
+        "Fixed Codex Umbra showing -20 uses. It now shows 20.",
+      ],
+    },
+  },
+  {
     version: "0.71.0",
     date: "2027-01-02",
     dev: [
